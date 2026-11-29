@@ -59,8 +59,8 @@ export function founderPortrait(shape: 'tall' | 'square'): Portrait {
 export const portraitAllowed = (): boolean => gates.johnnyPortrait || PREVIEW_MODE;
 
 export const portraitAlt = {
-  en: 'Johnny Cuevas, founder of P.R. Barber Studio',
-  es: 'Johnny Cuevas, fundador de P.R. Barber Studio',
+  en: 'Johnny Cuevas, barber at P.R. Barber Studio',
+  es: 'Johnny Cuevas, barbero de P.R. Barber Studio',
 };
 
 /** ★ Preview note while gates.johnnyPortrait is false. */
