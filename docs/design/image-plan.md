@@ -79,3 +79,93 @@ The board asked for Higgsfield AI with Nano Banana Pro. Our Higgsfield connector
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
 
 Acceptance check before any `A-` file ships (Avery): no people, hands, faces, text, logos, flags, signage or shopfront; nothing that looks like a specific real shop; overlay applied; `alt=""`; listed in PROVENANCE.md.
+
+## 6. Fill status, Dec 2026
+
+Audit by Avery, November 29, 2026, for Isa to build from. Method: `grep -rnE 'PhotoSoon|monogram|atmo' site/src` plus every `<InnerHero … atmo>`. Each EN view is shared by its ES twin (`/es/…`), so every row covers both languages. Reviewer: Morgan.
+
+**Decision key:** (a) fill now with an existing owner photo · (b) founder portrait · (c) Nano Banana prompt (atmosphere only, §5 rules) · (d) must stay owner-supplied, fallback kept.
+
+### 6.1 Founder portrait (interim, real photo; ships now, behind the gate)
+
+| File | Size | Crop from the 1080² original (x, y, w × h) | Use | `object-position` |
+|---|---|---|---|---|
+| `site/src/assets/team/johnny-portrait.jpg` | 880×1100 (4:5), 84 KB | 110, 12, 688 × 860 (upscaled 1.28×) | Home §6, About hero side | `50% 30%` |
+| `site/src/assets/team/johnny-portrait-square.jpg` | 800×800 (1:1), 60 KB | 70, 12, 760 × 760 (upscaled 1.05×) | `JohnnyCard` (Haircuts, Fades, Haircut + beard, Book) | `50% 35%` |
+
+Source: `docs/images/526482284_18086742973780773_4884467160485636291_n.jpg` (owner-supplied by the board; copied into this branch unchanged, md5 `00113dac01e9ba197ae7f5247e84b954`). The original in the main checkout was not moved or renamed.
+
+**Exact commands** (crop + one global tone curve + soft edge vignette; no AI, no face or skin retouching, no cloning). The script is in the repo:
+```sh
+# @napi-rs/canvas comes from docs/pdf/node_modules (run `npm i` in docs/pdf once)
+SRC=docs/images/526482284_18086742973780773_4884467160485636291_n.jpg
+node docs/design/tools/founder-portrait-grade.mjs "$SRC" site/src/assets/team/johnny-portrait.jpg        110 12 688 860 880 1100
+node docs/design/tools/founder-portrait-grade.mjs "$SRC" site/src/assets/team/johnny-portrait-square.jpg  70 12 760 760 800 800
+```
+The grade, identical for every pixel: 25% blend toward a smoothstep S-curve (gentle contrast) → warm balance R×1.00 G×0.965 B×0.90 (cream/brass highlights) → saturation ×0.90 (tames the red cap) → black floor lifted halfway to espresso `#17110C` → radial edge darkening up to −25% in the corners (pushes the car interior back). JPEG quality 86. Re-running the commands reproduces the files byte for byte (checked with `cmp`).
+
+**Visual check (Avery):** both crops viewed at full size. Seatbelt: fully out of frame in both. The car's grey window strip and the side of the seat still show faintly top-left and right, darkened by the vignette. Face, beard, earring and chain are sharp; the 4:5 includes the shoulders and the top of the sleeve tattoo. Skin tone reads warm and natural, not orange. Upscale softness is invisible at the sizes used (≤420 CSS px wide).
+
+**Known limits, for Morgan and the owner:**
+- The **red cap's "C" logo and side patch are a sports-team trademark** and stay in the real crop (cropping them out cuts off the top of his head; removing them would be retouching). It's the main reason to replace this crop with the Nano Banana edit (image-prompts §6), which removes the logo.
+- A tiny brand mark on the tee sleeve sits at the right edge of both crops.
+- It's a car selfie, not the "in the shop" portrait `P-johnny` asked for. It's an honest interim, never captioned as taken at the shop.
+
+**Isa build notes:**
+- Replace the three `.monogram` blocks (Home.astro §6, About.astro hero `slot="side"`, JohnnyCard.astro) with `<Picture>` from these files, wrapped in `gates.johnnyPortrait ? <Picture/> : <monogram/>` so the monogram stays as the fallback. Set `gates.johnnyPortrait = true` only when the owner (1) confirms the person is Johnny Cuevas and (2) approves this photo for the website. Preview builds may show it.
+- Alt EN `Johnny Cuevas, barber at P.R. Barber Studio` / ES `Johnny Cuevas, barbero de P.R. Barber Studio`. Don't write "founder" or "owner" in alt or captions until the owner confirms his role (About heroNote already asks for this).
+- Lazy-load (none of these slots is the LCP). Widths: 4:5 → 360/600/880; square → 200/400/800 with `sizes="200px"`.
+- PROVENANCE.md: add a "Team portraits" table with source "Owner-supplied photo (board, 2026-11-29); crop + tone grade only, docs/design/tools/founder-portrait-grade.mjs", consent "★ owner approval pending".
+- When `docs/design/generated/ai-founder-portrait.png` is approved (image-prompts §6 checklist incl. the owner's written OK), Isa exports it to `site/src/assets/team/ai-founder-portrait.jpg` (4:5, 880×1100) and an 800² square center-cropped at 35% from the top, swaps the imports, and records it in PROVENANCE as "AI edit (Nano Banana Pro, date) of owner-supplied photo; owner-approved". The real-crop files stay in the repo as the fallback.
+
+### 6.2 Slot table
+
+| ID | Page (EN · ES) | Slot (file:line) | Current fallback | Decision | What goes there exactly |
+|---|---|---|---|---|---|
+| H-1 | Home `/` · `/es/` | Hero background (`Home.astro:137` `.hero.atmo-fallback`) | `.atmo-fallback` | **(c)** `A-hero-bg` | `ai-hero-tools-desktop.webp` ≥1024 px, `ai-hero-tools-mobile.webp` below; `.55→.80` overlay; `alt=""`, never preloaded (the LCP stays the `W-hero` photo). Prompt: image-prompts §1 |
+| H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **(d)** gated minor | `kids-fade-zigzag-design.jpg` only when `gates.minorPhotoConsent`. No adult photo stand-in: the section is about kids |
+| H-3 | Home | Meet Johnny (`Home.astro:221` `.monogram`) | Monogram | **(b)** | `team/johnny-portrait.jpg` (4:5), `object-position: 50% 30%` |
+| H-4 | Home | Map panel (`Home.astro:250` `.map.atmo-fallback`) | CSS panel → directions | **(d)** `P-map` | Static map of the verified pin, made by Isa once the pin is approved. Never AI |
+| H-5 | Home | Testimonial band (`Home.astro:258` `.testi.atmo-fallback`) | `.atmo-fallback` | **(c)** `A-texture` | `ai-texture-leather-walnut.webp`, `.86` overlay, `alt=""`. The section only renders when real reviews exist. Prompt: §2 |
+| AB-1 | About `/about/` · `/es/nosotros/` | Hero side (`About.astro:72` `.monogram`) | Monogram | **(b)** | `team/johnny-portrait.jpg` (4:5), `50% 30%`. Same file as H-3 but a different page, so no repeat on a page |
+| AB-2 | About | "How Johnny works" feature (`About.astro:87`) | `PhotoSoon` only if consent gate off | Filled already | `curly-top-temple-taper.jpg` (`W-about-1`), no change. Not the portrait: it's already in the hero on this page |
+| AB-3 | About | "The shop" split (`About.astro:108`) | `PhotoSoon` | **(d)** `P-interior` | Real interior photo from the owner. **Not** `curly-top-high-skin-fade.jpg` or `curly-mohawk-burst-fade.jpg` even though their backgrounds show a shop: one client is wearing a cape printed "ESCOBARBER SHOP" (another business's branding: owner must confirm where that photo was taken), the other may be a minor, and both are client close-ups, not the space |
+| SV-1 | Services `/services/` · `/es/servicios/` | Inner hero background (`Services.astro:71` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | `ai-tools-flatlay.webp`, `.85` overlay. Prompt: §3 |
+| SV-2 | Services | Beard compare, "Line up" figure (`Services.astro:90`) | `PhotoSoon` | **(d)** `S-lineup-pair` | Owner photo of a beard line-up. Not `low-taper-fade-full-beard.jpg`/`skin-fade-full-beard.jpg`: nobody has recorded which beard service those were, so labelling either "Line up" or "Shape up" would be a guess |
+| SV-3 | Services | Beard compare, "Shape up" figure (`Services.astro:94`) | `PhotoSoon` | **(d)** `S-lineup-pair` | Owner photo of a beard shape-up (same reason) |
+| HC-1 | Haircuts `/services/haircuts/` · `/es/servicios/cortes/` | Inner hero background (`Haircuts.astro:85` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | `ai-tools-flatlay.webp`, `.85` overlay. Side photo stays `full-curly-top-tapered-neckline.jpg` |
+| HC-2 | Haircuts | Inclusions panel (`Haircuts.astro:102` `.feature-img.atmo-fallback`) | `PhotoSoon` on `.atmo-fallback` | **(c)** background + **(d)** photos | Background: `ai-hot-towel.webp`, `.70` overlay, `alt=""`, **only after Johnny confirms a hot-towel step is part of this service** (it's ★ in the copy; an AI towel next to an unconfirmed "Hot towel" step reads as a claim). The `PhotoSoon` box stays on top until the owner's `P-ritual-1…3` photos arrive. No cut photo here: the panel promises the process, not a result. Prompt: §5 |
+| HC-3 | Haircuts | Book-with-Johnny card (`JohnnyCard.astro:11`) | Small monogram | **(b)** | `team/johnny-portrait-square.jpg`, `50% 35%`, 200 px |
+| FD-1 | Fades `/services/fades/` · `/es/servicios/degradados/` | Inner hero background (`Fades.astro:85` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1. Side photo stays `mid-skin-fade-short-crop.jpg` |
+| FD-2 | Fades | JohnnyCard | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
+| HB-1 | Haircut + beard `/services/haircut-beard/` · `/es/servicios/corte-y-barba/` | Inner hero background (`HaircutBeard.astro:90` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1. Side photo stays `skin-fade-full-beard.jpg` |
+| HB-2 | Haircut + beard | "Before" figure (`HaircutBeard.astro:122`) | `PhotoSoon` "Before" | **(d)** before/after | Owner's real before photo of the same client as HB-3. Never a random cut photo, never AI |
+| HB-3 | Haircut + beard | "After" figure (`HaircutBeard.astro:123`) | `PhotoSoon` "After" | **(d)** before/after | Matching after photo |
+| HB-4 | Haircut + beard | JohnnyCard | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
+| KD-1 | Kids `/services/kids-haircuts/` · `/es/servicios/cortes-para-ninos/` | Inner hero background (`Kids.astro:84` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1 |
+| KD-2 | Kids | Hero side (`Kids.astro:88`) | `PhotoSoon` | **(d)** gated minor | `kids-fade-zigzag-design.jpg` only when `gates.minorPhotoConsent` |
+| KD-3 | Kids | Split image (`Kids.astro:110`) | `PhotoSoon` | **(d)** gated minor | `lightning-bolt-design-low-fade.jpg` only when `gates.minorPhotoConsent` |
+| BK-1 | Book `/book/` · `/es/reservar/` | Inner hero background (`Book.astro:65` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1 |
+| BK-2 | Book | Your-barber card (`Book.astro:79` JohnnyCard) | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
+| BK-3 | Book | SQUIRE flow (§5, numbered text) | Text steps | **(d)** `P-squire-flow` | Owner's real phone screenshot of the SQUIRE booking flow. Never a mock-up |
+| FQ-1 | FAQ `/faq/` · `/es/preguntas-frecuentes/` | Inner hero background (`FaqPage.astro:82` `atmo`) | `.atmo-fallback` | **(c)** `A-chair` | `ai-chair-detail.webp`, `.85` overlay. Prompt: §4 |
+| RV-1 | Reviews `/reviews/` · `/es/opiniones/` | Inner hero background (`Reviews.astro:54` `atmo`) | `.atmo-fallback` | **(c)** `A-chair` | Same as FQ-1 |
+| VS-1 | Visit `/visit/` · `/es/visitanos/` | Map panel (`Visit.astro:77` `.map.atmo-fallback`) | CSS panel → directions | **(d)** `P-map` | Static map of the verified pin |
+| VS-2 | Visit | Entrance split (`Visit.astro:93`) | `PhotoSoon` | **(d)** `P-entrance` / `P-exterior` | Owner photo of the storefront/entrance as it really is. Never AI, never a street-view guess |
+
+Gallery (`/gallery/`) has no empty slot: its inner hero isn't an `atmo` slot and every tile is an owner photo.
+
+### 6.3 Totals and why there's no (a)
+
+- **(a) fill now with an owner photo: 0.** Every empty slot promises a subject none of the 19 cut photos shows: a child (kids, consent-gated), a specific beard service, a before/after pair, the hot-towel process, the interior, the entrance, the map or the SQUIRE screen. Dropping a random fade photo into those would mislabel the work, which is exactly what the board brief rules out. The cut photos already fill every slot that just needs "real work" (hero frames, tiles, strips, gallery).
+- **(b) founder portrait: 6** (H-3, AB-1 at 4:5; HC-3, FD-2, HB-4, BK-2 square). Real crop now, Nano Banana edit after owner approval.
+- **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), using 5 existing prompts. All covered (image-prompts §7).
+- **(d) owner-supplied, fallback kept: 12** (H-2, H-4, AB-3, SV-2, SV-3, HB-2, HB-3, KD-2, KD-3, BK-3, VS-1, VS-2, plus the `P-ritual` photos inside HC-2).
+- Plus AB-2, already filled.
+
+### 6.4 Owner asks raised by this audit
+
+1. Confirm the founder photo is **Johnny Cuevas**, his role (founder/owner/barber), and that he approves (i) the real crop and (ii) the AI-edited portrait for the website.
+2. `curly-top-high-skin-fade.jpg`: the client's cape is printed **"ESCOBARBER SHOP"**. Was this cut done at P.R. Barber Studio? If not, it must come out of the gallery and `W-fades-1`.
+3. `curly-mohawk-burst-fade.jpg`: is the client an adult? If not, treat it like the two kids photos (guardian consent).
+4. Still needed, as before (§4): interior, entrance/exterior, ritual steps (hot towel → cut → razor), beard line-up and shape-up examples, one before/after pair, SQUIRE screenshot.
