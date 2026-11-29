@@ -1,0 +1,16 @@
+{
+  "name": "pr-barber-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Builds designed PDFs from the research/plan markdown in docs/. See README.md.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node tools/preview.mjs"
+  },
+  "dependencies": {
+    "marked": "18.3.0",
+    "pdfjs-dist": "6.5.438",
+    "puppeteer-core": "25.19.0",
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

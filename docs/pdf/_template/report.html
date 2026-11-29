@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Shared report skeleton. build.mjs fills every {{placeholder}}; do not edit per report.
+  Per-report content comes from the markdown source + reports/<name>.mjs config.
+-->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}} — P.R. Barber Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="{{css}}">
+<style>
+  /* running header/footer strings for this report (CSS margin boxes read these) */
+  :root { --running-head: "{{runningHead}}"; --running-head-right: "{{runningHeadRight}}"; --running-foot: "{{runningFoot}}"; }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <div class="cover__stripe" aria-hidden="true"><svg viewBox="0 0 30 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="pole" width="30" height="40" patternUnits="userSpaceOnUse" patternTransform="skewY(-40)">
+        <rect width="30" height="40" fill="#f6f1e7"/><rect width="30" height="10" fill="#1f1c1a"/><rect y="20" width="30" height="10" fill="#a64b22"/></pattern></defs>
+      <rect width="30" height="340" fill="url(#pole)"/></svg></div>
+    <div class="cover__client">P.R. Barber Studio<small>{{clientLine}}</small></div>
+    <div class="cover__main">
+      <p class="cover__kicker">{{kicker}}</p>
+      <h1 class="cover__title">{{title}}</h1>
+      <p class="cover__subtitle">{{subtitle}}</p>
+      <hr class="cover__rule">
+    </div>
+    <dl class="cover__meta">
+      <div><dt>Date</dt><dd>{{date}}</dd></div>
+      <div><dt>Prepared by</dt><dd>{{preparedBy}}</dd></div>
+      <div><dt>Source</dt><dd>{{sourceLine}}</dd></div>
+    </dl>
+    <p class="cover__note">{{coverNote}}</p>
+  </section>
+
+  <div class="sheet">
+    <nav class="toc" id="toc">
+      <h2>Contents</h2>
+      <ol id="toc-list"></ol>
+      <div class="toc__legend">{{tocLegend}}</div>
+    </nav>
+
+    <main class="content" id="content">
+{{body}}
+    </main>
+  </div>
+
+  <script type="application/json" id="report-config">{{configJson}}</script>
+</body>
+</html>
