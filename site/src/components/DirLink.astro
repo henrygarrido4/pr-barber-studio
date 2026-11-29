@@ -1,0 +1,6 @@
+---
+import { directionsUrl } from '../config/site';
+interface Props { location: string; class?: string; ariaLabel?: string }
+const { location, class: cls = '', ariaLabel } = Astro.props;
+---
+<a class={cls} href={directionsUrl()} data-event="directions_click" data-cta-location={location} aria-label={ariaLabel}><slot /></a>

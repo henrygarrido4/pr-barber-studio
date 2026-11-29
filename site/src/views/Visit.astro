@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CallLink from '../components/CallLink.astro';
+import DirLink from '../components/DirLink.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Hours from '../components/Hours.astro';
+import Pending from '../components/Pending.astro';
+import PhotoSoon from '../components/PhotoSoon.astro';
+import Star from '../components/Star.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { business, addressLines, PREVIEW_MODE, show } from '../config/site';
+import { businessNode, webPage, breadcrumbList } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+const [l1, l2] = addressLines();
+
+const c = en ? {
+  title: 'Visit Our Humble Barbershop | P.R. Barber Studio',
+  desc: 'Plan your visit to P.R. Barber Studio in Humble. Find location and contact details, review hours and check appointments on SQUIRE.',
+  eyebrow: 'Find the shop', h1: 'Visit P.R. Barber Studio in Humble',
+  heroNote: 'Suite: owner to confirm (directories show “110”; not printed until verified). Phone and map pin must be verified before launch.',
+  mapEyebrow: 'Map', mapH: 'Map and directions', mapP: 'Open directions to plan your route to the Humble shop.',
+  mapTitle: 'Get directions', mapNote: 'Static map image of the approved pin goes here (no Google Maps iframe). No travel-time estimate.',
+  hoursEyebrow: 'Hours', hoursH: 'Shop hours',
+  hoursNote: 'Weekly hours, holiday hours and the shop time zone are owner facts; “today” is highlighted only after they are confirmed. Online booking availability is separate from opening hours.',
+  entEyebrow: 'Arriving', entH: 'Entrance, parking and access', entP: 'Use the entrance photo to recognize the shop when you arrive.',
+  entNote: 'Entrance/landmark description, parking permissions and accessibility details need owner-approved specifics, plus exterior and entrance photos. No claims of free parking or step-free access without verification.',
+  nearEyebrow: 'Nearby', nearH: 'Coming from nearby?', nearP: 'Coming from Atascocita, Kingwood, Spring or the IAH area? Plan your route to our Humble address before setting out.',
+  areas: ['Atascocita', 'Kingwood', 'Spring', 'IAH area'],
+  areaNote: 'Owner-approved road or landmark note',
+  nearNote: 'Any local road, landmark or parking guidance must be approved by the owner. No branch in these areas is implied, and no fixed drive time is promised.',
+  nearLinks: [['services', 'Compare services →'], ['gallery', 'See our work →']],
+  closingH: 'Choose your appointment before the trip', closingP: 'Check the available times on SQUIRE for the service you want.',
+} : {
+  title: 'Visita la barbería en Humble | P.R. Barber Studio',
+  desc: 'Planea tu visita a P.R. Barber Studio en Humble. Consulta ubicación, contacto y horarios, y revisa las citas disponibles en SQUIRE.',
+  eyebrow: 'Encuentra la barbería', h1: 'Visita P.R. Barber Studio en Humble',
+  heroNote: 'Número de local: confirmar con el dueño (los directorios muestran “110”; no se publica sin verificar). Verificar teléfono y ubicación antes de lanzar.',
+  mapEyebrow: 'Mapa', mapH: 'Mapa e indicaciones', mapP: 'Abre las indicaciones para planear tu ruta a la barbería en Humble.',
+  mapTitle: 'Ver cómo llegar', mapNote: 'Aquí va la imagen estática del mapa con la ubicación aprobada (sin iframe de Google Maps). Sin tiempo estimado de viaje.',
+  hoursEyebrow: 'Horario', hoursH: 'Horario de la barbería',
+  hoursNote: 'Horario semanal, días festivos y zona horaria son datos del dueño; “hoy” se resalta solo después de confirmarlos. Las citas en línea son distintas del horario de atención.',
+  entEyebrow: 'Al llegar', entH: 'Entrada, estacionamiento y acceso', entP: 'La foto de la entrada te ayuda a reconocer la barbería al llegar.',
+  entNote: 'Indicaciones de entrada, referencias, estacionamiento y accesibilidad aprobadas por el dueño, más fotos de la fachada y la entrada. Sin afirmar estacionamiento gratuito ni acceso sin escalones sin verificarlo.',
+  nearEyebrow: 'Cerca', nearH: '¿Vienes de una zona cercana?', nearP: '¿Vienes de Atascocita, Kingwood, Spring o la zona de IAH? Planea la ruta a nuestra dirección en Humble antes de salir.',
+  areas: ['Atascocita', 'Kingwood', 'Spring', 'Zona de IAH'],
+  areaNote: 'Indicación aprobada por el dueño',
+  nearNote: 'Cualquier indicación de calles, referencias o estacionamiento necesita aprobación del dueño. No se anuncian sucursales en esas zonas ni un tiempo fijo de viaje.',
+  nearLinks: [['services', 'Comparar servicios →'], ['gallery', 'Ver nuestro trabajo →']],
+  closingH: 'Elige tu cita antes de venir', closingP: 'Consulta los horarios de SQUIRE para el servicio que necesitas.',
+};
+---
+<Base lang={lang} routeKey="visit" title={c.title} description={c.desc} schema={[businessNode(), webPage('visit', lang, c.title, c.desc), breadcrumbList('visit', lang)]}>
+  <InnerHero lang={lang} routeKey="visit" eyebrow={c.eyebrow} title={c.h1}>
+    <address class="big-address">{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+    <p class="lead">{business.name}{show(business.phone.display) && <> · {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></>}</p>
+    <div class="btn-row">
+      <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
+      <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
+      <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
+    </div>
+    <Pending lang={lang}>{c.heroNote}</Pending>
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="map-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.mapEyebrow} title={c.mapH} id="map-h" intro={c.mapP} />
+      <DirLink class="map wide atmo-fallback" location="hero" ariaLabel={u.mapLabel}>
+        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapNote}</small>}</span>
+      </DirLink>
+    </div>
+  </section>
+
+  <section class="section surface-light tight-top" aria-labelledby="hours-h">
+    <div class="container narrow">
+      <SectionHeading eyebrow={c.hoursEyebrow} title={c.hoursH} id="hours-h" />
+      <Hours lang={lang} />
+      <Pending lang={lang}>{c.hoursNote}</Pending>
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="ent-h">
+    <div class="container split">
+      <div class="split-img"><PhotoSoon lang={lang} /></div>
+      <div>
+        <SectionHeading eyebrow={c.entEyebrow} title={c.entH} id="ent-h" intro={c.entP} />
+        <Pending lang={lang}>{c.entNote}</Pending>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="near-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.nearEyebrow} title={c.nearH} id="near-h" intro={c.nearP} />
+      {PREVIEW_MODE && <div class="mini-grid four">{c.areas.map((a) => <div class="mini"><h3>{a}</h3><p>★ {c.areaNote}</p></div>)}</div>}
+      <Pending lang={lang}>{c.nearNote}</Pending>
+      <p class="link-row">{c.nearLinks.map(([k, l]) => <a class="link-arrow" href={routes[k as 'services'][lang]}>{l}</a>)}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.closingH} text={c.closingP} />
+</Base>

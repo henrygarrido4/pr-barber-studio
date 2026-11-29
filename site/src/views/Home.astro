@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CallLink from '../components/CallLink.astro';
+import DirLink from '../components/DirLink.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import PhotoSoon from '../components/PhotoSoon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WorkFigure from '../components/WorkFigure.astro';
+import Hours from '../components/Hours.astro';
+import Faq, { type FaqItem } from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Star from '../components/Star.astro';
+import Pending from '../components/Pending.astro';
+import { routes, type Lang } from '../data/routes';
+import { svc, minutesLabel } from '../data/services';
+import { photos, pick } from '../data/photos';
+import { business, addressLines, gates, PREVIEW_MODE, show } from '../config/site';
+import { businessNode, webPage, faqPage } from '../data/schema';
+import { t } from '../i18n/ui';
+import { getImage } from 'astro:assets';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const r = (k: keyof typeof routes) => routes[k][lang];
+const en = lang === 'en';
+
+const c = en ? {
+  title: 'Barber in Humble, TX | P.R. Barber Studio',
+  desc: 'Explore haircuts, beard services and kids cuts in Humble. See the menu, browse real work and check appointments on SQUIRE.',
+  eyebrow: 'Humble, TX · Aldine Westfield Rd',
+  h1: 'Haircuts and beard grooming in Humble',
+  lead: 'Find your next cut in Humble. Compare the services, see the work and choose your appointment on SQUIRE.',
+  seePrices: 'See prices',
+  trustNote: 'Trust strip "[SQUIRE rating] on SQUIRE · [review count] reviews" stays hidden until the current numbers are verified directly (never ICP totals).',
+  workEyebrow: 'Real work', workH: 'See the finish', workIntro: 'Browse haircut and beard photos before choosing a service.',
+  seeGallery: 'See the gallery →',
+  captionNote: 'Captions show the style only until the owner names the barber for each photo and confirms client consent.',
+  svcEyebrow: 'Services', svcH: 'Cuts, fades and beard work',
+  tiles: [
+    { k: 'haircuts', label: 'Haircuts', icon: 'scissors', photo: 'textCrop', line: `From $43 · 45 min` },
+    { k: 'fades', label: 'Fades', icon: 'clipper', photo: 'buzz', line: 'Skin, low and taper styles' },
+    { k: 'haircutBeard', label: 'Haircut + beard', icon: 'beard', photo: 'taperBeard', line: '$53 or $63' },
+  ],
+  priceEyebrow: 'What it costs', priceH: 'Prices at a glance', priceIntro: 'Choose a haircut on its own or add the beard service that fits what you need.',
+  compare: 'Compare the full menu →',
+  pts: {
+    hair_cut: ['Hot towels included'],
+    haircut_beard_lineup: ['Hot towel and razor detail', 'Exact beard scope to confirm'],
+    haircut_beard_shapeup: ['Full-service tier', 'Exact inclusions to confirm'],
+  },
+  kidsEyebrow: 'Kids & family', kidsH: 'A cut for your child, too',
+  kidsText: 'Kids Cutz is listed for ages 5–15 at $33 for 30 minutes.', kidsText2: 'Planning a visit for yourself and your child? Review the booking guidance before choosing appointments.',
+  kidsLink: 'Plan a parent-and-child visit →', kidsBook: 'Book Kids Cutz on SQUIRE',
+  kidsPhotoNote: 'Kids photo needs written guardian consent before it can appear.',
+  johnnyEyebrow: 'Meet your barber', johnnyH: 'Meet Johnny',
+  johnnyText: "See Johnny Cuevas's work and get to know the barber behind the chair.",
+  johnnyNote: "Owner-approved story: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.",
+  meetJohnny: 'Meet Johnny →',
+  eveH: 'Planning your next cut tonight?', eveP: 'Check the appointments shown on SQUIRE and choose a time that works for you.',
+  visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', findUs: 'Find us at', visitDetails: 'Visit details →',
+  suiteNote: 'Suite number, phone and weekly hours come from the approved shared fact record.',
+  mapTitle: 'Map: open directions', mapSmall: 'A static map image of the approved pin goes here.',
+  revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'Explore customer feedback on Google and SQUIRE. Keep the platforms separate as you compare.',
+  revNote: 'Two or three authentic P.R. reviews, each with platform, date, display name, source link and permission. No research quote qualifies; this band is hidden in production until then.',
+  revMore: 'Read more reviews →',
+  faqEyebrow: 'Before you come', faqH: 'Before you book',
+} : {
+  title: 'Barbería en Humble, TX | P.R. Barber Studio',
+  desc: 'Conoce los cortes, servicios de barba y cortes para niños en Humble. Compara el menú, mira trabajos reales y consulta citas en SQUIRE.',
+  eyebrow: 'Humble, TX · Aldine Westfield Rd',
+  h1: 'Cortes de cabello y arreglo de barba en Humble',
+  lead: 'Explora los servicios, mira los cortes y elige tu cita en Humble desde SQUIRE.',
+  seePrices: 'Ver precios',
+  trustNote: 'La franja "[calificación] en SQUIRE · [número] opiniones" queda oculta hasta verificar las cifras actuales (nunca las del ICP).',
+  workEyebrow: 'Trabajo real', workH: 'Mira cómo queda', workIntro: 'Revisa fotos de cortes y arreglos de barba antes de elegir tu servicio.',
+  seeGallery: 'Ver la galería →',
+  captionNote: 'Los pies de foto muestran solo el estilo hasta que el dueño confirme el barbero y el permiso de cada cliente.',
+  svcEyebrow: 'Servicios', svcH: 'Cortes, degradados y barba',
+  tiles: [
+    { k: 'haircuts', label: 'Cortes', icon: 'scissors', photo: 'textCrop', line: 'Desde $43 · 45 min' },
+    { k: 'fades', label: 'Degradados', icon: 'clipper', photo: 'buzz', line: 'A piel, bajo y taper' },
+    { k: 'haircutBeard', label: 'Corte y barba', icon: 'beard', photo: 'taperBeard', line: '$53 o $63' },
+  ],
+  priceEyebrow: 'Precios', priceH: 'Precios de un vistazo', priceIntro: 'Elige solo el corte o acompáñalo con el servicio de barba que necesitas.',
+  compare: 'Comparar todo el menú →',
+  pts: {
+    hair_cut: ['Incluye toallas calientes'],
+    haircut_beard_lineup: ['Toalla caliente y detalle con navaja', 'Alcance del perfilado por confirmar'],
+    haircut_beard_shapeup: ['Servicio completo', 'Inclusiones exactas por confirmar'],
+  },
+  kidsEyebrow: 'Niños y familia', kidsH: 'También hay un corte para tu hijo',
+  kidsText: 'Kids Cutz aparece para edades de 5 a 15 años, por $33 y con una duración de 30 minutos.', kidsText2: 'Si planeas cortarte el cabello junto con tu hijo, revisa cómo organizar las citas.',
+  kidsLink: 'Planear la visita de papá e hijo →', kidsBook: 'Reservar Kids Cutz en SQUIRE',
+  kidsPhotoNote: 'La foto infantil necesita permiso escrito del tutor antes de publicarse.',
+  johnnyEyebrow: 'Tu barbero', johnnyH: 'Conoce a Johnny',
+  johnnyText: 'Mira el trabajo de Johnny Cuevas y conoce al barbero detrás de la silla.',
+  johnnyNote: 'Historia aprobada por el dueño: función de Johnny, vínculo con Puerto Rico y un detalle concreto de su manera de trabajar. Sin años, formación ni especialidades inventadas.',
+  meetJohnny: 'Conoce a Johnny →',
+  eveH: '¿Estás pensando en tu próximo corte esta noche?', eveP: 'Consulta las citas que aparecen en SQUIRE y elige el horario que te convenga.',
+  visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', findUs: 'Estamos en', visitDetails: 'Detalles de la visita →',
+  suiteNote: 'Número de local, teléfono y horario semanal salen de los datos compartidos aprobados.',
+  mapTitle: 'Mapa: abrir indicaciones', mapSmall: 'Aquí va la imagen estática del mapa con la ubicación aprobada.',
+  revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Consulta las opiniones de clientes en Google y SQUIRE. Revisa cada plataforma por separado.',
+  revNote: 'Dos o tres opiniones auténticas de P.R., con plataforma, fecha, nombre público, enlace a la fuente y permiso. Ninguna cita de la investigación sirve; esta franja se oculta en producción hasta entonces.',
+  revMore: 'Ver más opiniones →',
+  faqEyebrow: 'Antes de venir', faqH: 'Antes de reservar',
+};
+
+const faq: FaqItem[] = en ? [
+  { q: 'How do I book?', a: `Choose a service and continue to SQUIRE to check available appointments. See <a class="inline-link" href="${r('book')}">booking guidance</a>.` },
+  { q: 'Do you accept walk-ins?', a: 'Owner answer required: whether walk-ins are accepted and under what conditions. Hidden until confirmed.', star: 'withhold' },
+  { q: 'What is included in a haircut?', a: `The source Hair Cut menu lists hot towels. Confirm the current inclusions in <a class="inline-link" href="${r('services')}">the full menu</a> and SQUIRE before choosing your service.`, star: 'fact' },
+  { q: 'What ages is Kids Cutz for?', a: `Kids Cutz is listed for ages 5–15. See <a class="inline-link" href="${r('kids')}">kids haircut details</a> before booking.`, star: 'fact' },
+] : [
+  { q: '¿Cómo reservo?', a: `Elige tu servicio y continúa en SQUIRE para consultar las citas disponibles. Consulta <a class="inline-link" href="${r('book')}">cómo reservar</a>.` },
+  { q: '¿Aceptan clientes sin cita?', a: 'Confirmar con el dueño si se aceptan y bajo qué condiciones. Oculta hasta confirmarlo.', star: 'withhold' },
+  { q: '¿Qué incluye el corte?', a: `El menú de referencia de Hair Cut incluye toallas calientes. Revisa las inclusiones actuales en <a class="inline-link" href="${r('services')}">el menú completo</a> y en SQUIRE antes de elegir.`, star: 'fact' },
+  { q: '¿Para qué edades es Kids Cutz?', a: `Kids Cutz aparece para niños de 5 a 15 años. Consulta <a class="inline-link" href="${r('kids')}">los detalles del servicio</a> antes de reservar.`, star: 'fact' },
+];
+
+const hero = photos.skinBeard;
+const strip = pick('fringe', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
+const kidsPhoto = pick('kidsZig')[0];
+const [l1, l2] = addressLines();
+const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
+const ogUrl = ogImg.src;
+const showReviews = gates.reviews || PREVIEW_MODE;
+---
+<Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={ogUrl}
+  schema={[businessNode(), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
+
+  <!-- 1 Hero -->
+  <section class="hero atmo-fallback" aria-labelledby="page-h1">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 id="page-h1">{c.h1}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="hero-ctas">
+          <BookBtn id="hero-book" location="hero" arrow>{u.book}</BookBtn>
+          <a class="btn btn-ghost" href={r('services')}>{c.seePrices}</a>
+        </div>
+        <Pending lang={lang}>{c.trustNote}</Pending>
+      </div>
+      <figure class="hero-photo">
+        <div class="frame"><Photo photo={hero} lang={lang} eager sizes="(min-width:1024px) 420px, (min-width:600px) 420px, calc(100vw - 56px)" widths={[360, 600, 900]} /></div>
+        <figcaption>{hero.caption[lang]}</figcaption>
+      </figure>
+    </div>
+    <svg class="hero-curve" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,64 L0,0 Q720,64 1440,0 L1440,64 Z" fill="#F6F1EA" /></svg>
+  </section>
+
+  <!-- 2 Real work strip -->
+  <section class="section surface-light" id="work" aria-labelledby="work-h">
+    <SectionHeading class="container" center eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
+    <div class="strip">
+      {strip.map((p) => <WorkFigure photo={p} lang={lang} />)}
+      <a class="strip-end link-arrow" href={r('gallery')}>{c.seeGallery}</a>
+    </div>
+    <div class="container strip-foot">
+      <a class="link-arrow" href={r('gallery')}>{c.seeGallery}</a>
+      <Pending lang={lang} tag="p">{c.captionNote}</Pending>
+    </div>
+  </section>
+
+  <!-- 3 Services tiles (straddle) -->
+  <section class="straddle" id="services" aria-labelledby="svc-h">
+    <SectionHeading class="container" center eyebrow={c.svcEyebrow} title={c.svcH} id="svc-h" />
+    <div class="tiles">
+      {c.tiles.map((tile) => {
+        const ph = photos[tile.photo];
+        return (
+          <a class="tile" href={routes[tile.k as 'haircuts'][lang]}>
+            <Photo photo={ph} lang={lang} decorative sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 78vw" widths={[360, 600, 900]} />
+            <span class="tile-label"><Icon name={tile.icon} /><strong>{tile.label}</strong><span class="rule"></span><small>{tile.line}</small></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 4 Prices at a glance -->
+  <section class="section surface-light" id="prices" aria-labelledby="price-h">
+    <div class="container">
+      <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} id="price-h" intro={c.priceIntro} />
+      <div class="cards">
+        <ServiceCard s={svc('hair_cut')} lang={lang} icon="scissors" points={c.pts.hair_cut} />
+        <ServiceCard s={svc('haircut_beard_lineup')} lang={lang} icon="razor" points={c.pts.haircut_beard_lineup} />
+        <ServiceCard s={svc('haircut_beard_shapeup')} lang={lang} icon="beard" points={c.pts.haircut_beard_shapeup} tag={u.fullService} />
+      </div>
+      <p class="menu-link"><a class="link-arrow" href={r('services')}>{c.compare}</a></p>
+    </div>
+  </section>
+
+  <!-- 5 Kids & family -->
+  <section class="section surface-sand" id="kids" aria-labelledby="kids-h">
+    <div class="container split">
+      <div class="split-img">
+        {kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /> : <PhotoSoon lang={lang} />}
+        {!kidsPhoto && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
+      </div>
+      <div>
+        <p class="eyebrow">{c.kidsEyebrow}</p>
+        <h2 class="h2" id="kids-h">{c.kidsH}</h2>
+        {show(svc('kids_cutz')) && <div class="chips"><span class="chip">{en ? 'Ages 5–15 · 30 min · $33' : '5 a 15 años · 30 min · $33'}<Star lang={lang} /></span></div>}
+        {show(svc('kids_cutz')) && <p>{c.kidsText}<Star lang={lang} /></p>}
+        <p class="mt-4">{c.kidsText2}</p>
+        <p><a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.kidsLink}</a></p>
+        <div class="btn-row"><BookBtn location="service" service="kids_cutz">{c.kidsBook}</BookBtn></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Meet Johnny -->
+  <section class="section surface-dark" id="johnny" aria-labelledby="johnny-h">
+    <div class="container johnny-wrap">
+      <div class="monogram" role="img" aria-label={en ? 'Portrait of Johnny Cuevas coming soon' : 'Retrato de Johnny Cuevas próximamente'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+      <div class="offset-card"><div class="inner">
+        <p class="eyebrow">{c.johnnyEyebrow}</p>
+        <h2 id="johnny-h">{c.johnnyH}</h2>
+        <p>{c.johnnyText}</p>
+        <Pending lang={lang}>{c.johnnyNote}</Pending>
+        <p><a class="link-arrow" href={r('about')}>{c.meetJohnny}</a></p>
+        <div class="btn-row"><BookBtn location="service" service="johnny">{u.bookJohnny}</BookBtn></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 7 Evening band (no stripe) -->
+  <CtaBand lang={lang} stripe={false} surface="surface-sand" id="eve-h" title={c.eveH} text={c.eveP} call={false} location="service" />
+
+  <!-- 8 Plan your visit -->
+  <section class="section surface-light" id="visit" aria-labelledby="visit-h">
+    <div class="container visit">
+      <div>
+        <SectionHeading eyebrow={c.visitEyebrow} title={c.visitH} id="visit-h" />
+        <address class="nap">{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+        <Hours lang={lang} />
+        <Pending lang={lang}>{c.suiteNote}</Pending>
+        <div class="btn-row">
+          <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
+          <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
+        </div>
+        <p><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
+      </div>
+      <DirLink class="map atmo-fallback" location="hero" ariaLabel={u.mapLabel}>
+        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapSmall}</small>}</span>
+      </DirLink>
+    </div>
+  </section>
+
+  <!-- 9 Reviews (suppressed in production until real, permissioned reviews exist) -->
+  {showReviews && (
+    <section class="testi surface-dark atmo-fallback" aria-labelledby="rev-h">
+      <div class="container">
+        <SectionHeading center eyebrow={c.revEyebrow} title={c.revH} id="rev-h" intro={c.revIntro} />
+        <div class="quote-slot">
+          <span class="qmark" aria-hidden="true">“</span>
+          <Pending lang={lang}>{c.revNote}</Pending>
+          <a class="link-arrow" href={r('reviews')}>{c.revMore}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 10 FAQ -->
+  <section class="section surface-light faq" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" />
+      <Faq items={faq} lang={lang} />
+    </div>
+  </section>
+
+  <!-- 11 Closing Book band (🇵🇷 stripe) -->
+  <CtaBand lang={lang} />
+</Base>

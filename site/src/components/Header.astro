@@ -1,0 +1,48 @@
+---
+import { business, show } from '../config/site';
+import { routes, type Lang, type RouteKey } from '../data/routes';
+import { t } from '../i18n/ui';
+import BookBtn from './BookBtn.astro';
+import CallLink from './CallLink.astro';
+import DirLink from './DirLink.astro';
+import Icon from './Icon.astro';
+import Star from './Star.astro';
+interface Props { lang: Lang; routeKey: RouteKey }
+const { lang, routeKey } = Astro.props;
+const u = t(lang);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const altHref = routes[routeKey][other];
+const nav: { key: RouteKey; label: string; menuLabel: string }[] = [
+  { key: 'services', label: u.nav.services, menuLabel: u.nav.services },
+  { key: 'kids', label: u.nav.kids, menuLabel: u.nav.kids },
+  { key: 'gallery', label: u.nav.gallery, menuLabel: u.nav.gallery },
+  { key: 'about', label: u.nav.about, menuLabel: u.nav.aboutMenu },
+  { key: 'visit', label: u.nav.visit, menuLabel: u.nav.visit },
+];
+const current = (k: RouteKey) => k === routeKey || (k === 'services' && ['haircuts', 'fades', 'haircutBeard'].includes(routeKey));
+---
+<header class="site-header" id="top">
+  <div class="container">
+    <a class="wordmark" href={routes.home[lang]}>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
+    <nav class="desk-nav" aria-label={u.mainNav}>
+      {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'} aria-label={u.switchAria} data-lang-switch>{u.switchShort}</a>
+    {show(business.phone.display) && <span class="desk-only phone-text">{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span>}
+    <BookBtn class="desk-only" location="header">{u.book}</BookBtn>
+    <button class="menu-btn" type="button" aria-label={u.menu} aria-expanded="false" aria-controls="menu-sheet" data-menu-open><Icon name="menu" /></button>
+  </div>
+</header>
+<div class="sheet-backdrop" data-menu-backdrop hidden></div>
+<div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label={u.menu} hidden>
+  <div class="sheet-top"><button class="menu-btn" type="button" aria-label={u.close} data-menu-close><Icon name="close" /></button></div>
+  <nav class="sheet-nav" aria-label={u.mainNav}>
+    {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key) ? 'page' : undefined}>{n.menuLabel}</a>)}
+  </nav>
+  <BookBtn location="header">{u.book}</BookBtn>
+  <div class="sheet-acts">
+    <CallLink class="btn btn-ghost" location="header"><Icon name="phone" />{u.call}</CallLink>
+    <DirLink class="btn btn-ghost" location="header"><Icon name="pin" />{u.directions}</DirLink>
+  </div>
+  <p class="sheet-lang"><a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'}>{u.switchLabel}</a></p>
+</div>

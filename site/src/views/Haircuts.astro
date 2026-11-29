@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WorkFigure from '../components/WorkFigure.astro';
+import Photo from '../components/Photo.astro';
+import PhotoSoon from '../components/PhotoSoon.astro';
+import Pending from '../components/Pending.astro';
+import Star from '../components/Star.astro';
+import Faq, { type FaqItem } from '../components/Faq.astro';
+import JohnnyCard from '../components/JohnnyCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { svc } from '../data/services';
+import { photos, pick } from '../data/photos';
+import { show } from '../config/site';
+import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+const hc = svc('hair_cut');
+
+const c = en ? {
+  title: "Men's Haircuts in Humble | P.R. Barber Studio",
+  desc: 'Explore the Hair Cut service in Humble. Review inclusions, compare beard options and see real work before booking on SQUIRE.',
+  eyebrow: 'Hair Cut', h1: 'Men’s haircuts in Humble', chip: '$43 · 45 min · Hot towels',
+  lead: 'A haircut on its own, with beard options available if you need them.',
+  fitEyebrow: 'Is this for you?', fitH: 'Is this the service for you?',
+  fit: `Start here if you want a haircut without a beard service. Looking for a fade? <a class="inline-link" href="${r('fades')}">Explore fade styles</a>. Want beard work at the same visit? <a class="inline-link" href="${r('haircutBeard')}">Compare the combined services</a>.`,
+  incEyebrow: 'Inclusions', incH: 'What is included and what it costs',
+  inc: 'The source Hair Cut service is $43 for 45 minutes and includes hot towels.',
+  incNote: 'Confirm the current total, any fees and all inclusions. The step captions below wait on Johnny confirming the actual sequence; razor detail is not claimed for this tier until approved. Process photos (hot towel → cut → razor detail) are still needed from the owner.',
+  steps: [['Hot towel', 'A warm towel step.'], ['Haircut', 'The selected cut.'], ['Razor detail', 'Finishing detail where included.'], ['Finish', 'The completed look.']],
+  workEyebrow: 'Real work', workH: 'See the finished work', workIntro: 'Look through real haircut examples and save a reference for the look you want to discuss.',
+  more: 'See more haircuts →',
+  cmpEyebrow: 'Compare', cmpH: 'Compare your options', cmpIntro: 'Choose Hair Cut for the haircut alone. If you also want beard work, compare Haircut + Beard Line Up with Haircut + Beard Shape Up.',
+  cmpLinks: [['haircutBeard', 'Compare haircut and beard services →'], ['services', 'See the full menu →']],
+  prepEyebrow: 'Prep', prepH: 'Before you come',
+  prep: 'Bring a reference photo if it helps explain the look you have in mind. Think about how much length you want to keep and how you normally style your hair.',
+  prepNote: 'Owner preparation/arrival instructions, if any (washing, products, arrival time).', findShop: 'Find the shop →',
+  faqEyebrow: 'Questions', faqH: 'Haircut questions',
+  johnnyH: 'Book with Johnny', johnnyP: "Review the service and available appointments on Johnny's SQUIRE profile.",
+} : {
+  title: 'Cortes para hombre en Humble | P.R. Barber Studio',
+  desc: 'Conoce el servicio Hair Cut en Humble. Revisa lo que incluye, compara opciones con barba y mira cortes reales antes de reservar en SQUIRE.',
+  eyebrow: 'Hair Cut — corte de cabello', h1: 'Cortes de cabello para hombre en Humble', chip: '$43 · 45 min · Toallas calientes',
+  lead: 'Reserva solo el corte o compara las opciones con barba si necesitas ambos servicios.',
+  fitEyebrow: '¿Es para ti?', fitH: '¿Es el servicio que buscas?',
+  fit: `Empieza aquí si quieres un corte sin servicio de barba. ¿Buscas un fade? <a class="inline-link" href="${r('fades')}">Mira las opciones de degradado</a>. ¿También quieres arreglarte la barba? <a class="inline-link" href="${r('haircutBeard')}">Compara los servicios de corte y barba</a>.`,
+  incEyebrow: 'Qué incluye', incH: 'Qué incluye y cuánto cuesta',
+  inc: 'Hair Cut aparece en el menú de referencia por $43, con una duración de 45 minutos e incluye toallas calientes.',
+  incNote: 'Confirmar el total actual, posibles cargos y todas las inclusiones. Los pasos de abajo esperan la aprobación de Johnny y el orden real; no se afirma que esta tarifa incluye navaja hasta confirmarlo. Faltan las fotos del proceso.',
+  steps: [['Toalla caliente', 'El paso con toalla.'], ['Corte', 'El estilo elegido.'], ['Detalle con navaja', 'Acabado donde esté incluido.'], ['Resultado', 'El corte terminado.']],
+  workEyebrow: 'Trabajo real', workH: 'Mira el resultado', workIntro: 'Explora ejemplos reales y guarda una referencia del corte que quieres comentar.',
+  more: 'Ver más cortes →',
+  cmpEyebrow: 'Compara', cmpH: 'Compara tus opciones', cmpIntro: 'Elige Hair Cut si solo necesitas el corte. Si también buscas un servicio de barba, compara Haircut + Beard Line Up con Haircut + Beard Shape Up.',
+  cmpLinks: [['haircutBeard', 'Comparar corte y barba →'], ['services', 'Ver todo el menú →']],
+  prepEyebrow: 'Antes de venir', prepH: 'Antes de venir',
+  prep: 'Trae una foto de referencia si te ayuda a explicar el estilo que buscas. Piensa cuánto largo quieres conservar y cómo sueles peinarte.',
+  prepNote: 'Indicaciones de preparación del dueño, si las hay (lavado, productos, hora de llegada).', findShop: 'Consulta cómo llegar →',
+  faqEyebrow: 'Preguntas', faqH: 'Preguntas sobre el corte',
+  johnnyH: 'Reserva con Johnny', johnnyP: 'Revisa el servicio y los horarios disponibles en el perfil de Johnny en SQUIRE.',
+};
+
+const faq: FaqItem[] = en ? [
+  { q: 'Does Hair Cut include beard work?', a: 'The source menu lists haircut-and-beard appointments separately. Choose the combined option that matches the beard work you need.', star: 'fact' },
+  { q: 'Are hot towels included?', a: 'Hot towels are listed with the source Hair Cut service. Check the current service description in SQUIRE before booking.', star: 'fact' },
+  { q: 'Can I bring a photo?', a: 'A reference photo can help explain the length and shape you have in mind. Results depend on your hair and the service selected; the photo is a reference, not a promised match.' },
+] : [
+  { q: '¿Hair Cut incluye barba?', a: 'El menú de referencia ofrece las citas de corte y barba por separado del corte solo. Elige la opción combinada que corresponda al arreglo que necesitas.', star: 'fact' },
+  { q: '¿Incluye toallas calientes?', a: 'El servicio Hair Cut del menú de referencia incluye toallas calientes. Revisa la descripción actual en SQUIRE antes de reservar.', star: 'fact' },
+  { q: '¿Puedo llevar una foto?', a: 'Una foto puede ayudarte a explicar el largo y la forma que buscas. El resultado depende de tu cabello y del servicio elegido; la foto sirve de referencia, sin prometer una copia exacta.' },
+];
+const work = pick('textCrop', 'coily', 'undercut', 'longBurst', 'neckline', 'temple');
+const heroPhoto = photos.neckline;
+---
+<Base lang={lang} routeKey="haircuts" title={c.title} description={c.desc}
+  schema={[webPage('haircuts', lang, c.title, c.desc), breadcrumbList('haircuts', lang), ...serviceNodes(['hair_cut'], lang), faqPage('haircuts', lang, faq)]}>
+  <InnerHero lang={lang} routeKey="haircuts" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide>
+    {show(hc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
+    <div class="btn-row"><BookBtn id="hero-book" location="hero" service="hair_cut">{hc.book[lang]}</BookBtn></div>
+    <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="fit-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.fitEyebrow} title={c.fitH} id="fit-h" />
+      <p class="prose" set:html={c.fit} />
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="inc-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
+      <div class="feature">
+        <div class="feature-img atmo-fallback"><PhotoSoon lang={lang} /></div>
+        <div class="feature-panel">
+          {c.steps.map(([h, p]) => <div class="mini"><h3>{h}<Star lang={lang} /></h3><p>{p}</p></div>)}
+        </div>
+      </div>
+      {show(hc) && <p class="mt-5 prose">{c.inc}<Star lang={lang} /></p>}
+      <Pending lang={lang}>{c.incNote}</Pending>
+      <div class="btn-row"><BookBtn location="service" service="hair_cut">{hc.book[lang]}</BookBtn></div>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="work-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
+      <div class="grid-photos">{work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
+      <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.more}</a></p>
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="cmp-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.cmpEyebrow} title={c.cmpH} id="cmp-h" intro={c.cmpIntro} />
+      <div class="cards">
+        <ServiceCard s={hc} lang={lang} icon="scissors" here />
+        <ServiceCard s={svc('haircut_beard_lineup')} lang={lang} icon="razor" />
+        <ServiceCard s={svc('haircut_beard_shapeup')} lang={lang} icon="beard" tag={u.fullService} />
+      </div>
+      <p class="link-row">{c.cmpLinks.map(([k, l]) => <a class="link-arrow" href={routes[k as 'services'][lang]}>{l}</a>)}</p>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="prep-h">
+    <div class="container narrow">
+      <SectionHeading eyebrow={c.prepEyebrow} title={c.prepH} id="prep-h" />
+      <p class="prose">{c.prep}</p>
+      <Pending lang={lang}>{c.prepNote}</Pending>
+      <p><a class="link-arrow" href={r('visit')}>{c.findShop}</a></p>
+    </div>
+  </section>
+
+  <section class="section surface-light faq tight-top" aria-labelledby="faq-h">
+    <div class="container narrow">
+      <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" />
+      <Faq items={faq} lang={lang} />
+    </div>
+  </section>
+
+  <JohnnyCard lang={lang} heading={c.johnnyH} text={c.johnnyP} id="johnny-h" />
+  <CtaBand lang={lang} />
+</Base>

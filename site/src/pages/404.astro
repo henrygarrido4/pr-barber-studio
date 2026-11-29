@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import BookBtn from '../components/BookBtn.astro';
+---
+<Base lang="en" routeKey="home" title="Page not found | P.R. Barber Studio" description="This page does not exist." notFound>
+  <section class="inner-hero surface-dark" aria-labelledby="page-h1">
+    <div class="container">
+      <div>
+        <h1 id="page-h1">Page not found</h1>
+        <p class="lead">That page doesn't exist. <a class="inline-link" href="/">Go to the home page</a> · <a class="inline-link" href="/es/">Ir al inicio en español</a></p>
+        <div class="btn-row"><BookBtn id="hero-book" location="hero">Book on SQUIRE</BookBtn></div>
+      </div>
+    </div>
+  </section>
+</Base>

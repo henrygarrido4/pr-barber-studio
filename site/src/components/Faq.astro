@@ -1,0 +1,20 @@
+---
+// FAQ items (§4.10) with <details>. `star`: 'fact' = answer states an unconfirmed fact (★ in preview, hidden in production);
+// 'withhold' = owner answer required (preview note only). Only approved (no-star) answers go into FAQPage schema.
+import { PREVIEW_MODE } from '../config/site';
+import Star from './Star.astro';
+export interface FaqItem { q: string; a: string; star?: 'fact' | 'withhold' }
+interface Props { items: FaqItem[]; lang: 'en' | 'es' }
+const { items, lang } = Astro.props;
+const visible = items.filter((i) => !i.star || PREVIEW_MODE);
+---
+{visible.map((i) => (
+  <details>
+    <summary>{i.q}{i.star && <Star lang={lang} />}</summary>
+    <div class="answer prose">
+      {i.star === 'withhold'
+        ? <p class="pending"><strong>★ {lang === 'es' ? 'Falta confirmar' : 'Owner input needed'}:</strong> <span set:html={i.a} /></p>
+        : <p set:html={i.a} />}
+    </div>
+  </details>
+))}

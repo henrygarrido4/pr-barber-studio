@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WorkFigure from '../components/WorkFigure.astro';
+import Photo from '../components/Photo.astro';
+import PhotoSoon from '../components/PhotoSoon.astro';
+import Pending from '../components/Pending.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { photos, pick, photoAllowed } from '../data/photos';
+import { PREVIEW_MODE } from '../config/site';
+import { webPage, breadcrumbList, personJohnny, BUSINESS_ID, abs } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const c = en ? {
+  title: 'Meet Johnny Cuevas | P.R. Barber Studio',
+  desc: 'Meet Johnny Cuevas at P.R. Barber Studio in Humble. Explore his work, learn about the shop and check appointments on SQUIRE.',
+  eyebrow: 'Meet the barber behind the cut', h1: 'Meet Johnny Cuevas', lead: "Explore Johnny's work before choosing your next appointment.",
+  heroNote: "Confirm Johnny Cuevas's association and current booking profile with the owner; portrait photo still needed.",
+  storyEyebrow: 'The story', storyH: 'Johnny’s story',
+  story: 'P.R. Barber Studio brings haircut and beard services together in Humble. Get a feel for the work and the shop before your first visit.',
+  storyNote: "Owner biography: Johnny's own approved account of his Puerto Rico roots, how he started cutting and what shapes his work today. No biography or credentials supplied yet.",
+  howEyebrow: 'How Johnny works', howH: 'How Johnny works', howP: 'Here are three useful things to discuss when choosing a service:',
+  how: [['The look', 'The length, shape and reference you have in mind.'], ['The service', 'Whether you need a haircut, beard work or both.'], ['The appointment', 'The listed service time and the slot you select on SQUIRE.']],
+  howNote: 'These discussion prompts are replaced by three factual principles only after Johnny approves them. No “always on time” or “never rushed” claims without evidence.',
+  bookCardH: 'Ready when you are', bookCardP: "Go straight to Johnny's appointments on SQUIRE.",
+  workEyebrow: 'Real work', workH: 'See Johnny’s work', workP: 'Look at the details from more than one angle.',
+  workNote: 'Johnny attribution must be verified for every image before captions read “· Johnny”.',
+  explore: 'Explore the gallery →',
+  shopEyebrow: 'The shop', shopH: 'Get a feel for the shop', shopP: 'See the space before you visit, then find the details for getting here.',
+  shopNote: 'Use an actual interior photo. Owner-approved culture, heritage or music description may be added here; nothing is assumed.',
+  planVisit: 'Plan your visit →',
+  teamNote: 'Other barbers: shown only for owner-confirmed team members (name, role, portrait, SQUIRE link). Hidden in production until then.',
+  closingH: 'Choose your appointment', closingP: "Compare the services or go straight to Johnny's available appointments.", seeServices: 'See services →',
+} : {
+  title: 'Conoce a Johnny Cuevas | P.R. Barber Studio',
+  desc: 'Conoce a Johnny Cuevas en P.R. Barber Studio, Humble. Mira su trabajo, descubre la barbería y consulta sus citas en SQUIRE.',
+  eyebrow: 'Conoce al barbero detrás del corte', h1: 'Conoce a Johnny Cuevas', lead: 'Mira el trabajo de Johnny antes de elegir tu próxima cita.',
+  heroNote: 'Confirmar con el dueño la relación de Johnny Cuevas con la barbería y su perfil actual de reserva; falta su retrato.',
+  storyEyebrow: 'La historia', storyH: 'La historia de Johnny',
+  story: 'P.R. Barber Studio reúne servicios de corte y barba en Humble. Conoce el trabajo y el espacio antes de tu primera visita.',
+  storyNote: 'Biografía del dueño: relato aprobado de Johnny sobre sus raíces en Puerto Rico, sus inicios y lo que influye en su trabajo. Aún no se ha recibido.',
+  howEyebrow: 'Cómo trabaja Johnny', howH: 'Cómo trabaja Johnny', howP: 'Estas tres cosas te ayudan a elegir un servicio:',
+  how: [['El estilo', 'Largo, forma y referencia que tienes en mente.'], ['El servicio', 'Si necesitas corte, barba o ambos.'], ['La cita', 'La duración indicada y el horario que eliges en SQUIRE.']],
+  howNote: 'Estas ideas se sustituyen por tres principios reales solo cuando Johnny los apruebe. Sin prometer puntualidad absoluta ni cortes sin prisas sin evidencia.',
+  bookCardH: 'Cuando quieras', bookCardP: 'Consulta directamente los horarios de Johnny en SQUIRE.',
+  workEyebrow: 'Trabajo real', workH: 'Mira el trabajo de Johnny', workP: 'Observa los detalles desde distintos ángulos.',
+  workNote: 'Verificar la autoría de Johnny en cada foto antes de que los pies digan “· Johnny”.',
+  explore: 'Explorar la galería →',
+  shopEyebrow: 'La barbería', shopH: 'Conoce el espacio', shopP: 'Mira la barbería antes de venir y consulta los detalles para llegar.',
+  shopNote: 'Usar una foto real del interior. Cualquier descripción de cultura, raíces o música requiere aprobación del dueño.',
+  planVisit: 'Planear tu visita →',
+  teamNote: 'Otros barberos: solo equipo confirmado por el dueño (nombre, función, retrato, enlace de SQUIRE). Oculto en producción hasta entonces.',
+  closingH: 'Elige tu cita', closingP: 'Compara los servicios o consulta directamente los horarios de Johnny.', seeServices: 'Ver servicios →',
+};
+const work = pick('fringe', 'midCrop', 'lowTaper', 'tied', 'cross', 'textMid');
+const featurePhoto = photos.temple;
+---
+<Base lang={lang} routeKey="about" title={c.title} description={c.desc}
+  schema={[personJohnny(), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
+  <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} withSide>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero" service="johnny">{u.bookJohnny}</BookBtn></div>
+    <Pending lang={lang}>{c.heroNote}</Pending>
+    <div slot="side" class="monogram" role="img" aria-label={en ? 'Portrait of Johnny Cuevas coming soon' : 'Retrato de Johnny Cuevas próximamente'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="story-h">
+    <div class="container narrow">
+      <SectionHeading eyebrow={c.storyEyebrow} title={c.storyH} id="story-h" />
+      <p class="prose">{c.story}</p>
+      <Pending lang={lang}>{c.storyNote}</Pending>
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="how-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" intro={c.howP} />
+      <div class="feature">
+        <div class="feature-img">{photoAllowed(featurePhoto) ? <Photo photo={featurePhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>
+        <div class="feature-panel">
+          {c.how.map(([h, p]) => <div class="mini"><h3>{h}</h3><p>{p}</p></div>)}
+          <div class="mini"><h3>{c.bookCardH}</h3><p>{c.bookCardP}</p><div class="mt-4"><BookBtn location="service" service="johnny" class="btn-full">{u.bookJohnny}</BookBtn></div></div>
+        </div>
+      </div>
+      <Pending lang={lang}>{c.howNote}</Pending>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="work-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workP} />
+      <div class="grid-photos">{work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
+      <Pending lang={lang}>{c.workNote}</Pending>
+      <p class="mt-4"><a class="link-arrow" href={r('gallery')}>{c.explore}</a></p>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="shop-h">
+    <div class="container split rev">
+      <div class="split-img"><PhotoSoon lang={lang} /></div>
+      <div>
+        <SectionHeading eyebrow={c.shopEyebrow} title={c.shopH} id="shop-h" intro={c.shopP} />
+        <Pending lang={lang}>{c.shopNote}</Pending>
+        <p><a class="link-arrow" href={r('visit')}>{c.planVisit}</a></p>
+        {PREVIEW_MODE && <Pending lang={lang}>{c.teamNote}</Pending>}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.closingH} text={c.closingP} service="johnny" bookLabel={u.bookJohnny} call={false}>
+    <p><a class="link-arrow" href={r('services')}>{c.seeServices}</a></p>
+  </CtaBand>
+</Base>

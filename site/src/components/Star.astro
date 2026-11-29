@@ -1,0 +1,8 @@
+---
+// ★ marker for an owner-unconfirmed fact. Renders only in PREVIEW_MODE; never reaches production.
+import { PREVIEW_MODE } from '../config/site';
+interface Props { lang: 'en' | 'es'; on?: boolean }
+const { lang, on = true } = Astro.props;
+const label = lang === 'es' ? 'Sin confirmar: el dueño debe verificarlo' : 'Unconfirmed: owner to verify';
+---
+{PREVIEW_MODE && on && <span class="star-mark" title={label} data-placeholder="star"><span aria-hidden="true">★</span><span class="sr-only">{label}</span></span>}

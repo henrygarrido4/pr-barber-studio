@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PriceList from '../components/PriceList.astro';
+import PhotoSoon from '../components/PhotoSoon.astro';
+import Pending from '../components/Pending.astro';
+import Star from '../components/Star.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { services, svc } from '../data/services';
+import { gates, PREVIEW_MODE, show } from '../config/site';
+import { webPage, breadcrumbList, serviceNodes } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const c = en ? {
+  title: 'Haircut & Beard Prices in Humble | P.R. Barber Studio',
+  desc: 'Compare haircuts, beard services and kids cuts in Humble. Review service details and choose your appointment on SQUIRE.',
+  eyebrow: 'Menu', h1: 'Services, prices and what is included',
+  lead: 'Compare the options before booking.', leadStar: 'The source menu includes hot towels with every adult haircut.',
+  adultEyebrow: 'Adult cuts', adultH: 'Adult haircuts',
+  adultIntro: 'All prices, times and inclusions in this table need owner confirmation. Service names follow the source menu so you can find them on SQUIRE.',
+  links: [['haircuts', 'Haircuts'], ['fades', 'Fades'], ['haircutBeard', 'Haircut and beard']],
+  beardEyebrow: 'Beard options', beardH: 'Beard line-up or shape-up?',
+  lineUp: 'Beard Line Up', lineUpDef: 'defines the outline and edges of the beard.',
+  shapeUp: 'Beard Shape Up', shapeUpDef: 'adjusts its overall length and shape.',
+  beardNote: 'Johnny must confirm these definitions and the scope of each option. Before/after photo pairs are still needed.',
+  compareBeard: 'Compare haircut and beard options →',
+  kidsEyebrow: 'Kids', kidsH: 'Kids haircuts', kidsNote: 'Exact inclusions require confirmation.', planFamily: 'Plan a family visit →',
+  quickEyebrow: 'Quick services', quickH: 'Line-ups, beard services and eyebrows',
+  polEyebrow: 'Policies', polH: 'Before you confirm', polP: 'Review the selected service and the terms shown on SQUIRE before confirming your appointment.',
+  polNote: 'Owner policy fields: cancellations, late arrivals, no-shows, deposits, payment methods and walk-ins. Only approved terms are published; no invented deadlines or charges.',
+  focus: "We focus on men's and kids' haircuts and beard work.", focusNote: 'Confirm the menu scope with the owner.',
+  closingH: 'Choose your appointment', closingP: 'Check available times for the service you need.',
+  caption: 'Adult haircut menu', quickCaption: 'Line-ups, beard services and eyebrows',
+} : {
+  title: 'Precios de cortes y barba | P.R. Barber Studio',
+  desc: 'Compara cortes, servicios de barba y opciones para niños en Humble. Revisa los detalles y elige tu servicio en SQUIRE.',
+  eyebrow: 'Menú', h1: 'Servicios, precios y lo que incluye cada uno',
+  lead: 'Compara las opciones antes de reservar.', leadStar: 'El menú de referencia incluye toallas calientes con cada corte de adulto.',
+  adultEyebrow: 'Adultos', adultH: 'Cortes de adulto',
+  adultIntro: 'Todos los datos de precio, duración e inclusiones de esta tabla requieren confirmación del dueño. Los nombres en inglés te ayudan a encontrar el servicio en SQUIRE.',
+  links: [['haircuts', 'Cortes'], ['fades', 'Degradados'], ['haircutBeard', 'Corte y barba']],
+  beardEyebrow: 'Opciones de barba', beardH: '¿Perfilar o dar forma a la barba?',
+  lineUp: 'Beard Line Up', lineUpDef: 'define el contorno y los bordes de la barba.',
+  shapeUp: 'Beard Shape Up', shapeUpDef: 'ajusta el largo y la forma general.',
+  beardNote: 'Johnny debe confirmar estas definiciones y el alcance de cada opción. Faltan las fotos de antes y después.',
+  compareBeard: 'Comparar corte y barba →',
+  kidsEyebrow: 'Niños', kidsH: 'Cortes para niños', kidsNote: 'Inclusiones exactas por confirmar.', planFamily: 'Planear una visita en familia →',
+  quickEyebrow: 'Servicios rápidos', quickH: 'Perfilados, barba y cejas',
+  polEyebrow: 'Condiciones', polH: 'Antes de confirmar tu cita', polP: 'Revisa el servicio seleccionado y las condiciones que aparecen en SQUIRE antes de confirmar.',
+  polNote: 'Condiciones del dueño: cancelaciones, retrasos, ausencias, depósitos, formas de pago y atención sin cita. Solo se publican las aprobadas, sin inventar plazos ni cargos.',
+  focus: 'Nos enfocamos en cortes para hombres y niños, y en el arreglo de barba.', focusNote: 'Confirmar el alcance del menú con el dueño.',
+  closingH: 'Elige tu cita', closingP: 'Consulta los horarios disponibles para el servicio que necesitas.',
+  caption: 'Menú de cortes de adulto', quickCaption: 'Perfilados, barba y cejas',
+};
+
+const adult = services.filter((s) => s.group === 'adult');
+const quick = services.filter((s) => s.group === 'quick');
+const kids = svc('kids_cutz');
+const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('services', lang), ...serviceNodes(services.map((s) => s.id), lang)];
+---
+<Base lang={lang} routeKey="services" title={c.title} description={c.desc} schema={schema}>
+  <InnerHero lang={lang} routeKey="services" eyebrow={c.eyebrow} title={c.h1} atmo>
+    <p class="lead">{c.lead} {show(svc('hair_cut')) && <>{c.leadStar}<Star lang={lang} /></>}</p>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="adult-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.adultEyebrow} title={c.adultH} id="adult-h" />
+      {PREVIEW_MODE && <Pending lang={lang}>{c.adultIntro}</Pending>}
+      <div class="mt-5"><PriceList items={adult} lang={lang} caption={c.caption} tags={{ haircut_beard_shapeup: u.fullService }} /></div>
+      <p class="link-row">{c.links.map(([k, l]) => <a class="link-arrow" href={routes[k as 'haircuts'][lang]}>{l} →</a>)}</p>
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="beard-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" />
+      <div class="compare">
+        <figure>
+          <PhotoSoon lang={lang} class="wide" />
+          <figcaption><strong>{c.lineUp}<Star lang={lang} /></strong><span class="muted">{c.lineUpDef}</span></figcaption>
+        </figure>
+        <figure>
+          <PhotoSoon lang={lang} class="wide" />
+          <figcaption><strong>{c.shapeUp}<Star lang={lang} /></strong><span class="muted">{c.shapeUpDef}</span></figcaption>
+        </figure>
+      </div>
+      <Pending lang={lang}>{c.beardNote}</Pending>
+      <p class="mt-4"><a class="link-arrow" href={r('haircutBeard')}>{c.compareBeard}</a></p>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="kids-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.kidsEyebrow} title={c.kidsH} id="kids-h" />
+      <PriceList items={[kids]} lang={lang} caption={c.kidsH} tags={{ kids_cutz: en ? 'Ages 5–15' : '5–15 años' }} />
+      <p class="mt-4"><a class="link-arrow" href={r('kids')}>{c.planFamily}</a></p>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="quick-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.quickEyebrow} title={c.quickH} id="quick-h" />
+      <PriceList items={quick} lang={lang} caption={c.quickCaption} scopeCol twoCol />
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="pol-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={c.polP} />
+      {gates.policies ? null : <Pending lang={lang}>{c.polNote}</Pending>}
+      {show({ verified: false }) && <p class="center mt-6 muted">{c.focus}<Star lang={lang} /></p>}
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.closingH} text={c.closingP} />
+</Base>

@@ -1,0 +1,33 @@
+---
+import { hours, hoursVerified, PREVIEW_MODE } from '../config/site';
+import { t } from '../i18n/ui';
+import Star from './Star.astro';
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const u = t(lang);
+const fmt = (hm: string) => {
+  const [h, m] = hm.split(':').map(Number);
+  if (lang === 'es') return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`;
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+};
+const days = (Object.keys(hours) as (keyof typeof hours)[]).map((d) => {
+  const v = hours[d];
+  return { label: u.days[d], value: v === null ? null : v === 'closed' ? u.closed : `${fmt(v.opens)} – ${fmt(v.closes)}` };
+});
+// "today" highlighting waits on the owner's time zone + holiday hours (site-copy /visit/ §3).
+const visible = hoursVerified || PREVIEW_MODE;
+---
+{visible && (
+  <table class="hours">
+    <caption class="sr-only">{u.hoursCaption}</caption>
+    <tbody>
+      {days.map((d) => (
+        <tr>
+          <th scope="row">{d.label}</th>
+          <td class="lead-cell" aria-hidden="true"><span></span></td>
+          <td>{d.value ?? u.ownerHours}<Star lang={lang} on={d.value === null || !hoursVerified} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}

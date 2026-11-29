@@ -1,0 +1,21 @@
+{
+  "name": "pr-barber-studio-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-build.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}

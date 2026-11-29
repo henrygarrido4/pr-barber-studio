@@ -1,0 +1,29 @@
+---
+// Owner photo via astro:assets <Picture>: AVIF + WebP, widths 360/600/900/1200, explicit sizes.
+import { Picture } from 'astro:assets';
+import type { Photo as P } from '../data/photos';
+interface Props {
+  photo: P;
+  lang: 'en' | 'es';
+  sizes: string;
+  eager?: boolean;
+  decorative?: boolean;
+  class?: string;
+  widths?: number[];
+}
+const { photo, lang, sizes, eager = false, decorative = false, class: cls, widths = [360, 600, 900, 1200] } = Astro.props;
+const w = widths.filter((x) => x <= photo.src.width);
+---
+<Picture
+  src={photo.src}
+  formats={['avif', 'webp']}
+  widths={w}
+  sizes={sizes}
+  alt={decorative ? '' : photo.alt[lang]}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={cls}
+  style={`object-position:${photo.focal}`}
+  quality={eager ? 62 : 70}
+/>

@@ -1,0 +1,6 @@
+---
+import { telUrl, business, show } from '../config/site';
+interface Props { location: string; class?: string; ariaLabel?: string }
+const { location, class: cls = '', ariaLabel } = Astro.props;
+---
+{show(business.phone.e164) && <a class={cls} href={telUrl()} data-event="click_to_call" data-cta-location={location} aria-label={ariaLabel}><slot /></a>}

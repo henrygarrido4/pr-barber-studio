@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WorkFigure from '../components/WorkFigure.astro';
+import Pending from '../components/Pending.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { photos, galleryOrder, photoAllowed } from '../data/photos';
+import { webPage, breadcrumbList } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const c = en ? {
+  title: 'Haircut Gallery | P.R. Barber Studio',
+  desc: 'Browse haircut and beard photos from P.R. Barber Studio in Humble. Find a style to discuss, compare services and book on SQUIRE.',
+  eyebrow: 'Find a look to discuss', h1: 'Haircuts and beard work from our shop',
+  lead: 'Look at the length, blend and beard shape in real examples before choosing your service.',
+  heroNote: 'Publish only with actual consented P.R. work, verified attribution and matching service labels. Captions name the barber once the owner confirms it. Kids photos stay out until guardian consent.',
+  browseEyebrow: 'Real work', browseH: 'Browse the work',
+  filters: [['all', 'All'], ['fades', 'Fades'], ['beard', 'Beard'], ['kids', 'Kids']],
+  filterLabel: 'Filter photos',
+  empty: 'No photos in this category yet. Explore the full gallery.', showAll: 'Show all photos',
+  chooseH: 'Choose the service for your look', chooseP: 'Save a reference, then compare what each service includes. A reference helps explain the look; it does not guarantee an identical result.',
+  seeServices: 'See services →',
+} : {
+  title: 'Galería de cortes | P.R. Barber Studio',
+  desc: 'Mira fotos de cortes y barba de P.R. Barber Studio en Humble. Encuentra una referencia, compara servicios y reserva en SQUIRE.',
+  eyebrow: 'Encuentra una referencia para tu corte', h1: 'Cortes y arreglos de barba de nuestra barbería',
+  lead: 'Mira el largo, las transiciones y la forma de la barba en ejemplos reales antes de elegir un servicio.',
+  heroNote: 'Publicar solo trabajos reales de P.R. con permiso, autoría verificada y servicio correcto. Los pies nombrarán al barbero cuando el dueño lo confirme. Las fotos de niños se agregan solo con permiso del tutor.',
+  browseEyebrow: 'Trabajo real', browseH: 'Explora los trabajos',
+  filters: [['all', 'Todos'], ['fades', 'Degradados'], ['beard', 'Barba'], ['kids', 'Niños']],
+  filterLabel: 'Filtrar fotos',
+  empty: 'Todavía no hay fotos en esta categoría. Explora la galería completa.', showAll: 'Mostrar todas las fotos',
+  chooseH: 'Elige el servicio para tu estilo', chooseP: 'Guarda una referencia y compara lo que incluye cada servicio. La foto ayuda a explicar el estilo; no garantiza un resultado idéntico.',
+  seeServices: 'Ver servicios →',
+};
+const list = galleryOrder.map((k) => photos[k]).filter(photoAllowed);
+const hasKids = list.some((p) => p.tags.includes('kids'));
+const filters = c.filters.filter(([k]) => k !== 'kids' || hasKids);
+---
+<Base lang={lang} routeKey="gallery" title={c.title} description={c.desc} schema={[webPage('gallery', lang, c.title, c.desc), breadcrumbList('gallery', lang)]}>
+  <InnerHero lang={lang} routeKey="gallery" eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+    <Pending lang={lang}>{c.heroNote}</Pending>
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="browse-h" style="padding-top:48px">
+    <div class="container"><SectionHeading eyebrow={c.browseEyebrow} title={c.browseH} id="browse-h" /></div>
+    <div class="chipbar" data-filter-bar hidden>
+      <div class="container" role="group" aria-label={c.filterLabel}>
+        {filters.map(([k, l], i) => <button type="button" class="fchip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+      </div>
+    </div>
+    <div class="container">
+      <ul class="grid-photos g4" data-gallery role="list" style="list-style:none;padding:0;margin:0">
+        {list.map((p) => <li><WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 270px, (min-width:600px) 31vw, 45vw" /></li>)}
+      </ul>
+      <div class="gallery-empty" data-gallery-empty hidden>
+        <p>{c.empty}</p>
+        <button type="button" class="btn btn-ghost mt-4">{c.showAll}</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="choose-h">
+    <div class="container">
+      <SectionHeading eyebrow={u.nav.services} title={c.chooseH} id="choose-h" intro={c.chooseP} />
+      <div class="btn-row">
+        <a class="btn btn-ghost" href={r('services')}>{c.seeServices}</a>
+        <BookBtn location="service">{u.book}</BookBtn>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

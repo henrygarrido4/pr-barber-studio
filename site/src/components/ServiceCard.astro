@@ -1,0 +1,28 @@
+---
+// Price tier card (§4.5). Prices are ★ until the owner confirms the menu.
+import type { Service } from '../data/services';
+import { minutesLabel } from '../data/services';
+import { t } from '../i18n/ui';
+import BookBtn from './BookBtn.astro';
+import Icon from './Icon.astro';
+import Star from './Star.astro';
+import { show } from '../config/site';
+interface Props { s: Service; lang: 'en' | 'es'; icon: string; points?: string[]; towel?: boolean; tag?: string; here?: boolean }
+const { s, lang, icon, points = [], towel = false, tag, here = false } = Astro.props;
+const u = t(lang);
+const visible = show(s);
+---
+<article class="card">
+  {here ? <span class="chip-tag here">{u.youAreHere}</span> : tag && <span class="chip-tag">{tag}</span>}
+  <Icon name={icon} />
+  <h3>{s.name}</h3>
+  {lang === 'es' && s.gloss.es && <p class="gloss">{s.gloss.es}</p>}
+  {visible && <p class="price-row"><span class="price">${s.price}</span><span>· {minutesLabel(s.minutes, lang)}</span><Star lang={lang} on={!s.verified} /></p>}
+  {towel && visible && <span class="chip-towel">{u.hotTowels}</span>}
+  {points.length > 0 && visible && (
+    <ul class="stars-list">
+      {points.map((p) => <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star5" /></svg><span>{p}</span></li>)}
+    </ul>
+  )}
+  <BookBtn location="service" service={s.id}>{s.book[lang]}</BookBtn>
+</article>

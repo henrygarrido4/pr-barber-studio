@@ -1,0 +1,15 @@
+---
+import { t } from '../i18n/ui';
+import BookBtn from './BookBtn.astro';
+import CallLink from './CallLink.astro';
+import DirLink from './DirLink.astro';
+import Icon from './Icon.astro';
+interface Props { lang: 'en' | 'es'; bookPage?: boolean }
+const { lang, bookPage = false } = Astro.props;
+const u = t(lang);
+---
+<nav class:list={['sticky', { two: bookPage }]} aria-label={u.quick} data-sticky>
+  <CallLink class="act" location="sticky"><Icon name="phone" />{u.call}</CallLink>
+  <DirLink class="act" location="sticky"><Icon name="pin" />{u.directions}</DirLink>
+  {!bookPage && <BookBtn location="sticky">{u.book}</BookBtn>}
+</nav>

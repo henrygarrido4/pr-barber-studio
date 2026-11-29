@@ -1,0 +1,87 @@
+---
+// /reviews/ is gated: no attributable, permissioned P.R. review exists yet (site-copy). In production
+// (PREVIEW_MODE=false) the page is noindex and left out of the sitemap, hreflang and footer until gates.reviews = true.
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Pending from '../components/Pending.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { type Lang } from '../data/routes';
+import { business, PREVIEW_MODE } from '../config/site';
+import { webPage, breadcrumbList } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+
+const c = en ? {
+  title: 'Customer Reviews | P.R. Barber Studio',
+  desc: 'Explore customer feedback for P.R. Barber Studio on Google and SQUIRE. Compare the sources and check appointments for your next visit.',
+  eyebrow: 'Read customer experiences', h1: 'Customer reviews', lead: 'Explore feedback on each platform before choosing your appointment.',
+  gateNote: 'Publication gate: attributable, permissioned P.R. reviews are required. Research contains no qualifying P.R. quote, so production keeps this page out of the sitemap until then.',
+  gH: 'Google reviews', gP: 'Read customer feedback on Google.',
+  gNote: 'Google quote slot: exact review text · display name · Google · displayed date · source ID · review URL · permission record. No Google rating or count until verified directly.',
+  gBtn: 'Read on Google',
+  sH: 'SQUIRE reviews', sP: 'Read customer feedback on SQUIRE. These reviews are separate from Google reviews.',
+  sNote: "SQUIRE quote slot, same fields. Confirm whether it is the shop's or Johnny's profile and label the scope. No stale ICP counts.",
+  sBtn: 'Read on SQUIRE',
+  shareH: 'Been in? Share your experience', shareP: "Thanks for visiting P.R. Barber Studio. If you'd like, share your experience on Google.",
+  shareBtn: 'Share your experience on Google', qr: 'QR code appears with the verified Google review link',
+  shareNote: 'Verified direct Google review link and matching QR needed. Ask all visitors neutrally: no requested star score, incentive or screening.',
+  planH: 'Plan your next visit', planP: 'Choose your service and view the appointments shown on SQUIRE.',
+} : {
+  title: 'Opiniones de clientes | P.R. Barber Studio',
+  desc: 'Consulta opiniones de P.R. Barber Studio en Google y SQUIRE. Revisa cada fuente por separado y busca una cita para tu próxima visita.',
+  eyebrow: 'Conoce otras experiencias', h1: 'Opiniones de clientes', lead: 'Consulta las opiniones en cada plataforma antes de elegir tu cita.',
+  gateNote: 'Requisito de publicación: opiniones auténticas de P.R. con fuente y permiso. La investigación no contiene citas que cumplan, así que producción deja esta página fuera del sitemap hasta entonces.',
+  gH: 'Opiniones en Google', gP: 'Lee las experiencias de clientes en Google.',
+  gNote: 'Campo de opinión de Google: texto exacto · nombre público · Google · fecha mostrada · ID de fuente · URL exacta · registro de permiso. Mantener el idioma original. Sin calificación ni número hasta verificarlos.',
+  gBtn: 'Leer en Google',
+  sH: 'Opiniones en SQUIRE', sP: 'Lee las experiencias de clientes en SQUIRE. Estas opiniones son distintas de las de Google.',
+  sNote: 'Campo de opinión de SQUIRE con los mismos datos. Confirmar si corresponde a la barbería o al perfil de Johnny. Sin cifras antiguas del ICP.',
+  sBtn: 'Leer en SQUIRE',
+  shareH: '¿Ya nos visitaste? Comparte tu experiencia', shareP: 'Gracias por visitar P.R. Barber Studio. Si deseas, comparte tu experiencia en Google.',
+  shareBtn: 'Compartir tu experiencia en Google', qr: 'El código QR aparece con el enlace verificado de Google',
+  shareNote: 'Falta el enlace directo verificado de Google y su QR. Invitación neutral, sin pedir estrellas, ofrecer incentivos ni filtrar.',
+  planH: 'Planea tu próxima visita', planP: 'Elige tu servicio y consulta las citas que aparecen en SQUIRE.',
+};
+const reviewLink = business.googleReviewUrl.value;
+---
+<Base lang={lang} routeKey="reviews" title={c.title} description={c.desc} schema={[webPage('reviews', lang, c.title, c.desc), breadcrumbList('reviews', lang)]}>
+  <InnerHero lang={lang} routeKey="reviews" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+    <Pending lang={lang}>{c.gateNote}</Pending>
+  </InnerHero>
+
+  <section class="section surface-light" aria-labelledby="g-h">
+    <div class="container">
+      <SectionHeading eyebrow="Google" title={c.gH} id="g-h" intro={c.gP} />
+      <Pending lang={lang}>{c.gNote}</Pending>
+      {business.googleReviewUrl.verified && <p class="mt-4"><a class="link-arrow" href={reviewLink}>{c.gBtn} →</a></p>}
+    </div>
+  </section>
+
+  <section class="section surface-sand" aria-labelledby="s-h">
+    <div class="container">
+      <SectionHeading eyebrow="SQUIRE" title={c.sH} id="s-h" intro={c.sP} />
+      <Pending lang={lang}>{c.sNote}</Pending>
+    </div>
+  </section>
+
+  <section class="section surface-dark" aria-labelledby="share-h">
+    <div class="container band">
+      <div>
+        <h2 id="share-h">{c.shareH}</h2>
+        <p>{c.shareP}</p>
+        <Pending lang={lang}>{c.shareNote}</Pending>
+        {reviewLink && <p class="mt-4"><a class="btn btn-ghost" href={reviewLink}>{c.shareBtn}</a></p>}
+      </div>
+      {PREVIEW_MODE && !reviewLink && <div class="qr-box" aria-hidden="true">★ {c.qr}</div>}
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={c.planH} text={c.planP} />
+</Base>

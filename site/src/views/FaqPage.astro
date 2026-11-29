@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Pending from '../components/Pending.astro';
+import Faq, { type FaqItem } from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../data/routes';
+import { webPage, breadcrumbList, faqPage } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+const a = (k: keyof typeof routes, text: string, hash = '') => `<a class="inline-link" href="${r(k)}${hash}">${text}</a>`;
+
+const c = en ? {
+  title: 'Barbershop FAQ | P.R. Barber Studio',
+  desc: 'Find answers about booking, haircut and beard options, kids services and visiting P.R. Barber Studio in Humble. Continue to SQUIRE to book.',
+  eyebrow: 'Get ready for your visit', h1: 'Questions before your visit', lead: 'Find the page with the details you need, then choose your appointment on SQUIRE.',
+  heroNote: 'Walk-in and staff-language questions are withheld until the owner supplies exact answers. ★ answers below stay out of production and out of FAQ schema until confirmed.',
+} : {
+  title: 'Preguntas frecuentes | P.R. Barber Studio',
+  desc: 'Resuelve dudas sobre citas, cortes, barba, servicios para niños y tu visita a P.R. Barber Studio en Humble. Reserva en SQUIRE.',
+  eyebrow: 'Prepara tu visita', h1: 'Preguntas antes de tu visita', lead: 'Encuentra los detalles que necesitas y elige tu cita en SQUIRE.',
+  heroNote: 'Las preguntas sobre atención sin cita e idiomas del equipo no se publican hasta recibir respuestas del dueño. Las respuestas con ★ quedan fuera de producción y del marcado FAQ hasta confirmarse.',
+};
+
+const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
+  { id: 'appointments', label: 'Appointments', items: [
+    { q: 'How do I book?', a: `Choose your service and continue to SQUIRE to check available appointments. Follow its prompts to complete the reservation. See ${a('book', 'booking guidance')}.` },
+    { q: 'Can I choose Johnny?', a: `Use Johnny's verified SQUIRE profile to view his available services and appointments; see ${a('about', "Johnny's page")}.`, star: 'fact' },
+    { q: 'Can I book while the shop is closed?', a: `You can check the appointments displayed on SQUIRE when planning your visit. Online appointment listings do not mean the shop is open at that time. ${a('book', 'Book on SQUIRE')}.` },
+    { q: 'What if I need to change or cancel?', a: 'Owner-approved change/cancellation method, deadline, charges and contact required; mirrored on the booking page.', star: 'withhold' },
+  ] },
+  { id: 'services', label: 'Choosing a service', items: [
+    { q: 'Where can I find prices and inclusions?', a: `Compare the haircut, beard, kids and smaller-service options in ${a('services', 'the full menu')}. Check the current SQUIRE listing before confirming.` },
+    { q: 'What is beard line-up versus shape-up?', a: `A line-up focuses on the outline; a shape-up adjusts length and overall form. Compare ${a('haircutBeard', 'haircut and beard options')}.`, star: 'fact' },
+    { q: 'Which service do I book for a fade?', a: `Hair Cut is the booking category for a fade. See ${a('fades', 'fade details')}.`, star: 'fact' },
+    { q: 'Can I see examples before booking?', a: `Browse ${a('gallery', 'the gallery')} to see our work. Save a reference to discuss; individual results vary.` },
+  ] },
+  { id: 'family', label: 'Family visits', items: [
+    { q: 'What ages is Kids Cutz for?', a: `The source menu lists ages 5–15; see ${a('kids', 'kids haircuts')}.`, star: 'fact' },
+    { q: 'How do I plan haircuts for myself and my child?', a: `Review ${a('kids', 'parent-and-child scheduling guidance', '#dad-and-son')} before confirming appointments.` },
+    { q: 'Does a parent or guardian need to stay?', a: 'Owner attendance policy required; kept consistent with the kids page.', star: 'withhold' },
+  ] },
+  { id: 'location', label: 'Location', items: [
+    { q: 'Where is P.R. Barber Studio?', a: `The address is 20713 Aldine Westfield Rd, Humble, TX 77338. See ${a('visit', 'visit details')}.`, star: 'fact' },
+    { q: 'Where can I check hours and directions?', a: `Use ${a('visit', 'the visit page')} to check hours and directions.` },
+    { q: 'What about parking or accessibility?', a: 'Owner-approved entrance, parking and accessibility details required, published on the visit page first.', star: 'withhold' },
+  ] },
+] : [
+  { id: 'appointments', label: 'Citas', items: [
+    { q: '¿Cómo reservo?', a: `Elige tu servicio y continúa en SQUIRE para consultar las citas disponibles. Sigue sus indicaciones para completar la reserva. Consulta ${a('book', 'cómo reservar')}.` },
+    { q: '¿Puedo elegir a Johnny?', a: `Usa el perfil verificado de Johnny en SQUIRE para consultar sus servicios y horarios; visita ${a('about', 'su página')}.`, star: 'fact' },
+    { q: '¿Puedo consultar citas cuando la barbería está cerrada?', a: `Puedes revisar las citas que aparecen en SQUIRE al planear tu visita. Los horarios de citas en línea no indican que la barbería esté abierta en ese momento. ${a('book', 'Reserva en SQUIRE')}.` },
+    { q: '¿Qué hago si necesito cambiar o cancelar?', a: 'Confirmar con el dueño el método, plazo, cargos y contacto; usar la misma política en la página de reserva.', star: 'withhold' },
+  ] },
+  { id: 'services', label: 'Cómo elegir un servicio', items: [
+    { q: '¿Dónde veo precios y lo que incluye cada servicio?', a: `Compara cortes, barba, niños y servicios pequeños en ${a('services', 'el menú completo')}. Revisa el servicio actual en SQUIRE antes de confirmar.` },
+    { q: '¿Qué diferencia hay entre perfilar y dar forma a la barba?', a: `El perfilado trabaja el contorno; el arreglo completo ajusta el largo y la forma general. Compara ${a('haircutBeard', 'las opciones de corte y barba')}.`, star: 'fact' },
+    { q: '¿Qué servicio reservo para un degradado?', a: `Hair Cut es la categoría para reservar un degradado. Consulta ${a('fades', 'los detalles de degradados')}.`, star: 'fact' },
+    { q: '¿Puedo ver ejemplos antes de reservar?', a: `Explora ${a('gallery', 'la galería')} para ver nuestro trabajo. Guarda una referencia para comentarla; los resultados varían según cada persona.` },
+  ] },
+  { id: 'family', label: 'Visitas en familia', items: [
+    { q: '¿Para qué edades es Kids Cutz?', a: `El menú de referencia indica de 5 a 15 años; consulta ${a('kids', 'cortes para niños')}.`, star: 'fact' },
+    { q: '¿Cómo organizo mi corte y el de mi hijo?', a: `Revisa ${a('kids', 'la guía de citas de papá e hijo', '#dad-and-son')} antes de confirmar.` },
+    { q: '¿Debe quedarse un padre o tutor?', a: 'El dueño debe confirmar la política de acompañamiento; misma respuesta en la página infantil.', star: 'withhold' },
+  ] },
+  { id: 'location', label: 'Ubicación', items: [
+    { q: '¿Dónde está P.R. Barber Studio?', a: `La dirección es 20713 Aldine Westfield Rd, Humble, TX 77338. Consulta ${a('visit', 'los detalles de la visita')}.`, star: 'fact' },
+    { q: '¿Dónde consulto horarios e indicaciones?', a: `Visita ${a('visit', 'cómo llegar')} para consultar el horario y la ubicación.` },
+    { q: '¿Hay estacionamiento y acceso adecuado para mis necesidades?', a: 'Se necesitan detalles aprobados de entrada, estacionamiento y accesibilidad, publicados primero en la página de visita.', star: 'withhold' },
+  ] },
+];
+const all = groups.flatMap((g) => g.items);
+---
+<Base lang={lang} routeKey="faq" title={c.title} description={c.desc} schema={[webPage('faq', lang, c.title, c.desc), breadcrumbList('faq', lang), faqPage('faq', lang, all)]}>
+  <InnerHero lang={lang} routeKey="faq" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+    <Pending lang={lang}>{c.heroNote}</Pending>
+  </InnerHero>
+
+  <section class="section surface-light faq" aria-label={c.h1}>
+    <div class="container narrow">
+      {groups.map((g) => (
+        <div class="faq-group" id={g.id}>
+          <h2 class="eyebrow">{g.label}</h2>
+          <Faq items={g.items} lang={lang} />
+        </div>
+      ))}
+      <div class="btn-row"><BookBtn location="service">{u.book}</BookBtn></div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</Base>

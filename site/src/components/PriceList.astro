@@ -1,0 +1,45 @@
+---
+// Dotted-leader price list (§4.7) as a real <table> with explicit roles (display changes on mobile).
+import type { Service } from '../data/services';
+import { displayName, minutesLabel } from '../data/services';
+import { t } from '../i18n/ui';
+import BookBtn from './BookBtn.astro';
+import Star from './Star.astro';
+import { show } from '../config/site';
+interface Props { items: Service[]; lang: 'en' | 'es'; caption: string; scopeCol?: boolean; twoCol?: boolean; location?: 'service' | 'booking_page'; desc?: Record<string, string>; tags?: Record<string, string>; hideMeta?: boolean }
+const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', desc, tags = {}, hideMeta = false } = Astro.props;
+const u = t(lang);
+---
+<table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
+  <caption class="sr-only">{caption}</caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">{u.table.service}</th>
+      <th scope="col" role="columnheader">{u.table.price}</th>
+      <th scope="col" role="columnheader">{u.table.time} · {scopeCol ? u.table.scope : u.table.included}</th>
+      <th scope="col" role="columnheader">{u.table.book}</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {items.map((s) => (
+      <tr role="row" id={s.anchor ? s.anchor[lang] : undefined}>
+        <th scope="row" role="rowheader" class="p-line1-cell">
+          <div class="p-line1">
+            <span class="p-name">{s.name}{tags[s.id] && <span class="chip-inline">{tags[s.id]}</span>}{lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}</span>
+            {show(s) && <><span class="p-leader" aria-hidden="true"></span><span class="p-price">${s.price}</span></>}
+          </div>
+        </th>
+        <td role="cell" class="sr-only">{show(s) ? `$${s.price}` : ''}</td>
+        <td role="cell">
+          <div class="p-line2">
+            <span class="p-meta">
+              {desc ? desc[s.id] : !hideMeta && show(s) ? `${minutesLabel(s.minutes, lang)} · ${s.included[lang]}` : ''}
+              {!desc && !hideMeta && <Star lang={lang} on={!s.verified} />}
+            </span>
+          </div>
+        </td>
+        <td role="cell" class="p-book"><BookBtn location={location} service={s.id}>{s.book[lang]}</BookBtn></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -1,0 +1,20 @@
+---
+// Work tile with caption below (work-strip variant §4.6). Caption = style only until the owner names the barber.
+import type { Photo as P } from '../data/photos';
+import { routes } from '../data/routes';
+import Photo from './Photo.astro';
+interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string }
+const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 40vw, 72vw', linkLabel } = Astro.props;
+const label = linkLabel ?? (photo.service === 'haircutBeard'
+  ? (lang === 'es' ? 'Ver corte y barba →' : 'See haircut + beard →')
+  : photo.service === 'kids' ? (lang === 'es' ? 'Ver cortes para niños →' : 'See kids haircuts →')
+  : photo.service === 'fades' ? (lang === 'es' ? 'Ver degradados →' : 'See fades →')
+  : (lang === 'es' ? 'Ver cortes →' : 'See haircuts →'));
+---
+<figure class="work" data-tags={photo.tags.join(' ')}>
+  <Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} />
+  <figcaption>
+    <p class="style">{photo.caption[lang]}</p>
+    <a class="link-arrow" href={routes[photo.service][lang]}>{label}</a>
+  </figcaption>
+</figure>

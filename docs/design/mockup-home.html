@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home mockup · P.R. Barber Studio</title>
+<meta name="robots" content="noindex">
+<!-- STATIC DESIGN MOCKUP (Avery, 2026-11-29). Not production code, not approved copy.
+     Bracketed values [like this] wait on the owner fact sheet. Photos are the owner's real work from docs/images/.
+     Atmosphere slots use the .atmo-fallback gradient until Nano Banana Pro images are approved. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F1EA; --sand:#EFE6DA; --paper:#FFFFFF;
+  --espresso:#17110C; --espresso-2:#241A13;
+  --ink:#1C1510; --stone:#655A51; --bone:#F6F1EA; --smoke:#B5A797;
+  --brass:#C9A57E; --brass-deep:#7A5C3D;
+  --cta:#C8331B; --cta-hover-light:#A82A15; --cta-hover-dark:#D63C22;
+  --focus-light:#0B4FA8; --focus-dark:#8CB4F7;
+  --line-light:#DDD2C4; --line-dark:#3A2E24;
+  --flag-red:#C8102E; --flag-blue:#0B4FA8;
+  --font-display:"Outfit",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-body:"Jost",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --t-hero:clamp(2.25rem,1.15rem + 3.05vw,4rem);
+  --t-h2:clamp(1.75rem,1.41rem + 1.52vw,2.625rem);
+  --t-h3:clamp(1.25rem,1.2rem + .22vw,1.375rem);
+  --t-eyebrow:clamp(.75rem,.73rem + .11vw,.8125rem);
+  --t-lead:clamp(1.1875rem,1.14rem + .22vw,1.3125rem);
+  --t-body:1.0625rem; --t-small:.9375rem;
+  --gutter:20px; --container:1160px;
+  --r-1:2px; --r-2:4px; --r-pill:999px;
+  --shadow-card:0 1px 2px rgb(23 17 12/.06),0 10px 28px rgb(23 17 12/.07);
+  --shadow-raise:0 2px 4px rgb(23 17 12/.08),0 16px 36px rgb(23 17 12/.12);
+  --header-h:56px; --sticky-h:64px;
+}
+@media (min-width:600px){:root{--gutter:32px}}
+@media (min-width:1024px){:root{--gutter:40px;--header-h:80px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--t-body)/1.6 var(--font-body);padding-bottom:calc(var(--sticky-h) + env(safe-area-inset-bottom))}
+@media (min-width:1024px){body{padding-bottom:0}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+p{margin:0}
+.container{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.narrow{max-width:760px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* surfaces */
+.surface-light{background:var(--cream);color:var(--ink);--muted:var(--stone);--accent:var(--brass-deep);--focus:var(--focus-light);--line:var(--line-light);--cta-hover:var(--cta-hover-light)}
+.surface-sand{background:var(--sand);color:var(--ink);--muted:var(--stone);--accent:var(--brass-deep);--focus:var(--focus-light);--line:var(--line-light);--cta-hover:var(--cta-hover-light)}
+.surface-dark{background:var(--espresso);color:var(--bone);--muted:var(--smoke);--accent:var(--brass);--focus:var(--focus-dark);--line:var(--line-dark);--cta-hover:var(--cta-hover-dark)}
+.surface-dark2{background:var(--espresso-2);color:var(--bone);--muted:var(--smoke);--accent:var(--brass);--focus:var(--focus-dark);--line:var(--line-dark);--cta-hover:var(--cta-hover-dark)}
+:focus-visible{outline:3px solid var(--focus,var(--focus-light));outline-offset:3px}
+.section{padding-block:64px}
+@media (min-width:600px){.section{padding-block:80px}}
+@media (min-width:1024px){.section{padding-block:96px}}
+
+/* atmosphere fallback (design-system 4.13) */
+.atmo-fallback{background-color:var(--espresso);background-image:
+  radial-gradient(120% 80% at 80% 10%,rgb(201 165 126/.16) 0%,transparent 55%),
+  radial-gradient(90% 70% at 10% 100%,rgb(200 51 27/.10) 0%,transparent 60%),
+  repeating-linear-gradient(115deg,rgb(255 255 255/.018) 0 2px,transparent 2px 9px),
+  linear-gradient(180deg,#1E1610 0%,var(--espresso) 100%)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r-1);font:600 1rem/1 var(--font-display);letter-spacing:.04em;text-decoration:none;transition:background-color .15s,transform .15s;cursor:pointer}
+@media (min-width:1024px){.btn{min-height:56px}}
+.btn:active{transform:translateY(1px)}
+.btn-book{background:var(--cta);color:#fff;border:0}
+@media (hover:hover){.btn-book:hover{background:var(--cta-hover)}}
+.btn-ghost{background:transparent;color:inherit;border:2px solid currentColor}
+@media (hover:hover){.btn-ghost:hover{background:rgb(127 110 95/.12)}}
+.btn svg{width:18px;height:18px}
+.link-arrow{font:600 1rem/1.4 var(--font-display);color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.link-arrow:hover{text-decoration:underline;text-underline-offset:4px}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:40;height:var(--header-h);display:flex;align-items:center;background:var(--espresso);color:var(--bone);border-bottom:1px solid var(--line-dark);--focus:var(--focus-dark)}
+.site-header .container{display:flex;align-items:center;gap:16px;width:100%}
+.wordmark{display:inline-flex;align-items:center;gap:8px;font:800 18px/1 var(--font-display);letter-spacing:.01em;text-decoration:none;color:var(--bone);margin-right:auto;min-height:48px}
+.wordmark svg{width:20px;height:13px;flex:none}
+@media (min-width:1024px){.wordmark{font-size:22px}}
+.lang{font:600 15px/1 var(--font-display);text-decoration:none;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.menu-btn{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:var(--bone);cursor:pointer}
+.desk-nav,.desk-only{display:none}
+@media (min-width:1024px){
+  .menu-btn{display:none}
+  .desk-nav{display:flex;gap:28px}
+  .desk-nav a{font:600 15px/1 var(--font-display);text-decoration:none;padding:16px 0}
+  .desk-nav a:hover{color:var(--brass)}
+  .desk-nav a[aria-current]{color:var(--brass);box-shadow:inset 0 -2px 0 var(--brass)}
+  .desk-only{display:inline-flex}
+  .phone-text{color:var(--smoke);font:500 15px/1 var(--font-body);text-decoration:none}
+  .site-header .btn{min-height:44px;font-size:15px;padding:0 18px}
+  .home .site-header{position:fixed;inset-inline:0;background:transparent;border-color:transparent;transition:background-color .25s,height .25s}
+  .home .site-header.scrolled{background:var(--espresso);border-color:var(--line-dark);height:64px}
+}
+
+/* hero */
+.hero{position:relative;color:var(--bone);--muted:var(--smoke);--accent:var(--brass);--focus:var(--focus-dark);--cta-hover:var(--cta-hover-dark);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(23 17 12/.55) 0%,rgb(23 17 12/.80) 100%)}
+.hero-inner{position:relative;display:grid;gap:32px;padding-top:32px;padding-bottom:72px}
+@media (min-width:1024px){.hero-inner{grid-template-columns:7fr 5fr;align-items:center;gap:56px;padding-top:calc(80px + 72px);padding-bottom:128px;min-height:640px}}
+.eyebrow{font:600 var(--t-eyebrow)/1.3 var(--font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero h1{font-size:var(--t-hero);font-weight:800;line-height:1.05;letter-spacing:.005em;text-transform:uppercase;margin-bottom:16px}
+.hero .lead{font-size:var(--t-lead);line-height:1.55;color:var(--muted);max-width:34ch;margin-bottom:24px}
+.hero-ctas{display:grid;gap:12px}
+@media (min-width:600px){.hero-ctas{display:flex;flex-wrap:wrap}}
+.trust{display:inline-flex;align-items:center;gap:8px;margin-top:20px;height:36px;padding:0 16px;border-radius:var(--r-pill);background:var(--espresso-2);border:1px solid var(--line-dark);font:600 15px/1 var(--font-display)}
+.trust .star{color:var(--brass)}
+.hero-photo{position:relative;margin:0 16px 0 0;max-width:420px;width:100%;justify-self:center}
+.hero-photo .frame{position:relative}
+.hero-photo .frame::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:var(--brass);border-radius:var(--r-2)}
+.hero-photo img{position:relative;aspect-ratio:4/5;object-fit:cover;object-position:58% 50%;border-radius:var(--r-2);width:100%}
+.hero-photo figcaption{position:relative;margin-top:28px;font:500 var(--t-small)/1.5 var(--font-body);color:var(--smoke)}
+.hero-curve{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:32px;display:block}
+@media (min-width:1024px){.hero-curve{height:64px}}
+
+/* section heading */
+.sh{margin-bottom:32px}
+@media (min-width:1024px){.sh{margin-bottom:48px}}
+.sh.center{text-align:center}
+.sh h2{font-size:var(--t-h2);font-weight:700;line-height:1.15;letter-spacing:-.005em}
+.sh .intro{color:var(--muted);margin-top:12px;max-width:56ch}
+.sh.center .intro{margin-inline:auto}
+.sh.center h2::after{content:"";display:block;width:32px;height:2px;background:var(--accent);margin:12px auto 0}
+
+/* work strip */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);padding-bottom:8px;scrollbar-width:thin}
+@media (min-width:600px){.strip{grid-auto-columns:40%}}
+@media (min-width:1024px){.strip{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;max-width:var(--container);margin-inline:auto;gap:24px}}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%}
+.strip figcaption{padding-top:12px}
+.strip .style{font:600 15px/1.4 var(--font-display)}
+.strip .link-arrow{min-height:40px;font-size:15px}
+.strip-end{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--espresso-2);color:var(--bone);--accent:var(--brass);--focus:var(--focus-dark)}
+@media (min-width:1024px){.strip-end{display:none}}
+.strip-foot{text-align:center;margin-top:24px}
+
+/* straddle tiles */
+.straddle{background:linear-gradient(var(--espresso) 0 58%,var(--cream) 58% 100%);color:var(--bone);--accent:var(--brass);--focus:var(--focus-dark)}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);padding-bottom:8px}
+@media (min-width:600px){.tiles{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;max-width:var(--container);margin-inline:auto;gap:20px}}
+@media (min-width:1024px){.tiles{gap:24px}}
+.tile{position:relative;display:block;overflow:hidden;text-decoration:none;color:var(--bone);scroll-snap-align:start}
+.tile img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform .4s}
+.tile::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,rgb(23 17 12/.88) 0%,transparent 100%)}
+.tile-label{position:absolute;left:0;right:0;bottom:20px;z-index:1;text-align:center}
+.tile-label .icon{width:28px;height:28px;margin:0 auto 6px;color:var(--bone)}
+.tile-label strong{display:block;font:700 22px/1.2 var(--font-display)}
+.tile-label .rule{display:block;width:32px;height:2px;background:var(--brass);margin:10px auto;transition:width .3s}
+.tile-label small{font:500 15px/1.4 var(--font-body);color:var(--smoke)}
+@media (hover:hover){.tile:hover img{transform:scale(1.04)}.tile:hover .rule{width:56px}}
+
+/* price cards */
+.cards{display:grid;gap:16px}
+@media (min-width:600px){.cards{grid-template-columns:1fr 1fr;gap:20px}}
+@media (min-width:1024px){.cards{grid-template-columns:repeat(3,1fr);gap:24px}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:var(--r-2);box-shadow:var(--shadow-card);padding:24px;color:var(--ink);transition:box-shadow .2s,transform .2s}
+@media (min-width:1024px){.card{padding:32px}}
+@media (hover:hover){.card:hover{box-shadow:var(--shadow-raise);transform:translateY(-2px)}}
+.card .icon{width:40px;height:40px;color:var(--brass-deep);margin-bottom:16px}
+.card h3{font-size:var(--t-h3);font-weight:600;line-height:1.25}
+.price-row{display:flex;align-items:baseline;gap:8px;margin:6px 0 16px}
+.price{font:700 var(--t-h3)/1.2 var(--font-display);color:var(--brass-deep);font-variant-numeric:tabular-nums}
+.price-row span{font-size:var(--t-small);color:var(--stone)}
+.chip-towel{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:var(--r-1);background:var(--sand);color:var(--brass-deep);font:600 13px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase;align-self:flex-start;margin-bottom:12px}
+.chip-full{position:absolute;top:20px;right:20px;height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--r-1);background:var(--espresso);color:var(--bone);font:600 13px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase}
+.stars-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.stars-list li{display:flex;gap:10px;align-items:flex-start}
+.stars-list svg{flex:none;width:10px;height:10px;margin-top:9px;fill:var(--accent)}
+.card .btn{margin-top:auto;width:100%}
+.menu-link{text-align:center;margin-top:24px}
+
+/* kids split */
+.split{display:grid;gap:32px;align-items:center}
+@media (min-width:1024px){.split{grid-template-columns:5fr 7fr;gap:56px}}
+.split img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-2);width:100%;max-width:460px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:var(--r-1);font:600 15px/1 var(--font-display);background:var(--paper);color:var(--ink);border:1px solid var(--line-light);margin:16px 0}
+.split p+p{margin-top:12px}
+.split .btn{margin-top:24px}
+
+/* Johnny */
+.johnny-wrap{display:grid;gap:32px;align-items:center}
+@media (min-width:1024px){.johnny-wrap{grid-template-columns:1fr 1fr;gap:56px}}
+.monogram{aspect-ratio:4/5;background:var(--espresso-2);border:1px solid var(--line-dark);border-radius:var(--r-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:420px;width:100%}
+.monogram b{font:800 88px/1 var(--font-display);color:var(--brass)}
+.monogram i{font-style:normal;font:500 15px/1.4 var(--font-body);color:var(--smoke)}
+.offset-card{position:relative}
+.offset-card::before{content:"";position:absolute;inset:-12px 12px 12px -12px;background:var(--brass);border-radius:var(--r-2)}
+.offset-card .inner{position:relative;background:var(--paper);color:var(--ink);padding:32px 24px;border-radius:var(--r-2);--accent:var(--brass-deep);--focus:var(--focus-light);--muted:var(--stone);--cta-hover:var(--cta-hover-light)}
+@media (min-width:1024px){.offset-card .inner{padding:48px}}
+.offset-card h2{font-size:var(--t-h2);font-weight:700;line-height:1.15;margin-bottom:16px}
+.offset-card p{color:var(--stone)}
+.offset-card .btn{margin-top:24px}
+
+/* evening band */
+.band{display:grid;gap:20px;text-align:center;justify-items:center}
+@media (min-width:1024px){.band{grid-template-columns:1fr auto;text-align:left;justify-items:start;align-items:center}}
+.band h2{font-size:var(--t-h2);font-weight:700;line-height:1.15}
+.band p{color:var(--muted);margin-top:8px}
+
+/* visit */
+.visit{display:grid;gap:32px}
+@media (min-width:1024px){.visit{grid-template-columns:1fr 1fr;gap:56px;align-items:start}}
+.nap{font-style:normal;font-size:var(--t-lead);line-height:1.5;margin-bottom:24px}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:8px 0;font-weight:400;text-align:left}
+.hours th{white-space:nowrap}
+.hours td.lead-cell{width:100%;padding-inline:12px}
+.hours td.lead-cell span{display:block;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.hours td:last-child{white-space:nowrap;text-align:right}
+.hours tr.today{color:var(--brass-deep);font-weight:500}
+.hours tr.today th{font-weight:600}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-row .btn{flex:1 1 140px}
+.map{display:block;aspect-ratio:16/10;border-radius:var(--r-2);position:relative;overflow:hidden;text-decoration:none;color:var(--bone);--focus:var(--focus-light)}
+.map-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.map .icon{width:40px;height:40px;color:var(--brass)}
+.map small{color:var(--smoke);font-size:var(--t-small)}
+.nearby{margin-top:20px;color:var(--stone)}
+
+/* testimonial band */
+.testi{position:relative;text-align:center;padding-block:64px}
+@media (min-width:1024px){.testi{padding-block:112px}}
+.testi::before{content:"";position:absolute;inset:0;background:rgb(23 17 12/.5)}
+.testi .container{position:relative}
+.quotes{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:760px;margin:0 auto}
+.quote{scroll-snap-align:start;padding:0 4px}
+.qmark{font:800 64px/0.6 var(--font-display);color:var(--brass);display:block;height:32px;margin-top:8px}
+.rating{color:var(--brass);letter-spacing:4px;font-size:18px;margin-bottom:12px}
+.quote blockquote{margin:0;font-size:var(--t-lead);line-height:1.55;color:var(--bone)}
+.quote .who{margin-top:20px;font:600 15px/1.3 var(--font-display);text-transform:uppercase;letter-spacing:.1em}
+.quote .src{font-size:var(--t-small);color:var(--smoke);margin-top:4px}
+.quote .src a{color:var(--bone)}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.dots a{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center}
+.dots a span{width:10px;height:10px;border-radius:50%;border:2px solid var(--brass)}
+.dots a:first-child span{background:var(--brass)}
+.testi .link-arrow{margin-top:16px}
+
+/* faq */
+.faq details{border-top:1px solid var(--line-light)}
+.faq details:last-child{border-bottom:1px solid var(--line-light)}
+.faq summary{list-style:none;cursor:pointer;position:relative;min-height:64px;padding:20px 56px 20px 0;font:600 var(--t-h3)/1.3 var(--font-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:20px;height:20px;margin-top:-10px;background:
+  linear-gradient(var(--brass-deep),var(--brass-deep)) center/20px 2px no-repeat,
+  linear-gradient(var(--brass-deep),var(--brass-deep)) center/2px 20px no-repeat;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .answer{padding-bottom:24px;max-width:68ch}
+.faq .answer .link-arrow{min-height:40px}
+
+/* cta band + stripe */
+.stripe{height:4px;background:linear-gradient(90deg,var(--flag-red) 0 20%,#fff 20% 40%,var(--flag-blue) 40% 60%,#fff 60% 80%,var(--flag-red) 80% 100%)}
+.cta-band{padding-block:48px}
+@media (min-width:1024px){.cta-band{padding-block:72px}}
+.cta-band .btn-row{margin-top:0}
+.cta-band .band .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* footer */
+.footer{padding:64px 0 32px}
+.fgrid{display:grid;gap:40px}
+@media (min-width:600px){.fgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.fgrid{grid-template-columns:1.2fr 1fr 1.2fr .8fr}}
+.footer h3{font:700 20px/1.2 var(--font-display);margin-bottom:16px}
+.footer p,.footer address{color:var(--smoke);font-style:normal}
+.f-phone{display:inline-block;margin-top:12px;font:700 22px/1.2 var(--font-display);color:var(--brass);text-decoration:none}
+.footer .hours th,.footer .hours td{color:var(--smoke);padding:6px 0;font-size:var(--t-small)}
+.footer .hours tr.today th,.footer .hours tr.today td{color:var(--brass)}
+.flinks{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.flinks a{display:inline-flex;min-height:40px;align-items:center;color:var(--smoke);text-decoration:none}
+.flinks a:hover{color:var(--brass)}
+.footer .btn{margin-top:16px}
+.fbottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:var(--t-small);color:var(--smoke)}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:22fr 22fr 56fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--espresso);border-top:1px solid var(--line-dark);color:var(--bone);--focus:var(--focus-dark);--cta-hover:var(--cta-hover-dark);transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.no-js .sticky{transform:none}
+@media (min-width:1024px){.sticky{display:none}}
+.sticky .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:var(--r-1);text-decoration:none;font:600 13px/1 var(--font-display)}
+.sticky .act .icon{width:20px;height:20px}
+.sticky .act:active{background:var(--espresso-2)}
+.sticky .btn{min-height:48px;padding:0 12px;font-size:15px}
+
+/* mockup labels */
+.note{font:500 13px/1.4 var(--font-body);color:var(--stone);border:1px dashed var(--line-light);padding:6px 10px;border-radius:var(--r-1);display:inline-block;margin-top:12px}
+.surface-dark .note,.hero .note{color:var(--smoke);border-color:var(--line-dark)}
+</style>
+</head>
+<body class="home no-js">
+<script>document.body.classList.remove('no-js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Custom barber line icons (24 grid, 1.5 stroke). Generic glyphs elsewhere come from Lucide. -->
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 18M8.1 16.1 20 6"/></symbol>
+  <symbol id="i-clipper" viewBox="0 0 24 24"><path d="M8 7h8v11a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z"/><path d="M7 3h10v4H7zM9 3v4M12 3v4M15 3v4M11 11h2M12 21v2"/></symbol>
+  <symbol id="i-razor" viewBox="0 0 24 24"><path d="M3 9h12l3-3h3v4l-3 3H3z"/><path d="M6 13l-2 8M9 13l-1 4"/></symbol>
+  <symbol id="i-towel" viewBox="0 0 24 24"><path d="M4 13h16v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M4 16h16M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4"/></symbol>
+  <symbol id="i-beard" viewBox="0 0 24 24"><path d="M5 5v5a7 7 0 0 0 14 0V5"/><path d="M5 10c2 1 4 1 7-1 3 2 5 2 7 1M10 15h4"/></symbol>
+  <symbol id="i-kid" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M10 4c1-2 3-2 4 0M9.5 10h.01M14.5 10h.01M10 13c1 1 3 1 4 0M7 21c1-2.5 3-4 5-4s4 1.5 5 4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-star5" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.3L12 17.8 5.7 21.5l1.7-7.3L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="flag-pr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#C8102E"/><rect y="4" width="30" height="4" fill="#fff"/><rect y="12" width="30" height="4" fill="#fff"/><path d="M0 0l15 10L0 20z" fill="#0B4FA8"/><path d="M5 7.4l.7 2h2.1l-1.7 1.3.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.3h2.1z" fill="#fff"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container">
+    <a class="wordmark" href="#top">P.R. Barber Studio <svg aria-hidden="true"><use href="#flag-pr"/></svg></a>
+    <nav class="desk-nav" aria-label="Main">
+      <a href="#services">Services</a><a href="#kids">Kids &amp; Family</a><a href="#work">Gallery</a><a href="#johnny">About</a><a href="#visit">Visit</a>
+    </nav>
+    <a class="lang" href="#" hreflang="es" lang="es">ES</a>
+    <span class="desk-only phone-text">[(xxx) xxx-xxxx]</span>
+    <a class="btn btn-book desk-only" href="#" data-cta-location="header" data-service-id="general">Book on SQUIRE</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-sheet"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- 1 HERO -->
+<section class="hero atmo-fallback" aria-labelledby="h1">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">Humble, TX · Aldine Westfield Rd</p>
+      <h1 id="h1">Haircuts and beard grooming in Humble</h1>
+      <p class="lead">Precision fades, hot towels on every adult cut, on Aldine Westfield Rd.</p>
+      <div class="hero-ctas">
+        <a id="hero-book" class="btn btn-book" href="#" data-cta-location="hero" data-service-id="general">Book on SQUIRE <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+      <p class="trust"><span class="star" aria-hidden="true">★</span> 5.0 on SQUIRE · [N] reviews</p>
+      <p><span class="note">Mockup: background = .atmo-fallback until A-hero-bg is approved</span></p>
+    </div>
+    <figure class="hero-photo">
+      <div class="frame"><img src="../images/skin-fade-full-beard.jpg" width="1200" height="1200" alt="Skin fade with a full, shaped beard, finished in the chair" fetchpriority="high"></div>
+      <figcaption>Skin fade + full beard · [barber]</figcaption>
+    </figure>
+  </div>
+  <svg class="hero-curve" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 L0,0 Q720,64 1440,0 L1440,64 Z" fill="#F6F1EA"/></svg>
+</section>
+
+<!-- 2 WORK STRIP -->
+<section class="section surface-light" id="work" aria-labelledby="work-h">
+  <div class="container sh center">
+    <p class="eyebrow">Real work</p>
+    <h2 id="work-h">Fresh from our chairs</h2>
+    <p class="intro">Every photo is a cut from P.R. Barber Studio. Tap one to book that service.</p>
+  </div>
+  <div class="strip">
+    <figure><img src="../images/curly-fringe-low-fade-lineup.jpg" width="1200" height="1200" loading="lazy" alt="Curly fringe with a low fade and sharp line-up"><figcaption><p class="style">Low fade + line-up</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/mid-skin-fade-short-crop.jpg" width="1200" height="1200" loading="lazy" alt="Mid skin fade with a short crop"><figcaption><p class="style">Mid skin fade</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/curly-top-low-taper-fade.jpg" width="1200" height="1200" loading="lazy" alt="Curly top with a low taper fade"><figcaption><p class="style">Low taper</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/tied-top-low-fade-hard-part.jpg" width="1200" height="1200" loading="lazy" alt="Tied top with a low fade and hard part"><figcaption><p class="style">Low fade + hard part</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/drop-fade-cross-design.jpg" width="1200" height="1200" loading="lazy" alt="Drop fade with a cross design cut in"><figcaption><p class="style">Drop fade + design</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/curly-mohawk-burst-fade.jpg" width="1200" height="1200" loading="lazy" alt="Curly mohawk with a burst fade"><figcaption><p class="style">Burst fade</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/textured-top-mid-skin-fade.jpg" width="1200" height="1200" loading="lazy" alt="Textured top with a mid skin fade"><figcaption><p class="style">Textured top, mid skin fade</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <figure><img src="../images/curly-top-temple-taper.jpg" width="1040" height="1040" loading="lazy" alt="Curly top with a temple taper"><figcaption><p class="style">Temple taper</p><a class="link-arrow" href="#">Book a Hair Cut →</a></figcaption></figure>
+    <a class="strip-end link-arrow" href="#">See the gallery →</a>
+  </div>
+  <p class="strip-foot"><a class="link-arrow" href="#">See the gallery →</a><br><span class="note">Captions show style only until the owner names the barber per photo</span></p>
+</section>
+
+<!-- 3 SERVICES TILES (straddle) -->
+<section class="straddle" id="services" aria-labelledby="svc-h" style="padding-top:64px;padding-bottom:64px">
+  <div class="container sh center">
+    <p class="eyebrow">Services</p>
+    <h2 id="svc-h">Cuts, fades and beard work</h2>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#"><img src="../images/textured-crop-taper-neckline.jpg" width="1200" height="1200" loading="lazy" alt="" style="object-position:55% 45%"><span class="tile-label"><svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg><strong>Haircuts</strong><span class="rule"></span><small>From $43 · 45 min</small></span></a>
+    <a class="tile" href="#"><img src="../images/buzz-cut-skin-fade-lineup.jpg" width="1040" height="1040" loading="lazy" alt="" style="object-position:45% 50%"><span class="tile-label"><svg class="icon" aria-hidden="true"><use href="#i-clipper"/></svg><strong>Fades</strong><span class="rule"></span><small>Booked as Hair Cut · $43</small></span></a>
+    <a class="tile" href="#"><img src="../images/low-taper-fade-full-beard.jpg" width="1200" height="1200" loading="lazy" alt=""><span class="tile-label"><svg class="icon" aria-hidden="true"><use href="#i-beard"/></svg><strong>Haircut + beard</strong><span class="rule"></span><small>$53 or $63</small></span></a>
+  </div>
+</section>
+
+<!-- 4 PRICES -->
+<section class="section surface-light" id="prices" aria-labelledby="price-h" style="padding-top:32px">
+  <div class="container">
+    <div class="sh center">
+      <p class="eyebrow">What it costs</p>
+      <h2 id="price-h">Prices and what's included</h2>
+      <p class="intro">45 minutes. Not rushed. Prices shown before you book.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <svg class="icon" aria-hidden="true"><use href="#i-scissors"/></svg>
+        <h3>Hair Cut</h3>
+        <p class="price-row"><span class="price">$43</span><span>· 45 min</span></p>
+        <span class="chip-towel">Hot towels included</span>
+        <ul class="stars-list"><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Cut and style of your choice</li><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Razor detail [owner to confirm]</li></ul>
+        <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="hair_cut">Book this cut</a>
+      </article>
+      <article class="card">
+        <svg class="icon" aria-hidden="true"><use href="#i-razor"/></svg>
+        <h3>Haircut + Beard Line Up</h3>
+        <p class="price-row"><span class="price">$53</span><span>· 45 min</span></p>
+        <span class="chip-towel">Hot towels included</span>
+        <ul class="stars-list"><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Hair Cut</li><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Clean beard outline and edges</li></ul>
+        <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="haircut_beard_lineup">Book this cut</a>
+      </article>
+      <article class="card">
+        <span class="chip-full">Full service</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-beard"/></svg>
+        <h3>Haircut + Beard Shape Up</h3>
+        <p class="price-row"><span class="price">$63</span><span>· 60 min</span></p>
+        <span class="chip-towel">Hot towels included</span>
+        <ul class="stars-list"><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Hair Cut</li><li><svg aria-hidden="true"><use href="#i-star5"/></svg>Full beard reshape: length and form</li></ul>
+        <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="haircut_beard_shapeup">Book this cut</a>
+      </article>
+    </div>
+    <p class="menu-link"><a class="link-arrow" href="#">See the full menu →</a></p>
+  </div>
+</section>
+
+<!-- 5 KIDS -->
+<section class="section surface-sand" id="kids" aria-labelledby="kids-h">
+  <div class="container split">
+    <div>
+      <img src="../images/kids-fade-zigzag-design.jpg" width="1200" height="1200" loading="lazy" alt="Kid's fade with a zigzag design" style="object-position:55% 45%">
+      <span class="note">★ Ships only with written guardian consent; otherwise "Photo coming soon"</span>
+    </div>
+    <div>
+      <p class="eyebrow">Kids &amp; family</p>
+      <h2 id="kids-h" style="font-size:var(--t-h2);line-height:1.15">Kids Cutz for ages 5–15</h2>
+      <span class="chip">Ages 5–15 · 30 min · $33</span>
+      <p>A patient barber and a clean cut for school, sports or picture day.</p>
+      <p><a class="link-arrow" href="#">Booking for you and your son? Here's how →</a></p>
+      <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="kids_cutz">Book Kids Cutz</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 MEET JOHNNY -->
+<section class="section surface-dark" id="johnny" aria-labelledby="johnny-h">
+  <div class="container johnny-wrap">
+    <div class="monogram" role="img" aria-label="Portrait of Johnny Cuevas coming soon"><b>PR</b><i>Johnny's portrait: owner photo coming soon</i></div>
+    <div class="offset-card"><div class="inner">
+      <p class="eyebrow">Meet your barber</p>
+      <h2 id="johnny-h">Johnny Cuevas</h2>
+      <p>[2–3 sentence approved story: Puerto Rico roots, how he got started, how he cuts.]</p>
+      <p style="margin-top:12px">Puerto Rican pride, Humble neighbors. Everyone's welcome in the chair.</p>
+      <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="general">Book with Johnny</a>
+    </div></div>
+  </div>
+</section>
+
+<!-- 7 EVENING BAND -->
+<section class="section surface-sand" aria-labelledby="eve-h" style="padding-block:56px">
+  <div class="container band">
+    <div>
+      <h2 id="eve-h">Thinking about tomorrow?</h2>
+      <p>Book tonight, in under a minute, on your phone. SQUIRE takes bookings 24/7.</p>
+    </div>
+    <a class="btn btn-book" href="#" data-cta-location="service" data-service-id="general">Book on SQUIRE</a>
+  </div>
+</section>
+
+<!-- 8 VISIT -->
+<section class="section surface-light" id="visit" aria-labelledby="visit-h">
+  <div class="container visit">
+    <div>
+      <div class="sh" style="margin-bottom:24px">
+        <p class="eyebrow">Plan your visit</p>
+        <h2 id="visit-h">Find us on Aldine Westfield Rd</h2>
+      </div>
+      <address class="nap">P.R. Barber Studio<br>20713 Aldine Westfield Rd [Ste — owner to confirm]<br>Humble, TX 77338</address>
+      <table class="hours">
+        <caption class="sr-only">Opening hours</caption>
+        <tbody>
+          <tr><th scope="row">Mon – Fri</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[owner hours]</td></tr>
+          <tr class="today"><th scope="row">Saturday</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[owner hours]</td></tr>
+          <tr><th scope="row">Sunday</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[owner hours]</td></tr>
+        </tbody>
+      </table>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+        <a class="btn btn-ghost" href="#"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+      </div>
+      <p class="nearby">Coming from Atascocita, Kingwood, Spring or IAH? <a class="link-arrow" href="#">Visit page →</a></p>
+    </div>
+    <a class="map atmo-fallback" href="#" aria-label="Open directions in Google Maps">
+      <span class="map-inner"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong style="font-family:var(--font-display)">Static map image (P-map)</strong><small>Generated from the verified pin; links to Google Maps directions</small></span>
+    </a>
+  </div>
+</section>
+
+<!-- 9 REVIEWS -->
+<section class="testi surface-dark atmo-fallback" aria-labelledby="rev-h">
+  <div class="container">
+    <p class="eyebrow">Reviews</p>
+    <h2 id="rev-h" style="font-size:var(--t-h2);line-height:1.15;margin-bottom:24px">What clients say</h2>
+    <div class="quotes">
+      <figure class="quote" id="quote-1">
+        <p class="rating" aria-label="5 out of 5 stars">★★★★★</p>
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote><p>[Approved review quote, verbatim, with the client's permission.]</p></blockquote>
+        <figcaption><p class="who">[Name or initials]</p><p class="src">Google · [Month Year] · <a href="#">Read on Google</a></p></figcaption>
+      </figure>
+      <figure class="quote" id="quote-2">
+        <p class="rating" aria-label="5 out of 5 stars">★★★★★</p>
+        <span class="qmark" aria-hidden="true">“</span>
+        <blockquote><p>[Second approved quote.]</p></blockquote>
+        <figcaption><p class="who">[Name or initials]</p><p class="src">SQUIRE · [Month Year] · <a href="#">Read on SQUIRE</a></p></figcaption>
+      </figure>
+    </div>
+    <nav class="dots" aria-label="Choose review"><a href="#quote-1" aria-label="Review 1"><span></span></a><a href="#quote-2" aria-label="Review 2"><span></span></a></nav>
+    <a class="link-arrow" href="#">Read more reviews →</a>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section class="section surface-light faq" aria-labelledby="faq-h">
+  <div class="container narrow">
+    <div class="sh"><p class="eyebrow">Before you come</p><h2 id="faq-h">Quick answers</h2></div>
+    <details><summary>How do I book?</summary><div class="answer"><p>Book online on SQUIRE, any time of day. Pick your service and time, then confirm with your phone number.</p><a class="link-arrow" href="#">How booking works →</a></div></details>
+    <details><summary>What's included in a Hair Cut?</summary><div class="answer"><p>Every adult cut includes hot towels. [Owner-confirmed inclusions per tier.]</p><a class="link-arrow" href="#">See the full menu →</a></div></details>
+    <details><summary>How long does a cut take?</summary><div class="answer"><p>A Hair Cut is booked for 45 minutes; Haircut + Beard Shape Up is 60 minutes.</p><a class="link-arrow" href="#">Compare services →</a></div></details>
+    <details><summary>What ages are Kids Cutz for?</summary><div class="answer"><p>Kids Cutz is for ages 5 to 15 and takes about 30 minutes.</p><a class="link-arrow" href="#">Kids haircuts →</a></div></details>
+    <p class="note">Walk-in question replaces "How long" only after the owner confirms the walk-in policy</p>
+  </div>
+</section>
+
+<!-- 11 CLOSING BOOK BAND (one 🇵🇷 stripe per page) -->
+<section class="surface-dark2" aria-labelledby="cta-h">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="container band cta-band">
+    <div>
+      <h2 id="cta-h">Book anytime on SQUIRE</h2>
+      <p>SQUIRE takes bookings 24/7.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-book" href="#" data-cta-location="footer" data-service-id="general">Book on SQUIRE</a>
+      <a class="btn btn-ghost" href="#"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer surface-dark">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="#top" style="margin:0">P.R. Barber Studio <svg aria-hidden="true"><use href="#flag-pr"/></svg></a>
+        <p style="margin-top:8px">Book anytime on SQUIRE: day or night.</p>
+        <a class="btn btn-book" href="#" data-cta-location="footer" data-service-id="general">Book on SQUIRE</a>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <address>P.R. Barber Studio<br>20713 Aldine Westfield Rd [Ste]<br>Humble, TX 77338</address>
+        <a class="f-phone" href="#">[(xxx) xxx-xxxx]</a>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <table class="hours"><caption class="sr-only">Opening hours</caption><tbody>
+          <tr><th scope="row">Mon – Fri</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[hours]</td></tr>
+          <tr class="today"><th scope="row">Saturday</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[hours]</td></tr>
+          <tr><th scope="row">Sunday</th><td class="lead-cell" aria-hidden="true"><span></span></td><td>[hours]</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul class="flinks"><li><a href="#">Services</a></li><li><a href="#">Kids</a></li><li><a href="#">Gallery</a></li><li><a href="#">About</a></li><li><a href="#">Visit</a></li><li><a href="#">Reviews</a></li><li><a href="#">FAQ</a></li></ul>
+      </div>
+    </div>
+    <div class="fbottom"><a href="#" lang="es" hreflang="es">Español</a><span>Booking is handled by SQUIRE.</span><span>© 2026 P.R. Barber Studio</span></div>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="Quick actions">
+  <a class="act" href="#"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a class="act" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+  <a class="btn btn-book" href="#" data-cta-location="sticky" data-service-id="general">Book on SQUIRE</a>
+</nav>
+
+<script>
+(function(){
+  var bar=document.querySelector('.sticky'), hero=document.getElementById('hero-book'), header=document.querySelector('.site-header');
+  if('IntersectionObserver' in window && hero){
+    new IntersectionObserver(function(e){ if(!e[0].isIntersecting && e[0].boundingClientRect.top<0) bar.classList.add('show'); }).observe(hero);
+  } else { bar.classList.add('show'); }
+  addEventListener('scroll',function(){ header.classList.toggle('scrolled', scrollY>24); },{passive:true});
+})();
+</script>
+</body>
+</html>

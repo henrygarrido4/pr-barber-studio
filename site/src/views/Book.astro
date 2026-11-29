@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import CallLink from '../components/CallLink.astro';
+import DirLink from '../components/DirLink.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PriceList from '../components/PriceList.astro';
+import Pending from '../components/Pending.astro';
+import Icon from '../components/Icon.astro';
+import JohnnyCard from '../components/JohnnyCard.astro';
+import { routes, type Lang } from '../data/routes';
+import { services, bookGlossEs } from '../data/services';
+import { webPage, breadcrumbList } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const en = lang === 'en';
+const r = (k: keyof typeof routes) => routes[k][lang];
+
+const c = en ? {
+  title: 'Book Your Appointment | P.R. Barber Studio',
+  desc: 'Choose a haircut, beard service or kids cut at P.R. Barber Studio. Continue to SQUIRE to check appointments and complete your booking.',
+  eyebrow: 'Book', h1: 'Book your appointment on SQUIRE', lead: 'Continue to SQUIRE to check the services and times available.',
+  note: 'Booking opens on SQUIRE; you will leave this site.',
+  pickEyebrow: 'Services', pickH: 'Pick your service',
+  pickNote: 'Owner must approve exact names, scope and each booking destination (no per-service SQUIRE links yet, so every button opens the shop page). Source wording for the $23 line-up conflicts.',
+  seeMenu: 'See the menu →',
+  barberH: 'Book with your barber', barberP: 'Looking for Johnny? Open his SQUIRE profile to check his services and appointments.',
+  barberNote: "Confirm Johnny's current profile and service list. Other barber cards are added only with owner-confirmed names and links.",
+  twoEyebrow: 'Booking for two?', twoP: "Planning your own cut and a child's haircut? Review the family scheduling guidance before confirming either appointment.", twoLink: 'Plan a parent-and-child visit →',
+  howEyebrow: 'How it works', howH: 'How booking works',
+  how: ['Choose your service and check the available appointments on SQUIRE.', "Review your selection and follow SQUIRE's prompts to complete the reservation."],
+  howNote: 'Owner/Isa to test the live order of service, barber and time selection, and the confirmation step; add a screenshot of the verified flow (personal data hidden).',
+  helpH: 'Trouble booking?', helpP: `Check <a class="inline-link" href="${r('services')}">the menu</a> if you are unsure which service fits. Need help from the shop? Give us a call.`,
+  polEyebrow: 'Policies', polH: 'Booking policies', polP: 'Review the terms displayed on SQUIRE before you confirm.',
+  polNote: 'Owner-approved cancellation, late, no-show, deposit/payment and walk-in policies (identical text on the services page).',
+  caption: 'All services',
+} : {
+  title: 'Reserva tu cita | P.R. Barber Studio',
+  desc: 'Elige corte, servicio de barba o corte para niños en P.R. Barber Studio. Continúa en SQUIRE para consultar horarios y completar tu reserva.',
+  eyebrow: 'Reservar', h1: 'Reserva tu cita en SQUIRE', lead: 'Continúa en SQUIRE para consultar los servicios y horarios disponibles.',
+  note: 'La reserva se abre en SQUIRE; saldrás de este sitio.',
+  pickEyebrow: 'Servicios', pickH: 'Elige tu servicio',
+  pickNote: 'El dueño debe aprobar nombres, alcance y enlaces de reserva (aún no hay enlaces por servicio, así que cada botón abre la página de la barbería). Las fuentes no coinciden en la descripción del delineado de $23.',
+  seeMenu: 'Ver el menú →',
+  barberH: 'Reserva con tu barbero', barberP: '¿Buscas una cita con Johnny? Abre su perfil de SQUIRE para consultar sus servicios y horarios.',
+  barberNote: 'Confirmar el perfil actual y los servicios de Johnny. Otros barberos se agregan solo con nombres y enlaces confirmados por el dueño.',
+  twoEyebrow: '¿Vienen dos?', twoP: 'Si vas a reservar tu corte y el de tu hijo, revisa la guía para organizar las citas antes de confirmar cualquiera de las dos.', twoLink: 'Planear la visita de papá e hijo →',
+  howEyebrow: 'Cómo funciona', howH: 'Cómo reservar',
+  how: ['Elige tu servicio y consulta las citas disponibles en SQUIRE.', 'Revisa tu selección y sigue las indicaciones de SQUIRE para completar la reserva.'],
+  howNote: 'Probar el orden real de selección de servicio, barbero y horario, y la confirmación; agregar una captura del proceso verificado sin datos personales.',
+  helpH: '¿Necesitas ayuda para reservar?', helpP: `Consulta <a class="inline-link" href="${r('services')}">el menú</a> si no sabes qué servicio elegir. Si necesitas ayuda de la barbería, llámanos.`,
+  polEyebrow: 'Condiciones', polH: 'Condiciones de reserva', polP: 'Revisa las condiciones que aparecen en SQUIRE antes de confirmar.',
+  polNote: 'Cancelaciones, retrasos, ausencias, depósitos, pagos y atención sin cita aprobados por el dueño (mismo texto que en la página de servicios).',
+  caption: 'Todos los servicios',
+};
+
+const desc: Record<string, string> = Object.fromEntries(services.map((s) => [s.id, en ? s.short.en.charAt(0).toUpperCase() + s.short.en.slice(1) : (bookGlossEs[s.id] ? '' : s.short.es)]));
+if (!en) { desc.beard_lineup_only = 'Perfilado de barba sin corte.'; desc.beard_shapeup_only = 'Arreglo de barba sin corte.'; desc.hair_cut = 'Corte sin servicio de barba.'; desc.haircut_beard_lineup = 'Trabajo en el contorno.'; desc.haircut_beard_shapeup = 'Trabajo en la forma de la barba.'; }
+---
+<Base lang={lang} routeKey="book" title={c.title} description={c.desc} schema={[webPage('book', lang, c.title, c.desc), breadcrumbList('book', lang)]}>
+  <InnerHero lang={lang} routeKey="book" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
+    <div class="btn-row"><BookBtn id="hero-book" location="booking_page" arrow>{u.book}</BookBtn></div>
+    <p class="hero-note">{c.note}</p>
+  </InnerHero>
+
+  <section class="section surface-light" id="services" aria-labelledby="pick-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.pickEyebrow} title={c.pickH} id="pick-h" />
+      <PriceList items={services} lang={lang} caption={c.caption} location="booking_page" desc={desc} />
+      <Pending lang={lang}>{c.pickNote}</Pending>
+      <p class="mt-4"><a class="link-arrow" href={r('services')}>{c.seeMenu}</a></p>
+    </div>
+  </section>
+
+  <JohnnyCard lang={lang} heading={c.barberH} text={c.barberP} id="barber-h" note={c.barberNote} />
+
+  <section class="section surface-sand" aria-labelledby="two-h">
+    <div class="container band">
+      <div><h2 id="two-h">{c.twoEyebrow}</h2><p>{c.twoP}</p></div>
+      <a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.twoLink}</a>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="how-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" />
+      <ol class="steps row2">{c.how.map((s) => <li><p>{s}</p></li>)}</ol>
+      <Pending lang={lang}>{c.howNote}</Pending>
+    </div>
+  </section>
+
+  <!-- Trouble booking? replaces the closing Book band on /book/ (carries the one 🇵🇷 stripe) -->
+  <section class="surface-dark2" aria-labelledby="help-h">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="container band cta-band">
+      <div><h2 id="help-h">{c.helpH}</h2><p set:html={c.helpP} /></div>
+      <div class="btns">
+        <CallLink class="btn btn-ghost" location="booking_page"><Icon name="phone" />{u.call}</CallLink>
+        <DirLink class="btn btn-ghost" location="booking_page"><Icon name="pin" />{u.directions}</DirLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-light" aria-labelledby="pol-h">
+    <div class="container">
+      <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={c.polP} />
+      <Pending lang={lang}>{c.polNote}</Pending>
+      <div class="btn-row"><BookBtn location="booking_page">{u.book}</BookBtn></div>
+    </div>
+  </section>
+</Base>

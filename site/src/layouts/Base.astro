@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import outfitUrl from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import jostUrl from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import { PREVIEW_MODE, GA4_ID, business } from '../config/site';
+import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
+import { abs, graph } from '../data/schema';
+import { t } from '../i18n/ui';
+import Icons from '../components/Icons.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyBar from '../components/StickyBar.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  lang: Lang;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  schema?: object[];
+  ogImage?: string;
+  notFound?: boolean;
+}
+const { lang, routeKey, title, description, schema = [], ogImage, notFound = false } = Astro.props;
+const u = t(lang);
+const isHome = routeKey === 'home';
+const canonical = abs(routes[routeKey][lang]);
+const pair = routes[routeKey];
+const published = isPublished(routeKey) && !notFound;
+const robots = PREVIEW_MODE || !published || notFound ? 'noindex, nofollow' : 'index, follow';
+const fontFace = `@font-face{font-family:"Outfit Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${outfitUrl}) format("woff2")}@font-face{font-family:"Jost Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${jostUrl}) format("woff2")}`;
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en-US' : 'es-US'} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {!notFound && <link rel="canonical" href={canonical} />}
+    {published && <>
+      <link rel="alternate" hreflang="en-US" href={abs(pair.en)} />
+      <link rel="alternate" hreflang="es-US" href={abs(pair.es)} />
+      <link rel="alternate" hreflang="x-default" href={abs(pair.en)} />
+    </>}
+    <meta name="theme-color" content="#17110C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" href={outfitUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontFace} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_US' : 'en_US'} />
+    {ogImage && <meta property="og:image" content={abs(ogImage)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    <script is:inline>document.documentElement.classList.remove('no-js')</script>
+    {schema.length > 0 && <JsonLd data={graph(...schema)} />}
+    {GA4_ID && <script is:inline define:vars={{ GA4_ID }}>
+      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag;
+      gtag('js', new Date()); gtag('config', GA4_ID);
+      addEventListener('load', function(){ setTimeout(function(){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID; document.head.appendChild(s); }, 1500); });
+    </script>}
+  </head>
+  <body class:list={[{ 'is-home': isHome }]} data-lang={lang} data-page={routeKey}>
+    <a class="skip" href="#main">{u.skip}</a>
+    <Icons />
+    <Header lang={lang} routeKey={routeKey} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} routeKey={routeKey} />
+    <StickyBar lang={lang} bookPage={routeKey === 'book'} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+// Preview-only note for an owner fact/asset slot (site-copy ★ instructions). Suppressed in production.
+import { PREVIEW_MODE } from '../config/site';
+interface Props { lang: 'en' | 'es'; tag?: string }
+const { lang, tag = 'p' } = Astro.props;
+const Tag = tag as any;
+---
+{PREVIEW_MODE && (
+  <Tag class="pending" data-placeholder="pending"><strong>★ {lang === 'es' ? 'Falta confirmar' : 'Owner input needed'}:</strong> <slot /></Tag>
+)}

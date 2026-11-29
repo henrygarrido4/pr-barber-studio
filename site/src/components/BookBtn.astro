@@ -1,0 +1,14 @@
+---
+import { squireUrl } from '../config/site';
+import Icon from './Icon.astro';
+interface Props {
+  service?: string; // 'general' | service id | 'johnny'
+  location: 'header' | 'hero' | 'service' | 'footer' | 'booking_page' | 'sticky';
+  class?: string;
+  id?: string;
+  arrow?: boolean;
+}
+const { service = 'general', location, class: cls = '', id, arrow = false } = Astro.props;
+const sid = service === 'johnny' ? 'general' : service;
+---
+<a id={id} class:list={['btn btn-book', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><slot />{arrow && <Icon name="arrow" />}</a>

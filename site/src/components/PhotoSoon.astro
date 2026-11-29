@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+interface Props { lang: 'en' | 'es'; class?: string; label?: string }
+const { lang, class: cls = '', label } = Astro.props;
+---
+<div class:list={['photo-soon', cls]} role="img" aria-label={label ?? (lang === 'es' ? 'Foto próximamente' : 'Photo coming soon')}>
+  <Icon name="camera" />
+  <span aria-hidden="true">{label ?? (lang === 'es' ? 'Foto próximamente' : 'Photo coming soon')}</span>
+</div>

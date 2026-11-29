@@ -1,0 +1,20 @@
+---
+// Compact inner-page hero (§4.3B). atmo = decorative atmosphere slot (falls back to .atmo-fallback).
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { Lang, RouteKey } from '../data/routes';
+interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; crumbs?: boolean; withSide?: boolean }
+const { lang, routeKey, eyebrow, title, lead, atmo = false, crumbs = true, withSide = false } = Astro.props;
+---
+<section class:list={['inner-hero', atmo ? 'atmo-fallback has-atmo' : 'surface-dark', { 'with-photo': withSide }]} aria-labelledby="page-h1">
+  <div class="container">
+    <div>
+      {crumbs && <Breadcrumbs lang={lang} routeKey={routeKey} />}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 id="page-h1">{title}</h1>
+      <slot name="chips" />
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {withSide && <div class="hero-side"><slot name="side" /></div>}
+  </div>
+</section>
