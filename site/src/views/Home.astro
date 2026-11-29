@@ -57,7 +57,7 @@ const c = en ? {
   kidsEyebrow: 'Kids & family', kidsH: 'A cut for your child, too',
   kidsText: 'Kids Cutz is listed for ages 5–15 at $33 for 30 minutes.', kidsText2: 'Planning a visit for yourself and your child? Review the booking guidance before choosing appointments.',
   kidsLink: 'Plan a parent-and-child visit →', kidsBook: 'Book Kids Cutz on SQUIRE',
-  kidsPhotoNote: 'Kids photo needs written guardian consent before it can appear.',
+  kidsPhotoNote: 'Kids photo (from the Google Business Profile) shows in this preview only. It needs written guardian consent before it can appear on the live site.',
   johnnyEyebrow: 'Meet your barber', johnnyH: 'Meet Johnny',
   johnnyText: "See Johnny Cuevas's work and get to know the barber behind the chair.",
   johnnyNote: "Owner-approved story: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.",
@@ -97,7 +97,7 @@ const c = en ? {
   kidsEyebrow: 'Niños y familia', kidsH: 'También hay un corte para tu hijo',
   kidsText: 'Kids Cutz aparece para edades de 5 a 15 años, por $33 y con una duración de 30 minutos.', kidsText2: 'Si planeas cortarte el cabello junto con tu hijo, revisa cómo organizar las citas.',
   kidsLink: 'Planear la visita de papá e hijo →', kidsBook: 'Reservar Kids Cutz en SQUIRE',
-  kidsPhotoNote: 'La foto infantil necesita permiso escrito del tutor antes de publicarse.',
+  kidsPhotoNote: 'La foto infantil (del perfil de Google Business) solo se ve en esta vista previa. Necesita permiso escrito del tutor antes de publicarse en el sitio.',
   johnnyEyebrow: 'Tu barbero', johnnyH: 'Conoce a Johnny',
   johnnyText: 'Mira el trabajo de Johnny Cuevas y conoce al barbero detrás de la silla.',
   johnnyNote: 'Historia aprobada por el dueño: función de Johnny, vínculo con Puerto Rico y un detalle concreto de su manera de trabajar. Sin años, formación ni especialidades inventadas.',
@@ -126,7 +126,7 @@ const faq: FaqItem[] = en ? [
 
 const hero = photos.skinBeard;
 const strip = pick('fringe', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
-const kidsPhoto = pick('kidsZig')[0];
+const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
 const [l1, l2] = addressLines();
 const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
 const ogUrl = ogImg.src;
@@ -204,7 +204,7 @@ const showReviews = gates.reviews || PREVIEW_MODE;
     <div class="container split">
       <div class="split-img">
         {kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /> : <PhotoSoon lang={lang} />}
-        {!kidsPhoto && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
+        {!gates.minorPhotoConsent && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
       </div>
       <div>
         <p class="eyebrow">{c.kidsEyebrow}</p>

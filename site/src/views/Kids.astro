@@ -76,7 +76,8 @@ const faq: FaqItem[] = en ? [
   { q: '¿Qué debemos llevar?', a: 'Una foto de referencia puede ayudar a explicar el corte.' },
   { q: '¿Tengo que quedarme con mi hijo?', a: 'Confirmar con el dueño si debe permanecer un padre o tutor.', star: 'withhold' },
 ];
-const kidsPhotos = pick('kidsZig', 'bolt');
+// GBP photos first (g15 hero, g14 split); g03 is the same boy as g15, so it is not used on the same page.
+const kidsPhotos = pick('kidsTaper', 'kidsLine', 'kidsZig', 'bolt');
 const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 ---
 <Base lang={lang} routeKey="kids" title={c.title} description={c.desc}

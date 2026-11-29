@@ -2,7 +2,9 @@
  * Owner photo inventory (docs/design/image-plan.md §3). Files are copies of docs/images/*.jpg.
  * Captions show the style only: no photo is attributed to a barber yet (★ owner names the barber per photo).
  * ★ Client consent is unconfirmed for all photos (gates.adultPhotoConsent).
- * Minors (`minor: true`) never render until gates.minorPhotoConsent is true, even in preview.
+ * Minors (`minor: true`) render in PREVIEW builds only (board instruction 2026-11-29) and in production only once
+ * gates.minorPhotoConsent is true; `npm run check` fails if a minor's file reaches a production dist.
+ * `gbp-*` keys come from the owner's Google Business Profile (src/assets/PROVENANCE.md).
  */
 import type { ImageMetadata } from 'astro';
 import { gates, PREVIEW_MODE } from '../config/site';
@@ -27,6 +29,11 @@ import textCrop from '../assets/work/textured-crop-taper-neckline.jpg';
 import textMid from '../assets/work/textured-top-mid-skin-fade.jpg';
 import tied from '../assets/work/tied-top-low-fade-hard-part.jpg';
 import undercut from '../assets/work/undercut-high-fade-tied-top.jpg';
+import kidsTaper from '../assets/work/kids-low-taper-slick-back.jpg';
+import kidsLine from '../assets/work/kids-low-fade-line-design.jpg';
+import beardLineUp from '../assets/work/beard-line-up-full-beard.jpg';
+import beardShapeUp from '../assets/work/beard-shape-up-short-beard.jpg';
+import shopInside from '../assets/shop/shop-interior-hex-lights.jpg';
 
 export type Tag = 'fades' | 'beard' | 'kids' | 'designs';
 
@@ -102,11 +109,38 @@ export const photos: Record<string, Photo> = {
   bolt: p({ key: 'bolt', src: bolt, focal: '50% 45%', tags: ['kids', 'designs'], minor: true, service: 'kids',
     caption: { en: 'Low fade + design', es: 'Degradado bajo + diseño' },
     alt: { en: 'Low fade with a lightning-bolt design.', es: 'Degradado bajo con diseño de rayo.' } }),
+  // Google Business Profile photos (g15, g14, g10, g09). Kids alt text describes the cut, never the child.
+  kidsTaper: p({ key: 'kidsTaper', src: kidsTaper, focal: '50% 40%', tags: ['kids'], minor: true, service: 'kids',
+    caption: { en: 'Kids low taper', es: 'Taper bajo infantil' },
+    alt: { en: 'Low taper fade with a slicked-back top.', es: 'Taper bajo con el cabello peinado hacia atrás.' } }),
+  kidsLine: p({ key: 'kidsLine', src: kidsLine, focal: '50% 40%', tags: ['kids', 'designs'], minor: true, service: 'kids',
+    caption: { en: 'Kids fade + line design', es: 'Degradado infantil + diseño de líneas' },
+    alt: { en: 'Low fade with a lightning-style line design and squared front.', es: 'Degradado bajo con diseño de líneas en zigzag y contorno recto al frente.' } }),
+  // SV-2/SV-3 labels ("Line up" / "Shape up") are board-directed, not owner-confirmed (PROVENANCE.md).
+  beardLineUp: p({ key: 'beardLineUp', src: beardLineUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
+    caption: { en: 'Beard line up', es: 'Delineado de barba' },
+    alt: { en: 'Full beard with sharp, lined-up edges.', es: 'Barba completa con bordes delineados y definidos.' } }),
+  beardShapeUp: p({ key: 'beardShapeUp', src: beardShapeUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
+    caption: { en: 'Beard shape up', es: 'Arreglo de barba' },
+    alt: { en: 'Short beard trimmed and shaped close to the jaw.', es: 'Barba corta recortada y perfilada junto a la mandíbula.' } }),
+};
+
+/**
+ * Shop interior (Google Business Profile g02): AB-3 and VS-2. No people in frame, so no consent gate.
+ * Not the entrance: VS-2 captions it "Inside the shop" until the owner supplies an entrance/exterior photo.
+ */
+export const shopInterior: Photo = {
+  key: 'shopInterior', src: shopInside, focal: '50% 40%', tags: [], service: 'haircuts',
+  caption: { en: 'Inside the shop', es: 'Dentro de la barbería' },
+  alt: {
+    en: 'Inside P.R. Barber Studio: hexagon ceiling lights, a barber chair under a red cape and a barber pole.',
+    es: 'Dentro de P.R. Barber Studio: luces hexagonales en el techo, un sillón de barbero con capa roja y un poste de barbería.',
+  },
 };
 
 /** Can this photo be rendered in this build? */
 export function photoAllowed(ph: Photo): boolean {
-  if (ph.minor) return gates.minorPhotoConsent;
+  if (ph.minor) return gates.minorPhotoConsent || PREVIEW_MODE;
   return gates.adultPhotoConsent || PREVIEW_MODE;
 }
 
@@ -114,8 +148,8 @@ export const pick = (...keys: string[]) => keys.map((k) => photos[k]).filter(pho
 
 /** Gallery order (image-plan §3): strongest first, kids last. */
 export const galleryOrder = [
-  'fringe', 'skinBeard', 'midCrop', 'taperBeard', 'buzz', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid',
-  'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'kidsZig', 'bolt',
+  'fringe', 'skinBeard', 'midCrop', 'taperBeard', 'beardLineUp', 'buzz', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid',
+  'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp', 'kidsTaper', 'kidsLine', 'kidsZig', 'bolt',
 ];
 
 export const capt = (ph: Photo, lang: Lang) => ph.caption[lang];

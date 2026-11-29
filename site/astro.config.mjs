@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 /**
  * Astro copies every imported original image into dist/_astro even when only resized
  * AVIF/WebP variants are linked. That ships unlinked full-size originals: the consent-gated
- * minors' photos (never rendered until gates.minorPhotoConsent) and multi-MB AI PNGs.
+ * minors' photos (preview-only until gates.minorPhotoConsent; check-build.mjs fails if one reaches a production dist) and multi-MB AI PNGs.
  * After the build, delete any image in dist/_astro that no HTML/CSS/JS/XML file references.
  */
 function pruneUnreferencedImages() {

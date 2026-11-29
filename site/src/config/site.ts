@@ -106,7 +106,7 @@ export const squire = {
 export const gates = {
   /** Owner confirmed each adult client agreed to web use of their photo. */
   adultPhotoConsent: false,
-  /** Written guardian consent for kids photos (kids-fade-zigzag, lightning-bolt). Never shown before this is true, even in preview. */
+  /** Written guardian consent for kids photos (kids-low-taper, kids-low-fade-line-design, kids-fade-zigzag, lightning-bolt). Preview builds show them for board review; production hides them (and they must not reach dist) until true. */
   minorPhotoConsent: false,
   /** Owner tested the dad + son SQUIRE flow. */
   dadAndSonFlowTested: false,

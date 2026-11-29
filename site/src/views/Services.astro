@@ -5,6 +5,8 @@ import BookBtn from '../components/BookBtn.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import PriceList from '../components/PriceList.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
+import Photo from '../components/Photo.astro';
+import { pick } from '../data/photos';
 import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -18,6 +20,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
 const en = lang === 'en';
+// SV-2 / SV-3: Google Business Profile g10 / g09, labels board-directed (PROVENANCE.md).
+const [lineUpPhoto] = pick('beardLineUp');
+const [shapeUpPhoto] = pick('beardShapeUp');
 const r = (k: keyof typeof routes) => routes[k][lang];
 
 const c = en ? {
@@ -87,11 +92,11 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
       <SectionHeading eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" />
       <div class="compare">
         <figure>
-          <PhotoSoon lang={lang} class="wide" />
+          {lineUpPhoto ? <Photo photo={lineUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, (min-width:600px) 46vw, 100vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} class="wide" />}
           <figcaption><strong>{c.lineUp}<Star lang={lang} /></strong><span class="muted">{c.lineUpDef}</span></figcaption>
         </figure>
         <figure>
-          <PhotoSoon lang={lang} class="wide" />
+          {shapeUpPhoto ? <Photo photo={shapeUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, (min-width:600px) 46vw, 100vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} class="wide" />}
           <figcaption><strong>{c.shapeUp}<Star lang={lang} /></strong><span class="muted">{c.shapeUpDef}</span></figcaption>
         </figure>
       </div>

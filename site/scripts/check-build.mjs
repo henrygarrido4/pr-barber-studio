@@ -37,7 +37,10 @@ for (const [p, lang, en, es] of pages) {
   const canon = attr(html, /<link rel="canonical" href="([^"]+)"/g)[0];
   if (canon !== SITE + p) errors.push(`${p}: canonical ${canon}`);
   const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  if (alts['en-US'] !== SITE + en || alts['es-US'] !== SITE + es || alts['x-default'] !== SITE + en) errors.push(`${p}: hreflang set wrong ${JSON.stringify(alts)}`);
+  // An unpublished page (production, gate closed: noindex and no alternates, e.g. /reviews/) is allowed no hreflang set.
+  const unpublished = /<meta name="robots" content="noindex/.test(html) && !Object.keys(alts).length && !html.includes('data-placeholder="pending"');
+  if (unpublished) warn.push(`${p}: unpublished (noindex, no hreflang)`);
+  else if (alts['en-US'] !== SITE + en || alts['es-US'] !== SITE + es || alts['x-default'] !== SITE + en) errors.push(`${p}: hreflang set wrong ${JSON.stringify(alts)}`);
   const sw = attr(html, /<a class="lang" href="([^"]+)"/g)[0];
   if (sw !== (p === en ? es : en)) errors.push(`${p}: language switch → ${sw}`);
   if (/<iframe/i.test(html)) errors.push(`${p}: has an iframe`);
@@ -60,7 +63,9 @@ for (const [p, lang, en, es] of pages) {
   }
   // Analytics hooks
   const sticky = html.match(/<nav class="sticky[\s\S]*?<\/nav>/)?.[0] || '';
-  if (!/data-event="click_to_call"/.test(sticky) || !/data-event="directions_click"/.test(sticky)) errors.push(`${p}: sticky bar missing call/directions events`);
+  // The phone only renders once it is owner-verified; require the call event whenever a tel: link exists on the page.
+  const phoneShown = /href="tel:/.test(html);
+  if ((phoneShown && !/data-event="click_to_call"/.test(sticky)) || !/data-event="directions_click"/.test(sticky)) errors.push(`${p}: sticky bar missing call/directions events`);
   if (!['/book/', '/es/reservar/'].includes(p) && !/data-cta-location="sticky"/.test(sticky)) errors.push(`${p}: sticky Book missing cta_location=sticky`);
   const books = (html.match(/data-event="squire_booking_click"/g) || []).length;
   if (!books) errors.push(`${p}: no squire_booking_click links`);
@@ -91,9 +96,18 @@ const astroDir = path.join(dist, '_astro');
 const aiOut = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => /^ai-(?!founder)/.test(f)) : [];
 for (const f of aiOut) { const kb = fs.statSync(path.join(astroDir, f)).size / 1024; if (kb > 80) errors.push(`${f}: ${kb.toFixed(0)} KB > 80 KB atmosphere budget`); }
 for (const [p] of pages) { if (/<link[^>]+preload[^>]+_astro\/ai-/.test(read(p))) errors.push(`${p}: preloads an AI atmosphere image`); }
-// Minors' photos (gates.minorPhotoConsent) must not ship in dist at all while the gate is closed.
-const minorFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => /^(kids-fade-zigzag-design|lightning-bolt-design-low-fade)\./.test(f)) : [];
-console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length}`);
+// Minors' photos (gates.minorPhotoConsent): preview builds show them for board review; a production build
+// (PREVIEW_MODE=false) must not ship any of their files while the gate is closed. Add every new kids file here.
+const MINOR_FILES = ['kids-low-taper-slick-back', 'kids-low-fade-line-design', 'kids-fade-zigzag-design', 'lightning-bolt-design-low-fade'];
+const minorRe = new RegExp(`^(${MINOR_FILES.join('|')})\\.`);
+const minorFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => minorRe.test(f)) : [];
+const isPreview = read('/').includes('data-placeholder="pending"');
+const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
+const minorConsent = /minorPhotoConsent:\s*true/.test(siteTs);
+if (!isPreview && !minorConsent && minorFiles.length) errors.push(`production dist contains minors' photo files (gates.minorPhotoConsent is false): ${minorFiles.join(', ')}`);
+if (!isPreview && !minorConsent) for (const [p] of pages) { if (MINOR_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references a minor's photo in production`); }
+if (isPreview && !MINOR_FILES.slice(0, 2).every((n) => minorFiles.some((f) => f.startsWith(n + '.')))) errors.push('preview build is missing the Google Business Profile kids photos (H-2/KD-2/KD-3)');
+console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- ')); process.exit(1); }
 console.log('All checks passed.');
