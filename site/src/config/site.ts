@@ -116,8 +116,14 @@ export const gates = {
   policies: false,
   /** Approved Johnny bio. */
   johnnyBio: false,
-  /** Johnny portrait supplied. */
+  /**
+   * Owner confirmed the founder photo is Johnny Cuevas and approved it for the website
+   * (src/assets/team/johnny-portrait*.jpg, or the AI edit ai-founder-portrait.* once that file exists).
+   * Preview builds show the portrait regardless; production shows the monogram until true.
+   */
   johnnyPortrait: false,
+  /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
+  hotTowelStep: false,
 };
 
 export const show = (f: { verified: boolean }) => f.verified || PREVIEW_MODE;

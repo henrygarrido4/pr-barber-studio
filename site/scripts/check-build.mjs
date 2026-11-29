@@ -86,6 +86,14 @@ console.log(`Pages checked: ${pages.length} · sitemap URLs: ${locs.length} · o
 const heroImgs = (read('/').match(/<img[^>]*>/g) || []).filter((t) => t.includes('fetchpriority="high"') && t.includes('loading="eager"'));
 console.log(`Home LCP image eager+fetchpriority=high: ${heroImgs.length ? 'yes' : 'NO'}`);
 if (!heroImgs.length) errors.push('home hero image is not eager/high priority');
+// AI atmosphere outputs (image-plan §3/§5): decorative, lazy, ≤80 KB each; never preloaded.
+const astroDir = path.join(dist, '_astro');
+const aiOut = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => /^ai-(?!founder)/.test(f)) : [];
+for (const f of aiOut) { const kb = fs.statSync(path.join(astroDir, f)).size / 1024; if (kb > 80) errors.push(`${f}: ${kb.toFixed(0)} KB > 80 KB atmosphere budget`); }
+for (const [p] of pages) { if (/<link[^>]+preload[^>]+_astro\/ai-/.test(read(p))) errors.push(`${p}: preloads an AI atmosphere image`); }
+// Minors' photos (gates.minorPhotoConsent) must not ship in dist at all while the gate is closed.
+const minorFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => /^(kids-fade-zigzag-design|lightning-bolt-design-low-fade)\./.test(f)) : [];
+console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length}`);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- ')); process.exit(1); }
 console.log('All checks passed.');

@@ -1,0 +1,70 @@
+/**
+ * Drop-in image lookups (docs/design/image-plan.md §5–§6, docs/design/image-prompts.md).
+ *
+ * AI atmosphere (`A-` slots): any file in src/assets/ai/ whose base name matches the exact
+ * name in image-prompts.md (e.g. `ai-tools-flatlay.png` or `.webp` or `.jpg`) is picked up at
+ * build time. No code change needed: drop the file in, rebuild. Missing file → `.atmo-fallback`.
+ *
+ * Founder portrait: prefers src/assets/team/ai-founder-portrait.* (owner-approved Nano Banana
+ * edit, image-prompts §6) and falls back to the real crop johnny-portrait*.jpg.
+ */
+import type { ImageMetadata } from 'astro';
+import { gates, PREVIEW_MODE } from '../config/site';
+import realPortrait from '../assets/team/johnny-portrait.jpg';
+import realSquare from '../assets/team/johnny-portrait-square.jpg';
+
+type Glob = Record<string, ImageMetadata>;
+const EXT = /\.(avif|webp|png|jpe?g)$/i;
+
+/** Index a glob result by file base name without extension. First match wins (sorted by path). */
+function byName(glob: Glob): Record<string, ImageMetadata> {
+  const out: Record<string, ImageMetadata> = {};
+  for (const path of Object.keys(glob).sort()) {
+    const base = path.split('/').pop()!.replace(EXT, '');
+    out[base] ??= glob[path];
+  }
+  return out;
+}
+
+const ai = byName(import.meta.glob<ImageMetadata>('../assets/ai/*.{avif,webp,png,jpg,jpeg}', { eager: true, import: 'default' }));
+const team = byName(import.meta.glob<ImageMetadata>('../assets/team/ai-founder-portrait*.{avif,webp,png,jpg,jpeg}', { eager: true, import: 'default' }));
+
+/** Exact AI atmosphere file names (image-prompts.md §1–§5), without extension. */
+export type AtmoName =
+  | 'ai-hero-tools-desktop'
+  | 'ai-hero-tools-mobile'
+  | 'ai-texture-leather-walnut'
+  | 'ai-tools-flatlay'
+  | 'ai-chair-detail'
+  | 'ai-hot-towel';
+
+export const atmo = (name: AtmoName): ImageMetadata | undefined => ai[name];
+
+/** Founder portrait source: AI edit if present, else the real crop. */
+export interface Portrait { src: ImageMetadata; focal: string; isAi: boolean }
+
+export function founderPortrait(shape: 'tall' | 'square'): Portrait {
+  const aiTall = team['ai-founder-portrait'];
+  const aiSq = team['ai-founder-portrait-square'];
+  if (shape === 'square') {
+    if (aiSq) return { src: aiSq, focal: '50% 50%', isAi: true };
+    if (aiTall) return { src: aiTall, focal: '50% 35%', isAi: true };
+    return { src: realSquare, focal: '50% 35%', isAi: false };
+  }
+  if (aiTall) return { src: aiTall, focal: '50% 30%', isAi: true };
+  return { src: realPortrait, focal: '50% 30%', isAi: false };
+}
+
+/** Portrait renders in preview builds; production waits for gates.johnnyPortrait (owner approval). */
+export const portraitAllowed = (): boolean => gates.johnnyPortrait || PREVIEW_MODE;
+
+export const portraitAlt = {
+  en: 'Johnny Cuevas, founder of P.R. Barber Studio',
+  es: 'Johnny Cuevas, fundador de P.R. Barber Studio',
+};
+
+/** ★ Preview note while gates.johnnyPortrait is false. */
+export const portraitNote = {
+  en: 'Confirm the portrait is Johnny Cuevas and approve this photo for the website (until then production shows the PR monogram).',
+  es: 'Confirmar que el retrato es de Johnny Cuevas y aprobar la foto para el sitio web (mientras tanto, producción muestra el monograma PR).',
+};

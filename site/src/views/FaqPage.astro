@@ -79,7 +79,7 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
 const all = groups.flatMap((g) => g.items);
 ---
 <Base lang={lang} routeKey="faq" title={c.title} description={c.desc} schema={[webPage('faq', lang, c.title, c.desc), breadcrumbList('faq', lang), faqPage('faq', lang, all)]}>
-  <InnerHero lang={lang} routeKey="faq" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
+  <InnerHero lang={lang} routeKey="faq" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-chair-detail">
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
   </InnerHero>

@@ -1,0 +1,31 @@
+---
+// Decorative AI atmosphere image for an `A-` slot (image-plan §5). Renders nothing when the file
+// isn't in src/assets/ai/ — the parent keeps `.atmo-fallback`. Always alt="", lazy, never preloaded.
+// The parent supplies the overlay (::before) and must set `isolation:isolate` (class `has-atmo-img`).
+import { getImage } from 'astro:assets';
+import { atmo, type AtmoName } from '../data/images';
+interface Props {
+  name: AtmoName;
+  /** Optional portrait-orientation file used below 1024px (home hero). */
+  mobile?: AtmoName;
+  width?: number;
+  mobileWidth?: number;
+  focal?: string;
+}
+const { name, mobile, width = 1600, mobileWidth = 800, focal = '50% 50%' } = Astro.props;
+const main = atmo(name);
+const mob = mobile ? atmo(mobile) : undefined;
+// ≤80 KB per output file: WebP at a capped width and a modest quality (the image sits under a .55–.86 overlay).
+const render = async (src: NonNullable<typeof main>, w: number) =>
+  getImage({ src, format: 'webp', width: Math.min(w, src.width), quality: 45 });
+const desk = main ? await render(main, width) : undefined;
+const small = mob ? await render(mob, mobileWidth) : undefined;
+const fallbackImg = small ?? desk;
+---
+{fallbackImg && (
+  <picture class="atmo-img" aria-hidden="true">
+    {desk && small && <source media="(min-width:1024px)" srcset={desk.src} type="image/webp" />}
+    <img src={fallbackImg.src} alt="" loading="lazy" decoding="async"
+      width={fallbackImg.attributes.width} height={fallbackImg.attributes.height} style={`object-position:${focal}`} />
+  </picture>
+)}

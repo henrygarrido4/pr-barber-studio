@@ -1,0 +1,24 @@
+---
+// Founder portrait (P-johnny, image-plan §6.1). Prefers the owner-approved AI edit
+// (src/assets/team/ai-founder-portrait.*) and falls back to the real crop. When the portrait gate is
+// closed (production before owner approval) the monogram renders instead.
+import { Picture } from 'astro:assets';
+import { founderPortrait, portraitAllowed, portraitAlt, portraitNote } from '../data/images';
+import { gates } from '../config/site';
+import Pending from './Pending.astro';
+interface Props { lang: 'en' | 'es'; shape?: 'tall' | 'square'; class?: string; /** Show the ★ approval note under the photo (tall slots; JohnnyCard prints its own). */ note?: boolean }
+const { lang, shape = 'tall', class: cls, note = shape === 'tall' } = Astro.props;
+const p = founderPortrait(shape);
+const widths = (shape === 'square' ? [200, 400, 800] : [360, 600, 880]).filter((w) => w <= p.src.width);
+const sizes = shape === 'square' ? '200px' : '(min-width:1024px) 420px, calc(100vw - 32px)';
+const small = shape === 'square';
+---
+{portraitAllowed() ? (
+  <div class:list={['portrait-wrap', { small }, cls]}>
+    <div class="portrait"><Picture src={p.src} formats={['avif', 'webp']} widths={widths} sizes={sizes} alt={portraitAlt[lang]}
+      loading="lazy" decoding="async" quality={70} style={`object-position:${p.focal}`} /></div>
+    {note && !gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
+  </div>
+) : (
+  <div class:list={['monogram', { small }, cls]} role="img" aria-label={lang === 'es' ? 'Retrato de Johnny Cuevas próximamente' : 'Portrait of Johnny Cuevas coming soon'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+)}

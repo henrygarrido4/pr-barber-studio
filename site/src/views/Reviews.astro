@@ -51,7 +51,7 @@ const c = en ? {
 const reviewLink = business.googleReviewUrl.value;
 ---
 <Base lang={lang} routeKey="reviews" title={c.title} description={c.desc} schema={[webPage('reviews', lang, c.title, c.desc), breadcrumbList('reviews', lang)]}>
-  <InnerHero lang={lang} routeKey="reviews" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
+  <InnerHero lang={lang} routeKey="reviews" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-chair-detail">
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     <Pending lang={lang}>{c.gateNote}</Pending>
   </InnerHero>

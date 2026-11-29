@@ -476,3 +476,22 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25}
   .site-header .btn{padding:0 14px;font-size:14px}
 }
 @media (min-width:1280px){ .desk-nav{gap:22px} .site-header .container{gap:16px} }
+
+/* ---------- AI atmosphere drop-in (image-plan §5; AtmoImg.astro) ---------- */
+/* The image sits above the section background and below the ::before overlay and the content. */
+.has-atmo-img{isolation:isolate;background-color:var(--espresso)}
+.has-atmo-img>.atmo-img{position:absolute;inset:0;z-index:-1;display:block;overflow:hidden}
+.has-atmo-img>.atmo-img img{width:100%;height:100%;max-width:none;object-fit:cover;aspect-ratio:auto;border-radius:0}
+.has-atmo-img.has-atmo::before{background:rgb(23 17 12/.85)}
+.testi.has-atmo-img:has(>.atmo-img)::before{content:"";position:absolute;inset:0;background:rgb(23 17 12/.86)}
+.feature-img.has-atmo-img{position:relative}
+.feature-img.has-atmo-img::before{content:"";position:absolute;inset:0;background:rgb(23 17 12/.70)}
+.feature-img.has-atmo-img .photo-soon{position:relative;background:transparent;color:var(--bone);border-color:var(--line-dark)}
+.feature-img.has-atmo-img .photo-soon .icon{color:var(--brass)}
+
+/* ---------- Founder portrait (P-johnny; Portrait.astro) ---------- */
+.portrait-wrap{max-width:420px;width:100%}
+.portrait-wrap.small{max-width:200px}
+.portrait{border-radius:var(--r-2);overflow:hidden;background:var(--espresso-2);border:1px solid var(--line-dark)}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+.portrait-wrap.small .portrait img{aspect-ratio:1/1}

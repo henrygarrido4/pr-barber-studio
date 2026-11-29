@@ -7,6 +7,7 @@ import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
 import Pending from '../components/Pending.astro';
+import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { photos, pick, photoAllowed } from '../data/photos';
@@ -24,7 +25,7 @@ const c = en ? {
   title: 'Meet Johnny Cuevas | P.R. Barber Studio',
   desc: 'Meet Johnny Cuevas at P.R. Barber Studio in Humble. Explore his work, learn about the shop and check appointments on SQUIRE.',
   eyebrow: 'Meet the barber behind the cut', h1: 'Meet Johnny Cuevas', lead: "Explore Johnny's work before choosing your next appointment.",
-  heroNote: "Confirm Johnny Cuevas's association and current booking profile with the owner; portrait photo still needed.",
+  heroNote: "Confirm Johnny Cuevas's association and current booking profile with the owner.",
   storyEyebrow: 'The story', storyH: 'Johnny’s story',
   story: 'P.R. Barber Studio brings haircut and beard services together in Humble. Get a feel for the work and the shop before your first visit.',
   storyNote: "Owner biography: Johnny's own approved account of his Puerto Rico roots, how he started cutting and what shapes his work today. No biography or credentials supplied yet.",
@@ -44,7 +45,7 @@ const c = en ? {
   title: 'Conoce a Johnny Cuevas | P.R. Barber Studio',
   desc: 'Conoce a Johnny Cuevas en P.R. Barber Studio, Humble. Mira su trabajo, descubre la barbería y consulta sus citas en SQUIRE.',
   eyebrow: 'Conoce al barbero detrás del corte', h1: 'Conoce a Johnny Cuevas', lead: 'Mira el trabajo de Johnny antes de elegir tu próxima cita.',
-  heroNote: 'Confirmar con el dueño la relación de Johnny Cuevas con la barbería y su perfil actual de reserva; falta su retrato.',
+  heroNote: 'Confirmar con el dueño la relación de Johnny Cuevas con la barbería y su perfil actual de reserva.',
   storyEyebrow: 'La historia', storyH: 'La historia de Johnny',
   story: 'P.R. Barber Studio reúne servicios de corte y barba en Humble. Conoce el trabajo y el espacio antes de tu primera visita.',
   storyNote: 'Biografía del dueño: relato aprobado de Johnny sobre sus raíces en Puerto Rico, sus inicios y lo que influye en su trabajo. Aún no se ha recibido.',
@@ -69,7 +70,7 @@ const featurePhoto = photos.temple;
   <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} withSide>
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="johnny">{u.bookJohnny}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
-    <div slot="side" class="monogram" role="img" aria-label={en ? 'Portrait of Johnny Cuevas coming soon' : 'Retrato de Johnny Cuevas próximamente'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+    <Portrait slot="side" lang={lang} />
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="story-h">

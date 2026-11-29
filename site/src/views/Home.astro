@@ -14,6 +14,8 @@ import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Star from '../components/Star.astro';
 import Pending from '../components/Pending.astro';
+import Portrait from '../components/Portrait.astro';
+import AtmoImg from '../components/AtmoImg.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc, minutesLabel } from '../data/services';
 import { photos, pick } from '../data/photos';
@@ -134,7 +136,8 @@ const showReviews = gates.reviews || PREVIEW_MODE;
   schema={[businessNode(), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
   <!-- 1 Hero -->
-  <section class="hero atmo-fallback" aria-labelledby="page-h1">
+  <section class="hero atmo-fallback has-atmo-img" aria-labelledby="page-h1">
+    <AtmoImg name="ai-hero-tools-desktop" mobile="ai-hero-tools-mobile" focal="70% 50%" />
     <div class="container hero-inner">
       <div>
         <p class="eyebrow">{c.eyebrow}</p>
@@ -218,7 +221,7 @@ const showReviews = gates.reviews || PREVIEW_MODE;
   <!-- 6 Meet Johnny -->
   <section class="section surface-dark" id="johnny" aria-labelledby="johnny-h">
     <div class="container johnny-wrap">
-      <div class="monogram" role="img" aria-label={en ? 'Portrait of Johnny Cuevas coming soon' : 'Retrato de Johnny Cuevas próximamente'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+      <Portrait lang={lang} />
       <div class="offset-card"><div class="inner">
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 id="johnny-h">{c.johnnyH}</h2>
@@ -255,7 +258,8 @@ const showReviews = gates.reviews || PREVIEW_MODE;
 
   <!-- 9 Reviews (suppressed in production until real, permissioned reviews exist) -->
   {showReviews && (
-    <section class="testi surface-dark atmo-fallback" aria-labelledby="rev-h">
+    <section class="testi surface-dark atmo-fallback has-atmo-img" aria-labelledby="rev-h">
+      <AtmoImg name="ai-texture-leather-walnut" />
       <div class="container">
         <SectionHeading center eyebrow={c.revEyebrow} title={c.revH} id="rev-h" intro={c.revIntro} />
         <div class="quote-slot">

@@ -1,11 +1,16 @@
 ---
-// Compact inner-page hero (§4.3B). atmo = decorative atmosphere slot (falls back to .atmo-fallback).
+// Compact inner-page hero (§4.3B). atmo = decorative atmosphere slot: renders the AI file `atmoName`
+// from src/assets/ai/ under a .85 overlay when it exists, else falls back to .atmo-fallback.
 import Breadcrumbs from './Breadcrumbs.astro';
+import AtmoImg from './AtmoImg.astro';
+import { atmo as atmoFile, type AtmoName } from '../data/images';
 import type { Lang, RouteKey } from '../data/routes';
-interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; crumbs?: boolean; withSide?: boolean }
-const { lang, routeKey, eyebrow, title, lead, atmo = false, crumbs = true, withSide = false } = Astro.props;
+interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; atmoName?: AtmoName; crumbs?: boolean; withSide?: boolean }
+const { lang, routeKey, eyebrow, title, lead, atmo = false, atmoName = 'ai-tools-flatlay', crumbs = true, withSide = false } = Astro.props;
+const hasImg = atmo && !!atmoFile(atmoName);
 ---
-<section class:list={['inner-hero', atmo ? 'atmo-fallback has-atmo' : 'surface-dark', { 'with-photo': withSide }]} aria-labelledby="page-h1">
+<section class:list={['inner-hero', atmo ? (hasImg ? 'has-atmo has-atmo-img' : 'atmo-fallback has-atmo') : 'surface-dark', { 'with-photo': withSide }]} aria-labelledby="page-h1">
+  {hasImg && <AtmoImg name={atmoName} />}
   <div class="container">
     <div>
       {crumbs && <Breadcrumbs lang={lang} routeKey={routeKey} />}

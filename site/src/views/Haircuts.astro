@@ -11,11 +11,13 @@ import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import JohnnyCard from '../components/JohnnyCard.astro';
+import AtmoImg from '../components/AtmoImg.astro';
+import { atmo } from '../data/images';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
 import { photos, pick } from '../data/photos';
-import { show } from '../config/site';
+import { show, gates, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -79,6 +81,9 @@ const faq: FaqItem[] = en ? [
 ];
 const work = pick('textCrop', 'coily', 'undercut', 'longBurst', 'neckline', 'temple');
 const heroPhoto = photos.neckline;
+// HC-2 (image-plan §6.2): the AI towel background only appears once Johnny confirms the hot-towel step
+// (preview shows it next to the ★ steps). The PhotoSoon frame stays on top until the owner's ritual photos arrive.
+const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
 ---
 <Base lang={lang} routeKey="haircuts" title={c.title} description={c.desc}
   schema={[webPage('haircuts', lang, c.title, c.desc), breadcrumbList('haircuts', lang), ...serviceNodes(['hair_cut'], lang), faqPage('haircuts', lang, faq)]}>
@@ -99,7 +104,10 @@ const heroPhoto = photos.neckline;
     <div class="container">
       <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
       <div class="feature">
-        <div class="feature-img atmo-fallback"><PhotoSoon lang={lang} /></div>
+        <div class:list={['feature-img atmo-fallback', { 'has-atmo-img': towel }]}>
+          {towel && <AtmoImg name="ai-hot-towel" width={900} />}
+          <PhotoSoon lang={lang} />
+        </div>
         <div class="feature-panel">
           {c.steps.map(([h, p]) => <div class="mini"><h3>{h}<Star lang={lang} /></h3><p>{p}</p></div>)}
         </div>
