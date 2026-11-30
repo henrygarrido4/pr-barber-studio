@@ -1,0 +1,2048 @@
+{
+ "home-1440": {
+  "overflowX": 0,
+  "height": 8597,
+  "h1": "HAIRCUTS AND BEARD GROOMING IN HUMBLE",
+  "title": "Barber in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "A",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 139,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14.7px span.",
+   "14.7px span.sr-only"
+  ]
+ },
+ "home-390": {
+  "overflowX": 0,
+  "height": 10705,
+  "h1": "HAIRCUTS AND BEARD GROOMING IN HUMBLE",
+  "title": "Barber in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "A",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "13px span.chip-tag",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13.3686px span.",
+   "13.3686px span.sr-only",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "services-1440": {
+  "overflowX": 0,
+  "height": 4855,
+  "h1": "Services, prices and what is included",
+  "title": "Haircut & Beard Prices in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14.7px span.",
+   "14.7px span.sr-only",
+   "12px span.chip-inline",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "services-390": {
+  "overflowX": 0,
+  "height": 6288,
+  "h1": "Services, prices and what is included",
+  "title": "Haircut & Beard Prices in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "13.3686px span.",
+   "13.3686px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "12px span.chip-inline",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "haircuts-1440": {
+  "overflowX": 0,
+  "height": 6629,
+  "h1": "Men’s haircuts in Humble",
+  "title": "Men's Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Explore fade styles",
+    "w": 140,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Compare the combined services",
+    "w": 242,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-tag here",
+   "13px span.chip-tag"
+  ]
+ },
+ "haircuts-390": {
+  "overflowX": 0,
+  "height": 8204,
+  "h1": "Men’s haircuts in Humble",
+  "title": "Men's Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Compare the combined services",
+    "w": 242,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-tag here",
+   "13px span.chip-tag",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "fades-1440": {
+  "overflowX": 0,
+  "height": 6697,
+  "h1": "Fades in Humble",
+  "title": "Fades in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Plan your visit",
+    "w": 104,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-towel"
+  ]
+ },
+ "fades-390": {
+  "overflowX": 0,
+  "height": 7585,
+  "h1": "Fades in Humble",
+  "title": "Fades in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-towel",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "haircut-beard-1440": {
+  "overflowX": 0,
+  "height": 5777,
+  "h1": "Haircut and beard services in Humble",
+  "title": "Haircut & Beard in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Hair Cut",
+    "w": 63,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "the full menu",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Find visit details",
+    "w": 120,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 60,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "12px span.chip-inline",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "haircut-beard-390": {
+  "overflowX": 0,
+  "height": 6980,
+  "h1": "Haircut and beard services in Humble",
+  "title": "Haircut & Beard in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Hair Cut",
+    "w": 63,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "the full menu",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Find visit details",
+    "w": 120,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 60,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px span.chip-tag",
+   "12px span.chip-inline",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "kids-haircuts-1440": {
+  "overflowX": 0,
+  "height": 4024,
+  "h1": "Kids haircuts in Humble",
+  "title": "Kids Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "kids-haircuts-390": {
+  "overflowX": 0,
+  "height": 5199,
+  "h1": "Kids haircuts in Humble",
+  "title": "Kids Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Services",
+    "w": 56,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "gallery-1440": {
+  "overflowX": 0,
+  "height": 4422,
+  "h1": "Haircuts and beard work from our shop",
+  "title": "Haircut Gallery | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "gallery-390": {
+  "overflowX": 0,
+  "height": 6350,
+  "h1": "Haircuts and beard work from our shop",
+  "title": "Haircut Gallery | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "reviews-1440": {
+  "overflowX": 0,
+  "height": 2793,
+  "h1": "Customer reviews",
+  "title": "Customer Reviews | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px div.qr-box",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "reviews-390": {
+  "overflowX": 0,
+  "height": 3673,
+  "h1": "Customer reviews",
+  "title": "Customer Reviews | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "13px div.qr-box",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "about-1440": {
+  "overflowX": 0,
+  "height": 5418,
+  "h1": "Meet Johnny Cuevas",
+  "title": "Meet Johnny Cuevas | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "about-390": {
+  "overflowX": 0,
+  "height": 6574,
+  "h1": "Meet Johnny Cuevas",
+  "title": "Meet Johnny Cuevas | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "visit-1440": {
+  "overflowX": 0,
+  "height": 4487,
+  "h1": "Visit P.R. Barber Studio in Humble",
+  "title": "Visit Our Humble Barbershop | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14.7px span.",
+   "14.7px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px figcaption.muted"
+  ]
+ },
+ "visit-390": {
+  "overflowX": 0,
+  "height": 5776,
+  "h1": "Visit P.R. Barber Studio in Humble",
+  "title": "Visit Our Humble Barbershop | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "13.3686px span.",
+   "13.3686px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px figcaption.muted",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "book-1440": {
+  "overflowX": 0,
+  "height": 4860,
+  "h1": "Book your appointment on SQUIRE",
+  "title": "Book Your Appointment | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "the menu",
+    "w": 69,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "book-390": {
+  "overflowX": 0,
+  "height": 6203,
+  "h1": "Book your appointment on SQUIRE",
+  "title": "Book Your Appointment | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "the menu",
+    "w": 69,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "faq-1440": {
+  "overflowX": 0,
+  "height": 3041,
+  "h1": "Questions before your visit",
+  "title": "Barbershop FAQ | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "A",
+    "w": 135,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 103,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 126,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 86,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 79,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 93,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 279,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 82,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 100,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px h2.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "faq-390": {
+  "overflowX": 0,
+  "height": 4060,
+  "h1": "Questions before your visit",
+  "title": "Barbershop FAQ | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Home",
+    "w": 40,
+    "h": 27,
+    "cls": ""
+   },
+   {
+    "t": "A",
+    "w": 135,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 103,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 126,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 97,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 192,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 86,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 79,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 279,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 82,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 100,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "12.109px h2.eyebrow",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "404-1440": {
+  "overflowX": 0,
+  "height": 1012,
+  "h1": "Page not found",
+  "title": "Page not found | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "About",
+    "w": 42,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 30,
+    "h": 47,
+    "cls": ""
+   },
+   {
+    "t": "Go to the home page",
+    "w": 197,
+    "h": 30,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Ir al inicio en español",
+    "w": 199,
+    "h": 30,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "404-390": {
+  "overflowX": 0,
+  "height": 1776,
+  "h1": "Page not found",
+  "title": "Page not found | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Skip to content",
+    "w": 139,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "Ir al inicio en español",
+    "w": 181,
+    "h": 27,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Kids",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "About",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Visit",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "FAQ",
+    "w": 31,
+    "h": 44,
+    "cls": ""
+   },
+   {
+    "t": "Book",
+    "w": 36,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px a.act"
+  ]
+ },
+ "es-home-1440": {
+  "overflowX": 0,
+  "height": 8664,
+  "h1": "CORTES DE CABELLO Y ARREGLO DE BARBA EN HUMBLE",
+  "title": "Barbería en Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Saltar al contenido",
+    "w": 168,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "A",
+    "w": 175,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Niños",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14.7px span.",
+   "14.7px span.sr-only"
+  ]
+ },
+ "es-home-390": {
+  "overflowX": 0,
+  "height": 10821,
+  "h1": "CORTES DE CABELLO Y ARREGLO DE BARBA EN HUMBLE",
+  "title": "Barbería en Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Saltar al contenido",
+    "w": 168,
+    "h": 40,
+    "cls": "skip"
+   },
+   {
+    "t": "A",
+    "w": 134,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "A",
+    "w": 175,
+    "h": 24,
+    "cls": "inline-link"
+   },
+   {
+    "t": "Niños",
+    "w": 43,
+    "h": 44,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "12.109px p.eyebrow",
+   "13px span.chip-tag",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13.3686px span.",
+   "13.3686px span.sr-only",
+   "14.0406px span.",
+   "14.0406px span.sr-only",
+   "13px a.act"
+  ]
+ }
+}
