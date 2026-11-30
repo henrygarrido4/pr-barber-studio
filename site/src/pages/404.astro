@@ -1,6 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes } from '../data/routes';
+import { t } from '../i18n/ui';
+const u = t('en');
+// Quick links reuse the existing nav labels and routes (ui-refresh §5 404).
+const quick = [
+  [routes.services.en, u.nav.services], [routes.gallery.en, u.nav.gallery], [routes.visit.en, u.nav.visit], [routes.book.en, u.footerLinks.book],
+];
 ---
 <Base lang="en" routeKey="home" title="Page not found | P.R. Barber Studio" description="This page does not exist." notFound>
   <section class="inner-hero surface-dark" aria-labelledby="page-h1">
@@ -9,7 +17,9 @@ import BookBtn from '../components/BookBtn.astro';
         <h1 id="page-h1">Page not found</h1>
         <p class="lead">That page doesn't exist. <a class="inline-link" href="/">Go to the home page</a> · <a class="inline-link" href="/es/">Ir al inicio en español</a></p>
         <div class="btn-row"><BookBtn id="hero-book" location="hero">Book on SQUIRE</BookBtn></div>
+        <nav aria-label={u.mainNav}><ul class="quick-links">{quick.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul></nav>
       </div>
     </div>
   </section>
+  <CtaBand lang="en" />
 </Base>

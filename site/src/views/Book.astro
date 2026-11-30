@@ -78,8 +78,8 @@ if (!en) { desc.beard_lineup_only = 'Perfilado de barba sin corte.'; desc.beard_
 
   <JohnnyCard lang={lang} heading={c.barberH} text={c.barberP} id="barber-h" note={c.barberNote} />
 
-  <section class="section surface-sand" aria-labelledby="two-h">
-    <div class="container band">
+  <section class="surface-sand" aria-labelledby="two-h">
+    <div class="container band slim-band">
       <div><h2 id="two-h">{c.twoEyebrow}</h2><p>{c.twoP}</p></div>
       <a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.twoLink}</a>
     </div>
@@ -88,7 +88,7 @@ if (!en) { desc.beard_lineup_only = 'Perfilado de barba sin corte.'; desc.beard_
   <section class="section surface-light" aria-labelledby="how-h">
     <div class="container">
       <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" />
-      <ol class="steps row2">{c.how.map((s) => <li><p>{s}</p></li>)}</ol>
+      <ol class="steps row2 reveal">{c.how.map((s) => <li><p>{s}</p></li>)}</ol>
       <Pending lang={lang}>{c.howNote}</Pending>
     </div>
   </section>

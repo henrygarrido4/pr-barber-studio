@@ -16,7 +16,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
 import { photos, pick } from '../data/photos';
-import { show } from '../config/site';
+import { show, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -100,7 +100,7 @@ const work = pick('taperBeard');
     <div class="container">
       <SectionHeading center eyebrow={c.fitEyebrow} title={c.fitH} id="fit-h" intro={c.fit} />
       <div class="center"><Pending lang={lang}>{c.fitNote}</Pending></div>
-      <div class="cards two mt-6">
+      <div class="cards two mt-6 reveal">
         <ServiceCard s={lu} lang={lang} icon="razor" points={c.pts.lu} />
         <ServiceCard s={su} lang={lang} icon="beard" points={c.pts.su} tag={u.fullService} />
       </div>
@@ -115,18 +115,18 @@ const work = pick('taperBeard');
     </div>
   </section>
 
-  <section class="section surface-dark" aria-labelledby="diff-h">
+  {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="diff-h">
     <div class="container">
       <SectionHeading eyebrow={c.diffEyebrow} title={c.diffH} id="diff-h" intro={c.diffP} />
       <div class="grid-photos">
-        <figure><PhotoSoon lang={lang} class="wide" label={c.before} /></figure>
-        <figure><PhotoSoon lang={lang} class="wide" label={c.after} /></figure>
+        {PREVIEW_MODE && <figure><PhotoSoon lang={lang} class="wide" label={c.before} /></figure>}
+        {PREVIEW_MODE && <figure><PhotoSoon lang={lang} class="wide" label={c.after} /></figure>}
         {work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}
       </div>
       <Pending lang={lang}>{c.pairNote}</Pending>
       <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.moreBeard}</a></p>
     </div>
-  </section>
+  </section>}
 
   <section class="section surface-light" aria-labelledby="one-h">
     <div class="container narrow">

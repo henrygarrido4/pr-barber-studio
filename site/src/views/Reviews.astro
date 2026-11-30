@@ -58,7 +58,7 @@ const reviewLink = business.googleReviewUrl.value;
 
   <section class="section surface-light" aria-labelledby="g-h">
     <div class="container">
-      <SectionHeading eyebrow="Google" title={c.gH} id="g-h" intro={c.gP} />
+      <SectionHeading split eyebrow="Google" title={c.gH} id="g-h" intro={c.gP} />
       <Pending lang={lang}>{c.gNote}</Pending>
       {business.googleReviewUrl.verified && <p class="mt-4"><a class="link-arrow" href={reviewLink}>{c.gBtn} →</a></p>}
     </div>
@@ -66,7 +66,7 @@ const reviewLink = business.googleReviewUrl.value;
 
   <section class="section surface-sand" aria-labelledby="s-h">
     <div class="container">
-      <SectionHeading eyebrow="SQUIRE" title={c.sH} id="s-h" intro={c.sP} />
+      <SectionHeading split eyebrow="SQUIRE" title={c.sH} id="s-h" intro={c.sP} />
       <Pending lang={lang}>{c.sNote}</Pending>
     </div>
   </section>

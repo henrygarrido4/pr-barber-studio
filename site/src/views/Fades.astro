@@ -14,7 +14,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
 import { photos, pick, photoAllowed } from '../data/photos';
-import { show } from '../config/site';
+import { show, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 
 interface Props { lang: Lang }
@@ -78,6 +78,7 @@ const faq: FaqItem[] = en ? [
   { q: '¿Qué servicio elijo en SQUIRE?', a: 'Selecciona Hair Cut para un degradado. Si necesitas barba, elige el servicio combinado adecuado.', star: 'fact' },
   { q: '¿Cada cuánto debo retocarlo?', a: 'Depende de tu cabello, del estilo y de qué tan definido quieras mantenerlo. La recomendación específica de Johnny está pendiente; aquí no se promete un intervalo fijo.' },
 ];
+const defsShown = c.defs.some(([, , key]) => photoAllowed(photos[key]));
 const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk');
 ---
 <Base lang={lang} routeKey="fades" title={c.title} description={c.desc}
@@ -100,16 +101,16 @@ const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk')
   <section class="section surface-sand" aria-labelledby="book-h">
     <div class="container">
       <SectionHeading center eyebrow={c.bookEyebrow} title={c.bookH} id="book-h" />
-      <div class="cards one"><ServiceCard s={hc} lang={lang} icon="clipper" towel /></div>
+      <div class="cards one"><ServiceCard s={hc} lang={lang} icon="clipper" towel solid /></div>
       {show(hc) && <p class="center mt-5 prose" style="margin-inline:auto">{c.book}<Star lang={lang} /></p>}
       <div class="center"><Pending lang={lang}>{c.bookNote}</Pending></div>
     </div>
   </section>
 
-  <section class="section surface-light" aria-labelledby="cmp-h">
+  {(defsShown || PREVIEW_MODE) && <section class="section surface-light" aria-labelledby="cmp-h">
     <div class="container">
       <SectionHeading eyebrow={c.cmpEyebrow} title={c.cmpH} id="cmp-h" />
-      <div class="grid-photos">
+      <div class="grid-photos fades-styles">
         {c.defs.map(([name, def, key]) => photoAllowed(photos[key]) && (
           <figure class="work">
             <Photo photo={photos[key]} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" widths={[360, 600, 900]} />
@@ -119,19 +120,19 @@ const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk')
       </div>
       <Pending lang={lang}>{c.defsNote}</Pending>
     </div>
-  </section>
+  </section>}
 
-  <section class="section surface-dark" aria-labelledby="more-h">
+  {(more.length > 0 || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="more-h">
     <div class="container">
       <SectionHeading eyebrow={c.cmpEyebrow} title={c.moreH} id="more-h" />
       <div class="grid-photos">{more.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
       <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.explore}</a></p>
     </div>
-  </section>
+  </section>}
 
   <section class="section surface-sand" aria-labelledby="beard-h">
     <div class="container">
-      <SectionHeading eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" intro={c.beardP} />
+      <SectionHeading split eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" intro={c.beardP} />
       <p class="link-row">{c.beardLinks.map(([k, l]) => <a class="link-arrow" href={routes[k as 'services'][lang]}>{l}</a>)}</p>
     </div>
   </section>

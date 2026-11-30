@@ -89,14 +89,14 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
 
   <section class="section surface-sand" aria-labelledby="beard-h">
     <div class="container">
-      <SectionHeading eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" />
-      <div class="compare">
+      <SectionHeading split eyebrow={c.beardEyebrow} title={c.beardH} id="beard-h" />
+      <div class="compare reveal">
         <figure>
-          {lineUpPhoto ? <Photo photo={lineUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, (min-width:600px) 46vw, 100vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} class="wide" />}
+          {lineUpPhoto ? <Photo photo={lineUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, 46vw" widths={[360, 600, 900]} /> : PREVIEW_MODE && <PhotoSoon lang={lang} class="wide" />}
           <figcaption><strong>{c.lineUp}<Star lang={lang} /></strong><span class="muted">{c.lineUpDef}</span></figcaption>
         </figure>
         <figure>
-          {shapeUpPhoto ? <Photo photo={shapeUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, (min-width:600px) 46vw, 100vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} class="wide" />}
+          {shapeUpPhoto ? <Photo photo={shapeUpPhoto} lang={lang} sizes="(min-width:1200px) 560px, 46vw" widths={[360, 600, 900]} /> : PREVIEW_MODE && <PhotoSoon lang={lang} class="wide" />}
           <figcaption><strong>{c.shapeUp}<Star lang={lang} /></strong><span class="muted">{c.shapeUpDef}</span></figcaption>
         </figure>
       </div>
@@ -124,7 +124,7 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
     <div class="container">
       <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={c.polP} />
       {gates.policies ? null : <Pending lang={lang}>{c.polNote}</Pending>}
-      {show({ verified: false }) && <p class="center mt-6 muted">{c.focus}<Star lang={lang} /></p>}
+      {show({ verified: false }) && <p class="mt-6 muted prose">{c.focus}<Star lang={lang} /></p>}
     </div>
   </section>
 

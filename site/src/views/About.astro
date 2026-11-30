@@ -67,7 +67,7 @@ const featurePhoto = photos.temple;
 ---
 <Base lang={lang} routeKey="about" title={c.title} description={c.desc}
   schema={[personJohnny(), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
-  <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} withSide>
+  <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} withSide sideFirst>
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="johnny">{u.bookJohnny}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
     <Portrait slot="side" lang={lang} />
@@ -84,28 +84,28 @@ const featurePhoto = photos.temple;
   <section class="section surface-sand" aria-labelledby="how-h">
     <div class="container">
       <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" intro={c.howP} />
-      <div class="feature">
-        <div class="feature-img">{photoAllowed(featurePhoto) ? <Photo photo={featurePhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>
+      <div class:list={['feature reveal', { 'no-media': !photoAllowed(featurePhoto) && !PREVIEW_MODE }]}>
+        {(photoAllowed(featurePhoto) || PREVIEW_MODE) && <div class="feature-img">{photoAllowed(featurePhoto) ? <Photo photo={featurePhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>}
         <div class="feature-panel">
           {c.how.map(([h, p]) => <div class="mini"><h3>{h}</h3><p>{p}</p></div>)}
-          <div class="mini"><h3>{c.bookCardH}</h3><p>{c.bookCardP}</p><div class="mt-4"><BookBtn location="service" service="johnny" class="btn-full">{u.bookJohnny}</BookBtn></div></div>
+          <div class="mini dark"><h3>{c.bookCardH}</h3><p>{c.bookCardP}</p><div class="mt-4"><BookBtn location="service" service="johnny" class="btn-full">{u.bookJohnny}</BookBtn></div></div>
         </div>
       </div>
       <Pending lang={lang}>{c.howNote}</Pending>
     </div>
   </section>
 
-  <section class="section surface-dark" aria-labelledby="work-h">
+  {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="work-h">
     <div class="container">
       <SectionHeading eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workP} />
       <div class="grid-photos">{work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
       <Pending lang={lang}>{c.workNote}</Pending>
       <p class="mt-4"><a class="link-arrow" href={r('gallery')}>{c.explore}</a></p>
     </div>
-  </section>
+  </section>}
 
   <section class="section surface-light" aria-labelledby="shop-h">
-    <div class="container split rev">
+    <div class="container split rev reveal">
       <div class="split-img"><Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /></div>
       <div>
         <SectionHeading eyebrow={c.shopEyebrow} title={c.shopH} id="shop-h" intro={c.shopP} />

@@ -19,7 +19,7 @@ import AtmoImg from '../components/AtmoImg.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
 import { photos, pick } from '../data/photos';
-import { business, addressLines, gates, PREVIEW_MODE, show } from '../config/site';
+import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { businessNode, webPage, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
 import { getImage } from 'astro:assets';
@@ -160,17 +160,18 @@ const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup']
   </section>
 
   <!-- 2 Real work strip -->
-  <section class="section surface-light" id="work" aria-labelledby="work-h">
+  {(strip.length > 0 || PREVIEW_MODE) && <section class="section surface-light" id="work" aria-labelledby="work-h" style="padding-top:clamp(40px,32px + 2vw,72px)">
     <SectionHeading class="container" center eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
-    <div class="strip">
+    <div class="strip" data-strip>
       {strip.map((p) => <WorkFigure photo={p} lang={lang} />)}
       <a class="strip-end link-arrow" href={r('gallery')}>{c.seeGallery}</a>
     </div>
+    <div class="track" data-track aria-hidden="true"><span></span></div>
     <div class="container strip-foot">
       <a class="link-arrow" href={r('gallery')}>{c.seeGallery}</a>
       <Pending lang={lang} tag="p">{c.captionNote}</Pending>
     </div>
-  </section>
+  </section>}
 
   <!-- 3 Services tiles (straddle) -->
   <section class="straddle" id="services" aria-labelledby="svc-h">
@@ -203,11 +204,11 @@ const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup']
 
   <!-- 5 Kids & family -->
   <section class="section surface-sand" id="kids" aria-labelledby="kids-h">
-    <div class="container split">
-      <div class="split-img">
-        {kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /> : <PhotoSoon lang={lang} />}
+    <div class:list={['container split reveal', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
+      {(kidsPhoto || PREVIEW_MODE) && <div class="split-img">
+        {kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}
         {!gates.minorPhotoConsent && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
-      </div>
+      </div>}
       <div>
         <p class="eyebrow">{c.kidsEyebrow}</p>
         <h2 class="h2" id="kids-h">{c.kidsH}</h2>
@@ -228,31 +229,30 @@ const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup']
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 id="johnny-h">{c.johnnyH}</h2>
         <p>{c.johnnyText}</p>
+        <div class="acts"><BookBtn location="service" service="johnny">{u.bookJohnny}</BookBtn><a class="link-arrow" href={r('about')}>{c.meetJohnny}</a></div>
         <Pending lang={lang}>{c.johnnyNote}</Pending>
-        <p><a class="link-arrow" href={r('about')}>{c.meetJohnny}</a></p>
-        <div class="btn-row"><BookBtn location="service" service="johnny">{u.bookJohnny}</BookBtn></div>
       </div></div>
     </div>
   </section>
 
   <!-- 7 Evening band (no stripe) -->
-  <CtaBand lang={lang} stripe={false} surface="surface-sand" id="eve-h" title={c.eveH} text={c.eveP} call={false} location="service" />
+  <CtaBand lang={lang} slim stripe={false} surface="surface-sand" id="eve-h" title={c.eveH} text={c.eveP} call={false} location="service" />
 
   <!-- 8 Plan your visit -->
   <section class="section surface-light" id="visit" aria-labelledby="visit-h">
-    <div class="container visit">
+    <div class="container visit reveal">
       <div>
         <SectionHeading eyebrow={c.visitEyebrow} title={c.visitH} id="visit-h" />
         <address class="nap">{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-        <Hours lang={lang} />
+        {(hoursVerified || PREVIEW_MODE) && <div class="board"><Hours lang={lang} /></div>}
         <Pending lang={lang}>{c.suiteNote}</Pending>
-        <div class="btn-row">
+        <div class="acts2">
           <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
           <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
         </div>
         <p><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
       </div>
-      <DirLink class="map atmo-fallback" location="hero" ariaLabel={u.mapLabel}>
+      <DirLink class="map" location="hero" ariaLabel={u.mapLabel}>
         <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapSmall}</small>}</span>
       </DirLink>
     </div>

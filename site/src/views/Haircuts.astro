@@ -95,19 +95,18 @@ const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
 
   <section class="section surface-light" aria-labelledby="fit-h">
     <div class="container">
-      <SectionHeading eyebrow={c.fitEyebrow} title={c.fitH} id="fit-h" />
-      <p class="prose" set:html={c.fit} />
+      <div class="sh split reveal"><p class="eyebrow">{c.fitEyebrow}</p><h2 id="fit-h">{c.fitH}</h2><p class="intro" set:html={c.fit} /></div>
     </div>
   </section>
 
   <section class="section surface-sand" aria-labelledby="inc-h">
     <div class="container">
       <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
-      <div class="feature">
-        <div class:list={['feature-img atmo-fallback', { 'has-atmo-img': towel }]}>
+      <div class:list={['feature reveal', { 'no-media': !PREVIEW_MODE }]}>
+        {PREVIEW_MODE && <div class:list={['feature-img atmo-fallback', { 'has-atmo-img': towel }]}>
           {towel && <AtmoImg name="ai-hot-towel" width={900} />}
           <PhotoSoon lang={lang} />
-        </div>
+        </div>}
         <div class="feature-panel">
           {c.steps.map(([h, p]) => <div class="mini"><h3>{h}<Star lang={lang} /></h3><p>{p}</p></div>)}
         </div>
@@ -118,17 +117,17 @@ const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
     </div>
   </section>
 
-  <section class="section surface-light" aria-labelledby="work-h">
+  {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-light" aria-labelledby="work-h">
     <div class="container">
       <SectionHeading eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
       <div class="grid-photos">{work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
       <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.more}</a></p>
     </div>
-  </section>
+  </section>}
 
   <section class="section surface-sand" aria-labelledby="cmp-h">
     <div class="container">
-      <SectionHeading eyebrow={c.cmpEyebrow} title={c.cmpH} id="cmp-h" intro={c.cmpIntro} />
+      <SectionHeading split eyebrow={c.cmpEyebrow} title={c.cmpH} id="cmp-h" intro={c.cmpIntro} />
       <div class="cards">
         <ServiceCard s={hc} lang={lang} icon="scissors" here />
         <ServiceCard s={svc('haircut_beard_lineup')} lang={lang} icon="razor" />

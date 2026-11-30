@@ -13,7 +13,7 @@ import Star from '../components/Star.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { business, addressLines, PREVIEW_MODE, show } from '../config/site';
+import { business, addressLines, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { businessNode, webPage, breadcrumbList } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -23,6 +23,9 @@ const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const [l1, l2] = addressLines();
+// Keep the ★ on the same line as the last word of the street (no orphan line)
+const cut = l1.lastIndexOf(' ');
+const [l1a, l1b] = cut > 0 ? [l1.slice(0, cut + 1), l1.slice(cut + 1)] : ['', l1];
 
 const c = en ? {
   title: 'Visit Our Humble Barbershop | P.R. Barber Studio',
@@ -62,9 +65,9 @@ const c = en ? {
 ---
 <Base lang={lang} routeKey="visit" title={c.title} description={c.desc} schema={[businessNode(), webPage('visit', lang, c.title, c.desc), breadcrumbList('visit', lang)]}>
   <InnerHero lang={lang} routeKey="visit" eyebrow={c.eyebrow} title={c.h1}>
-    <address class="big-address">{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+    <address class="big-address">{l1a}<span class="nowrap">{l1b}<Star lang={lang} on={!business.address.street.verified} /></span><br />{l2}</address>
     <p class="lead">{business.name}{show(business.phone.display) && <> · {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></>}</p>
-    <div class="btn-row">
+    <div class="acts2">
       <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
       <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
       <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
@@ -75,22 +78,22 @@ const c = en ? {
   <section class="section surface-light" aria-labelledby="map-h">
     <div class="container">
       <SectionHeading eyebrow={c.mapEyebrow} title={c.mapH} id="map-h" intro={c.mapP} />
-      <DirLink class="map wide atmo-fallback" location="hero" ariaLabel={u.mapLabel}>
+      <DirLink class="map wide reveal" location="hero" ariaLabel={u.mapLabel}>
         <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapNote}</small>}</span>
       </DirLink>
     </div>
   </section>
 
-  <section class="section surface-light tight-top" aria-labelledby="hours-h">
+  {(hoursVerified || PREVIEW_MODE) && <section class="section surface-light tight-top" aria-labelledby="hours-h">
     <div class="container narrow">
       <SectionHeading eyebrow={c.hoursEyebrow} title={c.hoursH} id="hours-h" />
-      <Hours lang={lang} />
+      <div class="board"><Hours lang={lang} /></div>
       <Pending lang={lang}>{c.hoursNote}</Pending>
     </div>
-  </section>
+  </section>}
 
   <section class="section surface-sand" aria-labelledby="ent-h">
-    <div class="container split">
+    <div class="container split reveal">
       <figure class="split-img">
         <Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" />
         <figcaption class="muted">{shopInterior.caption[lang]}</figcaption>
@@ -104,7 +107,7 @@ const c = en ? {
 
   <section class="section surface-dark" aria-labelledby="near-h">
     <div class="container">
-      <SectionHeading eyebrow={c.nearEyebrow} title={c.nearH} id="near-h" intro={c.nearP} />
+      <SectionHeading split eyebrow={c.nearEyebrow} title={c.nearH} id="near-h" intro={c.nearP} />
       {PREVIEW_MODE && <div class="mini-grid four">{c.areas.map((a) => <div class="mini"><h3>{a}</h3><p>★ {c.areaNote}</p></div>)}</div>}
       <Pending lang={lang}>{c.nearNote}</Pending>
       <p class="link-row">{c.nearLinks.map(([k, l]) => <a class="link-arrow" href={r(k as keyof typeof routes)}>{l}</a>)}</p>
