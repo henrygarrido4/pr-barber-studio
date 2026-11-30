@@ -103,7 +103,7 @@ White on cream and translucent on black, 20 px radius, no shadow, lifting on hov
 A name, a dashed leader and the price on one line, with duration and inclusions below. Two columns from 1024 px. It sits straight on black on Home and on a white board on Services.
 
 ### 4.8 Testimonial band
-A white card on sand. It holds the ★ note in preview builds and is hidden in production until `gates.reviews`.
+A swipeable row of white review cards on sand (one card plus a peek on phones, two at 600 px, three at 1024 px), with previous/next buttons and a "1–3 / 9" count. Each card has five `--gold-deep` stars, the verbatim quote, the reviewer name and platform (SQUIRE cards add the barber). No autoplay. Hidden in production until `gates.reviews`. The same carousel lists each platform's reviews on `/reviews/`.
 
 ### 4.9 CTA band
 Near-black with a soft gold glow, the 🇵🇷 stripe on top, and Book plus Call.

@@ -114,6 +114,33 @@ if (chipbar) {
   addEventListener('hashchange', fromHash);
 }
 
+/* ---------- Review carousels: prev/next + "1–3 / 8" count over a scroll-snap row (swipe works without JS) ---------- */
+document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((rc) => {
+  const track = rc.querySelector<HTMLElement>('[data-carousel-track]')!;
+  const nav = rc.querySelector<HTMLElement>('[data-carousel-nav]')!;
+  const prev = rc.querySelector<HTMLButtonElement>('[data-carousel-prev]')!;
+  const next = rc.querySelector<HTMLButtonElement>('[data-carousel-next]')!;
+  const count = rc.querySelector<HTMLElement>('[data-carousel-count]')!;
+  const slides = Array.from(track.children) as HTMLElement[];
+  const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+  const update = () => {
+    const s = step();
+    const max = track.scrollWidth - track.clientWidth;
+    nav.hidden = max <= 1;
+    const first = Math.round(track.scrollLeft / s);
+    const last = Math.min(slides.length, first + Math.max(1, Math.round((track.clientWidth + 1) / s)));
+    count.textContent = `${last - first > 1 ? `${first + 1}–${last}` : first + 1} / ${slides.length}`;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= max - 1;
+  };
+  const go = (dir: number) => track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
+
 /* ---------- Gallery lightbox (native <dialog>: focus trap, Esc, inert page) ---------- */
 const lb = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
 if (lb && typeof lb.showModal === 'function') {

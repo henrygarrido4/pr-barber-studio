@@ -45,7 +45,7 @@ The order follows the Hairline reference (design-system §6). Surfaces alternate
 | 4 | Kids & family | 2.1 #4 | "Why" block (§4.16) | L | `S-kids` on a gold disc (guardian consent gate; preview only) | Checklist: ages 5–15, 30 minutes, $33 (★), parent-and-child link `#dad-and-son`. Book Kids Cutz + call box (phone gate) |
 | 5 | Prices | 2.1 #3 | Price menu (§4.7), two columns, all 8 services with row Book | D | none | `id="prices"`. Hidden in production until a price is verified. Bottom line: "Planning your next cut tonight? Book on SQUIRE" (replaces the old evening band) |
 | 6 | Real work | 2.1 #2 | Work tiles (§4.6) | L | `W-strip-1…8` (starts with `skin-fade-full-beard`) | Scroll-snap on mobile, 4-up from 1024. "See the gallery" button |
-| 7 | Reviews | 2.1 #8 | Testimonial band (§4.8) | S | none | Preview only until `gates.reviews`. No stars schema |
+| 7 | Reviews | 2.1 #8 | Testimonial band (§4.8): Google then SQUIRE reviews in one carousel | S | none | Preview only until `gates.reviews`. No stars schema |
 | 8 | FAQ (short) | 2.1 #9 | FAQ split (§4.10), first answer open | D | none | How to book · Walk-ins (★ withheld) · What's included · Ages for kids. "See all questions" → `/faq/` |
 | 9 | Plan your visit | 2.1 #7 | Heading + NAP + hours board / map tile | L | `P-map` when it exists | Call + Directions secondary buttons, "Visit details →" |
 | 10 | Closing Book band | 1.3 / 3.1 | CTA band (§4.9) with 🇵🇷 stripe | D | none | Then footer |
@@ -169,7 +169,7 @@ No JS needed for filtering: chips are links to `?f=fades` server-rendered varian
 | # | Section | WS ref | Component(s) | Surface | Images |
 |---|---|---|---|---|---|
 | 1 | Hero: H1 `Customer reviews`, Book on SQUIRE | 2.9 | Inner hero | D | none |
-| 2 | Google reviews + "Read on Google" | 2.9 | Section heading (eyebrow "Google") + quote cards (`--paper`, testimonial typography in `--ink`; stars `--brass-deep`) 1/2/3 cols | L | none |
+| 2 | Google reviews + "Read on Google" | 2.9 | Section heading (eyebrow "Google") + review carousel (design-system §4.8) | L | none |
 | 3 | SQUIRE reviews + link | 2.9 | Same, eyebrow "SQUIRE" | S | none |
 | 4 | Been in? Share your experience on Google (link + QR) | 2.9 | CTA band variant without stripe; QR 160 px on `--paper` | D | QR generated from the verified review link |
 | 5 | Closing Book band | 2.9 | CTA band | D (`--espresso-2`) | none |

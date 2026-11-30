@@ -661,6 +661,40 @@ section.slim{padding:0}
 .empty-card > .icon{width:52px;height:52px;padding:12px;border-radius:50%;background:var(--gold);color:var(--ink)}
 .empty-card p{color:var(--muted)}
 .empty-card .btn-row{margin-top:8px;align-items:center}
+/* Review carousel: scroll-snap row (1 card + peek on phones, 2 at 600, 3 at 1024); buttons are added by site.ts */
+.rc{text-align:left}
+.rc-track{display:flex;gap:var(--grid-gap);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;list-style:none;margin:0;padding:4px 0 8px;scrollbar-width:none}
+.rc-track::-webkit-scrollbar{display:none}
+.rc-track:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--r-card)}
+.rc-slide{flex:0 0 86%;scroll-snap-align:start;display:flex}
+/* One card at a time on phones: size each card to its own text instead of the tallest one */
+@media (max-width:599px){.rc-track{align-items:flex-start}}
+@media (min-width:600px){.rc-slide{flex-basis:calc((100% - var(--grid-gap)) / 2)}}
+@media (min-width:1024px){.rc-slide{flex-basis:calc((100% - 2 * var(--grid-gap)) / 3)}}
+.rv{display:flex;flex-direction:column;gap:18px;width:100%;background:var(--raised,var(--paper));border-radius:var(--r-card);padding:28px 24px;color:var(--stone)}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rv-stars{display:inline-flex;gap:2px;color:var(--gold-deep)}
+.rv-stars .icon{width:18px;height:18px;fill:currentColor;stroke:none}
+.rv-src{font:600 12px/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--stone);border:1px solid var(--line-light);border-radius:var(--r-pill);padding:6px 10px}
+.rv blockquote{flex:1;color:var(--ink);font:500 1.0625rem/1.6 var(--font-body)}
+.rv figcaption{display:grid;gap:4px;padding-top:16px;border-top:1px solid var(--line-light)}
+.rv-name{font:700 1rem/1.3 var(--font-display);color:var(--ink)}
+.rv-meta{font-size:var(--t-small);color:var(--stone)}
+.rc-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+.rc-nav[hidden]{display:none}
+.rc-btn{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line,var(--line-light));background:var(--raised,var(--paper));color:var(--head,var(--ink));cursor:pointer;transition:background-color var(--dur-2),color var(--dur-2)}
+.rc-btn .icon{width:22px;height:22px}
+.rc-prev .icon{transform:scaleX(-1)}
+.rc-btn:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.rc-btn:not(:disabled):hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}}
+.rc-count{font:600 15px/1 var(--font-display);color:var(--muted);min-width:5ch;text-align:center;font-variant-numeric:tabular-nums}
+.testi .rc-more{margin-top:20px}
+.testi .rc ~ .pending{margin-inline:auto}
+.qr{display:grid;justify-items:center;gap:10px;margin:0}
+/* 16px white margin = 4 modules of quiet zone at this size, which phone scanners need */
+.qr-code{width:184px;background:var(--paper);border-radius:var(--r-card);padding:16px;line-height:0}
+.qr-code svg{width:100%;height:auto}
+.qr figcaption{font:600 var(--t-small)/1.4 var(--font-display);color:var(--muted);max-width:22ch;text-align:center}
 .qr-box{width:176px;height:176px;background:var(--paper);color:var(--stone);display:flex;align-items:center;justify-content:center;text-align:center;font:600 15px/1.35 var(--font-display);border-radius:var(--r-card);padding:16px;border:1px dashed rgb(24 24 24/.2)}
 
 /* ---------- FAQ: accordion cards (reference) ---------- */

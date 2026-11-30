@@ -15,6 +15,8 @@ import CtaBand from '../components/CtaBand.astro';
 import PriceList from '../components/PriceList.astro';
 import Star from '../components/Star.astro';
 import Pending from '../components/Pending.astro';
+import ReviewCarousel from '../components/ReviewCarousel.astro';
+import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
 import { services, svc, minutesLabel } from '../data/services';
 import { pick, shopInterior } from '../data/photos';
@@ -54,8 +56,9 @@ const c = en ? {
   visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', visitDetails: 'Visit details →',
   suiteNote: 'Suite number, phone and weekly hours come from the approved shared fact record.',
   mapTitle: 'Map: open directions', mapSmall: 'A static map image of the approved pin goes here.',
-  revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'Explore customer feedback on Google and SQUIRE. Keep the platforms separate as you compare.',
-  revNote: 'Two or three authentic P.R. reviews, each with platform, date, display name, source link and permission. No research quote qualifies; this band is hidden in production until then.',
+  revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'A few words from clients on Google and SQUIRE.',
+  revNote: 'Real 5-star reviews copied word for word from Google and SQUIRE go here (src/data/reviews.ts). This band is hidden in production until then.',
+  revOkNote: 'Johnny approves featuring these reviews (questionnaire R-02). Until then this band is hidden in production.',
   revMore: 'Read more reviews →',
   faqEyebrow: 'Before you come', faqH: 'Before you book',
   faqIntro: 'Quick answers about booking and what each service includes.', faqAll: 'See all questions',
@@ -99,8 +102,9 @@ const c = en ? {
   visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', visitDetails: 'Detalles de la visita →',
   suiteNote: 'Número de local, teléfono y horario semanal salen de los datos compartidos aprobados.',
   mapTitle: 'Mapa: abrir indicaciones', mapSmall: 'Aquí va la imagen estática del mapa con la ubicación aprobada.',
-  revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Consulta las opiniones de clientes en Google y SQUIRE. Revisa cada plataforma por separado.',
-  revNote: 'Dos o tres opiniones auténticas de P.R., con plataforma, fecha, nombre público, enlace a la fuente y permiso. Ninguna cita de la investigación sirve; esta franja se oculta en producción hasta entonces.',
+  revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Lo que dicen nuestros clientes en Google y SQUIRE.',
+  revNote: 'Aquí van opiniones reales de 5 estrellas copiadas palabra por palabra de Google y SQUIRE (src/data/reviews.ts). Esta franja se oculta en producción hasta entonces.',
+  revOkNote: 'Johnny aprueba mostrar estas opiniones (cuestionario R-02). Hasta entonces esta franja se oculta en producción.',
   revMore: 'Ver más opiniones →',
   faqEyebrow: 'Antes de venir', faqH: 'Antes de reservar',
   faqIntro: 'Respuestas rápidas sobre cómo reservar y qué incluye cada servicio.', faqAll: 'Ver todas las preguntas',
@@ -152,7 +156,10 @@ const toolsCorner = atmo('ai-tools-corner');
 const strip = pick('skinBeard', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
 const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
 const [l1, l2] = addressLines();
-const showReviews = gates.reviews || PREVIEW_MODE;
+// Home band: Google first, then SQUIRE (each card names its platform; counts are never merged).
+// Production shows it only with approved reviews (featured() is empty until gates.reviews): no empty shell.
+const homeReviews = [...featured('google'), ...featured('squire')];
+const showReviews = homeReviews.length > 0 || PREVIEW_MODE;
 // "See prices" and the price menu only when at least one adult price is shown (no empty shells)
 const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
 const hc = svc('hair_cut'), lu = svc('haircut_beard_lineup'), su = svc('haircut_beard_shapeup'), kc = svc('kids_cutz');
@@ -322,11 +329,19 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
     <section class="testi surface-sand" aria-labelledby="rev-h">
       <div class="container">
         <SectionHeading center eyebrow={c.revEyebrow} title={c.revH} id="rev-h" intro={c.revIntro} />
-        <div class="quote-slot">
-          <span class="qmark" aria-hidden="true">“</span>
-          <Pending lang={lang}>{c.revNote}</Pending>
-          <a class="link-arrow" href={r('reviews')}>{c.revMore}</a>
-        </div>
+        {homeReviews.length > 0 ? (
+          <>
+            <ReviewCarousel lang={lang} reviews={homeReviews} label={c.revH} />
+            {!gates.reviews && <Pending lang={lang}>{c.revOkNote}</Pending>}
+            <p class="rc-more"><a class="link-arrow" href={r('reviews')}>{c.revMore}</a></p>
+          </>
+        ) : (
+          <div class="quote-slot">
+            <span class="qmark" aria-hidden="true">“</span>
+            <Pending lang={lang}>{c.revNote}</Pending>
+            <a class="link-arrow" href={r('reviews')}>{c.revMore}</a>
+          </div>
+        )}
       </div>
     </section>
   )}

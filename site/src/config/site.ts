@@ -59,8 +59,12 @@ export const business = {
   geo: { value: null as null | { lat: number; lng: number }, verified: false } as Fact<null | { lat: number; lng: number }>,
   /** ★ Social accounts: none confirmed. Only owner-confirmed handles may be added. */
   sameAs: [] as string[],
-  /** ★ Google review link (for /reviews/ "Share your experience"): not supplied. */
-  googleReviewUrl: { value: '', verified: false } as Fact,
+  /**
+   * ★ Google Place ID. Feeds the /reviews/ "Read on Google" link, the "Share your experience" link and its QR.
+   * Read from Google's own place panel in the board's saved search (docs/images/p.r. barber studio - Google Search.html):
+   * same listing as mapsCid (0x9d00f1c70a3ca001 = 11313308101127217153). The owner confirms it is his profile (questionnaire R-01).
+   */
+  googlePlaceId: { value: 'ChIJgcdQuHC1QIYRAaA8CsfxAJ0', verified: false, source: 'Google place panel (saved search)' } as Fact,
 };
 
 /**
@@ -82,13 +86,14 @@ export const hoursVerified = false;
 
 /**
  * SQUIRE booking destinations.
- * ★ The shop URL is the research candidate (legacy "Exclusive Cutz" slug); the owner must
- *   confirm it is P.R. Barber Studio's live merchant page.
+ * ★ The shop URL is the page Google's "Book online" button opens for the shop's Google listing (board-confirmed
+ *   2026-11-30; it replaced the legacy "exclusive-cutz-humble" research slug). Google's per-click `rwg_token`
+ *   parameter is left off on purpose. The owner still confirms it is his live merchant page (K-01).
  * ★ No per-service deep links or Johnny profile link are known. Per site-copy, never invent
  *   a SQUIRE path: until supplied, every service CTA uses the shop link + the exact service label.
  */
 export const squire = {
-  shop: { value: 'https://getsquire.com/discover/barbershop/exclusive-cutz-humble', verified: false, source: 'research candidate' } as Fact,
+  shop: { value: 'https://getsquire.com/discover/barbershop/pr-barber-studio-humble', verified: false, source: 'Google listing "Book online" link' } as Fact,
   johnny: { value: '', verified: false } as Fact,
   services: {
     hair_cut: '',
@@ -133,6 +138,16 @@ export function directionsUrl(): string {
   const a = business.address;
   const dest = `${business.name}, ${a.street.value}${a.suite.value ? ' ' + a.suite.value : ''}, ${a.city}, ${a.region} ${a.postalCode}`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+}
+
+/** Google's documented "write a review" link for the place (opens the star dialog). */
+export function googleWriteReviewUrl(): string {
+  return `https://search.google.com/local/writereview?placeid=${business.googlePlaceId.value}`;
+}
+
+/** The place on Google Maps (Maps URLs API), where its reviews are listed. The old /local/reviews link 404s. */
+export function googleReviewsUrl(): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.name)}&query_place_id=${business.googlePlaceId.value}`;
 }
 
 export function telUrl(): string {
