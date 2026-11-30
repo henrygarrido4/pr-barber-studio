@@ -6,6 +6,8 @@ Prepared for **Johnny Cuevas** · November 2026
 
 Your new website is built and waiting for you. Everything you see on it right now came from public listings (Google, SQUIRE, directories). Some of it may be out of date, so we don't publish anything as fact until you confirm it.
 
+Thank you for what you've already confirmed: the street address, your portrait (the polished version is now on the site) and your 4.9 rating on Google. Those questions are gone from this list, so the numbering skips B‑02 and F‑01.
+
 This questionnaire lists every remaining gap in one place. When you answer, we can fill in the missing pieces, switch on the sections that are hidden for now (photos, reviews, your story, policies), and launch.
 
 **How long it takes:** about 30–40 minutes. You don't have to do it all at once. Start with the questions marked **MUST**: they're the ones that hold up launch.
@@ -36,12 +38,6 @@ How should the shop's name be written everywhere (website, Google, SQUIRE)? List
 - **Answer type:** pick one, plus yes/no for the flag
 - **What we have now:** the website says **P.R. Barber Studio**. Google and SQUIRE show **PR. Barber Studio 🇵🇷**. Other places write "P.R Barber Studio".
 - Options: ☐ P.R. Barber Studio ☐ PR Barber Studio ☐ PR. Barber Studio ☐ Other: ______ · Flag next to the name: ☐ Yes ☐ No
-
-### B-02 · Street address · MUST
-Is this the exact address customers should use?
-- **Answer type:** yes/no (correct it if no)
-- **What we have now:** 20713 Aldine Westfield Rd, Humble, TX 77338
-- **Answered:** yes, Johnny confirmed it on 2026-11-30.
 
 ### B-03 · Suite or unit number · MUST
 Does the shop have a suite or unit number that should be part of the address?
@@ -78,10 +74,10 @@ Can customers book appointments on SQUIRE for times outside the hours above (ear
 - **Answer type:** pick one
 - Options: ☐ Only during opening hours ☐ Sometimes outside opening hours (explain): ______
 
-### B-08 · Map pin · MUST
-Open Google Maps on your phone and search for the shop. Is the red pin on your actual building and door? Please tap **Share** and send us that link.
+### B-08 · Map pin · SHOULD
+Look at the map on the website's Visit page. Is the red pin on your actual building and door? Then open Google Maps on your phone, search for the shop, tap **Share** and send us that link.
 - **Answer type:** yes/no + link
-- **What we have now:** a Google Maps listing linked from a directory. Until you confirm it, the "Directions" button uses the street address.
+- **What we have now:** the map and the "Directions" button use your street address. Once you send your Google Maps link, the map can show your Google listing with the shop's name and rating.
 
 ### B-09 · When the shop opened · NICE
 When did P.R. Barber Studio open at this address? Has the shop been at another address before, or gone by another name?
@@ -276,13 +272,6 @@ Is there anything about the shop's vibe you'd like us to mention, such as music,
 
 We'll attach a contact sheet with every photo we're using, each with a number. Please answer using those numbers.
 
-### F-01 · Your portrait · SHOULD
-1. Is the photo of you that we have (attached) really you, and OK to use on the website?
-2. We also made a polished version of it with an AI photo editor (attached). It keeps your face and adds a cleaner background and barber tools. Is it OK to use? Does the tattoo on your forearm look like your real one?
-- **Answer type:** pick one
-- Options: ☐ Use the original ☐ Use the polished version ☐ Either is fine ☐ Neither, I'll send a new photo
-- **What we have now:** until you approve, the live site shows a "PR" logo instead of your face.
-
 ### F-02 · Permission from adult clients · MUST
 Did each adult client in the attached cut photos agree to have their photo on your website (and, later, in ads)? Please mark any photo we should not use. One client has face tattoos: please make sure that person is OK with it.
 - **Answer type:** yes/no per photo
@@ -338,7 +327,7 @@ We picked eight 5-star Google reviews and four 5-star SQUIRE reviews, quoted wor
 - **What we have now:** the 12 reviews on the private preview. They stay hidden on the live site until you say yes.
 
 ### R-03 · Your SQUIRE rating · NICE
-Can we show your SQUIRE star rating and number of reviews on the site? We'll check the live number before publishing. Are those reviews for the shop, for you, or both?
+The home page now shows **"5.0 on SQUIRE · 175+ reviews"** next to your 4.9 on Google. Is that OK? Are those SQUIRE reviews for the shop, for you, or both?
 - **Answer type:** yes/no + pick one
 - Options: ☐ Shop ☐ Johnny ☐ Both
 
@@ -483,13 +472,13 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | ID | Prio | Where the answer goes | Unlocks / notes |
 |---|---|---|---|
 | B-01 | MUST | `business.name` (src/config/site.ts); JSON-LD `name` (src/data/schema.ts); GBP/SQUIRE name; site-copy NAP block | Name spelling + 🇵🇷 (website-structure §6) |
-| B-02 | MUST | `business.address.street` (confirmed 2026-11-30) | Star on Header/Footer/Home/Visit/FAQ "Where is" removed; address in production JSON-LD |
+| B-02 | MUST | `business.address.street` (answered 2026-11-30; removed from the owner PDF) | Star on Header/Footer/Home/Visit/FAQ "Where is" removed; address in production JSON-LD |
 | B-03 | MUST | `business.address.suite` ★ (currently `''`) | Visit `heroNote`, Home `suiteNote`; `directionsUrl()`, `addressLines()` |
 | B-04 | MUST | `business.phone.display` ★, `business.phone.e164` ★; texting → Book CTA "Text" (site-copy /book/); optional shop email → Footer/Visit contact line (not in code yet) | `telUrl()`, CallLink, StickyBar, Kids fallback contact CTA |
 | B-05 | MUST | `hours.mon…sun` (7 × `null`), `hoursVerified` | Hours.astro table + "today" highlight; `openingHoursSpecification` in schema; Visit `hoursNote` |
 | B-06 | SHOULD | Visit `hoursNote` (holiday hours); GBP special hours | Hours.astro (holiday line); schema special hours |
 | B-07 | SHOULD | FAQ "Can I book while the shop is closed?"; site-copy "24/7" claim check | Book/FAQ copy only |
-| B-08 | MUST | `business.mapsCid` ★, `business.geo` ★ (`null`) | `directionsUrl()`, schema `geo`, `mapEmbedUrl()` (can switch to the listing card once the CID and suite are confirmed), Visit `heroNote` |
+| B-08 | SHOULD | `business.mapsCid` ★, `business.geo` ★ (`null`) | `directionsUrl()`, schema `geo`, `mapEmbedUrl()` (can switch to the listing card once the CID and suite are confirmed), Visit `heroNote` |
 | B-09 | NICE | About copy; SEO legacy-URL/old-name inventory (seo-plan §B) | Years in business (never inferred) |
 | K-01 | MUST | `squire.shop` ★ | Every BookBtn / `squireUrl()` |
 | K-02 | SHOULD | `squire.shop` slug; SQUIRE listing name; SEO brand-variant filter | ICP "Exclusive Cutz" alias |
@@ -518,7 +507,7 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | J-04 | NICE | About credentials line; schema Person (seo-plan: no inferred licenses/awards) | |
 | J-05 | SHOULD | About `teamNote`; Book `barberNote` (extra JohnnyCard-style cards); FAQ language answer | ICP "1–2 other barbers" guess |
 | J-06 | NICE | About `shopNote` (culture/heritage/music) | |
-| F-01 | SHOULD | **Gate `johnnyPortrait`**; src/assets/team/johnny-portrait*.jpg vs ai-founder-portrait.png; `portraitNote` | Slots H-3, AB-1, HC-3, FD-2, HB-4, BK-2; image-prompts §6 checklist (tattoo) |
+| F-01 | SHOULD | **Gate `johnnyPortrait`** (answered 2026-11-30: AI edit approved, open) | Removed from the owner PDF. Slots H-3, AB-1, HC-3, FD-2, HB-4, BK-2 |
 | F-02 | MUST | **Gate `adultPhotoConsent`**; src/assets/PROVENANCE.md consent column | Gallery `heroNote`, Home work strip, all `pick()` photos; undercut (face tattoos) note |
 | F-03 | SHOULD | `photos[].caption` "· Johnny"; Home `captionNote`, About `workNote`, Gallery `heroNote` | PROVENANCE "Barber" column |
 | F-04 | MUST | `photos.highSkin` (remove if not P.R.); GBP g11/g12/g14; `shopInterior` (AB-3, VS-2; About `shopNote`) | image-plan §6.4 item 2; PROVENANCE "Not used" row |
