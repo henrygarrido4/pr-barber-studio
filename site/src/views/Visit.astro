@@ -107,7 +107,7 @@ const c = en ? {
       <SectionHeading eyebrow={c.nearEyebrow} title={c.nearH} id="near-h" intro={c.nearP} />
       {PREVIEW_MODE && <div class="mini-grid four">{c.areas.map((a) => <div class="mini"><h3>{a}</h3><p>★ {c.areaNote}</p></div>)}</div>}
       <Pending lang={lang}>{c.nearNote}</Pending>
-      <p class="link-row">{c.nearLinks.map(([k, l]) => <a class="link-arrow" href={routes[k as 'services'][lang]}>{l}</a>)}</p>
+      <p class="link-row">{c.nearLinks.map(([k, l]) => <a class="link-arrow" href={r(k as keyof typeof routes)}>{l}</a>)}</p>
     </div>
   </section>
 
