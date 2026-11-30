@@ -50,7 +50,7 @@ Production (`PREVIEW_MODE=false`) renders the "PR" monogram in every portrait sl
 
 ## AI atmosphere (src/assets/ai/)
 
-None yet. The Higgsfield connector can't generate images; the prompts are in `docs/design/image-prompts.md`. Until a file lands, every `A-` slot uses the CSS `.atmo-fallback` (design-system §4.13).
+One file so far (`ai-tools-corner`). Prompts are in `docs/design/image-prompts.md`. Every other `A-` slot uses the CSS `.atmo-fallback` (design-system §4.13) until its file lands.
 
 | Exact file name (any of .webp .jpg .png .avif) | Slot | Pages | Overlay |
 |---|---|---|---|
@@ -59,12 +59,13 @@ None yet. The Higgsfield connector can't generate images; the prompts are in `do
 | `ai-tools-flatlay` (16:9) | `A-tools` | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Kids, Book | `.85` |
 | `ai-chair-detail` (16:9) | `A-chair` | Inner heroes: FAQ, Reviews | `.85` |
 | `ai-hot-towel` (4:5) | `A-towel` | Haircuts §3 inclusions panel (production also needs `gates.hotTowelStep`) | `.70`, "Photo coming soon" frame stays on top |
+| `ai-tools-corner` (1:1, transparent) | `A-corner` | Home Services section corner, 1024 px and up | None (cutout behind the cards; ≤540 px AVIF/WebP) |
 
 Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the hero mobile file ≤800 px, the towel ≤900 px). `npm run check` fails if any `ai-*` output is over 80 KB or preloaded. Add a row below for every file you ship:
 
 | File | Model + date | Approved by (Avery checklist, image-prompts.md) |
 |---|---|---|
-| — | — | — |
+| ai-tools-corner.webp (1200×1200, from a 2048² PNG) | GPT Image 2.6 (`gpt_image_2_6`) via the Higgsfield MCP connector, transparent background, high quality, 2k, one run, 2026-11-30. Job `f443b75e-9011-41ec-8a7c-501eb2a1dd30`. Original: `docs/design/generated/ai-tools-corner.png`. Prompt: image-prompts.md §5b | Board request 2026-11-30; checklist passed (tools only, no text or logos) |
 
 ### How to add Higgsfield images
 

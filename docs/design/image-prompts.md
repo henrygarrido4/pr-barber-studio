@@ -1,6 +1,6 @@
 # Nano Banana Pro prompts for atmosphere slots
 
-Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → Nano Banana Pro**. Our Higgsfield MCP connector is read-only (list models, balance and past generations; no generation), so these could not be generated from the agent session. Slot rules are in [image-plan.md](image-plan.md) §5.
+Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → Nano Banana Pro**. The Higgsfield MCP connector can run these from an agent session too. Slot rules are in [image-plan.md](image-plan.md) §5.
 
 **How to run:** one generation per row, at the aspect ratio shown, highest resolution offered. Export PNG, then save the pick to `docs/design/generated/<file name>` (Isa converts to WebP/AVIF). Generate 2–4 variants and keep the one that best passes the checklist at the bottom.
 
@@ -36,6 +36,13 @@ Close-up detail photograph of a vintage barber chair: the chrome reclining lever
 ## 5. `A-towel`: hot-towel decorative panel · `ai-hot-towel.png` · 4:5
 ```
 Still-life photograph of three rolled cream cotton towels stacked in a small brass-rimmed towel warmer on a dark walnut shelf, gentle steam rising and catching warm side light, a straight razor lying closed beside them. Low-key editorial lighting, deep espresso-brown background, soft brass highlights, shallow depth of field, fine film grain. Color palette: cream, espresso brown, dark walnut, aged brass. No people, no hands, no faces, no text, no letters, no brand names, no logos, no flags, no signage.
+```
+
+## 5b. `A-corner`: home Services corner accent · `ai-tools-corner.png` · 1:1, transparent
+
+Run with GPT Image 2.6 (`background: transparent`), not Nano Banana: the slot needs a clean cutout, and the shared style block doesn't apply (there's no scene).
+```
+Photorealistic studio product cutout of professional barber tools, isolated on a fully transparent background with no surface and no cast shadow. The tools are fanned out like a hand of playing cards, all radiating from the bottom-left corner of the frame and pointing up and to the right at slightly different angles, filling roughly the lower-left two thirds of the square: a pair of polished chrome barber shears with open finger rings, a black-handled straight razor with the blade partly open, a pair of gold-tone thinning shears, a long fine-tooth white cutting comb, and a second pair of satin steel shears. Crisp edges, realistic metal reflections, soft natural lighting, high detail. No hands, no people, no text, no logos, no brand marks, no background, nothing in the top-right third of the frame.
 ```
 
 ## Checklist before saving a result

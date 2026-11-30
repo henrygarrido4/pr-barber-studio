@@ -1,21 +1,33 @@
 ---
-// Compact inner-page hero (§4.3B). atmo = decorative atmosphere slot: renders the AI file `atmoName`
-// from src/assets/ai/ under a .85 overlay when it exists, else falls back to .atmo-fallback.
+// Inner-page hero ("page header" in the design system): title, crumbs, lead and CTA over a photo under a dark
+// overlay. Background = the AI atmosphere file `atmoName` when it exists in src/assets/ai/ (atmo pages), else the
+// real shop interior (Google Business Profile g02, no people, cleared for production in PROVENANCE.md).
+import { getImage } from 'astro:assets';
 import Breadcrumbs from './Breadcrumbs.astro';
 import AtmoImg from './AtmoImg.astro';
 import { atmo as atmoFile, type AtmoName } from '../data/images';
+import { shopInterior } from '../data/photos';
 import type { Lang, RouteKey } from '../data/routes';
 interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; atmoName?: AtmoName; crumbs?: boolean; withSide?: boolean; sideFirst?: boolean }
 const { lang, routeKey, eyebrow, title, lead, atmo = false, atmoName = 'ai-tools-flatlay', crumbs = true, withSide = false, sideFirst = false } = Astro.props;
-const hasImg = atmo && !!atmoFile(atmoName);
+const hasAi = atmo && !!atmoFile(atmoName);
+// Sits under a ~.85 overlay, so a small, soft WebP is enough (≤ ~60 KB).
+const bgSmall = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 720, format: 'webp', quality: 40 });
+const bgLarge = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 1080, format: 'webp', quality: 40 });
 ---
-<section class:list={['inner-hero', atmo ? (hasImg ? 'has-atmo has-atmo-img' : 'atmo-fallback has-atmo') : 'surface-dark', { 'with-photo': withSide, 'side-first': sideFirst }]} aria-labelledby="page-h1">
-  {hasImg && <AtmoImg name={atmoName} />}
+<section class:list={['inner-hero', { 'has-atmo-img': hasAi, 'with-photo': withSide, 'side-first': sideFirst }]} aria-labelledby="page-h1">
+  {hasAi && <AtmoImg name={atmoName} />}
+  {bgSmall && bgLarge && (
+    <picture class="ih-bg" aria-hidden="true">
+      <source media="(min-width:720px)" srcset={bgLarge.src} type="image/webp" />
+      <img src={bgSmall.src} alt="" decoding="async" width={bgSmall.attributes.width} height={bgSmall.attributes.height} style="object-position:50% 30%" />
+    </picture>
+  )}
   <div class="container">
     <div>
-      {crumbs && <Breadcrumbs lang={lang} routeKey={routeKey} />}
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
       <h1 id="page-h1">{title}</h1>
+      {crumbs && <Breadcrumbs lang={lang} routeKey={routeKey} />}
       <slot name="chips" />
       {lead && <p class="lead">{lead}</p>}
       <slot />

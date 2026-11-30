@@ -8,7 +8,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (Johnny portrait, exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
-   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, under a heavy espresso overlay, never captioned, never in the gallery, About, Visit or any "our shop" context. They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
+   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, under a heavy espresso overlay (except `A-corner`, a tools cutout with no background, which sits behind the home service cards with no overlay; board 2026-11-30), never captioned, never in the gallery, About, Visit or any "our shop" context. They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
 3. **Provenance.** Isa keeps `src/assets/PROVENANCE.md` listing every shipped image: source (owner / AI model + date / map provider), consent status, and barber (for owner photos). AI files are prefixed `ai-`.
 4. **Originals stay put.** Copy (don't move) `docs/images/*.jpg` into `src/assets/work/` for the Astro image pipeline.
 
@@ -27,7 +27,7 @@ All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `o
 |---|---|---|---|---|---|
 | 1 | `buzz-cut-skin-fade-lineup.jpg` (1040) | Fades | `S-fades` (home tile), `W-fade-skin` | 45% 50% | Clean skin fade; strong for the comparison |
 | 2 | `coily-top-taper-lineup.jpg` | Fades | `W-haircuts-2` | 55% 45% | |
-| 3 | `curly-fringe-low-fade-lineup.jpg` | Fades | `W-strip-1`, `W-fade-low` | 50% 45% | Sharpest line-up in the set; hero alternate |
+| 3 | `curly-fringe-low-fade-lineup.jpg` | Fades | `W-about` (home about block, small photo), `W-fade-low` | 50% 45% | Sharpest line-up in the set |
 | 4 | `curly-mohawk-burst-fade.jpg` | Fades | `W-strip-6`, `W-fades-3` | 50% 40% | Real shop interior visible in the background |
 | 5 | `curly-top-high-skin-fade.jpg` | Fades | `W-fades-1` | 60% 45% | Real shop interior visible |
 | 6 | `curly-top-low-taper-fade.jpg` | Fades | `W-strip-3`, `W-fade-taper` | 40% 45% | |
@@ -39,7 +39,7 @@ All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `o
 | 12 | `long-curly-top-burst-fade.jpg` | Fades | `W-haircuts-4`, `W-fades-4` | 45% 40% | |
 | 13 | `low-taper-fade-full-beard.jpg` | Fades, Beard | `S-haircut-beard` (home tile), `W-beard-1` | 50% 50% | One of only 2 beard photos |
 | 14 | `mid-skin-fade-short-crop.jpg` | Fades | `W-strip-2`, `W-fades-hero` | 45% 50% | |
-| 15 | `skin-fade-full-beard.jpg` | Fades, Beard | **`W-hero`** (home hero frame), `W-beard-hero` | 58% 50% | Cut + beard = the home H1 ("haircuts and beard grooming") |
+| 15 | `skin-fade-full-beard.jpg` | Fades, Beard | `W-strip-1` (first home work tile), `W-beard-hero` | 58% 50% | Cut + beard matches the home H1. It no longer fills the home hero (design-system §5) |
 | 16 | `textured-crop-taper-neckline.jpg` | Fades | `S-haircuts` (home tile), `W-haircuts-1` | 55% 45% | |
 | 17 | `textured-top-mid-skin-fade.jpg` | Fades | `W-strip-7`, `W-fades-2` | 55% 45% | |
 | 18 | `tied-top-low-fade-hard-part.jpg` | Fades | `W-strip-4`, `W-fades-6` | 50% 45% | |
@@ -49,15 +49,15 @@ All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `o
 
 **Gallery (`/gallery/`):** all 19, in this order so the first screen is the strongest work: 3, 15, 14, 13, 1, 6, 18, 8, 4, 17, 16, 7, 9, 2, 12, 19, 5, then 10 and 11 last (Kids filter, consent-gated). Filters per the WS: Fades · Beard · Kids. "Designs" is an optional fourth chip if Morgan agrees (3 photos qualify).
 
-**Home duplicates check:** the hero (15), the 3 service tiles (16, 1, 13) and the 8 strip tiles (3, 14, 6, 18, 8, 4, 17, 7) are 12 different photos, so nothing repeats on the home page.
+**Home duplicates check:** the hero is the founder portrait (or the shop interior while the portrait gate is closed, in which case the about block drops the interior). The about block uses the interior + 3, the service cards use icons only, and the 8 strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7. Nothing repeats on the home page.
 
-**Rendering spec:** Astro `<Picture>` with `formats={['avif','webp']}`, widths 360/600/900/1200 and `sizes` per component. The home hero frame (`W-hero`) is `loading="eager"` + `fetchpriority="high"`, ≤120 KB (WS §7). Every other owner photo is lazy. `A-` atmosphere images are CSS/`<img alt="">` backgrounds of ≤80 KB, never preloaded, so they can't become the LCP bottleneck.
+**Rendering spec:** Astro `<Picture>` with `formats={['avif','webp']}`, widths 360/600/900/1200 and `sizes` per component. The home hero photo (founder portrait, or the shop interior) is `loading="eager"` + `fetchpriority="high"`, ≤120 KB (WS §7). Every other owner photo is lazy. `A-` atmosphere images are CSS/`<img alt="">` backgrounds of ≤80 KB, never preloaded, so they can't become the LCP bottleneck.
 
 ## 4. Owner photos still needed (`P-` slots)
 
 | Slot | What | Used on | Fallback until supplied |
 |---|---|---|---|
-| `P-johnny` | Johnny portrait, vertical 4:5, in the shop | Home §6, About hero, Book, service "Book with Johnny" cards | Monogram card: "PR" in Outfit 800 on `--espresso-2` with brass rule; text "Johnny Cuevas" |
+| `P-johnny` | Johnny portrait, vertical 4:5, in the shop | Home §6, About hero, Book, service "Book with Johnny" cards | Monogram card: "PR" in gold on near-black with a gold rule; text "Johnny Cuevas" |
 | `P-barber-*` | Other barbers' portraits (if confirmed) | About §6, Book §3 | Section hidden |
 | `P-ritual-1…3` | Hot towel → cut → razor detail | Haircuts §3 | "Photo coming soon" frames over `A-towel` decorative panel |
 | `S-lineup-pair` | Beard Line Up vs Shape Up before/after pairs | Services §3, Haircut + beard §3 | "Photo coming soon" boxes |
@@ -68,17 +68,18 @@ All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `o
 
 ## 5. AI atmosphere slots (`A-`)
 
-The board asked for Higgsfield AI with Nano Banana Pro. Our Higgsfield connector can list models, balance and past generations but **cannot generate** (its own server notes say so), and this session has no other image-generation tool. So nothing is in `docs/design/generated/` yet. The prompts are in [image-prompts.md](image-prompts.md) for the board to run; the build uses `.atmo-fallback` (design-system §4.13) in every `A-` slot until approved files land.
+The Higgsfield MCP connector can generate images (the `A-corner` file and the founder edit came from it). Prompts are in [image-prompts.md](image-prompts.md), and generated originals are kept in `docs/design/generated/`. Every `A-` slot without an approved file uses `.atmo-fallback` (design-system §4.13).
 
 | Slot | File name(s) | Aspect | Used on | Overlay |
 |---|---|---|---|---|
-| `A-hero-bg` | `ai-hero-tools-desktop.webp`, `ai-hero-tools-mobile.webp` | 16:9, 9:16 | Home hero background | `.55 → .80` gradient |
-| `A-texture` | `ai-texture-leather-walnut.webp` | 3:2 | Testimonial band (home §9) | `.86` flat |
+| `A-hero-bg` | `ai-hero-tools-desktop.webp`, `ai-hero-tools-mobile.webp` | 16:9, 9:16 | Not used since v3: the home hero is a real photo (design-system §5) | n/a |
+| `A-texture` | `ai-texture-leather-walnut.webp` | 3:2 | Not used since v3: the testimonial band is a white card on sand | n/a |
 | `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, service pages, Book | `.85` flat |
 | `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | `.85` flat |
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
+| `A-corner` | `ai-tools-corner.webp` (transparent cutout) | 1:1 | Home Services section, fanned out of the bottom-left corner behind the cards, 1024 px and up only | None: no background to darken, and the cards cover it |
 
-Acceptance check before any `A-` file ships (Avery): no people, hands, faces, text, logos, flags, signage or shopfront; nothing that looks like a specific real shop; overlay applied; `alt=""`; listed in PROVENANCE.md.
+Acceptance check before any `A-` file ships (Avery): no people, hands, faces, text, logos, flags, signage or shopfront; nothing that looks like a specific real shop; overlay applied (`A-corner` excepted); `alt=""`; listed in PROVENANCE.md.
 
 ## 6. Fill status, Dec 2026
 
@@ -122,11 +123,12 @@ The grade, identical for every pixel: 25% blend toward a smoothstep S-curve (gen
 
 | ID | Page (EN · ES) | Slot (file:line) | Current fallback | Decision | What goes there exactly |
 |---|---|---|---|---|---|
-| H-1 | Home `/` · `/es/` | Hero background (`Home.astro:137` `.hero.atmo-fallback`) | `.atmo-fallback` | **(c)** `A-hero-bg` | `ai-hero-tools-desktop.webp` ≥1024 px, `ai-hero-tools-mobile.webp` below; `.55→.80` overlay; `alt=""`, never preloaded (the LCP stays the `W-hero` photo). Prompt: image-prompts §1 |
+| H-1 | Home `/` · `/es/` | Full-bleed hero photo (`.hero-media`) | Shop interior (g02) | **(b)** founder portrait, superseding `A-hero-bg` (design-system §5, board 2026-11-30) | `team/ai-founder-portrait.png` (falls back to `johnny-portrait.jpg`), eager LCP image, `alt` = portrait alt. Production shows `shop/shop-interior-hex-lights.jpg` until `gates.johnnyPortrait`. The `ai-hero-tools-*` files are no longer used on Home |
 | H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5). Minor: renders in PREVIEW builds only; production shows `PhotoSoon` until `gates.minorPhotoConsent` (check fails if the file reaches a production dist). `kids-fade-zigzag-design.jpg` is the alternate |
-| H-3 | Home | Meet Johnny (`Home.astro:221` `.monogram`) | Monogram | **(b)** | `team/johnny-portrait.jpg` (4:5), `object-position: 50% 30%` |
+| H-3 | Home | Meet Johnny signature avatar (`.signature .av`) | "PR" circle | **(b)** | Square founder portrait at 56 px. The about block's photos are the shop interior (AB-3 file) + `W-about` |
 | H-4 | Home | Map panel (`Home.astro:250` `.map.atmo-fallback`) | CSS panel → directions | **(d)** `P-map` | Static map of the verified pin, made by Isa once the pin is approved. Never AI |
-| H-5 | Home | Testimonial band (`Home.astro:258` `.testi.atmo-fallback`) | `.atmo-fallback` | **(c)** `A-texture` | `ai-texture-leather-walnut.webp`, `.86` overlay, `alt=""`. The section only renders when real reviews exist. Prompt: §2 |
+| H-5 | Home | Testimonial band (`.testi`) | none | **None** since v3 (white card on sand, design-system §4.8) | `A-texture` is no longer used on Home. The section only renders when real reviews exist |
+| H-6 | Home | Services section corner (`.svc-corner`) | none | **Filled** `A-corner` (board 2026-11-30, modeled on the Hairline theme's services section) | `ai/ai-tools-corner.webp`, `alt=""`, lazy, 1024 px and up. Ships in production: it shows tools only |
 | AB-1 | About `/about/` · `/es/nosotros/` | Hero side (`About.astro:72` `.monogram`) | Monogram | **(b)** | `team/johnny-portrait.jpg` (4:5), `50% 30%`. Same file as H-3 but a different page, so no repeat on a page |
 | AB-2 | About | "How Johnny works" feature (`About.astro:87`) | `PhotoSoon` only if consent gate off | Filled already | `curly-top-temple-taper.jpg` (`W-about-1`), no change. Not the portrait: it's already in the hero on this page |
 | AB-3 | About | "The shop" split (`About.astro:108`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` (4:5): interior, hex ceiling lights, red-caped chair, barber pole. No people, so it ships in production. ★ Owner to confirm it is the current shop. Still never `curly-top-high-skin-fade.jpg`/`curly-mohawk-burst-fade.jpg` |
@@ -161,7 +163,7 @@ Gallery (`/gallery/`) has no empty slot: its inner hero isn't an `atmo` slot and
 - **(b) founder portrait: 6** (H-3, AB-1 at 4:5; HC-3, FD-2, HB-4, BK-2 square). Real crop now, Nano Banana edit after owner approval.
 - **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), using 5 existing prompts. All covered (image-prompts §7).
 - **(d) owner-supplied, fallback kept: 12** (H-2, H-4, AB-3, SV-2, SV-3, HB-2, HB-3, KD-2, KD-3, BK-3, VS-1, VS-2, plus the `P-ritual` photos inside HC-2).
-- Plus AB-2, already filled.
+- Plus AB-2 and H-6 (`A-corner`), already filled.
 
 ### 6.4 Owner asks raised by this audit
 

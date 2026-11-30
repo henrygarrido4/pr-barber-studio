@@ -7,7 +7,7 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 - **Astro 5, static output** (`dist/` is plain HTML/CSS/~1 KB JS). There is no server, database or CMS, so any free static host works.
   Recommended: **Cloudflare Pages** (free, global CDN, free SSL, simple custom-domain DNS). Netlify or GitHub Pages work the same way.
 - **Images:** `astro:assets` `<Picture>` → AVIF + WebP at 360/600/900/1200 w with `sizes`. The home hero is eager and `fetchpriority="high"`, and every other image is lazy.
-- **Fonts:** Outfit + Jost variable, self-hosted from `@fontsource-variable`, latin subset only, which covers Spanish (2 WOFF2 files). Outfit is preloaded.
+- **Fonts:** Inter variable, self-hosted from `@fontsource-variable/inter`, latin subset only, which covers Spanish (1 preloaded WOFF2 file).
 - **No third-party embeds:** no SQUIRE widget, no Google Maps iframe. Booking, call and directions are plain `<a href>` links.
 
 ## Commands (run in `site/`)
@@ -62,6 +62,6 @@ src/i18n/ui.ts          shared EN/ES strings
 src/components/         Header (+menu sheet), Footer, StickyBar, BookBtn, PriceList, ServiceCard, Faq, …
 src/views/              one view per page type, rendered with lang="en" | "es"
 src/pages/              24 thin route files (EN slugs + /es/ mirrors), sitemap.xml, robots.txt, 404
-src/styles/global.css   design tokens + components (docs/design/design-system.md)
+src/styles/global.css   design tokens + components (docs/design/design-system.md, v3 "Hairline")
 src/assets/work/        owner photos (copies of docs/images/), see PROVENANCE.md
 ```
