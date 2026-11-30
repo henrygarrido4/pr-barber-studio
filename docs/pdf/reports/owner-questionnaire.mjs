@@ -22,9 +22,8 @@ const KID = [
   { label: 'Parent permission', checks: ['Have it', 'Can get it', "Don't use"] },
 ];
 
+// Your portrait (F-01) was approved 2026-11-30, so the sheet starts with the shop photo.
 const you = [
-  P('site/src/assets/team/johnny-portrait.jpg', 'Your photo (the one we have)', { focusY: 0.2 }),
-  P('docs/design/generated/ai-founder-portrait-barber.png', 'Polished version, made from your photo with an AI photo editor', { ai: true, focusY: 0.2 }),
   P('site/src/assets/shop/shop-interior-hex-lights.jpg', 'Inside the shop (hexagon lights, red cape, barber pole)'),
 ];
 const adults = [
@@ -60,7 +59,7 @@ const otherRoom = [
 ];
 const num = (file) => [...you, ...adults, ...kids, ...otherRoom].find((p) => p.file.includes(file)).n;
 const N = {
-  portrait: num('johnny-portrait.jpg'), ai: num('ai-founder-portrait'), shop: num('shop-interior'),
+  shop: num('shop-interior'),
   escobar: num('curly-top-high-skin-fade'), undercut: num('undercut-high'), mohawk: num('curly-mohawk'),
   bolt: num('lightning-bolt'), beardLine: num('beard-line-up'), beardShape: num('beard-shape-up'),
   adultFirst: adults[0].n, adultLast: adults.at(-1).n, kidsFirst: kids[0].n, kidsLast: kids.at(-1).n,
@@ -101,7 +100,7 @@ export default {
     title: 'The photos we have',
     intro: 'Every photo we\'d like to use, each with a number. For each one, write who did the cut and tick whether it\'s OK to use. Tick "Don\'t use" for any photo the client hasn\'t agreed to, or that isn\'t your work.',
     groups: [
-      { title: 'You and the shop', intro: `Photos ${N.portrait}–${N.ai}: answer in question F-01. Photo ${N.shop}: question F-04.`, photos: you },
+      { title: 'The shop', intro: `Photo ${N.shop}: question F-04.`, photos: you },
       { title: `Adult clients (photos ${N.adultFirst}–${N.adultLast})`, intro: 'Did each client agree to be on the website, and later in ads? (questions F-02 and F-03)', photos: adults },
       { title: `Kids' cuts (photos ${N.kidsFirst}–${N.kidsLast})`, intro: 'These stay off the live site until a parent or guardian gives written permission (question F-05).', photos: kids },
       { title: `Other room (photos ${N.g11}–${N.g12})`, intro: `These look like a different room (question F-04). Photo ${N.g14} above does too.`, photos: otherRoom },
@@ -110,7 +109,6 @@ export default {
   sectionNotes: { 6: `The numbered photos are on the photo pages, starting on page ${photosRef}.` },
 
   hints: {
-    'F-01': `See photos ${N.portrait} and ${N.ai} on page ${photosRef}.`,
     'F-02': `Answer for each photo on the photo pages (photos ${N.adultFirst}–${N.adultLast}), starting on page ${photosRef}. The client with face tattoos is photo ${N.undercut}.`,
     'F-03': `Write the barber's name under each photo on the photo pages (page ${photosRef}).`,
     'F-04': `The "ESCOBARBER SHOP" cape is photo ${N.escobar}. The other-room photos are ${N.g14}, ${N.g11} and ${N.g12}. The inside-the-shop photo is ${N.shop}.`,
@@ -130,7 +128,6 @@ export default {
    * the default for their "Answer type" (short text → 3-line box, link → one line, yes/no → Yes/No). */
   answers: {
     'B-01': [],
-    'B-02': [{ checks: ["Yes, that's the exact address"] }, { line: 'If not, the correct address' }],
     'B-03': [{ label: 'Suite or unit', checks: ['Yes, Suite 110 is right', 'No suite number', 'A different one:'] }],
     'B-04': [],
     'B-05': [{ line: 'Anything else about your hours (for example "by appointment after 7")' }],
@@ -141,7 +138,7 @@ export default {
       { text: 'How you\'ll tell us when hours change (vacation, sick day)', lines: 1 },
     ],
     'B-07': [],
-    'B-08': [{ yn: 'Is the red pin on your actual building and door?' }, { line: 'Google Maps share link' }],
+    'B-08': [{ yn: 'Is the red pin on the website map on your actual building and door?' }, { line: 'Google Maps share link' }],
     'B-09': [{ line: 'Year it opened at this address' }, { text: 'Any other address or name before', lines: 2 }],
 
     'K-01': [{ checks: ["Yes, that's my live booking page"] }, { line: 'If not, the right link' }],
@@ -209,10 +206,6 @@ export default {
     'J-05': [{ checks: ['Just me'] }],
     'J-06': [{ text: 'Your answer', lines: 3 }],
 
-    'F-01': [
-      { yn: `Is photo ${N.portrait} really you, and OK to use on the website?` },
-      { yn: `Does the forearm tattoo in photo ${N.ai} look like your real one?` },
-    ],
     'F-02': [{ checks: ['Every adult client agreed', 'Some did not (ticked "Don\'t use" on the photo pages)'] }],
     'F-03': [{ checks: ['I did every cut in these photos'] }, { line: 'Or: cuts by someone else (photo numbers and name)' }],
     'F-04': [
@@ -232,7 +225,7 @@ export default {
 
     'R-01': [{ line: 'Your Google review link' }],
     'R-02': [{ send: 'a screenshot of each review you picked.' }, { yn: 'Are you comfortable with us featuring them?' }],
-    'R-03': [{ yn: 'OK to show your SQUIRE star rating and number of reviews?' }],
+    'R-03': [{ yn: 'OK to show "5.0 on SQUIRE · 175+ reviews"?' }],
     'R-04': [{ checks: ['Yes, the main category is "Barber shop"'] }, { line: 'Main category, if different' }, { line: 'Other categories listed' }],
     'R-05': [{ yn: 'OK to ask every customer the same way?' }],
 
