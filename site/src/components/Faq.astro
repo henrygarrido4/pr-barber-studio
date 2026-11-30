@@ -10,7 +10,7 @@ const visible = items.filter((i) => !i.star || PREVIEW_MODE);
 ---
 {visible.map((i) => (
   <details>
-    <summary>{i.q}{i.star && <Star lang={lang} />}</summary>
+    <summary><span class="q">{i.q}{i.star && <Star lang={lang} />}</span><span class="pm" aria-hidden="true"></span></summary>
     <div class="answer prose">
       {i.star === 'withhold'
         ? <p class="pending"><strong>★ {lang === 'es' ? 'Falta confirmar' : 'Owner input needed'}:</strong> <span set:html={i.a} /></p>

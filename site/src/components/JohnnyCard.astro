@@ -9,15 +9,15 @@ interface Props { lang: 'en' | 'es'; heading: string; text: string; id: string; 
 const { lang, heading, text, id, note } = Astro.props;
 ---
 <section class="section surface-dark" aria-labelledby={id}>
-  <div class="container barber-card">
+  <div class="container barber-card reveal">
     <Portrait lang={lang} shape="square" />
     <div>
       <p class="eyebrow">{lang === 'es' ? 'Tu barbero' : 'Your barber'}</p>
       <h2 class="h2" id={id}>{heading}</h2>
       <p class="mt-4 muted">{text}</p>
+      <div class="btn-row"><BookBtn location="service" service="johnny">{lang === 'es' ? 'Reserva con Johnny en SQUIRE' : 'Book with Johnny on SQUIRE'}</BookBtn></div>
       {!squire.johnny.verified && <Pending lang={lang}>{note ?? (lang === 'es' ? 'Enlace al perfil de Johnny en SQUIRE (por ahora el botón abre la página de la barbería).' : "Johnny's SQUIRE profile link (the button opens the shop page for now).")}</Pending>}
       {!gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
-      <div class="btn-row"><BookBtn location="service" service="johnny">{lang === 'es' ? 'Reserva con Johnny en SQUIRE' : 'Book with Johnny on SQUIRE'}</BookBtn></div>
     </div>
   </div>
 </section>

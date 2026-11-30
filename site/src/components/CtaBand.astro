@@ -1,23 +1,23 @@
 ---
-// Closing Book band (§4.9). `stripe` = the one 🇵🇷 stripe per page.
+// Closing Book band (ui-refresh §3.15). `stripe` = the one 🇵🇷 stripe per page. `slim` = inline band with a compact Book.
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import CallLink from './CallLink.astro';
 import Icon from './Icon.astro';
-interface Props { lang: 'en' | 'es'; stripe?: boolean; title?: string; text?: string; surface?: string; id?: string; service?: string; bookLabel?: string; call?: boolean; location?: 'footer' | 'service' | 'hero' | 'booking_page' }
-const { lang, stripe = true, title, text, surface = 'surface-dark2', id = 'closing-h', service = 'general', bookLabel, call = true, location = 'footer' } = Astro.props;
+interface Props { lang: 'en' | 'es'; stripe?: boolean; title?: string; text?: string; surface?: string; id?: string; service?: string; bookLabel?: string; call?: boolean; slim?: boolean; location?: 'footer' | 'service' | 'hero' | 'booking_page' }
+const { lang, stripe = true, title, text, surface = 'surface-dark2', id = 'closing-h', service = 'general', bookLabel, call = true, slim = false, location = 'footer' } = Astro.props;
 const u = t(lang);
 ---
-<section class={surface} aria-labelledby={id}>
+<section class:list={[surface, { slim }]} aria-labelledby={id}>
   {stripe && <div class="stripe" aria-hidden="true"></div>}
-  <div class="container band cta-band">
+  <div class:list={['container band', { 'cta-band': !slim }]}>
     <div>
       <h2 id={id}>{title ?? u.closingH}</h2>
       <p>{text ?? u.closingP}</p>
       <slot />
     </div>
     <div class="btns">
-      <BookBtn location={location} service={service}>{bookLabel ?? u.book}</BookBtn>
+      <BookBtn location={location} service={service} variant={slim ? 'sm' : 'solid'}>{bookLabel ?? u.book}</BookBtn>
       {call && <CallLink class="btn btn-ghost" location={location}><Icon name="phone" />{u.call}</CallLink>}
     </div>
   </div>

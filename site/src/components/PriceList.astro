@@ -1,5 +1,5 @@
 ---
-// Dotted-leader price list (§4.7) as a real <table> with explicit roles (display changes on mobile).
+// Dotted-leader price list in a "menu board" (ui-refresh §3.9), as a real <table> with explicit roles (display changes on mobile).
 import type { Service } from '../data/services';
 import { minutesLabel } from '../data/services';
 import { t } from '../i18n/ui';
@@ -10,6 +10,7 @@ interface Props { items: Service[]; lang: 'en' | 'es'; caption: string; scopeCol
 const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', desc, tags = {}, hideMeta = false } = Astro.props;
 const u = t(lang);
 ---
+<div class="board reveal">
 <table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
   <caption class="sr-only">{caption}</caption>
   <thead role="rowgroup">
@@ -30,16 +31,15 @@ const u = t(lang);
           </div>
         </th>
         <td role="cell" class="sr-only">{show(s) ? `$${s.price}` : ''}</td>
-        <td role="cell">
-          <div class="p-line2">
+        <td role="cell" class="p-meta-cell">
             <span class="p-meta">
               {desc ? desc[s.id] : !hideMeta && show(s) ? `${minutesLabel(s.minutes, lang)} · ${s.included[lang]}` : ''}
               {!desc && !hideMeta && <Star lang={lang} on={!s.verified} />}
             </span>
-          </div>
         </td>
-        <td role="cell" class="p-book"><BookBtn location={location} service={s.id}>{s.book[lang]}</BookBtn></td>
+        <td role="cell" class="p-book"><BookBtn location={location} service={s.id} variant="sm">{s.book[lang]}</BookBtn></td>
       </tr>
     ))}
   </tbody>
 </table>
+</div>

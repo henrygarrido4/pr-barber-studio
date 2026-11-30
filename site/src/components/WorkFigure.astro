@@ -1,20 +1,40 @@
 ---
-// Work tile with caption below (work-strip variant §4.6). Caption = style only until the owner names the barber.
+// Work tile, caption below (ui-refresh §3.6/§3.10). The whole tile is the link:
+// - mode "lightbox" (gallery page): links to a 1600 px WebP of the photo; site.ts opens it in the lightbox,
+//   which shows the caption, the existing "See …" service link and a compact Book. Without JS the image opens.
+// - mode "gallery" (home / service pages): links to the gallery, pre-filtered via #fades/#beard/#kids when the chip bar exists.
+// Caption = style only until the owner names the barber.
+import { getImage } from 'astro:assets';
 import type { Photo as P } from '../data/photos';
+import { galleryHasChips } from '../data/photos';
 import { routes } from '../data/routes';
+import { svc } from '../data/services';
+import { squireUrl } from '../config/site';
 import Photo from './Photo.astro';
-interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string }
-const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 40vw, 72vw', linkLabel } = Astro.props;
+import Icon from './Icon.astro';
+interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string; mode?: 'lightbox' | 'gallery'; class?: string }
+const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 42vw, 78vw', linkLabel, mode = 'gallery', class: cls } = Astro.props;
 const label = linkLabel ?? (photo.service === 'haircutBeard'
   ? (lang === 'es' ? 'Ver corte y barba →' : 'See haircut + beard →')
   : photo.service === 'kids' ? (lang === 'es' ? 'Ver cortes para niños →' : 'See kids haircuts →')
   : photo.service === 'fades' ? (lang === 'es' ? 'Ver degradados →' : 'See fades →')
   : (lang === 'es' ? 'Ver cortes →' : 'See haircuts →'));
+const serviceId = photo.service === 'kids' ? 'kids_cutz' : photo.service === 'haircutBeard' ? 'haircut_beard_lineup' : 'hair_cut';
+const bookLabel = svc(serviceId).book[lang];
+const filter = (['fades', 'beard', 'kids'] as const).find((t) => (photo.tags as string[]).includes(t));
+const galleryHref = routes.gallery[lang] + (filter && galleryHasChips() ? `#${filter}` : '');
+const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math.min(1600, photo.src.width), format: 'webp', quality: 74 }) : undefined;
 ---
-<figure class="work" data-tags={photo.tags.join(' ')}>
-  <Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} />
-  <figcaption>
-    <p class="style">{photo.caption[lang]}</p>
-    <a class="link-arrow" href={routes[photo.service][lang]}>{label}</a>
-  </figcaption>
+<figure class:list={['work', cls]} data-tags={photo.tags.join(' ')}>
+  {large ? (
+    <a class="work-link" href={large.src} data-lightbox data-caption={photo.caption[lang]} data-service-href={routes[photo.service][lang]}
+      data-service-label={label} data-book-href={squireUrl(serviceId)} data-service-id={serviceId} data-book-label={bookLabel}>
+      <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} /><Icon name="expand" /></span>
+    </a>
+  ) : (
+    <a class="work-link" href={galleryHref}>
+      <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} /></span>
+    </a>
+  )}
+  <figcaption><p class="style">{photo.caption[lang]}</p></figcaption>
 </figure>

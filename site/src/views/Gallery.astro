@@ -7,7 +7,8 @@ import WorkFigure from '../components/WorkFigure.astro';
 import Pending from '../components/Pending.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { photos, galleryOrder, photoAllowed } from '../data/photos';
+import { galleryList, galleryFilterTags } from '../data/photos';
+import Icon from '../components/Icon.astro';
 import { webPage, breadcrumbList } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -42,9 +43,13 @@ const c = en ? {
   chooseH: 'Elige el servicio para tu estilo', chooseP: 'Guarda una referencia y compara lo que incluye cada servicio. La foto ayuda a explicar el estilo; no garantiza un resultado idéntico.',
   seeServices: 'Ver servicios →',
 };
-const list = galleryOrder.map((k) => photos[k]).filter(photoAllowed);
+const list = galleryList();
 const hasKids = list.some((p) => p.tags.includes('kids'));
 const filters = c.filters.filter(([k]) => k !== 'kids' || hasKids);
+// §3.0: chips only when ≥2 filters have photos; with 0 photos (production today) a designed empty state
+const withPhotos = galleryFilterTags();
+const showChips = withPhotos.size >= 2;
+const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Previous photo', next: 'Next photo' } : { viewer: 'Visor de fotos', close: 'Cerrar el visor', prev: 'Foto anterior', next: 'Foto siguiente' };
 ---
 <Base lang={lang} routeKey="gallery" title={c.title} description={c.desc} schema={[webPage('gallery', lang, c.title, c.desc), breadcrumbList('gallery', lang)]}>
   <InnerHero lang={lang} routeKey="gallery" eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
@@ -54,25 +59,64 @@ const filters = c.filters.filter(([k]) => k !== 'kids' || hasKids);
 
   <section class="section surface-light" aria-labelledby="browse-h" style="padding-top:48px">
     <div class="container"><SectionHeading eyebrow={c.browseEyebrow} title={c.browseH} id="browse-h" /></div>
-    <div class="chipbar" data-filter-bar hidden>
-      <div class="container" role="group" aria-label={c.filterLabel}>
-        {filters.map(([k, l], i) => <button type="button" class="fchip" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    {list.length === 0 && (
+      <div class="container">
+        <div class="empty-card">
+          <Icon name="camera" />
+          <p>{c.lead}</p>
+          <div class="btn-row">
+            <a class="link-arrow" href={r('services')}>{c.seeServices}</a>
+            <BookBtn location="service">{u.book}</BookBtn>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="container">
-      <ul class="grid-photos g4" data-gallery role="list" style="list-style:none;padding:0;margin:0">
-        {list.map((p) => <li><WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 270px, (min-width:600px) 31vw, 45vw" /></li>)}
-      </ul>
-      <div class="gallery-empty" data-gallery-empty hidden>
-        <p>{c.empty}</p>
-        <button type="button" class="btn btn-ghost mt-4">{c.showAll}</button>
+    )}
+    {list.length > 0 && showChips && (
+      <div class="chipbar" data-filter-bar hidden>
+        <div class="container" role="group" aria-label={c.filterLabel}>
+          {filters.map(([k, l], i) => <button type="button" class="fchip" id={k === 'all' ? undefined : k} data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+        </div>
       </div>
-    </div>
+    )}
+    {list.length > 0 && (
+      <div class="container">
+        <ul class="grid-photos g4" data-gallery role="list">
+          {list.map((p) => <li><WorkFigure photo={p} lang={lang} mode="lightbox" sizes="(min-width:1024px) 270px, (min-width:600px) 31vw, 45vw" /></li>)}
+        </ul>
+        <div class="gallery-empty" data-gallery-empty hidden>
+          <p>{c.empty}</p>
+          <button type="button" class="btn btn-ghost mt-4">{c.showAll}</button>
+        </div>
+      </div>
+    )}
   </section>
+
+  {list.length > 0 && (
+    <dialog class="lightbox" aria-label={lb.viewer} data-lightbox-dialog>
+      <div class="lb-top">
+        <span class="lb-count" aria-live="polite" data-lb-count></span>
+        <button type="button" class="lb-btn" aria-label={lb.close} data-lb-close><Icon name="close" /></button>
+      </div>
+      <div class="lb-stage" data-lb-stage>
+        <img alt="" data-lb-img decoding="async" />
+        <div class="lb-nav">
+          <button type="button" class="lb-btn lb-prev" aria-label={lb.prev} data-lb-prev><Icon name="arrow" /></button>
+          <button type="button" class="lb-btn lb-next" aria-label={lb.next} data-lb-next><Icon name="arrow" /></button>
+        </div>
+      </div>
+      <div class="lb-cap">
+        <strong class="style" data-lb-cap></strong>
+        <div class="acts">
+          <a class="link-arrow" href="#" data-lb-svc></a>
+          <a class="btn btn-book-sm" href="#" data-event="squire_booking_click" data-cta-location="service" data-service-id="general" data-lb-book><span aria-hidden="true">{en ? 'Book' : 'Reservar'}</span><span class="sr-only" data-lb-book-label></span><Icon name="arrow" class="trail" /></a>
+        </div>
+      </div>
+    </dialog>
+  )}
 
   <section class="section surface-sand" aria-labelledby="choose-h">
     <div class="container">
-      <SectionHeading eyebrow={u.nav.services} title={c.chooseH} id="choose-h" intro={c.chooseP} />
+      <SectionHeading split eyebrow={u.nav.services} title={c.chooseH} id="choose-h" intro={c.chooseP} />
       <div class="btn-row">
         <a class="btn btn-ghost" href={r('services')}>{c.seeServices}</a>
         <BookBtn location="service">{u.book}</BookBtn>

@@ -153,3 +153,11 @@ export const galleryOrder = [
 ];
 
 export const capt = (ph: Photo, lang: Lang) => ph.caption[lang];
+
+/** Gallery photos visible in this build, in gallery order. */
+export const galleryList = () => galleryOrder.map((k) => photos[k]).filter(photoAllowed);
+/** Gallery filter keys (ui-refresh §3.10) that have at least one visible photo. */
+export const galleryFilterTags = (): Set<string> =>
+  new Set(galleryList().flatMap((p) => p.tags).filter((t) => t === 'fades' || t === 'beard' || t === 'kids'));
+/** The chip bar renders only when ≥2 filters have photos (§3.0). */
+export const galleryHasChips = () => galleryFilterTags().size >= 2;

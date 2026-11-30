@@ -1,5 +1,6 @@
 ---
-// Price tier card (§4.5). Prices are ★ until the owner confirms the menu.
+// Price tier card (ui-refresh §3.8). Prices are ★ until the owner confirms the menu.
+// Book is the compact outline button (full label in .sr-only); `solid` for a page's single-service card (Fades).
 import type { Service } from '../data/services';
 import { minutesLabel } from '../data/services';
 import { t } from '../i18n/ui';
@@ -7,14 +8,17 @@ import BookBtn from './BookBtn.astro';
 import Icon from './Icon.astro';
 import Star from './Star.astro';
 import { show } from '../config/site';
-interface Props { s: Service; lang: 'en' | 'es'; icon: string; points?: string[]; towel?: boolean; tag?: string; here?: boolean }
-const { s, lang, icon, points = [], towel = false, tag, here = false } = Astro.props;
+interface Props { s: Service; lang: 'en' | 'es'; icon: string; points?: string[]; towel?: boolean; tag?: string; here?: boolean; solid?: boolean }
+const { s, lang, icon, points = [], towel = false, tag, here = false, solid = false } = Astro.props;
 const u = t(lang);
 const visible = show(s);
+const featured = here || !!tag;
 ---
-<article class="card">
-  {here ? <span class="chip-tag here">{u.youAreHere}</span> : tag && <span class="chip-tag">{tag}</span>}
-  <Icon name={icon} />
+<article class:list={['card reveal', { featured }]}>
+  <div class="card-top">
+    <span class="ichip"><Icon name={icon} /></span>
+    {here ? <span class="chip-tag here">{u.youAreHere}</span> : tag && <span class="chip-tag">{tag}</span>}
+  </div>
   <h3>{s.name}</h3>
   {lang === 'es' && s.gloss.es && <p class="gloss">{s.gloss.es}</p>}
   {visible && <p class="price-row"><span class="price">${s.price}</span><span>· {minutesLabel(s.minutes, lang)}</span><Star lang={lang} on={!s.verified} /></p>}
@@ -24,5 +28,9 @@ const visible = show(s);
       {points.map((p) => <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star5" /></svg><span>{p}</span></li>)}
     </ul>
   )}
-  <BookBtn location="service" service={s.id}>{s.book[lang]}</BookBtn>
+  <div class="card-foot">
+    {solid
+      ? <BookBtn location="service" service={s.id} class="btn-full">{s.book[lang]}</BookBtn>
+      : <BookBtn location="service" service={s.id} variant="sm">{s.book[lang]}</BookBtn>}
+  </div>
 </article>
