@@ -28,6 +28,20 @@ document.addEventListener('click', (e) => {
   else w.dataLayer!.push({ event: name, ...params });
 });
 
+/* ---------- Button fill origin ----------
+   The hover fill (global.css, Buttons) grows from where the pointer entered and shrinks toward
+   where it left. enter/leave don't bubble, so listen in the capture phase. */
+const FILL = '.btn-book, .btn-primary, .btn-ghost';
+const aimFill = (e: PointerEvent) => {
+  const b = e.target as HTMLElement;
+  if (!(b instanceof HTMLElement) || !b.matches(FILL)) return;
+  const r = b.getBoundingClientRect();
+  b.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  b.style.setProperty('--my', `${e.clientY - r.top}px`);
+};
+document.addEventListener('pointerenter', aimFill, true);
+document.addEventListener('pointerleave', aimFill, true);
+
 /* ---------- Menu sheet: focus trap, Esc, focus return ---------- */
 const sheet = document.getElementById('menu-sheet');
 const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]');

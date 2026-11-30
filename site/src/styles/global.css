@@ -118,37 +118,44 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- Buttons ---------- */
-/* Primary = gold pill with a white circle + arrow on the left. On hover a dark fill sweeps in
-   from the left and the circle slides to the right edge (the reference's signature move). */
+/* Hover follows the reference theme: a round fill grows from the point where the pointer
+   entered (--mx/--my, set in site.ts; centre without JS) and shrinks back toward where it left.
+   On primaries the arrow circle also slides from the left edge to the right edge and turns 45°. */
 .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:var(--r-btn);
   font:700 var(--t-button)/1.15 var(--font-display);letter-spacing:0;text-decoration:none;text-align:center;cursor:pointer;
   transition:color var(--dur-3) var(--ease-in-out),background-color var(--dur-2),border-color var(--dur-2),padding var(--dur-3) var(--ease-in-out)}
 .btn .icon{width:18px;height:18px;transition:transform var(--dur-3) var(--ease-in-out)}
 .btn-book,.btn-primary{background:var(--cta);color:var(--cta-ink);border:0}
-.btn-book::after,.btn-primary::after{content:"";position:absolute;inset:0 auto 0 0;width:0;z-index:-1;border-radius:inherit;background:var(--ink);transition:width var(--dur-3) var(--ease-in-out)}
+.btn-book::after,.btn-primary::after,.btn-ghost::after{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:0;aspect-ratio:1;z-index:-1;border-radius:50%;translate:-50% -50%;pointer-events:none;background:var(--ink);transition:width var(--dur-3) var(--ease-in-out)}
 .surface-dark .btn-book::after,.surface-dark .btn-primary::after,.hero .btn-book::after,.inner-hero .btn-book::after,.inner-hero .btn-primary::after,.site-header .btn-book::after,.footer .btn-book::after,.sheet .btn-book::after,.sticky .btn-book::after{background:var(--bone)}
-.btn-book:has(.bi),.btn-primary:has(.bi){padding:5px 26px 5px 5px;gap:12px}
-.bi{position:relative;width:40px;height:40px;flex:none;border-radius:50%;background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;transition:transform var(--dur-3) var(--ease-in-out),background-color var(--dur-3)}
+.btn-ghost::after{background:var(--gold)}
+/* The circle is taken out of flow so it can travel the full width; padding reserves its slot and
+   swaps sides on hover, which carries the label across. 3-class selector beats `.acts2 .btn` etc. */
+.btn:is(.btn-book,.btn-primary):has(.bi){--bi:40px;--bi-in:5px;--bi-gap:12px;--bi-end:26px;
+  padding:var(--bi-in) var(--bi-end) var(--bi-in) calc(var(--bi-in) + var(--bi) + var(--bi-gap))}
+.bi{position:absolute;top:50%;left:var(--bi-in,5px);translate:0 -50%;width:var(--bi,40px);height:var(--bi,40px);border-radius:50%;background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+  transition:left var(--dur-3) var(--ease-in-out),rotate var(--dur-3) var(--ease-in-out),background-color var(--dur-3) var(--ease-in-out)}
 .bi .icon{width:18px;height:18px;stroke-width:2}
 @media (hover:hover){
   .btn-book:hover,.btn-primary:hover{color:var(--bone)}
   .surface-dark .btn-book:hover,.surface-dark .btn-primary:hover,.hero .btn-book:hover,.inner-hero .btn-book:hover,.inner-hero .btn-primary:hover,.site-header .btn-book:hover,.footer .btn-book:hover,.sheet .btn-book:hover,.sticky .btn-book:hover{color:var(--ink)}
-  .btn-book:hover::after,.btn-primary:hover::after{width:100%}
-  .btn-book:hover .bi .icon,.btn-primary:hover .bi .icon{transform:rotate(45deg)}
-  .btn:hover .trail{transform:translateX(3px)}
+  .btn-book:hover::after,.btn-primary:hover::after,.btn-ghost:hover::after{width:250%}
+  .btn:is(.btn-book,.btn-primary):has(.bi):hover{padding:var(--bi-in) calc(var(--bi-in) + var(--bi) + var(--bi-gap)) var(--bi-in) var(--bi-end)}
+  .btn:hover .bi{left:calc(100% - var(--bi) - var(--bi-in));rotate:45deg;background:var(--gold)}
 }
-.btn-book:active::after,.btn-primary:active::after{width:100%}
+.btn-book:active::after,.btn-primary:active::after,.btn-ghost:active::after{width:250%}
 .btn-book:active,.btn-primary:active{color:var(--bone)}
 .surface-dark .btn-book:active,.hero .btn-book:active,.inner-hero .btn-book:active,.sticky .btn-book:active,.footer .btn-book:active{color:var(--ink)}
 /* Compact Book for rows/cards (reference "View Details ↗"): bold label + small gold circle. Full label in .sr-only. */
 .btn-book-sm{min-height:44px;padding:0 4px;gap:10px;background:transparent;color:var(--head,var(--ink));border:0;white-space:nowrap;overflow:visible;border-radius:var(--r-sm)}
-.btn-book-sm .trail{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transform:rotate(-45deg)}
-@media (hover:hover){.btn-book-sm:hover{color:var(--accent)}.btn-book-sm:hover .trail{transform:rotate(0deg)}.btn:hover .btn-book-sm .trail{transform:none}}
+.btn-book-sm .trail{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2}
+@media (hover:hover){.btn-book-sm:hover{color:var(--accent)}.btn-book-sm:hover .trail{transform:rotate(45deg)}}
 .btn-ghost{background:transparent;color:var(--head,inherit);border:1px solid var(--line);}
 .btn-ghost .icon{color:var(--gold)}
 .surface-light .btn-ghost .icon,.surface-sand .btn-ghost .icon,.surface-paper .btn-ghost .icon{color:var(--gold-deep)}
-.btn-ghost:active{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-@media (hover:hover){.btn-ghost:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn-ghost:hover .icon{color:var(--ink)}}
+.btn.btn-ghost:active{border-color:var(--gold);color:var(--ink)}
+.btn.btn-ghost:active .icon{color:var(--ink)}
+@media (hover:hover){.btn.btn-ghost:hover{border-color:var(--gold);color:var(--ink)}.btn.btn-ghost:hover .icon{color:var(--ink)}}
 .hero .btn-ghost,.inner-hero .btn-ghost{border-color:rgb(255 255 255/.35);color:var(--bone)}
 .btn-full{width:100%}
 .btn-full-m{width:100%}
@@ -419,10 +426,10 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .svc-card .svc-meta{margin-top:10px;font:600 15px/1.4 var(--font-display);color:var(--accent);opacity:1}
 .svc-card .svc-foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font:700 16px/1 var(--font-display);color:var(--head,var(--ink))}
 .svc-card .svc-body{margin-bottom:24px}
-.svc-card .svc-foot .icon{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transform:rotate(-45deg);transition:transform var(--dur-3) var(--ease-out)}
+.svc-card .svc-foot .icon{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transition:transform var(--dur-3) var(--ease-out)}
 .svc-card:focus-visible{outline-offset:4px}
 @media (min-width:1024px){.svc-card .svc-ic{width:64px;height:64px;margin:36px 0 34px}}
-@media (hover:hover){.svc-card:hover{transform:translateY(-6px)}.svc-card:hover .svc-foot .icon{transform:rotate(0)}}
+@media (hover:hover){.svc-card:hover{transform:translateY(-6px)}.svc-card:hover .svc-foot .icon{transform:rotate(45deg)}}
 
 /* ---------- Price card ---------- */
 .cards{display:grid;gap:var(--grid-gap)}
@@ -836,8 +843,7 @@ section.slim{padding:0}
 .sticky .act:active{background:var(--ink-3)}
 @media (hover:hover){.sticky .act:hover{background:var(--ink-3)}}
 .sticky .btn{min-height:48px;padding:0 12px;font-size:15px}
-.sticky .btn-book:has(.bi){padding:4px 16px 4px 4px;gap:10px}
-.sticky .bi{width:40px;height:40px}
+.sticky .btn-book:has(.bi){--bi-in:4px;--bi-gap:10px;--bi-end:16px}
 .sticky:not(.two):has(> :nth-child(2):last-child){grid-template-columns:30fr 70fr}
 
 /* ---------- AI atmosphere drop-in (image-plan §5; AtmoImg.astro) ---------- */
