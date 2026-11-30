@@ -36,6 +36,7 @@ export type AtmoName =
   | 'ai-texture-leather-walnut'
   | 'ai-tools-flatlay'
   | 'ai-chair-detail'
+  | 'ai-kids-still-life'
   | 'ai-hot-towel'
   | 'ai-tools-corner';
 

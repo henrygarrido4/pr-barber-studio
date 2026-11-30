@@ -307,6 +307,11 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .inner-hero > .atmo-img,.inner-hero > .ih-bg{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden;margin:0}
 .inner-hero > .atmo-img img,.inner-hero > .ih-bg img{width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0}
 .inner-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(24 24 24/.78) 0%,rgb(24 24 24/.86) 60%,rgb(24 24 24/.95) 100%)}
+/* AI atmosphere heroes (and `.bg-tint` photo heroes): the generic `.has-atmo-img>.atmo-img{z-index:-1}` below would lift the image over this overlay. The files keep their
+   subject in the right half (image-prompts §3–§4b), so desktop darkens only the text side; phones stack text over the whole image. */
+.inner-hero.has-atmo-img > .atmo-img{z-index:-2}
+.inner-hero.has-atmo-img::before,.inner-hero.bg-tint::before{background:linear-gradient(180deg,rgb(24 24 24/.74) 0%,rgb(24 24 24/.82) 55%,rgb(24 24 24/.9) 100%)}
+@media (min-width:1024px){.inner-hero.has-atmo-img::before,.inner-hero.bg-tint::before{background:linear-gradient(180deg,rgb(24 24 24/.55) 0,transparent 150px),linear-gradient(90deg,rgb(24 24 24/.92) 0%,rgb(24 24 24/.82) 42%,rgb(24 24 24/.4) 70%,rgb(24 24 24/.25) 100%)}}
 .inner-hero.atmo-fallback::before,.inner-hero.surface-dark:not(:has(> .ih-bg))::before{background:radial-gradient(70% 80% at 85% 10%,rgb(231 185 97/.12) 0%,transparent 65%)}
 .inner-hero .container{position:relative;z-index:1;display:grid;gap:28px;padding-top:40px;padding-bottom:56px}
 @media (min-width:1024px){

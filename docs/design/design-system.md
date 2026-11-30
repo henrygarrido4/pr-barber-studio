@@ -86,7 +86,7 @@ Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px
 
 ### 4.3 Hero
 - **A, Home:** a full-bleed photo with the label, H1, lead, Book and See prices at the bottom left, and a glass "Find the shop" card at the bottom right (address, Directions, Call, and hours once they are verified). The image choice is in §5.
-- **B, inner pages ("page header"):** the real shop interior under an 80–95% ink overlay, then label, H1, breadcrumbs (current page in gold), lead and Book. An `A-` atmosphere file replaces the interior on the pages that use one, once it exists.
+- **B, inner pages ("page header"):** a photo under an ink overlay, then label, H1, breadcrumbs (current page in gold), lead and Book. Services, the service pages, Book, FAQ and Reviews use an `A-` atmosphere file (image-plan §5). About and Gallery use the real shop interior under an 80–95% overlay. Visit uses the same interior cropped to the barber pole and door, under the atmosphere heroes' tint: dark behind the text, lighter on the right.
 
 ### 4.4 Section heading
 Label pill, then the H2, then an optional intro. Centered on service, price, work and review bands. Left-aligned in splits.

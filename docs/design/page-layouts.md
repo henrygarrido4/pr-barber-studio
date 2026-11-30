@@ -27,7 +27,7 @@ Every ES page mirrors its EN section order exactly, with the ES labels from WS �
 
 Not built in this phase: `/services/beard-grooming/`, `/services/line-up/` and every `/areas/…` page (conditional gates, WS §1.1). No `/locations/`, `/team/`, `/blog/` or `/pricing/` URLs.
 
-**Inner-hero backgrounds (design-system §4.3B):** every inner page shows the real shop interior (Google Business Profile g02, no people) under a dark overlay, `alt=""`. Services, the service detail pages and Book switch to `A-tools`, and FAQ and Reviews to `A-chair`, only if an approved AI atmosphere file lands. Visit, About and Gallery keep the real interior.
+**Inner-hero backgrounds (design-system §4.3B):** Services, Haircuts, Fades, Haircut + beard and Book use `A-tools`, Kids uses `A-kids`, and FAQ and Reviews use `A-chair` (image-plan §5). Visit, About and Gallery use the real shop interior (Google Business Profile g02, no people), `alt=""`, and never an AI image. Visit crops it to the barber pole and door with the lighter, left-weighted tint.
 
 **Page templates in Astro:** one layout (`Base.astro`). On desktop the header floats transparently over every page's dark hero and turns solid on scroll. Home uses Hero A (§4.3A) and all other pages the inner hero (§4.3B). Service pages share their section pattern (§3–5 below).
 

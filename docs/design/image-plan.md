@@ -74,8 +74,9 @@ The Higgsfield MCP connector can generate images (the `A-corner` file and the fo
 |---|---|---|---|---|
 | `A-hero-bg` | `ai-hero-tools-desktop.webp`, `ai-hero-tools-mobile.webp` | 16:9, 9:16 | Not used since v3: the home hero is a real photo (design-system §5) | n/a |
 | `A-texture` | `ai-texture-leather-walnut.webp` | 3:2 | Not used since v3: the testimonial band is a white card on sand | n/a |
-| `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, service pages, Book | `.85` flat |
-| `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | `.85` flat |
+| `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Phones `.74 → .90` top to bottom; 1024 px and up `.92` behind the text fading to `.25` on the right, where the subject sits |
+| `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | Same as `A-tools` |
+| `A-kids` | `ai-kids-still-life.webp` | 16:9 | Inner hero: Kids & family | Same as `A-tools` |
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
 | `A-corner` | `ai-tools-corner.webp` (transparent cutout) | 1:1 | Home Services section, fanned out of the bottom-left corner behind the cards, 1024 px and up only | None: no background to darken, and the cards cover it |
 
@@ -132,26 +133,26 @@ The grade, identical for every pixel: 25% blend toward a smoothstep S-curve (gen
 | AB-1 | About `/about/` · `/es/nosotros/` | Hero side (`About.astro:72` `.monogram`) | Monogram | **(b)** | `team/johnny-portrait.jpg` (4:5), `50% 30%`. Same file as H-3 but a different page, so no repeat on a page |
 | AB-2 | About | "How Johnny works" feature (`About.astro:87`) | `PhotoSoon` only if consent gate off | Filled already | `curly-top-temple-taper.jpg` (`W-about-1`), no change. Not the portrait: it's already in the hero on this page |
 | AB-3 | About | "The shop" split (`About.astro:108`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` (4:5): interior, hex ceiling lights, red-caped chair, barber pole. No people, so it ships in production. ★ Owner to confirm it is the current shop. Still never `curly-top-high-skin-fade.jpg`/`curly-mohawk-burst-fade.jpg` |
-| SV-1 | Services `/services/` · `/es/servicios/` | Inner hero background (`Services.astro:71` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | `ai-tools-flatlay.webp`, `.85` overlay. Prompt: §3 |
+| SV-1 | Services `/services/` · `/es/servicios/` | Inner hero background (`Services.astro:71` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | `ai-tools-flatlay.webp`, overlay per §5. Prompt: image-prompts §3 |
 | SV-2 | Services | Beard compare, "Line up" figure (`Services.astro:90`) | `PhotoSoon` | **Filled** (GBP g10, board 2026-11-29) | `work/beard-line-up-full-beard.jpg` (4:3). "Line up" label is board-directed, not owner-confirmed (PROVENANCE.md); adult consent gate as other work photos |
 | SV-3 | Services | Beard compare, "Shape up" figure (`Services.astro:94`) | `PhotoSoon` | **Filled** (GBP g09, board 2026-11-29) | `work/beard-shape-up-short-beard.jpg` (4:3). "Shape up" label is board-directed, not owner-confirmed |
-| HC-1 | Haircuts `/services/haircuts/` · `/es/servicios/cortes/` | Inner hero background (`Haircuts.astro:85` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | `ai-tools-flatlay.webp`, `.85` overlay. Side photo stays `full-curly-top-tapered-neckline.jpg` |
+| HC-1 | Haircuts `/services/haircuts/` · `/es/servicios/cortes/` | Inner hero background (`Haircuts.astro:85` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | `ai-tools-flatlay.webp`, overlay per §5. Side photo stays `full-curly-top-tapered-neckline.jpg` |
 | HC-2 | Haircuts | Inclusions panel (`Haircuts.astro:102` `.feature-img.atmo-fallback`) | `PhotoSoon` on `.atmo-fallback` | **(c)** background + **(d)** photos | Background: `ai-hot-towel.webp`, `.70` overlay, `alt=""`, **only after Johnny confirms a hot-towel step is part of this service** (it's ★ in the copy; an AI towel next to an unconfirmed "Hot towel" step reads as a claim). The `PhotoSoon` box stays on top until the owner's `P-ritual-1…3` photos arrive. No cut photo here: the panel promises the process, not a result. Prompt: §5 |
 | HC-3 | Haircuts | Book-with-Johnny card (`JohnnyCard.astro:11`) | Small monogram | **(b)** | `team/johnny-portrait-square.jpg`, `50% 35%`, 200 px |
-| FD-1 | Fades `/services/fades/` · `/es/servicios/degradados/` | Inner hero background (`Fades.astro:85` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1. Side photo stays `mid-skin-fade-short-crop.jpg` |
+| FD-1 | Fades `/services/fades/` · `/es/servicios/degradados/` | Inner hero background (`Fades.astro:85` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | Same as SV-1. Side photo stays `mid-skin-fade-short-crop.jpg` |
 | FD-2 | Fades | JohnnyCard | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
-| HB-1 | Haircut + beard `/services/haircut-beard/` · `/es/servicios/corte-y-barba/` | Inner hero background (`HaircutBeard.astro:90` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1. Side photo stays `skin-fade-full-beard.jpg` |
+| HB-1 | Haircut + beard `/services/haircut-beard/` · `/es/servicios/corte-y-barba/` | Inner hero background (`HaircutBeard.astro:90` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | Same as SV-1. Side photo stays `skin-fade-full-beard.jpg` |
 | HB-2 | Haircut + beard | "Before" figure (`HaircutBeard.astro:122`) | `PhotoSoon` "Before" | **(d)** before/after | Owner's real before photo of the same client as HB-3. Never a random cut photo, never AI |
 | HB-3 | Haircut + beard | "After" figure (`HaircutBeard.astro:123`) | `PhotoSoon` "After" | **(d)** before/after | Matching after photo |
 | HB-4 | Haircut + beard | JohnnyCard | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
-| KD-1 | Kids `/services/kids-haircuts/` · `/es/servicios/cortes-para-ninos/` | Inner hero background (`Kids.astro:84` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1 |
+| KD-1 | Kids `/services/kids-haircuts/` · `/es/servicios/cortes-para-ninos/` | Inner hero background (`Kids.astro:85` `atmo`) | Shop interior | **Filled** `A-kids` (2026-11-30) | `ai-kids-still-life.webp`: lollipop jar, brush, comb, toy car. No child: the real kids photos stay consent-gated. Prompt: image-prompts §4b |
 | KD-2 | Kids | Hero side (`Kids.astro:88`) | `PhotoSoon` | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5), same gate as H-2. Hero side is hidden below 1024 px by design |
 | KD-3 | Kids | Split image (`Kids.astro:110`) | `PhotoSoon` | **Filled** (GBP g14, board 2026-11-29) | `work/kids-low-fade-line-design.jpg` (4:5), same gate as H-2. g03 not used (same boy as g15 in the hero). Alternates: `kids-fade-zigzag-design.jpg`, `lightning-bolt-design-low-fade.jpg` |
-| BK-1 | Book `/book/` · `/es/reservar/` | Inner hero background (`Book.astro:65` `atmo`) | `.atmo-fallback` | **(c)** `A-tools` | Same as SV-1 |
+| BK-1 | Book `/book/` · `/es/reservar/` | Inner hero background (`Book.astro:65` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | Same as SV-1 |
 | BK-2 | Book | Your-barber card (`Book.astro:79` JohnnyCard) | Small monogram | **(b)** | `team/johnny-portrait-square.jpg` |
 | BK-3 | Book | SQUIRE flow (§5, numbered text) | Text steps | **(d)** `P-squire-flow` | Owner's real phone screenshot of the SQUIRE booking flow. Never a mock-up |
-| FQ-1 | FAQ `/faq/` · `/es/preguntas-frecuentes/` | Inner hero background (`FaqPage.astro:82` `atmo`) | `.atmo-fallback` | **(c)** `A-chair` | `ai-chair-detail.webp`, `.85` overlay. Prompt: §4 |
-| RV-1 | Reviews `/reviews/` · `/es/opiniones/` | Inner hero background (`Reviews.astro:54` `atmo`) | `.atmo-fallback` | **(c)** `A-chair` | Same as FQ-1 |
+| FQ-1 | FAQ `/faq/` · `/es/preguntas-frecuentes/` | Inner hero background (`FaqPage.astro:82` `atmo`) | Shop interior | **Filled** `A-chair` (2026-11-30) | `ai-chair-detail.webp`, overlay per §5. Prompt: image-prompts §4 |
+| RV-1 | Reviews `/reviews/` · `/es/opiniones/` | Inner hero background (`Reviews.astro:54` `atmo`) | Shop interior | **Filled** `A-chair` (2026-11-30) | Same as FQ-1 |
 | VS-1 | Visit `/visit/` · `/es/visitanos/` | Map panel (`Visit.astro:77` `.map.atmo-fallback`) | CSS panel → directions | **(d)** `P-map` | Static map of the verified pin |
 | VS-2 | Visit | Entrance split (`Visit.astro:93`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` with figcaption "Inside the shop" / "Dentro de la barbería": it is **not** the entrance. A real storefront/entrance photo (`P-entrance`/`P-exterior`) is still wanted here |
 
@@ -161,7 +162,7 @@ Gallery (`/gallery/`) has no empty slot: its inner hero isn't an `atmo` slot and
 
 - **(a) fill now with an owner photo: 0.** Every empty slot promises a subject none of the 19 cut photos shows: a child (kids, consent-gated), a specific beard service, a before/after pair, the hot-towel process, the interior, the entrance, the map or the SQUIRE screen. Dropping a random fade photo into those would mislabel the work, which is exactly what the board brief rules out. The cut photos already fill every slot that just needs "real work" (hero frames, tiles, strips, gallery).
 - **(b) founder portrait: 6** (H-3, AB-1 at 4:5; HC-3, FD-2, HB-4, BK-2 square). Real crop now, Nano Banana edit after owner approval.
-- **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), using 5 existing prompts. All covered (image-prompts §7).
+- **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), all covered (image-prompts §7). Filled 2026-11-30: every inner hero (SV-1, HC-1, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1). Still open: HC-2 (`A-towel`, gated). H-1 and H-5 are retired.
 - **(d) owner-supplied, fallback kept: 12** (H-2, H-4, AB-3, SV-2, SV-3, HB-2, HB-3, KD-2, KD-3, BK-3, VS-1, VS-2, plus the `P-ritual` photos inside HC-2).
 - Plus AB-2 and H-6 (`A-corner`), already filled.
 

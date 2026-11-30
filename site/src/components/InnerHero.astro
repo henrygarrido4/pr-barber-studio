@@ -8,19 +8,23 @@ import AtmoImg from './AtmoImg.astro';
 import { atmo as atmoFile, type AtmoName } from '../data/images';
 import { shopInterior } from '../data/photos';
 import type { Lang, RouteKey } from '../data/routes';
-interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; atmoName?: AtmoName; crumbs?: boolean; withSide?: boolean; sideFirst?: boolean }
-const { lang, routeKey, eyebrow, title, lead, atmo = false, atmoName = 'ai-tools-flatlay', crumbs = true, withSide = false, sideFirst = false } = Astro.props;
+interface Props { lang: Lang; routeKey: RouteKey; eyebrow?: string; title: string; lead?: string; atmo?: boolean; atmoName?: AtmoName; crumbs?: boolean; withSide?: boolean; sideFirst?: boolean;
+  /** Shop-interior background only: crop position, and the left-weighted tint the atmosphere heroes use (subject kept on the right). */
+  bgFocal?: string; bgTint?: boolean }
+const { lang, routeKey, eyebrow, title, lead, atmo = false, atmoName = 'ai-tools-flatlay', crumbs = true, withSide = false, sideFirst = false, bgFocal = '50% 30%', bgTint = false } = Astro.props;
 const hasAi = atmo && !!atmoFile(atmoName);
-// Sits under a ~.85 overlay, so a small, soft WebP is enough (≤ ~60 KB).
-const bgSmall = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 720, format: 'webp', quality: 40 });
-const bgLarge = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 1080, format: 'webp', quality: 40 });
+// Sits under a ~.85 overlay, so a small, soft WebP is enough (≤ ~60 KB). With `bgTint` the right side shows through, so it gets more quality.
+const q = bgTint ? 62 : 40;
+const bgSmall = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 720, format: 'webp', quality: q });
+const bgLarge = hasAi ? undefined : await getImage({ src: shopInterior.src, width: 1080, format: 'webp', quality: q });
 ---
-<section class:list={['inner-hero', { 'has-atmo-img': hasAi, 'with-photo': withSide, 'side-first': sideFirst }]} aria-labelledby="page-h1">
-  {hasAi && <AtmoImg name={atmoName} />}
+<section class:list={['inner-hero', { 'has-atmo-img': hasAi, 'bg-tint': bgTint && !hasAi, 'with-photo': withSide, 'side-first': sideFirst }]} aria-labelledby="page-h1">
+  {/* The atmosphere files keep their subject in the right half (image-prompts §3–§4b), so narrow crops anchor right. */}
+  {hasAi && <AtmoImg name={atmoName} focal="72% 50%" />}
   {bgSmall && bgLarge && (
     <picture class="ih-bg" aria-hidden="true">
       <source media="(min-width:720px)" srcset={bgLarge.src} type="image/webp" />
-      <img src={bgSmall.src} alt="" decoding="async" width={bgSmall.attributes.width} height={bgSmall.attributes.height} style="object-position:50% 30%" />
+      <img src={bgSmall.src} alt="" decoding="async" width={bgSmall.attributes.width} height={bgSmall.attributes.height} style={`object-position:${bgFocal}`} />
     </picture>
   )}
   <div class="container">
