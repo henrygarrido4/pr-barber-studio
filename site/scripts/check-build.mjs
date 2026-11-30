@@ -108,7 +108,7 @@ const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.me
 const minorConsent = /minorPhotoConsent:\s*true/.test(siteTs);
 if (!isPreview && !minorConsent && minorFiles.length) errors.push(`production dist contains minors' photo files (gates.minorPhotoConsent is false): ${minorFiles.join(', ')}`);
 if (!isPreview && !minorConsent) for (const [p] of pages) { if (MINOR_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references a minor's photo in production`); }
-if (isPreview && !MINOR_FILES.slice(0, 2).every((n) => minorFiles.some((f) => f.startsWith(n + '.')))) errors.push('preview build is missing the Google Business Profile kids photos (H-2/KD-2/KD-3)');
+if (isPreview && !minorFiles.some((f) => f.startsWith(MINOR_FILES[0] + '.'))) errors.push('preview build is missing the Google Business Profile kids photo (H-2/KD-3)');
 console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- ')); process.exit(1); }
