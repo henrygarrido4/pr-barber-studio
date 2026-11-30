@@ -1,0 +1,10 @@
+# The Astro site lives in site/, not the repo root.
+# PREVIEW_MODE is left unset on purpose: this deploys the noindex preview (★ markers visible)
+# for owner review. Set PREVIEW_MODE=false only after the owner signs off (see site/README.md).
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

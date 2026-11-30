@@ -53,6 +53,8 @@ All business facts live in **`src/config/site.ts`**: NAP, phone, hours, SQUIRE l
 
 Keep a separate preview deployment (the default `PREVIEW_MODE`) for owner review. It is noindex.
 
+**Netlify** reads `netlify.toml` at the repo root (base `site`, publish `dist`), which deploys that preview build. For production, set the same env vars above in Site configuration → Environment variables.
+
 ## Where things are
 
 ```
