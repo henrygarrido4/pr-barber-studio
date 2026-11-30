@@ -14,7 +14,7 @@ Every image shipped by the site. Originals stay in `docs/images/` (copied, not m
 | drop-fade-cross-design.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | full-curly-top-tapered-neckline.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | kids-fade-zigzag-design.jpg | Owner photo (minor) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
-| lightning-bolt-design-low-fade.jpg | Owner photo (treated as minor) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
+| lightning-bolt-design-low-fade.jpg | Owner photo (treated as minor); 44 px white side bars baked into the original cropped off (centered 1112 px square, no retouching) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
 | long-curly-top-burst-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | low-taper-fade-full-beard.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | mid-skin-fade-short-crop.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |

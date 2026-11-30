@@ -98,7 +98,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
         <button type="button" class="lb-btn" aria-label={lb.close} data-lb-close><Icon name="close" /></button>
       </div>
       <div class="lb-stage" data-lb-stage>
-        <img alt="" data-lb-img decoding="async" />
+        <div class="lb-frame"><img alt="" data-lb-img decoding="async" /></div>
         <div class="lb-nav">
           <button type="button" class="lb-btn lb-prev" aria-label={lb.prev} data-lb-prev><Icon name="arrow" /></button>
           <button type="button" class="lb-btn lb-next" aria-label={lb.next} data-lb-next><Icon name="arrow" /></button>

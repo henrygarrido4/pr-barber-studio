@@ -156,6 +156,8 @@ document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((rc) => {
 });
 
 /* ---------- Gallery lightbox (native <dialog>: focus trap, Esc, inert page) ---------- */
+// Same pattern as Elementor's lightbox: zoom-fade in and out, slide between photos, and a click on the dark area
+// (anything that isn't the photo, a control or the caption) closes it.
 const lb = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
 if (lb && typeof lb.showModal === 'function') {
   const $ = <T extends HTMLElement>(sel: string) => lb.querySelector<T>(sel)!;
@@ -171,13 +173,15 @@ if (lb && typeof lb.showModal === 'function') {
   let list: HTMLAnchorElement[] = [];
   let i = 0;
   let opener: HTMLAnchorElement | null = null;
-  const show = (n: number) => {
+  const show = (n: number, dir = 0) => {
     i = (n + list.length) % list.length;
     const a = list[i];
     const thumb = a.querySelector('img');
     img.src = a.href;
     img.alt = thumb?.alt || '';
-    if (!reduced) { img.style.animation = 'none'; void img.offsetWidth; img.style.animation = ''; }
+    img.style.objectPosition = a.dataset.focal || '50% 50%';
+    img.classList.remove('go-next', 'go-prev');
+    if (dir && !reduced) { void img.offsetWidth; img.classList.add(dir > 0 ? 'go-next' : 'go-prev'); }
     cap.textContent = a.dataset.caption || '';
     svcLink.href = a.dataset.serviceHref || '#';
     svcLink.textContent = a.dataset.serviceLabel || '';
@@ -185,6 +189,18 @@ if (lb && typeof lb.showModal === 'function') {
     book.dataset.serviceId = a.dataset.serviceId || 'general';
     bookLabel.textContent = ' ' + (a.dataset.bookLabel || '');
     count.textContent = `${i + 1} / ${list.length}`;
+  };
+  const step = (d: number) => show(i + d, d);
+  let closing = false;
+  const close = () => {
+    if (!lb.open || closing) return;
+    if (reduced) { lb.close(); return; }
+    closing = true;
+    lb.classList.add('is-closing');
+    const done = () => { lb.removeEventListener('animationend', onEnd); clearTimeout(t); lb.classList.remove('is-closing'); closing = false; lb.close(); };
+    const onEnd = (e: AnimationEvent) => { if (e.target === lb) done(); };
+    const t = setTimeout(done, 400);
+    lb.addEventListener('animationend', onEnd);
   };
   all.forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -196,23 +212,31 @@ if (lb && typeof lb.showModal === 'function') {
     document.body.style.overflow = 'hidden';
     closeBtn.focus();
   }));
-  closeBtn.addEventListener('click', () => lb.close());
-  $('[data-lb-prev]').addEventListener('click', () => show(i - 1));
-  $('[data-lb-next]').addEventListener('click', () => show(i + 1));
+  closeBtn.addEventListener('click', close);
+  $('[data-lb-prev]').addEventListener('click', () => step(-1));
+  $('[data-lb-next]').addEventListener('click', () => step(1));
+  // Esc: run the same fade-out instead of the instant native close
+  lb.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   lb.addEventListener('close', () => { document.body.style.overflow = ''; img.removeAttribute('src'); opener?.focus(); });
   lb.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });
   // Touch: horizontal swipe ≥40 px = prev/next; swipe down ≥80 px closes
   const stage = $('[data-lb-stage]');
-  let x0: number | null = null; let y0 = 0;
-  stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+  let x0: number | null = null; let y0 = 0; let swiped = false;
+  stage.addEventListener('pointerdown', (e) => { swiped = false; if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
   stage.addEventListener('pointerup', (e) => {
     if (x0 === null) return;
     const dx = e.clientX - x0; const dy = e.clientY - y0; x0 = null;
-    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
-    else if (dy >= 80) lb.close();
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; step(dx < 0 ? 1 : -1); }
+    else if (dy >= 80) { swiped = true; close(); }
+  });
+  // Click outside the photo closes. The photo, buttons, links and caption text stay interactive.
+  lb.addEventListener('click', (e) => {
+    if (swiped) { swiped = false; return; }
+    const el = e.target as Element;
+    if (!el.closest('.lb-frame, button, a, [data-lb-cap]')) close();
   });
 }
 
