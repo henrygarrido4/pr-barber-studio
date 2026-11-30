@@ -23,7 +23,7 @@ const lang = Astro.url.pathname.startsWith('/es/') ? 'es' : 'en';
 const short = lang === 'es' ? 'Reservar' : 'Book';
 ---
 {sm ? (
-  <a id={id} class:list={['btn btn-book-sm', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span aria-hidden="true">{short}</span><span class="sr-only" set:html={full} /><Icon name="arrow" class="trail" /></a>
+  <a id={id} class:list={['btn btn-book-sm', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span aria-hidden="true">{short}</span><span class="sr-only" set:html={full} /><Icon name="arrow-ne" class="trail" /></a>
 ) : variant === 'link' ? (
   <a id={id} class:list={['book-link', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><slot /></a>
 ) : (

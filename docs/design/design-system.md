@@ -8,7 +8,7 @@ Updated November 30, 2026 on board direction: "follow the design used at demo.aw
 |---|---|
 | Cream page (`#F5EEE7`) alternating with near-black bands (`#181818`); one warm gold accent (`#E7B961`); white cards on cream, translucent cards on black | The promo top bar and "Buy Now" float (theme marketing) |
 | Inter throughout: 600 weight, tight tracking (−0.03em) on headings, 16 px body | Newsletter, social icons (no confirmed handles), blog, team grid (no confirmed staff) |
-| Pill buttons: gold fill, a white circle with a ↗ arrow on the left, and a dark fill that sweeps in on hover | "Trusted by 58,900+ users", star ratings and testimonials with stock portraits. We have no verified numbers or permissioned reviews, and `Review` schema stays banned |
+| Pill buttons: gold fill, a white circle with a ↗ arrow on the left. On hover a round dark fill grows from the pointer and the circle slides to the right edge | "Trusted by 58,900+ users", star ratings and testimonials with stock portraits. We have no verified numbers or permissioned reviews, and `Review` schema stays banned |
 | Section labels as outlined pills with a gold dot, above a large heading | Stock photos of barbers and clients. Every person shown is a real owner photo or the founder portrait, under the existing gates |
 | Full-bleed photo hero: copy bottom-left, a glass "opening hours" card bottom-right | "Our history" timeline (no confirmed dates) and the video popup |
 | About block: two stacked photos, a rotating circular text badge, two feature rows, a button and a signature | |
@@ -69,15 +69,15 @@ One self-hosted variable WOFF2 file: Inter, latin subset (covers Spanish), prelo
 - **Container:** 1360 px wide with 40 px gutters, so content is 1280 px (the reference's width). Gutters are 20 px below 600 px and 32 px from 600 px.
 - **Section padding:** 64 px on phones, up to 120 px on desktop.
 - **Elevation:** flat. Cards have no shadow. Only floating UI (menu sheet, lightbox, skip link) is lifted.
-- **Motion:** button fill sweep 400 ms, card lift 4–6 px on hover, photo zoom 1.06 on hover, a slow 18 s rotation on the about badge, and CSS-only scroll reveal. `prefers-reduced-motion` turns all of it off.
+- **Motion:** button fill and arrow slide 400 ms, card lift 4–6 px on hover, photo zoom 1.06 on hover, a slow 18 s rotation on the about badge, and CSS-only scroll reveal. `prefers-reduced-motion` turns all of it off.
 
 ## 4. Components
 
 Numbers match the references in [page-layouts.md](page-layouts.md) and [image-plan.md](image-plan.md).
 
 ### 4.1 Buttons
-- **Primary** (`.btn-book`, `.btn-primary`): a gold pill with a white 40 px circle and a ↗ arrow on the left. On hover a dark fill sweeps in (white on dark bands) and the arrow turns. Every Book on SQUIRE button uses it. Non-booking primaries such as "Meet Johnny" and "See the gallery" use the same look without the booking event.
-- **Secondary** (`.btn-ghost`): an outlined pill that fills gold on hover. Used for See prices, Call and Directions.
+- **Primary** (`.btn-book`, `.btn-primary`): a gold pill with a white 40 px circle and a ↗ arrow on the left. On hover a round dark fill (white on dark bands) grows from the point where the pointer entered, and the circle slides to the right edge, turns gold and rotates the arrow to point right. The label moves left to make room. Every Book on SQUIRE button uses it. Non-booking primaries such as "Meet Johnny" and "See the gallery" use the same look without the booking event.
+- **Secondary** (`.btn-ghost`): an outlined pill that fills gold on hover, with the same round fill from the pointer. Used for See prices, Call and Directions.
 - **Row Book** (`.btn-book-sm`): bold "Book" plus a small gold arrow circle, the reference's "View Details ↗". The full label stays in `.sr-only`.
 - **Inline Book** (`BookBtn variant="link"`): an underlined link at the end of a section's bottom line.
 
