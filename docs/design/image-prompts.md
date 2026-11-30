@@ -90,6 +90,59 @@ No text, no letters, no logos, no watermarks, no brand marks anywhere in the ima
 
 > 6B invents something we can't see in the reference (the hair under the cap). It is optional, and the owner has to say the hair looks like his real cut, not just "looks good".
 
+### Run sheet for Prompt 6C (barber portrait with tools)
+
+Settings below match what the Higgsfield catalog (`models_list` / `models_get`) reports for `nano_banana_pro`: the only parameter is **resolution** (1k / 2k / 4k, default 2k), aspect ratios include **4:5**, and it accepts up to 14 image references. There is no batch, seed or negative-prompt field.
+
+| Setting | Value |
+|---|---|
+| Model | **Nano Banana Pro** (`nano_banana_pro`). Not Nano Banana 2, not Soul. |
+| Image references | **1 only:** `docs/images/526482284_18086742973780773_4884467160485636291_n.jpg`, the untouched original. No tool photos, no shop photos, no other faces (the model blends every reference in). |
+| Aspect ratio | **4:5** |
+| Resolution | **2k** (4k if credits allow; we need ≥1600 px tall) |
+| Prompt | **Prompt 6C** exactly as written, including its final "Avoid:" line. Nano Banana Pro has no negative-prompt box, so the avoid list lives inside the prompt. |
+| Runs | **4** (one image per run). If none passes, run **6C-b** 4 times before changing anything else. |
+
+1. Upload the reference, set 4:5 and 2k, paste Prompt 6C, generate 4 times.
+2. Check every result against the **portrait checklist** below, including the **6C lines**. Discard any that fail even one line; don't patch a failure with a second edit on top.
+3. Download the best one as **PNG** to **`docs/design/generated/ai-founder-portrait-barber.png`** and post it on the board task next to any 6A/6B pick, so the owner chooses between them.
+4. *If Nano Banana Pro keeps changing his face* (eye shape, brow notch, beard line, nose), run the same prompt in **Seedream 5.5**, which Higgsfield's catalog lists for edits that "must keep everything untargeted unchanged, including face edits on real photos". Same 4:5, 2k, same single reference. Save under the same file name and note the model on the board.
+5. **Nothing ships until the owner approves this exact file in writing**, and `gates.johnnyPortrait` stays `false` in production until then (§7).
+
+### Prompt 6C: barber portrait with tools (4:5) · `ai-founder-portrait-barber.png`
+
+**Accessory choice, and why:** a plain black barber smock with **steel shears and a black comb sitting in its chest pocket**, arms relaxed at his sides and cropped out below the elbow. No hands in frame, so there is nothing for the model to warp (hands holding clippers are the most common Nano Banana failure), and shears + comb in a smock pocket still read instantly as "barber". Cordless clippers are left out of 6C on purpose: they are the tool the model most likes to print a brand name on (WAHL, Andis, BaBylissPRO). If the pocket tools come out too small to read, use **6C-b**.
+
+```
+Edit the reference photo of this man into a polished, low-key editorial studio portrait of him as a professional barber. Keep his identity exactly: the same face, eye shape, eyebrows (keep any gap or notch in the brows exactly as in the reference), nose, lips, skin tone, beard and goatee shape and density, the line of his faded hairline at the temples, the small stud earring in the visible ear, the silver tennis-style chain, and the sleeve tattoos on his forearm, unchanged in design and placement. Same calm, slightly squinting expression, head turned slightly as in the reference.
+Framing: chest-up, vertical 4:5, eye level, the camera at a normal portrait distance (not a selfie angle, no arm reaching toward the camera), his shoulders square to the frame, a little headroom above the cap. His arms hang relaxed at his sides and leave the frame below the elbows: no hands and no fingers anywhere in the image. If part of a forearm shows, its tattoos match the reference exactly.
+Wardrobe: a plain matte black barber smock, collarless with short sleeves, buttoned at the side, worn over a plain white crew-neck t-shirt whose neckline shows at the collar. The smock is completely plain: no print, no embroidery, no name, no logo, no patches, no stitched lettering. The silver chain sits over the white tee at the neckline. Keep the red ball cap but make it completely plain: no logo, no letters, no embroidery, no patches on the front or sides.
+Barber tools: on the left side of his chest the smock has one open patch pocket. A pair of polished steel hair-cutting shears stands upright in it, finger rings and the top of the blades showing above the pocket edge, and beside them a slim black fine-tooth barber comb, its top third showing. The tools are plain metal and plain black plastic with no engraving, no brand names, no letters and no logos. These are the only tools in the image.
+Background: a plain, seamless dark espresso-brown studio backdrop (#17110C to #241A13), softly graded, completely empty. No room, no barbershop, no barber chair, no mirrors, no mirror wall, no shelves, no tools or products in the background, no car interior, no seatbelt, no windows.
+Light: warm tungsten key light from one side at about 45 degrees, soft falloff into shadow on the other side of the face, a faint warm rim light on the shoulder separating the black smock from the dark background, gentle brass-colored highlights on the steel shears and the chain. Natural skin texture with pores visible, no smoothing, no makeup look.
+Photographic style: 85mm portrait lens look, shallow depth of field, fine film grain, true-to-life color, editorial magazine quality.
+No text, no letters, no numbers, no logos, no watermarks, no brand marks anywhere in the image, including the cap, the smock and the tools.
+Avoid: hands, fingers, a barbershop interior, a barber chair, mirrors, a second person, brand names on tools (WAHL, Andis, BaBylissPRO, Oster), printed or embroidered text on the smock, a changed face, a slimmed face, smoothed skin, new or mirrored tattoos.
+```
+
+### Prompt 6C-b (fallback): clippers held at chest height (4:5) · `ai-founder-portrait-barber.png`
+
+Use only if 6C's pocket tools don't read as barber tools. It brings one hand into frame, so the grip is spelled out and the hand line of the checklist is strict. Same run sheet, same file name (keep whichever single result passes best).
+
+```
+Edit the reference photo of this man into a polished, low-key editorial studio portrait of him as a professional barber. Keep his identity exactly: the same face, eye shape, eyebrows (keep any gap or notch in the brows exactly as in the reference), nose, lips, skin tone, beard and goatee shape and density, the line of his faded hairline at the temples, the small stud earring in the visible ear, the silver tennis-style chain, and the sleeve tattoos on his forearm, unchanged in design and placement. Same calm, slightly squinting expression, head turned slightly as in the reference.
+Framing: chest-up, vertical 4:5, eye level, normal portrait distance (not a selfie angle, no arm reaching toward the camera), shoulders square to the frame, a little headroom above the cap.
+Wardrobe: a plain matte black barber smock, collarless with short sleeves, buttoned at the side, over a plain white crew-neck t-shirt showing at the neckline. The smock has no print, no embroidery, no name, no logo and no patches. The silver chain sits over the white tee. Keep the red ball cap but make it completely plain: no logo, no letters, no embroidery, no patches.
+Barber tool: he holds one plain matte black cordless hair clipper in his tattooed hand, relaxed at chest height in front of the smock, blade pointing up and slightly toward his opposite shoulder. Grip: the clipper body rests across his palm, his four fingers wrap around the back of the body side by side, his thumb lies flat along the front near the blade. One hand only, five fingers, natural knuckles, relaxed wrist; the forearm tattoos match the reference exactly. His other arm hangs at his side out of frame. The clipper is plain black with a steel blade: no brand name, no letters, no logo, no buttons with symbols, no lights, no cord.
+Background: a plain, seamless dark espresso-brown studio backdrop (#17110C to #241A13), softly graded, completely empty. No room, no barbershop, no barber chair, no mirrors, no mirror wall, no shelves, no tools or products in the background, no car interior, no seatbelt, no windows.
+Light: warm tungsten key light from one side at about 45 degrees, soft falloff, a faint warm rim light separating the black smock from the background, gentle brass-colored highlights on the clipper blade and the chain. Natural skin texture with pores visible, no smoothing.
+Photographic style: 85mm portrait lens look, shallow depth of field, fine film grain, true-to-life color, editorial magazine quality.
+No text, no letters, no numbers, no logos, no watermarks, no brand marks anywhere in the image, including the cap, the smock and the clipper.
+Avoid: a second hand, extra or merged fingers, a barbershop interior, a barber chair, mirrors, a second person, brand names on the clipper (WAHL, Andis, BaBylissPRO, Oster), printed text on the smock, a changed face, smoothed skin, new or mirrored tattoos.
+```
+
+> **No wide (16:9 / 3:2) variant.** The site has no wide portrait slot: `Portrait.astro` renders only `tall` (4:5) and `square`. A waist-up 6C-alt with tools on a tray would also put tools in the background, which the checklist forbids. Add one only if Marketing briefs a wide social or GBP size.
+
 ### Portrait checklist (every line must pass)
 
 - [ ] **Likeness intact.** Compare side by side with the reference at the same size: eyes, brows (incl. any notch), nose, mouth, beard and goatee outline, skin tone. If someone who knows him would hesitate, reject.
@@ -99,8 +152,13 @@ No text, no letters, no logos, no watermarks, no brand marks anywhere in the ima
 - [ ] **No text, letters or logos anywhere**, including the cap (the reference's "C" logo and side patch are a sports-team trademark and must be gone), the tee, the chain and the background. Garbled AI letters count: reject.
 - [ ] **Background is a plain studio backdrop.** No barbershop interior, chairs, mirrors, tools, signage or car parts. It must never pass as the real shop.
 - [ ] **No beautifying.** No slimmed face, whitened teeth, smoothed skin, changed eye color or added muscle.
+- [ ] **6C only: tools on him, never behind him.** Shears, comb or clipper appear only in the smock pocket (6C) or his hand (6C-b). Any tool, product, chair or mirror in the background: reject.
+- [ ] **6C only: no logo or garbled text on the tools.** Zoom to 100% on the shears, comb and clipper body: no brand name (WAHL, Andis, BaBylissPRO, Oster), no engraved letters, no squiggles that read as text. Reject on any.
+- [ ] **6C only: smock has no print.** Plain black, no name, logo, embroidery, patch or stitched lettering. The neckline of the white tee may show; no print on it either.
+- [ ] **6C-b only: believable grip.** One hand, five fingers, four wrapped around the clipper body and the thumb along the front; natural knuckles; the clipper looks held, not floating or fused into the palm. Tattoos on that forearm match the reference.
+- [ ] **6C only: reads as a barber at phone size.** Shrink to about 360 px wide: the tools must still read as barber tools. If they don't, try 6C-b rather than enlarging them in a re-edit.
 - [ ] **Owner approved** this exact file in writing before it ships. The founder can veto it for any reason.
-- [ ] Saved as `docs/design/generated/ai-founder-portrait.png` (≥1600 px tall); listed in `site/src/assets/PROVENANCE.md` as an AI edit of an owner-supplied photo, with model and date.
+- [ ] Saved as `docs/design/generated/ai-founder-portrait.png` (6C: `ai-founder-portrait-barber.png`) (≥1600 px tall); listed in `site/src/assets/PROVENANCE.md` as an AI edit of an owner-supplied photo, with model and date.
 
 ## 7. Slot coverage (Dec 2026 audit)
 
@@ -113,4 +171,18 @@ Every slot marked (c) in [image-plan.md](image-plan.md) §6 has a prompt in this
 | §3 `A-tools` | `ai-tools-flatlay.png` | SV-1, HC-1, FD-1, HB-1, KD-1, BK-1 |
 | §4 `A-chair` | `ai-chair-detail.png` | FQ-1, RV-1 |
 | §5 `A-towel` | `ai-hot-towel.png` | HC-2 (background only, gated, see §6) |
-| §6 founder | `ai-founder-portrait.png` (+ optional `-black-tee`) | Replaces the interim crop in H-3, AB-1, HC-3, FD-2, HB-4, BK-2 after owner approval |
+| §6 founder | `ai-founder-portrait.png` (+ optional `-black-tee`, `-barber`) | Replaces the interim crop in H-3, AB-1, HC-3, FD-2, HB-4, BK-2 after owner approval |
+
+**Founder portrait: which file the site uses.** The site reads exactly one portrait file, `site/src/assets/team/ai-founder-portrait.{png,jpg,webp,avif}` (`founderPortrait()` in `site/src/data/images.ts` globs `ai-founder-portrait*`). Whichever of 6A, 6B or 6C the board and owner pick gets **copied to that name**, then a rebuild picks it up with no code change:
+
+| Board pick | Saved in docs as | Copied into the site as |
+|---|---|---|
+| 6A studio portrait | `docs/design/generated/ai-founder-portrait.png` | `site/src/assets/team/ai-founder-portrait.png` |
+| 6B black tee | `docs/design/generated/ai-founder-portrait-black-tee.png` | `site/src/assets/team/ai-founder-portrait.png` |
+| 6C / 6C-b barber with tools | `docs/design/generated/ai-founder-portrait-barber.png` | `site/src/assets/team/ai-founder-portrait.png` |
+
+- Copy only the one picked file into `site/src/assets/team/`. Don't copy the others under their own names: `-barber` or `-black-tee` files sitting there are unused but still match the glob.
+- Square slots (the 200 px card) crop the tall file at `50% 35%`, which shows his head and may cut the pocket tools. That's fine. For a tighter square, export a 1:1 crop of the same approved file as `ai-founder-portrait-square.png`; no new generation.
+- **Captions and alt text say "barber"**, never "founder" or "owner", until the owner confirms Johnny's role (`portraitAlt` in `site/src/data/images.ts`). For 6C, "barber" is also literally what the image shows.
+- **Gate:** the portrait renders in production only when `gates.johnnyPortrait` is `true` in `site/src/config/site.ts`. It stays `false` until the owner approves the exact file in writing (board comment from Morgan quoting the owner). Isa adds the PROVENANCE row (model, date, "AI edit of owner-supplied photo, owner-approved") in the same change that flips the gate.
+
