@@ -10,7 +10,8 @@ import Pending from '../components/Pending.astro';
 import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { photos, pick, photoAllowed, shopInterior } from '../data/photos';
+import { photos, pick, photoAllowed } from '../data/photos';
+import ShopMotion from '../components/ShopMotion.astro';
 import { PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, personJohnny, BUSINESS_ID, abs } from '../data/schema';
 import { t } from '../i18n/ui';
@@ -37,7 +38,7 @@ const c = en ? {
   workNote: 'Johnny attribution must be verified for every image before captions read “· Johnny”.',
   explore: 'Explore the gallery →',
   shopEyebrow: 'The shop', shopH: 'Get a feel for the shop', shopP: 'See the space before you visit, then find the details for getting here.',
-  shopNote: 'Interior photo is from the shop’s Google Business Profile: confirm it shows the current shop. Owner-approved culture, heritage or music description may be added here; nothing is assumed.',
+  shopNote: 'Interior video (and its still) is from the shop’s Google Business Profile: confirm it shows the current shop. Owner-approved culture, heritage or music description may be added here; nothing is assumed.',
   planVisit: 'Plan your visit →',
   teamNote: 'Other barbers: shown only for owner-confirmed team members (name, role, portrait, SQUIRE link). Hidden in production until then.',
   closingH: 'Choose your appointment', closingP: "Compare the services or go straight to Johnny's available appointments.", seeServices: 'See services →',
@@ -57,7 +58,7 @@ const c = en ? {
   workNote: 'Verificar la autoría de Johnny en cada foto antes de que los pies digan “· Johnny”.',
   explore: 'Explorar la galería →',
   shopEyebrow: 'La barbería', shopH: 'Conoce el espacio', shopP: 'Mira la barbería antes de venir y consulta los detalles para llegar.',
-  shopNote: 'La foto del interior viene del perfil de Google Business: confirmar que muestra la barbería actual. Cualquier descripción de cultura, raíces o música requiere aprobación del dueño.',
+  shopNote: 'El video del interior (y su foto fija) viene del perfil de Google Business: confirmar que muestra la barbería actual. Cualquier descripción de cultura, raíces o música requiere aprobación del dueño.',
   planVisit: 'Planear tu visita →',
   teamNote: 'Otros barberos: solo equipo confirmado por el dueño (nombre, función, retrato, enlace de SQUIRE). Oculto en producción hasta entonces.',
   closingH: 'Elige tu cita', closingP: 'Compara los servicios o consulta directamente los horarios de Johnny.', seeServices: 'Ver servicios →',
@@ -106,7 +107,7 @@ const featurePhoto = photos.temple;
 
   <section class="section surface-light" aria-labelledby="shop-h">
     <div class="container split rev reveal">
-      <div class="split-img"><Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /></div>
+      <div class="split-img"><ShopMotion lang={lang} /></div>
       <div>
         <SectionHeading eyebrow={c.shopEyebrow} title={c.shopH} id="shop-h" intro={c.shopP} />
         <Pending lang={lang}>{c.shopNote}</Pending>
