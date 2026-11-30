@@ -6,11 +6,11 @@ import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Star from './Star.astro';
 import { show } from '../config/site';
-interface Props { items: Service[]; lang: 'en' | 'es'; caption: string; scopeCol?: boolean; twoCol?: boolean; location?: 'service' | 'booking_page'; desc?: Record<string, string>; tags?: Record<string, string>; hideMeta?: boolean }
-const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', desc, tags = {}, hideMeta = false } = Astro.props;
+interface Props { items: Service[]; lang: 'en' | 'es'; caption: string; scopeCol?: boolean; twoCol?: boolean; location?: 'service' | 'booking_page'; desc?: Record<string, string>; tags?: Record<string, string>; hideMeta?: boolean; /** No card background (sits straight on a dark section). */ bare?: boolean }
+const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', desc, tags = {}, hideMeta = false, bare = false } = Astro.props;
 const u = t(lang);
 ---
-<div class="board reveal">
+<div class:list={['board reveal', { bare }]}>
 <table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
   <caption class="sr-only">{caption}</caption>
   <thead role="rowgroup">

@@ -1,4 +1,5 @@
 ---
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CallLink from '../components/CallLink.astro';
@@ -7,22 +8,20 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import ServiceCard from '../components/ServiceCard.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Hours from '../components/Hours.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
+import PriceList from '../components/PriceList.astro';
 import Star from '../components/Star.astro';
 import Pending from '../components/Pending.astro';
-import Portrait from '../components/Portrait.astro';
-import AtmoImg from '../components/AtmoImg.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc } from '../data/services';
-import { photos, pick } from '../data/photos';
+import { services, svc, minutesLabel } from '../data/services';
+import { pick, shopInterior } from '../data/photos';
+import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote } from '../data/images';
 import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { businessNode, webPage, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
-import { getImage } from 'astro:assets';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -42,18 +41,7 @@ const c = en ? {
   seeGallery: 'See the gallery →',
   captionNote: 'Captions show the style only until the owner names the barber for each photo and confirms client consent.',
   svcEyebrow: 'Services', svcH: 'Cuts, fades and beard work',
-  tiles: [
-    { k: 'haircuts', label: 'Haircuts', icon: 'scissors', photo: 'textCrop', line: `From $43 · 45 min` },
-    { k: 'fades', label: 'Fades', icon: 'clipper', photo: 'buzz', line: 'Skin, low and taper styles' },
-    { k: 'haircutBeard', label: 'Haircut + beard', icon: 'beard', photo: 'taperBeard', line: '$53 or $63' },
-  ],
   priceEyebrow: 'What it costs', priceH: 'Prices at a glance', priceIntro: 'Choose a haircut on its own or add the beard service that fits what you need.',
-  compare: 'Compare the full menu →',
-  pts: {
-    hair_cut: ['Hot towels included'],
-    haircut_beard_lineup: ['Hot towel and razor detail', 'Exact beard scope to confirm'],
-    haircut_beard_shapeup: ['Full-service tier', 'Exact inclusions to confirm'],
-  },
   kidsEyebrow: 'Kids & family', kidsH: 'A cut for your child, too',
   kidsText: 'Kids Cutz is listed for ages 5–15 at $33 for 30 minutes.', kidsText2: 'Planning a visit for yourself and your child? Review the booking guidance before choosing appointments.',
   kidsLink: 'Plan a parent-and-child visit →', kidsBook: 'Book Kids Cutz on SQUIRE',
@@ -62,14 +50,30 @@ const c = en ? {
   johnnyText: "See Johnny Cuevas's work and get to know the barber behind the chair.",
   johnnyNote: "Owner-approved story: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.",
   meetJohnny: 'Meet Johnny →',
-  eveH: 'Planning your next cut tonight?', eveP: 'Check the appointments shown on SQUIRE and choose a time that works for you.',
-  visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', findUs: 'Find us at', visitDetails: 'Visit details →',
+  eveH: 'Planning your next cut tonight?',
+  visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', visitDetails: 'Visit details →',
   suiteNote: 'Suite number, phone and weekly hours come from the approved shared fact record.',
   mapTitle: 'Map: open directions', mapSmall: 'A static map image of the approved pin goes here.',
   revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'Explore customer feedback on Google and SQUIRE. Keep the platforms separate as you compare.',
   revNote: 'Two or three authentic P.R. reviews, each with platform, date, display name, source link and permission. No research quote qualifies; this band is hidden in production until then.',
   revMore: 'Read more reviews →',
   faqEyebrow: 'Before you come', faqH: 'Before you book',
+  faqIntro: 'Quick answers about booking and what each service includes.', faqAll: 'See all questions',
+  heroCard: 'Find the shop',
+  role: 'Barber', badge: 'P.R. Barber Studio • Humble, TX • ',
+  feats: [
+    { icon: 'clipper', h: 'Fades and sharp line-ups', p: 'Skin, low and taper fades with a clean line-up.' },
+    { icon: 'calendar', h: 'Book online on SQUIRE', p: 'Choose your service and check open times before you come in.' },
+  ],
+  svcIntro: 'Pick the service that fits, then choose your time on SQUIRE.',
+  svcDesc: {
+    haircuts: 'A haircut on its own, with beard options available if you need them.',
+    fades: 'Use real examples to explain the blend and length you want.',
+    haircutBeard: 'Choose the beard work you need alongside your haircut.',
+    kids: 'A cut for your child, plus tips for booking a visit together.',
+  },
+  viewDetails: 'View details', svcLine: 'Not sure which one fits?', svcLink: 'Compare the full menu.',
+  kidsCall: 'Call the shop', ages: 'Ages 5–15',
 } : {
   title: 'Barbería en Humble, TX | P.R. Barber Studio',
   desc: 'Conoce los cortes, servicios de barba y cortes para niños en Humble. Compara el menú, mira trabajos reales y consulta citas en SQUIRE.',
@@ -82,18 +86,7 @@ const c = en ? {
   seeGallery: 'Ver la galería →',
   captionNote: 'Los pies de foto muestran solo el estilo hasta que el dueño confirme el barbero y el permiso de cada cliente.',
   svcEyebrow: 'Servicios', svcH: 'Cortes, degradados y barba',
-  tiles: [
-    { k: 'haircuts', label: 'Cortes', icon: 'scissors', photo: 'textCrop', line: 'Desde $43 · 45 min' },
-    { k: 'fades', label: 'Degradados', icon: 'clipper', photo: 'buzz', line: 'A piel, bajo y taper' },
-    { k: 'haircutBeard', label: 'Corte y barba', icon: 'beard', photo: 'taperBeard', line: '$53 o $63' },
-  ],
   priceEyebrow: 'Precios', priceH: 'Precios de un vistazo', priceIntro: 'Elige solo el corte o acompáñalo con el servicio de barba que necesitas.',
-  compare: 'Comparar todo el menú →',
-  pts: {
-    hair_cut: ['Incluye toallas calientes'],
-    haircut_beard_lineup: ['Toalla caliente y detalle con navaja', 'Alcance del perfilado por confirmar'],
-    haircut_beard_shapeup: ['Servicio completo', 'Inclusiones exactas por confirmar'],
-  },
   kidsEyebrow: 'Niños y familia', kidsH: 'También hay un corte para tu hijo',
   kidsText: 'Kids Cutz aparece para edades de 5 a 15 años, por $33 y con una duración de 30 minutos.', kidsText2: 'Si planeas cortarte el cabello junto con tu hijo, revisa cómo organizar las citas.',
   kidsLink: 'Planear la visita de papá e hijo →', kidsBook: 'Reservar Kids Cutz en SQUIRE',
@@ -102,14 +95,30 @@ const c = en ? {
   johnnyText: 'Mira el trabajo de Johnny Cuevas y conoce al barbero detrás de la silla.',
   johnnyNote: 'Historia aprobada por el dueño: función de Johnny, vínculo con Puerto Rico y un detalle concreto de su manera de trabajar. Sin años, formación ni especialidades inventadas.',
   meetJohnny: 'Conoce a Johnny →',
-  eveH: '¿Estás pensando en tu próximo corte esta noche?', eveP: 'Consulta las citas que aparecen en SQUIRE y elige el horario que te convenga.',
-  visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', findUs: 'Estamos en', visitDetails: 'Detalles de la visita →',
+  eveH: '¿Estás pensando en tu próximo corte esta noche?',
+  visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', visitDetails: 'Detalles de la visita →',
   suiteNote: 'Número de local, teléfono y horario semanal salen de los datos compartidos aprobados.',
   mapTitle: 'Mapa: abrir indicaciones', mapSmall: 'Aquí va la imagen estática del mapa con la ubicación aprobada.',
   revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Consulta las opiniones de clientes en Google y SQUIRE. Revisa cada plataforma por separado.',
   revNote: 'Dos o tres opiniones auténticas de P.R., con plataforma, fecha, nombre público, enlace a la fuente y permiso. Ninguna cita de la investigación sirve; esta franja se oculta en producción hasta entonces.',
   revMore: 'Ver más opiniones →',
   faqEyebrow: 'Antes de venir', faqH: 'Antes de reservar',
+  faqIntro: 'Respuestas rápidas sobre cómo reservar y qué incluye cada servicio.', faqAll: 'Ver todas las preguntas',
+  heroCard: 'Encuentra la barbería',
+  role: 'Barbero', badge: 'P.R. Barber Studio • Humble, TX • ',
+  feats: [
+    { icon: 'clipper', h: 'Degradados y delineados precisos', p: 'Degradados a piel, bajos y taper con un delineado limpio.' },
+    { icon: 'calendar', h: 'Reserva en línea en SQUIRE', p: 'Elige tu servicio y consulta los horarios disponibles antes de venir.' },
+  ],
+  svcIntro: 'Elige el servicio que necesitas y luego tu horario en SQUIRE.',
+  svcDesc: {
+    haircuts: 'Reserva solo el corte o compara las opciones con barba si necesitas ambos servicios.',
+    fades: 'Usa ejemplos reales para explicar qué tan corto lo quieres y cómo te gusta la transición.',
+    haircutBeard: 'Acompaña tu corte con el servicio de barba adecuado.',
+    kids: 'Un corte para tu hijo y consejos para reservar la visita juntos.',
+  },
+  viewDetails: 'Ver detalles', svcLine: '¿No sabes cuál elegir?', svcLink: 'Compara todo el menú.',
+  kidsCall: 'Llama a la barbería', ages: '5 a 15 años',
 };
 
 const faq: FaqItem[] = en ? [
@@ -124,43 +133,178 @@ const faq: FaqItem[] = en ? [
   { q: '¿Para qué edades es Kids Cutz?', a: `Kids Cutz aparece para niños de 5 a 15 años. Consulta <a class="inline-link" href="${r('kids')}">los detalles del servicio</a> antes de reservar.`, star: 'fact' },
 ];
 
-const hero = photos.skinBeard;
-const strip = pick('fringe', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
-const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
-const [l1, l2] = addressLines();
+// Hero photo: the founder portrait (studio shot on a dark backdrop that dissolves into the page) while the
+// portrait gate allows it; otherwise the real shop interior, which ships in production (no people in frame).
+const portraitOk = portraitAllowed();
+const fp = founderPortrait('tall');
+const hero = portraitOk
+  ? { src: fp.src, alt: portraitAlt[lang], focal: '50% 8%' }
+  : { src: shopInterior.src, alt: shopInterior.alt[lang], focal: '50% 55%' };
 const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
 const ogUrl = ogImg.src;
+const avatar = portraitOk ? founderPortrait('square') : null;
+
+// About block: shop interior + one cut. When the hero already shows the interior (portrait gate closed), skip it here.
+const aboutMedia = [portraitOk ? shopInterior : null, ...pick('fringe')].filter((p) => !!p);
+
+// Services corner accent: AI cutout of tools (image-plan §5 `A-corner`), decorative only. Desktop only (CSS).
+const toolsCorner = atmo('ai-tools-corner');
+const strip = pick('skinBeard', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
+const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
+const [l1, l2] = addressLines();
 const showReviews = gates.reviews || PREVIEW_MODE;
-// §3.0: "See prices" only when at least one adult price is shown
+// "See prices" and the price menu only when at least one adult price is shown (no empty shells)
 const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
+const hc = svc('hair_cut'), lu = svc('haircut_beard_lineup'), su = svc('haircut_beard_shapeup'), kc = svc('kids_cutz');
+const cards = [
+  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? `${en ? 'From' : 'Desde'} $${hc.price} · ${minutesLabel(hc.minutes, lang)}` : '', star: !hc.verified },
+  { k: 'fades', icon: 'clipper', meta: show(hc) ? `${en ? 'Booked as Hair Cut' : 'Se reserva como Hair Cut'} · $${hc.price}` : '', star: !hc.verified },
+  { k: 'haircutBeard', icon: 'beard', meta: show(lu) && show(su) ? `$${lu.price} ${en ? 'or' : 'o'} $${su.price}` : '', star: !lu.verified || !su.verified },
+  { k: 'kids', icon: 'kid', meta: show(kc) ? `$${kc.price} · ${c.ages}` : '', star: !kc.verified },
+] as const;
+const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : 'Degradados', haircutBeard: en ? 'Haircut + beard' : 'Corte y barba', kids: en ? 'Kids & family' : 'Niños y familia' };
+const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
 ---
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={ogUrl}
   schema={[businessNode(), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
-  <!-- 1 Hero -->
-  <section class="hero atmo-fallback has-atmo-img" aria-labelledby="page-h1">
-    <AtmoImg name="ai-hero-tools-desktop" mobile="ai-hero-tools-mobile" focal="70% 50%" />
+  <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->
+  <section class:list={['hero', { 'hero--portrait': portraitOk }]} aria-labelledby="page-h1">
+    <figure class="hero-media">
+      <Picture src={hero.src} formats={['avif', 'webp']} widths={[480, 720, 960, 1280].filter((w) => w <= hero.src.width)}
+        sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat="jpg" alt={hero.alt} loading="eager" decoding="sync" fetchpriority="high" quality={62}
+        style={`object-position:${hero.focal}`} />
+    </figure>
     <div class="container hero-inner">
-      <figure class="hero-photo">
-        <div class="frame"><Photo photo={hero} lang={lang} eager sizes="(min-width:1024px) 480px, 100vw" widths={[360, 600, 900, 1200]} /></div>
-        <figcaption>{hero.caption[lang]}</figcaption>
-      </figure>
       <div class="hero-copy">
         <p class="eyebrow">{c.eyebrow}</p>
         <h1 id="page-h1">{c.h1}</h1>
         <p class="lead">{c.lead}</p>
         <div class="hero-ctas">
-          <BookBtn id="hero-book" location="hero" arrow>{u.book}</BookBtn>
-          {showPrices && <a class="btn btn-ghost" href={r('services')}>{c.seePrices}</a>}
+          <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
+          {showPrices && <a class="btn btn-ghost" href="#prices">{c.seePrices}</a>}
         </div>
         <Pending lang={lang}>{c.trustNote}</Pending>
+        {portraitOk && !gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
       </div>
+      <aside class="hero-card" aria-label={c.heroCard}>
+        <p class="hc-head"><Icon name="pin" />{c.heroCard}</p>
+        <div class="hc-body">
+          <address>{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+          {hoursVerified && <Hours lang={lang} />}
+          <DirLink class="hc-row" location="hero">{u.getDirections}<Icon name="arrow" /></DirLink>
+          {show(business.phone.display) && <CallLink class="hc-row" location="hero"><span>{u.call} {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span><Icon name="phone" /></CallLink>}
+        </div>
+      </aside>
     </div>
-    <svg class="hero-curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,80 L0,0 Q720,80 1440,0 L1440,80 Z" fill="#F6F1EA" /></svg>
   </section>
 
-  <!-- 2 Real work strip -->
-  {(strip.length > 0 || PREVIEW_MODE) && <section class="section surface-light" id="work" aria-labelledby="work-h" style="padding-top:clamp(40px,32px + 2vw,72px)">
+  <!-- 2 About / meet Johnny: stacked photos + rotating badge, two features, button + signature -->
+  <section class="section surface-light" id="johnny" aria-labelledby="johnny-h">
+    <div class:list={['container about-grid', { 'no-media': aboutMedia.length === 0 }]}>
+      {aboutMedia.length > 0 && (
+        <div class:list={['about-media reveal', { single: aboutMedia.length === 1 }]}>
+          <div class="am-main"><Photo photo={aboutMedia[0]!} lang={lang} sizes="(min-width:1024px) 480px, 80vw" widths={[360, 600, 900]} /></div>
+          {aboutMedia[1] && <div class="am-small"><Photo photo={aboutMedia[1]} lang={lang} sizes="(min-width:1024px) 300px, 45vw" widths={[360, 600]} /></div>}
+          {aboutMedia.length > 1 && (
+            <div class="badge" aria-hidden="true">
+              <svg class="ring" viewBox="0 0 100 100"><defs><path id="badge-path" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs><text><textPath href="#badge-path" textLength="248" lengthAdjust="spacing">{c.badge}</textPath></text></svg>
+              <span class="badge-core"><Icon name="scissors" /></span>
+            </div>
+          )}
+        </div>
+      )}
+      <div class="reveal">
+        <p class="eyebrow">{c.johnnyEyebrow}</p>
+        <h2 class="h2" id="johnny-h">{c.johnnyH}</h2>
+        <p class="mt-5">{c.johnnyText}</p>
+        <Pending lang={lang}>{c.johnnyNote}</Pending>
+        <div class="features">
+          {c.feats.map((f) => (
+            <div class="feature-row"><Icon name={f.icon} /><h3>{f.h}</h3><p>{f.p}</p></div>
+          ))}
+        </div>
+        <div class="about-acts">
+          <a class="btn btn-primary" href={r('about')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.meetJohnny.replace(' →', '')}</span></a>
+          <div class="signature">
+            <span class="av">{avatar ? <Picture src={avatar.src} formats={['avif', 'webp']} widths={[112]} sizes="56px" fallbackFormat="jpg" alt="" loading="lazy" quality={70} style={`object-position:${avatar.focal}`} /> : 'PR'}</span>
+            <span><strong>{business.owner}</strong><span>{c.role}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Services: four cards on near-black -->
+  <section class:list={['section surface-dark', { 'has-corner': !!toolsCorner }]} id="services" aria-labelledby="svc-h">
+    {toolsCorner && <Picture class="svc-corner" src={toolsCorner} formats={['avif', 'webp']} fallbackFormat="webp" width={540} widths={[300, 420, 540]}
+      sizes="(min-width:1024px) clamp(260px, 24vw, 400px), 1px" alt="" aria-hidden="true" loading="lazy" decoding="async" quality={45} />}
+    <div class="container">
+      <SectionHeading center eyebrow={c.svcEyebrow} title={c.svcH} id="svc-h" intro={c.svcIntro} />
+      <div class="svc-cards">
+        {cards.map((card) => (
+          <a class="svc-card reveal" href={r(card.k)}>
+            <h3>{svcLabel[card.k]}</h3>
+            <Icon name={card.icon} class="svc-ic" />
+            <div class="svc-body">
+              <p>{c.svcDesc[card.k]}</p>
+              {card.meta && <p class="svc-meta">{card.meta}<Star lang={lang} on={card.star} /></p>}
+            </div>
+            <span class="svc-foot">{c.viewDetails}<Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+      <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="scissors" /></span><span><Icon name="clipper" /></span></span>{c.svcLine} <a class="book-link" href={r('services')}>{c.svcLink}</a></p>
+    </div>
+  </section>
+
+  <!-- 4 Kids & family: checklist, Book + call box, round photo on a gold disc -->
+  <section class="section surface-light" id="kids" aria-labelledby="kids-h">
+    <div class:list={['container why', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
+      <div class="reveal">
+        <p class="eyebrow">{c.kidsEyebrow}</p>
+        <h2 class="h2" id="kids-h">{c.kidsH}</h2>
+        {show(kc) && <p class="mt-5">{c.kidsText}<Star lang={lang} on={!kc.verified} /></p>}
+        <p class="mt-4">{c.kidsText2}</p>
+        {kidsChecks.length > 0 && (
+          <ul class="checks">
+            {kidsChecks.map((k) => <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check-star" /></svg>{k}<Star lang={lang} on={!kc.verified} /></li>)}
+            <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check-star" /></svg><a class="inline-link" href={`${r('kids')}#dad-and-son`}>{c.kidsLink.replace(' →', '')}</a></li>
+          </ul>
+        )}
+        {kidsChecks.length === 0 && <p><a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.kidsLink}</a></p>}
+        <div class="why-acts">
+          <BookBtn location="service" service="kids_cutz">{c.kidsBook}</BookBtn>
+          {show(business.phone.display) && (
+            <CallLink class="call-box" location="service">
+              <span class="ci"><Icon name="phone" /></span>
+              <span><small>{c.kidsCall}</small><b>{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></b></span>
+            </CallLink>
+          )}
+        </div>
+      </div>
+      {(kidsPhoto || PREVIEW_MODE) && (
+        <div class="reveal">
+          <div class="disc"><div class="disc-in">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 86vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} />}</div></div>
+          {!gates.minorPhotoConsent && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 5 Prices: two-column menu with leaders on near-black -->
+  {showPrices && (
+    <section class="section surface-dark bg-tread" id="prices" aria-labelledby="price-h">
+      <div class="container">
+        <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} id="price-h" intro={c.priceIntro} />
+        <PriceList items={services} lang={lang} caption={c.priceH} twoCol bare />
+        <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>
+      </div>
+    </section>
+  )}
+
+  <!-- 6 Real work: gallery row -->
+  {(strip.length > 0 || PREVIEW_MODE) && <section class="section surface-light" id="work" aria-labelledby="work-h">
     <SectionHeading class="container" center eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
     <div class="strip" data-strip>
       {strip.map((p) => <WorkFigure photo={p} lang={lang} />)}
@@ -168,100 +312,14 @@ const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup']
     </div>
     <div class="track" data-track aria-hidden="true"><span></span></div>
     <div class="container strip-foot">
-      <a class="link-arrow" href={r('gallery')}>{c.seeGallery}</a>
+      <a class="btn btn-primary" href={r('gallery')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.seeGallery.replace(' →', '')}</span></a>
       <Pending lang={lang} tag="p">{c.captionNote}</Pending>
     </div>
   </section>}
 
-  <!-- 3 Services tiles (straddle) -->
-  <section class="straddle" id="services" aria-labelledby="svc-h">
-    <SectionHeading class="container" center eyebrow={c.svcEyebrow} title={c.svcH} id="svc-h" />
-    <div class="tiles">
-      {c.tiles.map((tile) => {
-        const ph = photos[tile.photo];
-        return (
-          <a class="tile" href={routes[tile.k as 'haircuts'][lang]}>
-            <Photo photo={ph} lang={lang} decorative sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 78vw" widths={[360, 600, 900]} />
-            <span class="tile-label"><Icon name={tile.icon} /><strong>{tile.label}</strong><span class="rule"></span><small>{tile.line}</small></span>
-          </a>
-        );
-      })}
-    </div>
-  </section>
-
-  <!-- 4 Prices at a glance -->
-  <section class="section surface-light" id="prices" aria-labelledby="price-h">
-    <div class="container">
-      <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} id="price-h" intro={c.priceIntro} />
-      <div class="cards">
-        <ServiceCard s={svc('hair_cut')} lang={lang} icon="scissors" points={c.pts.hair_cut} />
-        <ServiceCard s={svc('haircut_beard_lineup')} lang={lang} icon="razor" points={c.pts.haircut_beard_lineup} />
-        <ServiceCard s={svc('haircut_beard_shapeup')} lang={lang} icon="beard" points={c.pts.haircut_beard_shapeup} tag={u.fullService} />
-      </div>
-      <p class="menu-link"><a class="link-arrow" href={r('services')}>{c.compare}</a></p>
-    </div>
-  </section>
-
-  <!-- 5 Kids & family -->
-  <section class="section surface-sand" id="kids" aria-labelledby="kids-h">
-    <div class:list={['container split reveal', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
-      {(kidsPhoto || PREVIEW_MODE) && <div class="split-img">
-        {kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}
-        {!gates.minorPhotoConsent && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
-      </div>}
-      <div>
-        <p class="eyebrow">{c.kidsEyebrow}</p>
-        <h2 class="h2" id="kids-h">{c.kidsH}</h2>
-        {show(svc('kids_cutz')) && <div class="chips"><span class="chip">{en ? 'Ages 5–15 · 30 min · $33' : '5 a 15 años · 30 min · $33'}<Star lang={lang} /></span></div>}
-        {show(svc('kids_cutz')) && <p>{c.kidsText}<Star lang={lang} /></p>}
-        <p class="mt-4">{c.kidsText2}</p>
-        <p><a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.kidsLink}</a></p>
-        <div class="btn-row"><BookBtn location="service" service="kids_cutz">{c.kidsBook}</BookBtn></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 Meet Johnny -->
-  <section class="section surface-dark" id="johnny" aria-labelledby="johnny-h">
-    <div class="container johnny-wrap">
-      <Portrait lang={lang} />
-      <div class="offset-card"><div class="inner">
-        <p class="eyebrow">{c.johnnyEyebrow}</p>
-        <h2 id="johnny-h">{c.johnnyH}</h2>
-        <p>{c.johnnyText}</p>
-        <div class="acts"><BookBtn location="service" service="johnny">{u.bookJohnny}</BookBtn><a class="link-arrow" href={r('about')}>{c.meetJohnny}</a></div>
-        <Pending lang={lang}>{c.johnnyNote}</Pending>
-      </div></div>
-    </div>
-  </section>
-
-  <!-- 7 Evening band (no stripe) -->
-  <CtaBand lang={lang} slim stripe={false} surface="surface-sand" id="eve-h" title={c.eveH} text={c.eveP} call={false} location="service" />
-
-  <!-- 8 Plan your visit -->
-  <section class="section surface-light" id="visit" aria-labelledby="visit-h">
-    <div class="container visit reveal">
-      <div>
-        <SectionHeading eyebrow={c.visitEyebrow} title={c.visitH} id="visit-h" />
-        <address class="nap">{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-        {(hoursVerified || PREVIEW_MODE) && <div class="board"><Hours lang={lang} /></div>}
-        <Pending lang={lang}>{c.suiteNote}</Pending>
-        <div class="acts2">
-          <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
-          <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
-        </div>
-        <p><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
-      </div>
-      <DirLink class="map" location="hero" ariaLabel={u.mapLabel}>
-        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapSmall}</small>}</span>
-      </DirLink>
-    </div>
-  </section>
-
-  <!-- 9 Reviews (suppressed in production until real, permissioned reviews exist) -->
+  <!-- 7 Reviews (suppressed in production until real, permissioned reviews exist) -->
   {showReviews && (
-    <section class="testi surface-dark atmo-fallback has-atmo-img" aria-labelledby="rev-h">
-      <AtmoImg name="ai-texture-leather-walnut" />
+    <section class="testi surface-sand" aria-labelledby="rev-h">
       <div class="container">
         <SectionHeading center eyebrow={c.revEyebrow} title={c.revH} id="rev-h" intro={c.revIntro} />
         <div class="quote-slot">
@@ -273,14 +331,37 @@ const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup']
     </section>
   )}
 
-  <!-- 10 FAQ -->
-  <section class="section surface-light faq" aria-labelledby="faq-h">
-    <div class="container narrow">
-      <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" />
-      <Faq items={faq} lang={lang} />
+  <!-- 8 FAQ: heading left, accordion right -->
+  <section class="section surface-dark" aria-labelledby="faq-h">
+    <div class="container faq-split">
+      <div>
+        <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" intro={c.faqIntro} />
+        <a class="btn btn-primary" href={r('faq')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.faqAll}</span></a>
+      </div>
+      <div class="faq"><Faq items={faq} lang={lang} openFirst /></div>
     </div>
   </section>
 
-  <!-- 11 Closing Book band (🇵🇷 stripe) -->
+  <!-- 9 Plan your visit -->
+  <section class="section surface-light" id="visit" aria-labelledby="visit-h">
+    <div class="container visit reveal">
+      <div>
+        <SectionHeading eyebrow={c.visitEyebrow} title={c.visitH} id="visit-h" />
+        <address class="nap">{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+        {(hoursVerified || PREVIEW_MODE) && <div class="board"><Hours lang={lang} /></div>}
+        <Pending lang={lang}>{c.suiteNote}</Pending>
+        <div class="acts2">
+          <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
+          <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
+        </div>
+        <p class="mt-4"><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
+      </div>
+      <DirLink class="map" location="hero" ariaLabel={u.mapLabel}>
+        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapSmall}</small>}</span>
+      </DirLink>
+    </div>
+  </section>
+
+  <!-- 10 Closing Book band (🇵🇷 stripe) -->
   <CtaBand lang={lang} />
 </Base>

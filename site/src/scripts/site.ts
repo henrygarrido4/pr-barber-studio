@@ -81,9 +81,9 @@ if (bar) {
   }
 }
 
-/* ---------- Home header: transparent → solid after 24 px ---------- */
+/* ---------- Header (desktop): transparent over the hero → solid after 24 px, every page ---------- */
 const header = document.querySelector('.site-header');
-if (header && document.body.classList.contains('is-home')) {
+if (header) {
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();

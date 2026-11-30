@@ -82,7 +82,7 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 ---
 <Base lang={lang} routeKey="kids" title={c.title} description={c.desc}
   schema={[webPage('kids', lang, c.title, c.desc), breadcrumbList('kids', lang), ...serviceNodes(['kids_cutz'], lang), faqPage('kids', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} atmo withSide={!!kidsPhotos[0]}>
+  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} atmo atmoName="ai-kids-still-life" withSide={!!kidsPhotos[0]}>
     {show(kc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="kids_cutz">{kc.book[lang]}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>

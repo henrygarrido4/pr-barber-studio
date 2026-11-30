@@ -1,5 +1,7 @@
 # UI/UX refresh: audit and redesign spec ("Espresso & Cream v2")
 
+> **Superseded (November 30, 2026).** The board replaced this "Espresso & Cream v2" direction with the Hairline-based system in [design-system.md](design-system.md) (v3). The audit findings, no-empty-shells rule (§3.0) and a11y targets still apply. The tokens, component styling and home hero described here do not.
+
 Prepared November 29, 2026 by Avery (Brand & Web Design). Reviewer: Morgan. Build owner: Isa (Astro, `site/`).
 Task: board-task:d53fd418 (parent: "Improve the UI UX for everything in our page").
 

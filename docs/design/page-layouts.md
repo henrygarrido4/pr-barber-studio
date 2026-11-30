@@ -27,27 +27,28 @@ Every ES page mirrors its EN section order exactly, with the ES labels from WS �
 
 Not built in this phase: `/services/beard-grooming/`, `/services/line-up/` and every `/areas/…` page (conditional gates, WS §1.1). No `/locations/`, `/team/`, `/blog/` or `/pricing/` URLs.
 
-**Inner-hero backgrounds (decorative AI atmosphere, overlay `rgb(23 17 12 / .85)`, `alt=""`):** Services, service detail pages and Book use `A-tools`; FAQ and Reviews use `A-chair`; Visit, About and Gallery stay plain espresso, because those pages describe the real place and a generic image there could read as the shop. Until images are approved, every slot uses `.atmo-fallback`.
+**Inner-hero backgrounds (design-system §4.3B):** Services, Haircuts, Fades, Haircut + beard and Book use `A-tools`, Kids uses `A-kids`, and FAQ and Reviews use `A-chair` (image-plan §5). Visit, About and Gallery use the real shop interior (Google Business Profile g02, no people), `alt=""`, and never an AI image. Visit crops it to the barber pole and door with the lighter, left-weighted tint.
 
-**Page templates in Astro:** `HomeLayout` (home only: transparent header + curved hero) and `PageLayout` (all others: solid header + compact hero §4.3B). Service pages share a `ServiceDetail` template (§3–5 below use it).
+**Page templates in Astro:** one layout (`Base.astro`). On desktop the header floats transparently over every page's dark hero and turns solid on scroll. Home uses Hero A (§4.3A) and all other pages the inner hero (§4.3B). Service pages share their section pattern (§3–5 below).
 
 ---
 
 ## 1. Home: `/` · `/es/`
 
+The order follows the Hairline reference (design-system §6). Surfaces alternate cream and black.
+
 | # | Section | WS row | Component(s) | Surface | Images | Notes |
 |---|---|---|---|---|---|---|
-| 1 | Hero | 2.1 #1 | Hero A (§4.3A), curved bottom edge, trust pill | D (photo bg) | `A-hero-bg` (AI atmosphere or `.atmo-fallback`) + `W-hero` (real) in 4:5 frame | H1 EN `Haircuts and beard grooming in Humble` / ES `Cortes de cabello y arreglo de barba en Humble`. Buttons: Book on SQUIRE (`hero`), See prices (→ `#prices`). Trust pill hidden until the owner confirms the SQUIRE count |
-| 2 | Real work strip | 2.1 #2 | Section heading (§4.4, centered; eyebrow "Real work" / "Trabajo real") + work-strip variant of Image tile (§4.6) | L | `W-strip-1…8` | Horizontal scroll-snap on mobile, 4-up grid ≥1024 (8 tiles = 2 rows). Ends with "See the gallery →". Captions are text |
-| 3 | Services tiles | 2.1 #3 (entry) | Image tile 3-up, **straddle layout** (§4.6) | D → L split | `S-haircuts`, `S-fades`, `S-haircut-beard` | Eyebrow "Services" / H2 "Cuts, fades and beard work". Each tile links to its service page with "From $43 · 45 min" line. (Design 2 "Barber Services" pattern; replaces nothing in WS, it routes to the P1b pages. Hide a tile whose page isn't published yet and link `/services/` instead) |
-| 4 | Prices at a glance | 2.1 #3 | Section heading + 3 Service cards (§4.5) | L | none (icons) | `id="prices"`. $43 Hair Cut · $53 Haircut + Beard Line Up · $63 Haircut + Beard Shape Up ("Full service" chip). Each has Book this (`service`). Link "Full menu →" `/services/`. Prices/inclusions from the owner-confirmed menu |
-| 5 | Kids & Family | 2.1 #4 | Feature split, simplified (§4.16): photo left, text right | S | `S-kids` (guardian consent gate; else "Photo coming soon" box) | Chip "Ages 5–15 · 30 min · $33"; link "Booking for you and your son? Here's how →" `/services/kids-haircuts/#dad-and-son`; Book Kids Cutz |
-| 6 | Meet Johnny | 2.1 #5 | Split: portrait + D1 offset-frame card (white card on dark band, brass offset block) | D | `P-johnny` (owner portrait; until supplied, monogram card "PR" on `--espresso-2`) | 2–3 sentence approved story, 🇵🇷 heritage line, Book with Johnny (Johnny's SQUIRE link). Barber cards only if confirmed |
-| 7 | Evening booking band | 2.1 #6 | CTA band variant (§4.9) **without** the stripe (the stripe is used once, on the closing band) | S | none | "Thinking about tomorrow? Book tonight, in under a minute, on your phone." No next-day promise |
-| 8 | Plan your visit | 2.1 #7 | Section heading (left) + 2 columns: NAP text + hours (leader rows) / static map image link | L | `P-map` (static map image), `P-exterior` (owner photo; else omit) | Call + Directions ghost buttons; "Coming from Atascocita, Kingwood, Spring or IAH? → Visit page" |
-| 9 | Reviews | 2.1 #8 | Testimonial band (§4.8) | D (texture) | `A-texture` (AI or fallback) | 2–3 attributed quotes with platform + date + source link. "Read more reviews →" `/reviews/`. No stars schema |
-| 10 | FAQ (short) | 2.1 #9 | Section heading (left) + 4 FAQ items (§4.10), narrow container | L | none | How to book · Walk-ins (only once the owner confirms the policy; otherwise swap for "How long does a cut take?") · What's included · Ages for kids. Each answer links to its owner page |
-| 11 | Closing Book band | 1.3 / 3.1 | CTA band (§4.9) with 🇵🇷 stripe | D (`--espresso-2`) | none | Then footer |
+| 1 | Hero | 2.1 #1 | Hero A (§4.3A): full-bleed photo, glass "Find the shop" card | D (photo) | `P-johnny` founder portrait while the portrait gate allows it, else the real shop interior (g02) | H1 EN `Haircuts and beard grooming in Humble` / ES `Cortes de cabello y arreglo de barba en Humble`. Buttons: Book on SQUIRE (`hero`), See prices (→ `#prices`, only while a price shows). Card: address, Directions, Call (phone gate), hours once verified. Trust pill hidden until the owner confirms the SQUIRE count |
+| 2 | Meet Johnny | 2.1 #5 | About block (§4.16) | L | Shop interior + `W-about` (`curly-fringe-low-fade-lineup`). The interior is dropped when the hero already uses it, and the block goes text-only without photos | Label "Meet your barber", H2 "Meet Johnny", approved story (★ until `gates.johnnyBio`), two feature rows (fades and line-ups; booking on SQUIRE), "Meet Johnny" button + signature (portrait avatar or "PR") |
+| 3 | Services | 2.1 #3 (entry) | 4 service cards (§4.5) | D | `A-corner` tools cutout fanned out of the bottom-left corner behind the cards, 1024 px and up (cards use gold line icons) | Haircuts · Fades · Haircut + beard · Kids & family, each linking to its page, ★ price line from `services.ts`. Bottom line: "Not sure which one fits? Compare the full menu." |
+| 4 | Kids & family | 2.1 #4 | "Why" block (§4.16) | L | `S-kids` on a gold disc (guardian consent gate; preview only) | Checklist: ages 5–15, 30 minutes, $33 (★), parent-and-child link `#dad-and-son`. Book Kids Cutz + call box (phone gate) |
+| 5 | Prices | 2.1 #3 | Price menu (§4.7), two columns, all 8 services with row Book | D | none | `id="prices"`. Hidden in production until a price is verified. Bottom line: "Planning your next cut tonight? Book on SQUIRE" (replaces the old evening band) |
+| 6 | Real work | 2.1 #2 | Work tiles (§4.6) | L | `W-strip-1…8` (starts with `skin-fade-full-beard`) | Scroll-snap on mobile, 4-up from 1024. "See the gallery" button |
+| 7 | Reviews | 2.1 #8 | Testimonial band (§4.8) | S | none | Preview only until `gates.reviews`. No stars schema |
+| 8 | FAQ (short) | 2.1 #9 | FAQ split (§4.10), first answer open | D | none | How to book · Walk-ins (★ withheld) · What's included · Ages for kids. "See all questions" → `/faq/` |
+| 9 | Plan your visit | 2.1 #7 | Heading + NAP + hours board / map tile | L | `P-map` when it exists | Call + Directions secondary buttons, "Visit details →" |
+| 10 | Closing Book band | 1.3 / 3.1 | CTA band (§4.9) with 🇵🇷 stripe | D | none | Then footer |
 
 ## 2. Services menu: `/services/` · `/es/servicios/`
 
@@ -109,7 +110,7 @@ Not built in this phase: `/services/beard-grooming/`, `/services/line-up/` and e
 | # | Section | WS ref | Component(s) | Surface | Images |
 |---|---|---|---|---|---|
 | 1 | Hero: breadcrumb, H1 `Kids haircuts in Humble`, chip "Ages 5–15 · 30 min · $33", Book Kids Cutz (`kids_cutz`) | 2.4 #1 | Inner hero + right photo | D | `S-kids` (guardian consent gate) |
-| 2 | Book for you and your son `id="dad-and-son"` | 2.4 #2, 3.4 | Numbered 3-step list (Outfit 800 40 px step numbers in `--brass-deep`), **Book Dad's cut** + **Book Kids Cutz** primaries side by side (stack <600), step 3 Call ghost; info line "Dad's cut + Kids Cutz = $76" (plain text, not a deal) | L | none |
+| 2 | Book for you and your son `id="dad-and-son"` | 2.4 #2, 3.4 | Numbered 3-step list (step numbers in gold circles), **Book Dad's cut** + **Book Kids Cutz** primaries side by side (stack <600), step 3 Call ghost; info line "Dad's cut + Kids Cutz = $76" (plain text, not a deal) | L | none |
 | 3 | What to expect | 2.4 #3 | Feature split (§4.16) | S | `S-kids`, `W-kids-2` (both consent-gated) |
 | 4 | Back-to-school / Saturdays band (seasonal Jul–Aug, Dec) | 2.4 #4 | CTA band variant without stripe | D | none |
 | 5 | Questions (ages, under-5s not offered, what to bring) | 2.4 #5 | FAQ items | L | none |
@@ -145,7 +146,7 @@ Sticky bar here: Call · Directions only (§4.11).
 | # | Section | WS ref | Component(s) | Surface | Images |
 |---|---|---|---|---|---|
 | 1 | Hero: H1 `Meet Johnny Cuevas`, Book with Johnny (Johnny's SQUIRE link) | 2.7 | Inner hero, portrait right ≥1024 (above the H1 on mobile at 4:5, max 60vh) | D | `P-johnny` (monogram card until supplied) |
-| 2 | Johnny's story (PR roots, how he started, how he cuts) | 2.7 | Narrow text block with a pull quote (Outfit 700 `--t-h2` in `--brass-deep`) | L | none |
+| 2 | Johnny's story (PR roots, how he started, how he cuts) | 2.7 | Narrow text block with a pull quote (`--t-h2`) | L | none |
 | 3 | How Johnny works (3 principles: on time, consistent, not rushed) | 2.7 | Feature split (§4.16), 3 cards (the 4th grid cell becomes a Book this card) | S | `W-about-1` |
 | 4 | Johnny's work | 2.7 | Work-strip variant, 6 tiles, "See the gallery →" | D | `W-strip-*` subset |
 | 5 | The shop (interior, music, culture 🇵🇷) | 2.7 | Feature split mirrored | L | `P-interior` (owner; text only until supplied) |

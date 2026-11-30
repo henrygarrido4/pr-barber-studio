@@ -3,7 +3,6 @@ import { business, addressLines, telUrl, show } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
-import CallLink from './CallLink.astro';
 import DirLink from './DirLink.astro';
 import Hours from './Hours.astro';
 import Icon from './Icon.astro';
@@ -16,28 +15,31 @@ const other: Lang = lang === 'en' ? 'es' : 'en';
 const links: RouteKey[] = ['services', 'kids', 'gallery', 'about', 'visit', 'reviews', 'faq', 'book'];
 const labelKey: Record<string, keyof typeof u.footerLinks> = { services: 'services', kids: 'kids', gallery: 'gallery', about: 'about', visit: 'visit', reviews: 'reviews', faq: 'faq', book: 'book' };
 const [l1, l2] = addressLines();
-// §3.0: no "Hours" heading without the table
+// No "Hours" heading without the table
 const hoursShown = hoursVerified || PREVIEW_MODE;
 ---
 <footer class="footer surface-dark">
   <div class="container">
+    <div class="f-logo">
+      <a class="wordmark" href={routes.home[lang]}><span class="logo-mark" aria-hidden="true"><Icon name="scissors" /></span>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
+    </div>
     <div class="fgrid">
       <div class="fbrand">
-        <a class="wordmark" href={routes.home[lang]}>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
-        <p class="mt-4">{u.footerBookLine}</p>
-        <BookBtn location="footer">{u.book}</BookBtn>
-        <div class="f-acts">
-          <CallLink location="footer"><Icon name="phone" />{u.call}</CallLink>
-          <DirLink location="footer"><Icon name="pin" />{u.directions}</DirLink>
+        <h2 class="fh">{u.visitH}</h2>
+        <div class="f-info">
+          <address>{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+          {show(business.phone.display) && <p><span class="lbl">{u.call}:</span><a class="f-phone" href={telUrl()} data-event="click_to_call" data-cta-location="footer">{business.phone.display.value}</a><Star lang={lang} on={!business.phone.display.verified} /></p>}
+          <div class="f-acts">
+            <DirLink location="footer"><Icon name="pin" />{u.directions}</DirLink>
+          </div>
         </div>
       </div>
-      <details class="fold" data-fold>
-        <summary><h2 class="fh">{u.visitH}</h2></summary>
-        <div class="fold-body">
-          <address>{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-          {show(business.phone.display) && <><a class="f-phone" href={telUrl()} data-event="click_to_call" data-cta-location="footer">{business.phone.display.value}</a><Star lang={lang} on={!business.phone.display.verified} /></>}
-        </div>
-      </details>
+      <div>
+        <h2 class="fh">{u.exploreH}</h2>
+        <ul class="flinks">
+          {links.filter((k) => isPublished(k)).map((k) => <li><a href={routes[k][lang]}>{u.footerLinks[labelKey[k]]}</a></li>)}
+        </ul>
+      </div>
       {hoursShown && (
         <details class="fold" data-fold>
           <summary><h2 class="fh">{u.hoursH}</h2></summary>
@@ -45,10 +47,9 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
         </details>
       )}
       <div>
-        <h2 class="fh">{u.exploreH}</h2>
-        <ul class="flinks">
-          {links.filter((k) => isPublished(k)).map((k) => <li><a href={routes[k][lang]}>{u.footerLinks[labelKey[k]]}</a></li>)}
-        </ul>
+        <h2 class="fh">{u.footerLinks.book}</h2>
+        <p>{u.footerBookLine}</p>
+        <BookBtn location="footer">{u.book}</BookBtn>
       </div>
     </div>
     {PREVIEW_MODE && <p class="preview-banner mt-6" role="note">{lang === 'es' ? 'Vista previa para revisión: ★ = dato pendiente de confirmar por el dueño. Esta versión no se indexa.' : 'Review preview: ★ = owner fact still to confirm. This build is noindex.'}</p>}

@@ -4,12 +4,12 @@
 import { PREVIEW_MODE } from '../config/site';
 import Star from './Star.astro';
 export interface FaqItem { q: string; a: string; star?: 'fact' | 'withhold' }
-interface Props { items: FaqItem[]; lang: 'en' | 'es' }
-const { items, lang } = Astro.props;
+interface Props { items: FaqItem[]; lang: 'en' | 'es'; /** Start with the first answer open (home FAQ). */ openFirst?: boolean }
+const { items, lang, openFirst = false } = Astro.props;
 const visible = items.filter((i) => !i.star || PREVIEW_MODE);
 ---
-{visible.map((i) => (
-  <details>
+{visible.map((i, n) => (
+  <details open={openFirst && n === 0}>
     <summary><span class="q">{i.q}{i.star && <Star lang={lang} />}</span><span class="pm" aria-hidden="true"></span></summary>
     <div class="answer prose">
       {i.star === 'withhold'

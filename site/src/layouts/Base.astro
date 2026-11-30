@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
-import outfitUrl from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
-import jostUrl from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { PREVIEW_MODE, GA4_ID, business } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
 import { abs, graph } from '../data/schema';
@@ -28,7 +27,7 @@ const canonical = abs(routes[routeKey][lang]);
 const pair = routes[routeKey];
 const published = isPublished(routeKey) && !notFound;
 const robots = PREVIEW_MODE || !published || notFound ? 'noindex, nofollow' : 'index, follow';
-const fontFace = `@font-face{font-family:"Outfit Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${outfitUrl}) format("woff2")}@font-face{font-family:"Jost Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${jostUrl}) format("woff2")}`;
+const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format("woff2")}`;
 ---
 <!doctype html>
 <html lang={lang === 'en' ? 'en-US' : 'es-US'} class="no-js">
@@ -44,10 +43,10 @@ const fontFace = `@font-face{font-family:"Outfit Variable";font-style:normal;fon
       <link rel="alternate" hreflang="es-US" href={abs(pair.es)} />
       <link rel="alternate" hreflang="x-default" href={abs(pair.en)} />
     </>}
-    <meta name="theme-color" content="#17110C" />
+    <meta name="theme-color" content="#181818" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="preload" href={outfitUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFace} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />

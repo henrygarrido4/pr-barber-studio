@@ -36,7 +36,9 @@ export type AtmoName =
   | 'ai-texture-leather-walnut'
   | 'ai-tools-flatlay'
   | 'ai-chair-detail'
-  | 'ai-hot-towel';
+  | 'ai-kids-still-life'
+  | 'ai-hot-towel'
+  | 'ai-tools-corner';
 
 export const atmo = (name: AtmoName): ImageMetadata | undefined => ai[name];
 

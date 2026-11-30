@@ -24,7 +24,7 @@ const current = (k: RouteKey) => k === routeKey || (k === 'services' && ['haircu
 ---
 <header class="site-header" id="top">
   <div class="container">
-    <a class="wordmark" href={routes.home[lang]}>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
+    <a class="wordmark" href={routes.home[lang]}><span class="logo-mark" aria-hidden="true"><Icon name="scissors" /></span>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
     <nav class="desk-nav" aria-label={u.mainNav}>
       {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key) ? 'page' : undefined}>{n.label}</a>)}
     </nav>

@@ -1,6 +1,6 @@
 # Nano Banana Pro prompts for atmosphere slots
 
-Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → Nano Banana Pro**. Our Higgsfield MCP connector is read-only (list models, balance and past generations; no generation), so these could not be generated from the agent session. Slot rules are in [image-plan.md](image-plan.md) §5.
+Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → Nano Banana Pro**. The Higgsfield MCP connector can run these from an agent session too. Slot rules are in [image-plan.md](image-plan.md) §5.
 
 **How to run:** one generation per row, at the aspect ratio shown, highest resolution offered. Export PNG, then save the pick to `docs/design/generated/<file name>` (Isa converts to WebP/AVIF). Generate 2–4 variants and keep the one that best passes the checklist at the bottom.
 
@@ -25,17 +25,33 @@ Abstract close-up texture photograph: worn dark-brown leather of a vintage barbe
 
 ## 3. `A-tools`: inner-page hero background · `ai-tools-flatlay.png` · 16:9
 ```
-Overhead flat-lay photograph on a dark espresso-brown leather surface: a black clipper with its guards fanned out, a fine-tooth comb, steel shears, a neck-duster brush and a folded cream cotton towel, spaced evenly with generous dark negative space around them. Warm, low, directional light from the top left, deep soft shadows, subtle brass and steel reflections. Shallow depth of field at the edges, fine film grain, editorial still life. Color palette: espresso brown, aged brass, cream, steel grey. No people, no hands, no faces, no text, no letters, no brand names, no logos, no flags, no signage.
+Overhead flat-lay photograph on a dark espresso-brown leather surface: a black clipper with its guards fanned out, a fine-tooth comb, steel shears, a neck-duster brush and a folded cream cotton towel, arranged across the right half of the frame and spaced evenly, with generous dark negative space on the left half. Warm, low, directional light from the top right, deep soft shadows, subtle brass and steel reflections. Shallow depth of field at the edges, fine film grain, editorial still life. Color palette: espresso brown, aged brass, cream, steel grey. No people, no hands, no faces, no text, no letters, no numbers, no brand names, no logos, no flags, no signage.
 ```
 
 ## 4. `A-chair`: inner-page hero background · `ai-chair-detail.png` · 16:9
 ```
-Close-up detail photograph of a vintage barber chair: the chrome reclining lever, part of a cracked dark-brown leather armrest and the curve of a porcelain-white base, cropped tightly so the room is not visible. Background falls off into soft dark espresso-brown blur with warm bokeh from distant tungsten bulbs. Low-key warm light, brass and chrome highlights, shallow depth of field, fine film grain. Color palette: espresso brown, aged brass, cream, chrome. No people, no hands, no faces, no mirrors with reflections, no text, no letters, no logos, no flags, no signage, no storefront or recognizable shop interior.
+Close-up detail photograph of a vintage barber chair: the chrome reclining lever, part of a cracked dark-brown leather armrest and the curve of a porcelain-white base, placed in the right half of the frame and cropped tightly so the room is not visible. The left half falls off into soft dark espresso-brown blur with warm bokeh from distant tungsten bulbs. Low-key warm light, brass and chrome highlights, shallow depth of field, fine film grain. Color palette: espresso brown, aged brass, cream, chrome. No people, no hands, no faces, no mirrors with reflections, no text, no letters, no numbers, no logos, no flags, no signage, no storefront or recognizable shop interior.
+```
+
+**Composition (§3, §4, §4b):** inner-hero text sits on the left, so these files keep their subject in the right half. The hero darkens the left side and anchors narrow crops at 72% (`InnerHero.astro`).
+
+## 4b. `A-kids`: Kids & family hero background · `ai-kids-still-life.png` · 16:9
+
+A kid-friendly still life instead of a child: the page's real kids photos are consent-gated, and an AI child would be a fake client.
+```
+Low-key editorial still-life photograph on a dark walnut counter, a gentle family-friendly barbershop mood: a clear glass apothecary jar with a brass lid filled with colorful swirl lollipops, a small soft-bristle neck-duster brush, a small wide-tooth comb and a little vintage wooden toy car, grouped in the right half of the frame, with soft dark empty space on the left half for text. Warm tungsten light from the right, deep espresso-brown shadows, brass and cream highlights, the lollipops adding small muted pops of red, orange and teal. Shallow depth of field, soft warm bokeh in the dark background, fine film grain. Color palette: dark walnut, espresso brown #17110C, aged brass #C9A57E, cream #F6F1EA. No people, no children, no hands, no faces, no text, no letters, no numbers, no brand names, no logos, no flags, no signage, no storefront, no recognizable room.
 ```
 
 ## 5. `A-towel`: hot-towel decorative panel · `ai-hot-towel.png` · 4:5
 ```
 Still-life photograph of three rolled cream cotton towels stacked in a small brass-rimmed towel warmer on a dark walnut shelf, gentle steam rising and catching warm side light, a straight razor lying closed beside them. Low-key editorial lighting, deep espresso-brown background, soft brass highlights, shallow depth of field, fine film grain. Color palette: cream, espresso brown, dark walnut, aged brass. No people, no hands, no faces, no text, no letters, no brand names, no logos, no flags, no signage.
+```
+
+## 5b. `A-corner`: home Services corner accent · `ai-tools-corner.png` · 1:1, transparent
+
+Run with GPT Image 2.6 (`background: transparent`), not Nano Banana: the slot needs a clean cutout, and the shared style block doesn't apply (there's no scene).
+```
+Photorealistic studio product cutout of professional barber tools, isolated on a fully transparent background with no surface and no cast shadow. The tools are fanned out like a hand of playing cards, all radiating from the bottom-left corner of the frame and pointing up and to the right at slightly different angles, filling roughly the lower-left two thirds of the square: a pair of polished chrome barber shears with open finger rings, a black-handled straight razor with the blade partly open, a pair of gold-tone thinning shears, a long fine-tooth white cutting comb, and a second pair of satin steel shears. Crisp edges, realistic metal reflections, soft natural lighting, high detail. No hands, no people, no text, no logos, no brand marks, no background, nothing in the top-right third of the frame.
 ```
 
 ## Checklist before saving a result
@@ -168,8 +184,9 @@ Every slot marked (c) in [image-plan.md](image-plan.md) §6 has a prompt in this
 |---|---|---|
 | §1 `A-hero-bg` | `ai-hero-tools-desktop.png`, `ai-hero-tools-mobile.png` | H-1 |
 | §2 `A-texture` | `ai-texture-leather-walnut.png` | H-5 |
-| §3 `A-tools` | `ai-tools-flatlay.png` | SV-1, HC-1, FD-1, HB-1, KD-1, BK-1 |
+| §3 `A-tools` | `ai-tools-flatlay.png` | SV-1, HC-1, FD-1, HB-1, BK-1 |
 | §4 `A-chair` | `ai-chair-detail.png` | FQ-1, RV-1 |
+| §4b `A-kids` | `ai-kids-still-life.png` | KD-1 |
 | §5 `A-towel` | `ai-hot-towel.png` | HC-2 (background only, gated, see §6) |
 | §6 founder | `ai-founder-portrait.png` (+ optional `-black-tee`, `-barber`) | Replaces the interim crop in H-3, AB-1, HC-3, FD-2, HB-4, BK-2 after owner approval |
 
