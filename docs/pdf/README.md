@@ -89,3 +89,20 @@ decoration only.
 | `customer-pain-points.pdf` | `docs/research/customer-pain-points.md` | Stat tiles; Fig 1 P1–P13 observed corpus frequency (n=40, not prevalence); Fig 2 persona × pain matrix (hypotheses) with angle IDs; Fig 3 A1–A8 ad-angle board, top 3 + proof gates; Fig 4 compliance & launch gates ($0 until approved cap) |
 | `seo-plan.pdf` | `docs/plans/seo-plan.md` | Stat tiles + Rules callout; Fig 1 keyword → URL sitemap (EN/ES slugs, P1/P2, gated areas); Fig 2 phased roadmap (launch order, 30/60/90, head-term targets, recurring cadence); Fig 3 board-verified competitor rankings → P.R. response pages (Dream Chasers target #1); Fig 4 KPI panel (U baselines, owner-access gates) |
 | `website-structure.pdf` | `docs/plans/website-structure.md` | Stat tiles; Fig 1 sitemap tree (exact SEO slugs, EN ↔ ES, L / P1b / C status, menu order); Fig 2 phase 1 vs later scope (+ ★ launch blockers counted from § 6); Figs 3–4 block-level phone wireframes (home, services, service detail, kids / book, visit, about) with sticky bar; Fig 5 user journey and booking flow (cta_location, dad + son path). `badgeTokens: false` because “U” is a persona there |
+
+## Client-facing fill-in forms (`kind: 'form'`)
+
+A config with `kind: 'form'` (e.g. `reports/owner-questionnaire.mjs`) builds a **brand-look** form instead of
+the internal report look: `_template/form.mjs` (parse questionnaire markdown → HTML), `form.html` +
+`form.css` (P.R. Barber Studio "Espresso & Cream" tokens, Outfit + Jost), `form.js` (in-browser pagination
+into fixed US-Letter sheets; a question block is never split from its answer space). After Chrome prints,
+**pdf-lib** adds real AcroForm text fields and checkboxes at the measured box positions (1 css px = 0.75 pt).
+
+* Markdown it reads: `## N. Section`, `### ID · Title · MUST|SHOULD|NICE`, `- **Answer type:**`,
+  `- **What we have now:**`, `- Options: ☐ a ☐ b · Label: ☐ Yes ☐ No`, tables (empty cell → field, `☐` → checkbox,
+  an "OK, or correct it" column → ✓ + "correct to"). Everything from `stopAt` (default `## Appendix`) is skipped.
+* Config adds layout only: `answers[ID]` rows (`yn`, `checks`, `line`, `text` + `lines`, `send`, `see`),
+  `hints`, `tables[ID].widths`, `cover`, and an optional numbered `photoSheet`. `fillable: false` → print-only.
+* QA: `node tools/preview.mjs owner-questionnaire.pdf` (pages) and `node tools/form-check.mjs owner-questionnaire.pdf 4`
+  (lists fields, fills page 4, renders it with form appearances into `.build/form-check/`).
+* The questionnaire's internal appendix is a separate report: `owner-questionnaire-team-map.pdf` (never sent to the owner).

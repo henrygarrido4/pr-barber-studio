@@ -305,8 +305,8 @@ export default {
   keepWithNext: ['^Q\\d+ / S\\d+'],
   pageBreakBefore: [
     'Pain inventory and persona map',
-    'Meta ad angle bank — drafts for approval',
-    'Meta compliance notes and source limits',
+    'Meta ad angle bank',
+    'Meta ad compliance notes',
     'Survey evidence: separate from the quote corpus',
     'Evidence appendix',
     'Quote ledger',
@@ -323,8 +323,8 @@ export default {
     { heading: 'Executive summary — 10 lines', where: 'start', html: glance() },
     { heading: 'Pain inventory and persona map', where: 'start', html: painViz() },
     { heading: 'Four-persona use and evidence strength', where: 'start', html: personaViz() },
-    { heading: 'Meta ad angle bank — drafts for approval', where: 'start', html: angleViz() },
-    { heading: 'Meta compliance notes and source limits', where: 'start', html: gatesViz() },
+    { heading: 'Meta ad angle bank', where: 'start', html: angleViz() },
+    { heading: 'Meta ad compliance notes', where: 'start', html: gatesViz() },
   ],
   tables: {
     0: { className: 'compact', widths: ['20%', '12%', '19%', '49%'] },

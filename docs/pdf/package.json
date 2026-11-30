@@ -8,9 +8,10 @@
     "preview": "node tools/preview.mjs"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "marked": "18.3.0",
+    "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438",
-    "puppeteer-core": "25.19.0",
-    "@napi-rs/canvas": "1.2.1"
+    "puppeteer-core": "25.19.0"
   }
 }

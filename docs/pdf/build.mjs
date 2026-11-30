@@ -3,6 +3,7 @@
  *
  *   node docs/pdf/build.mjs competitor-analysis      # one report (reports/<name>.mjs)
  *   node docs/pdf/build.mjs --all                    # every report config
+ *   node docs/pdf/build.mjs owner-questionnaire      # a `kind: 'form'` config → brand fill-in form
  *
  * Pipeline: markdown (read-only) → marked → _template/report.html → headless Chrome
  * (puppeteer-core, system Chrome) → transform.js (TOC, callouts, badges, visuals)
@@ -78,6 +79,11 @@ async function sectionPages(pdfBuf, ids) {
 }
 
 async function build(browser, cfg) {
+  // client-facing fill-in forms use the brand template + AcroForm fields (_template/form.mjs)
+  if (cfg.kind === 'form') {
+    const { buildForm } = await import('./_template/form.mjs');
+    return buildForm(browser, cfg, { HERE, REPO, BUILD_DIR });
+  }
   const t0 = Date.now();
   fs.mkdirSync(BUILD_DIR, { recursive: true });
   const htmlPath = path.join(BUILD_DIR, `${cfg.name}.html`);
