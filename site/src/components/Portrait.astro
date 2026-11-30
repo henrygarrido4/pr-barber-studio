@@ -15,7 +15,7 @@ const small = shape === 'square';
 ---
 {portraitAllowed() ? (
   <div class:list={['portrait-wrap', { small }, cls]}>
-    <div class="portrait"><Picture src={p.src} formats={['avif', 'webp']} widths={widths} sizes={sizes} alt={portraitAlt[lang]}
+    <div class="portrait"><Picture src={p.src} formats={['avif', 'webp']} fallbackFormat="webp" widths={widths} sizes={sizes} alt={portraitAlt[lang]}
       loading="lazy" decoding="async" quality={70} style={`object-position:${p.focal}`} /></div>
     {note && !gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
   </div>

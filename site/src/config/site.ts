@@ -107,6 +107,15 @@ export const squire = {
   } as Record<string, string>,
 };
 
+/**
+ * Public star ratings for the home hero trust strip. Visible text only: never Review/AggregateRating schema
+ * for the shop's own ratings. The SQUIRE count is a floor ("175+") so it stays true as reviews come in.
+ */
+export const ratings = {
+  squire: { value: { rating: '5.0', reviewsAtLeast: 175 }, verified: true, source: 'SQUIRE shop page, read 2026-11-30: 5.0 from 179 reviews' } as Fact<{ rating: string; reviewsAtLeast: number }>,
+  google: { value: { rating: '4.9' }, verified: true, source: 'Owner-confirmed 2026-11-30' } as Fact<{ rating: string }>,
+};
+
 /** Publication gates (site-copy / page-layouts). In production a closed gate hides the module. */
 export const gates = {
   /** Owner confirmed each adult client agreed to web use of their photo. */
@@ -122,11 +131,11 @@ export const gates = {
   /** Approved Johnny bio. */
   johnnyBio: false,
   /**
-   * Owner confirmed the founder photo is Johnny Cuevas and approved it for the website
-   * (src/assets/team/johnny-portrait*.jpg, or the AI edit ai-founder-portrait.* once that file exists).
-   * Preview builds show the portrait regardless; production shows the monogram until true.
+   * Owner confirmed the founder photo is Johnny Cuevas and approved the AI edit
+   * (src/assets/team/ai-founder-portrait*.webp, tattoo checked) for the website, 2026-11-30.
+   * False → production shows the PR monogram instead.
    */
-  johnnyPortrait: false,
+  johnnyPortrait: true,
   /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
   hotTowelStep: false,
 };
