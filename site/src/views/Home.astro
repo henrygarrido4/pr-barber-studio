@@ -131,6 +131,8 @@ const [l1, l2] = addressLines();
 const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
 const ogUrl = ogImg.src;
 const showReviews = gates.reviews || PREVIEW_MODE;
+// §3.0: "See prices" only when at least one adult price is shown
+const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
 ---
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={ogUrl}
   schema={[businessNode(), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
@@ -139,22 +141,22 @@ const showReviews = gates.reviews || PREVIEW_MODE;
   <section class="hero atmo-fallback has-atmo-img" aria-labelledby="page-h1">
     <AtmoImg name="ai-hero-tools-desktop" mobile="ai-hero-tools-mobile" focal="70% 50%" />
     <div class="container hero-inner">
-      <div>
+      <figure class="hero-photo">
+        <div class="frame"><Photo photo={hero} lang={lang} eager sizes="(min-width:1024px) 480px, 100vw" widths={[360, 600, 900, 1200]} /></div>
+        <figcaption>{hero.caption[lang]}</figcaption>
+      </figure>
+      <div class="hero-copy">
         <p class="eyebrow">{c.eyebrow}</p>
         <h1 id="page-h1">{c.h1}</h1>
         <p class="lead">{c.lead}</p>
         <div class="hero-ctas">
           <BookBtn id="hero-book" location="hero" arrow>{u.book}</BookBtn>
-          <a class="btn btn-ghost" href={r('services')}>{c.seePrices}</a>
+          {showPrices && <a class="btn btn-ghost" href={r('services')}>{c.seePrices}</a>}
         </div>
         <Pending lang={lang}>{c.trustNote}</Pending>
       </div>
-      <figure class="hero-photo">
-        <div class="frame"><Photo photo={hero} lang={lang} eager sizes="(min-width:1024px) 420px, (min-width:600px) 420px, calc(100vw - 56px)" widths={[360, 600, 900]} /></div>
-        <figcaption>{hero.caption[lang]}</figcaption>
-      </figure>
     </div>
-    <svg class="hero-curve" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,64 L0,0 Q720,64 1440,0 L1440,64 Z" fill="#F6F1EA" /></svg>
+    <svg class="hero-curve" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,80 L0,0 Q720,80 1440,0 L1440,80 Z" fill="#F6F1EA" /></svg>
   </section>
 
   <!-- 2 Real work strip -->

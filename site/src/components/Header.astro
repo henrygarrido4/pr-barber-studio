@@ -1,5 +1,5 @@
 ---
-import { business, show } from '../config/site';
+import { business, show, addressLines } from '../config/site';
 import { routes, type Lang, type RouteKey } from '../data/routes';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
@@ -19,6 +19,7 @@ const nav: { key: RouteKey; label: string; menuLabel: string }[] = [
   { key: 'about', label: u.nav.about, menuLabel: u.nav.aboutMenu },
   { key: 'visit', label: u.nav.visit, menuLabel: u.nav.visit },
 ];
+const [l1, l2] = addressLines();
 const current = (k: RouteKey) => k === routeKey || (k === 'services' && ['haircuts', 'fades', 'haircutBeard'].includes(routeKey));
 ---
 <header class="site-header" id="top">
@@ -28,7 +29,7 @@ const current = (k: RouteKey) => k === routeKey || (k === 'services' && ['haircu
       {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
     <a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'} aria-label={u.switchAria} data-lang-switch>{u.switchShort}</a>
-    {show(business.phone.display) && <span class="desk-only phone-text">{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span>}
+    {show(business.phone.display) && <CallLink class="desk-only phone-link" location="header"><Icon name="phone" />{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></CallLink>}
     <BookBtn class="desk-only" location="header">{u.book}</BookBtn>
     <button class="menu-btn" type="button" aria-label={u.menu} aria-expanded="false" aria-controls="menu-sheet" data-menu-open><Icon name="menu" /></button>
   </div>
@@ -44,5 +45,6 @@ const current = (k: RouteKey) => k === routeKey || (k === 'services' && ['haircu
     <CallLink class="btn btn-ghost" location="header"><Icon name="phone" />{u.call}</CallLink>
     <DirLink class="btn btn-ghost" location="header"><Icon name="pin" />{u.directions}</DirLink>
   </div>
+  <address class="sheet-addr">{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
   <p class="sheet-lang"><a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'}>{u.switchLabel}</a></p>
 </div>

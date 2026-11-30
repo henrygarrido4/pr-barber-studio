@@ -39,7 +39,7 @@ if (sheet && openBtn && backdrop) {
     backdrop.classList.remove('open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    setTimeout(() => { sheet.hidden = true; backdrop.hidden = true; }, reduced ? 0 : 250);
+    setTimeout(() => { sheet.hidden = true; backdrop.hidden = true; }, reduced ? 0 : 280);
     openBtn.focus();
   };
   openBtn.addEventListener('click', () => {
@@ -108,6 +108,19 @@ if (chipbar) {
   };
   chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
   empty?.querySelector('button')?.addEventListener('click', () => apply('all'));
+}
+
+/* ---------- Footer Visit/Hours disclosures: closed on mobile, always open on desktop ---------- */
+const folds = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-fold]'));
+if (folds.length) {
+  const mq = matchMedia('(min-width:1024px)');
+  const sync = () => folds.forEach((d) => {
+    d.open = mq.matches;
+    const s = d.querySelector('summary');
+    if (s) { if (mq.matches) s.setAttribute('tabindex', '-1'); else s.removeAttribute('tabindex'); }
+  });
+  sync();
+  mq.addEventListener('change', sync);
 }
 
 html.classList.add('js');
