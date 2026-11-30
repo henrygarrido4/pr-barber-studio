@@ -24,7 +24,7 @@ const KID = [
 
 const you = [
   P('site/src/assets/team/johnny-portrait.jpg', 'Your photo (the one we have)', { focusY: 0.2 }),
-  P('site/src/assets/team/ai-founder-portrait.png', 'Polished version, made from your photo with an AI photo editor', { ai: true, focusY: 0.2 }),
+  P('docs/design/generated/ai-founder-portrait-barber.png', 'Polished version, made from your photo with an AI photo editor', { ai: true, focusY: 0.2 }),
   P('site/src/assets/shop/shop-interior-hex-lights.jpg', 'Inside the shop (hexagon lights, red cape, barber pole)'),
 ];
 const adults = [

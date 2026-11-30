@@ -115,16 +115,16 @@ The grade, identical for every pixel: 25% blend toward a smoothstep S-curve (gen
 
 **Isa build notes:**
 - Replace the three `.monogram` blocks (Home.astro §6, About.astro hero `slot="side"`, JohnnyCard.astro) with `<Picture>` from these files, wrapped in `gates.johnnyPortrait ? <Picture/> : <monogram/>` so the monogram stays as the fallback. Set `gates.johnnyPortrait = true` only when the owner (1) confirms the person is Johnny Cuevas and (2) approves this photo for the website. Preview builds may show it.
-- Alt EN `Johnny Cuevas, barber at P.R. Barber Studio` / ES `Johnny Cuevas, barbero de P.R. Barber Studio`. Don't write "founder" or "owner" in alt or captions until the owner confirms his role (About heroNote already asks for this).
+- Alt text is `portraitAlt` in `site/src/data/images.ts` ("barber and owner", set 2026-11-30).
 - Lazy-load (none of these slots is the LCP). Widths: 4:5 → 360/600/880; square → 200/400/800 with `sizes="200px"`.
 - PROVENANCE.md: add a "Team portraits" table with source "Owner-supplied photo (board, 2026-11-29); crop + tone grade only, docs/design/tools/founder-portrait-grade.mjs", consent "★ owner approval pending".
-- When `docs/design/generated/ai-founder-portrait.png` is approved (image-prompts §6 checklist incl. the owner's written OK), Isa exports it to `site/src/assets/team/ai-founder-portrait.jpg` (4:5, 880×1100) and an 800² square center-cropped at 35% from the top, swaps the imports, and records it in PROVENANCE as "AI edit (Nano Banana Pro, date) of owner-supplied photo; owner-approved". The real-crop files stay in the repo as the fallback.
+- **Superseded 2026-11-30:** the owner approved the 6C AI edit, which now ships as `site/src/assets/team/ai-founder-portrait.webp` (880×1100) and `ai-founder-portrait-square.webp` (800²). These real-crop files stay in the repo as the fallback only (see PROVENANCE).
 
 ### 6.2 Slot table
 
 | ID | Page (EN · ES) | Slot (file:line) | Current fallback | Decision | What goes there exactly |
 |---|---|---|---|---|---|
-| H-1 | Home `/` · `/es/` | Full-bleed hero photo (`.hero-media`) | Shop interior (g02) | **(b)** founder portrait, superseding `A-hero-bg` (design-system §5, board 2026-11-30) | `team/ai-founder-portrait.png` (falls back to `johnny-portrait.jpg`), eager LCP image, `alt` = portrait alt. Production shows `shop/shop-interior-hex-lights.jpg` until `gates.johnnyPortrait`. The `ai-hero-tools-*` files are no longer used on Home |
+| H-1 | Home `/` · `/es/` | Full-bleed hero photo (`.hero-media`) | Shop interior (g02) | **(b)** founder portrait, superseding `A-hero-bg` (design-system §5, board 2026-11-30) | `team/ai-founder-portrait.webp` (falls back to `johnny-portrait.jpg`), eager LCP image, `alt` = portrait alt. Production shows `shop/shop-interior-hex-lights.jpg` if `gates.johnnyPortrait` is turned off. The `ai-hero-tools-*` files are no longer used on Home |
 | H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5). Minor: renders in PREVIEW builds only; production shows `PhotoSoon` until `gates.minorPhotoConsent` (check fails if the file reaches a production dist). `kids-fade-zigzag-design.jpg` is the alternate |
 | H-3 | Home | Meet Johnny signature avatar (`.signature .av`) | "PR" circle | **(b)** | Square founder portrait at 56 px. The about block's photos are the shop interior (AB-3 file) + `W-about` |
 | H-4 | Home | Map panel (`Home.astro:250` `.map.atmo-fallback`) | CSS panel → directions | **(d)** `P-map` | Static map of the verified pin, made by Isa once the pin is approved. Never AI |

@@ -194,12 +194,12 @@ Every slot marked (c) in [image-plan.md](image-plan.md) §6 has a prompt in this
 
 | Board pick | Saved in docs as | Copied into the site as |
 |---|---|---|
-| 6A studio portrait | `docs/design/generated/ai-founder-portrait.png` | `site/src/assets/team/ai-founder-portrait.png` |
-| 6B black tee | `docs/design/generated/ai-founder-portrait-black-tee.png` | `site/src/assets/team/ai-founder-portrait.png` |
-| 6C / 6C-b barber with tools | `docs/design/generated/ai-founder-portrait-barber.png` | `site/src/assets/team/ai-founder-portrait.png` |
+| 6A studio portrait | `docs/design/generated/ai-founder-portrait.png` | `site/src/assets/team/ai-founder-portrait.webp` |
+| 6B black tee | `docs/design/generated/ai-founder-portrait-black-tee.png` | `site/src/assets/team/ai-founder-portrait.webp` |
+| 6C / 6C-b barber with tools (**owner-approved 2026-11-30, shipped**) | `docs/design/generated/ai-founder-portrait-barber.png` | `site/src/assets/team/ai-founder-portrait.webp` + `-square.webp` |
 
 - Copy only the one picked file into `site/src/assets/team/`. Don't copy the others under their own names: `-barber` or `-black-tee` files sitting there are unused but still match the glob.
 - Square slots (the 200 px card) crop the tall file at `50% 35%`, which shows his head and may cut the pocket tools. That's fine. For a tighter square, export a 1:1 crop of the same approved file as `ai-founder-portrait-square.png`; no new generation.
-- **Captions and alt text say "barber"**, never "founder" or "owner", until the owner confirms Johnny's role (`portraitAlt` in `site/src/data/images.ts`). For 6C, "barber" is also literally what the image shows.
+- **Alt text** is `portraitAlt` in `site/src/data/images.ts`.
 - **Gate:** the portrait renders in production only when `gates.johnnyPortrait` is `true` in `site/src/config/site.ts`. It stays `false` until the owner approves the exact file in writing (board comment from Morgan quoting the owner). Isa adds the PROVENANCE row (model, date, "AI edit of owner-supplied photo, owner-approved") in the same change that flips the gate.
 

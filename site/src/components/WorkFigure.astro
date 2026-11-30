@@ -2,6 +2,7 @@
 // Work tile, caption below (ui-refresh §3.6/§3.10). The whole tile is the link:
 // - mode "lightbox" (gallery page): links to a 1600 px WebP of the photo; site.ts opens it in the lightbox,
 //   which shows the caption, the existing "See …" service link and a compact Book. Without JS the image opens.
+//   The lightbox crops every photo to one square frame at its focal point, so mixed aspect ratios open at one size.
 // - mode "gallery" (home / service pages): links to the gallery, pre-filtered via #fades/#beard/#kids when the chip bar exists.
 // Caption = style only until the owner names the barber.
 import { getImage } from 'astro:assets';
@@ -27,7 +28,7 @@ const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math
 ---
 <figure class:list={['work', cls]} data-tags={photo.tags.join(' ')}>
   {large ? (
-    <a class="work-link" href={large.src} data-lightbox data-caption={photo.caption[lang]} data-service-href={routes[photo.service][lang]}
+    <a class="work-link" href={large.src} data-lightbox data-focal={photo.focal} data-caption={photo.caption[lang]} data-service-href={routes[photo.service][lang]}
       data-service-label={label} data-book-href={squireUrl(serviceId)} data-service-id={serviceId} data-book-label={bookLabel}>
       <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} /><Icon name="expand" /></span>
     </a>

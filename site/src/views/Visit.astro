@@ -14,7 +14,8 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { business, addressLines, PREVIEW_MODE, show, hoursVerified } from '../config/site';
-import { businessNode, webPage, breadcrumbList } from '../data/schema';
+import { abs, businessNode, webPage, breadcrumbList } from '../data/schema';
+import { portraitSchemaImage } from '../data/images';
 import { t } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -62,8 +63,9 @@ const c = en ? {
   nearLinks: [['services', 'Comparar servicios →'], ['gallery', 'Ver nuestro trabajo →']],
   closingH: 'Elige tu cita antes de venir', closingP: 'Consulta los horarios de SQUIRE para el servicio que necesitas.',
 };
+const schemaImg = await portraitSchemaImage();
 ---
-<Base lang={lang} routeKey="visit" title={c.title} description={c.desc} schema={[businessNode(), webPage('visit', lang, c.title, c.desc), breadcrumbList('visit', lang)]}>
+<Base lang={lang} routeKey="visit" title={c.title} description={c.desc} schema={[businessNode(schemaImg && abs(schemaImg)), webPage('visit', lang, c.title, c.desc), breadcrumbList('visit', lang)]}>
   <InnerHero lang={lang} routeKey="visit" eyebrow={c.eyebrow} title={c.h1} bgFocal="70% 60%" bgTint>
     <address class="big-address">{l1a}<span class="nowrap">{l1b}<Star lang={lang} on={!business.address.street.verified} /></span><br />{l2}</address>
     <p class="lead">{business.name}{show(business.phone.display) && <> · {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></>}</p>

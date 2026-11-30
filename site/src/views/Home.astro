@@ -20,9 +20,9 @@ import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
 import { services, svc, minutesLabel } from '../data/services';
 import { pick, shopInterior } from '../data/photos';
-import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote } from '../data/images';
-import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified } from '../config/site';
-import { businessNode, webPage, faqPage } from '../data/schema';
+import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote, portraitSchemaImage } from '../data/images';
+import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified, ratings } from '../config/site';
+import { abs, businessNode, webPage, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -38,7 +38,7 @@ const c = en ? {
   h1: 'Haircuts and beard grooming in Humble',
   lead: 'Find your next cut in Humble. Compare the services, see the work and choose your appointment on SQUIRE.',
   seePrices: 'See prices',
-  trustNote: 'Trust strip "[SQUIRE rating] on SQUIRE · [review count] reviews" stays hidden until the current numbers are verified directly (never ICP totals).',
+  trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
   workEyebrow: 'Real work', workH: 'See the finish', workIntro: 'Browse haircut and beard photos before choosing a service.',
   seeGallery: 'See the gallery →',
   captionNote: 'Captions show the style only until the owner names the barber for each photo and confirms client consent.',
@@ -84,7 +84,7 @@ const c = en ? {
   h1: 'Cortes de cabello y arreglo de barba en Humble',
   lead: 'Explora los servicios, mira los cortes y elige tu cita en Humble desde SQUIRE.',
   seePrices: 'Ver precios',
-  trustNote: 'La franja "[calificación] en SQUIRE · [número] opiniones" queda oculta hasta verificar las cifras actuales (nunca las del ICP).',
+  trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `más de ${n} opiniones`, onGoogle: 'en Google',
   workEyebrow: 'Trabajo real', workH: 'Mira cómo queda', workIntro: 'Revisa fotos de cortes y arreglos de barba antes de elegir tu servicio.',
   seeGallery: 'Ver la galería →',
   captionNote: 'Los pies de foto muestran solo el estilo hasta que el dueño confirme el barbero y el permiso de cada cliente.',
@@ -147,6 +147,13 @@ const hero = portraitOk
 const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
 const ogUrl = ogImg.src;
 const avatar = portraitOk ? founderPortrait('square') : null;
+const schemaImg = await portraitSchemaImage();
+// Hero trust strip: public star ratings as visible text only (no Review/AggregateRating schema).
+const sq = ratings.squire.value, gg = ratings.google.value;
+const trust = [
+  show(ratings.squire) ? `${sq.rating} ${c.onSquire} · ${c.squireCount(sq.reviewsAtLeast)}` : '',
+  show(ratings.google) ? `${gg.rating} ${c.onGoogle}` : '',
+].filter(Boolean);
 
 // About block: shop interior + one cut. When the hero already shows the interior (portrait gate closed), skip it here.
 const aboutMedia = [portraitOk ? shopInterior : null, ...pick('fringe')].filter((p) => !!p);
@@ -173,13 +180,13 @@ const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : '
 const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
 ---
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={ogUrl}
-  schema={[businessNode(), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
+  schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
   <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->
   <section class:list={['hero', { 'hero--portrait': portraitOk }]} aria-labelledby="page-h1">
     <figure class="hero-media">
-      <Picture src={hero.src} formats={['avif', 'webp']} widths={[480, 720, 960, 1280].filter((w) => w <= hero.src.width)}
-        sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat="jpg" alt={hero.alt} loading="eager" decoding="sync" fetchpriority="high" quality={62}
+      <Picture src={hero.src} formats={['avif', 'webp']} widths={[...[480, 720, 960, 1280].filter((w) => w < hero.src.width), hero.src.width]}
+        sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat={portraitOk ? 'webp' : 'jpg'} alt={hero.alt} loading="eager" decoding="sync" fetchpriority="high" quality={62}
         style={`object-position:${hero.focal}`} />
     </figure>
     <div class="container hero-inner">
@@ -191,7 +198,11 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
           <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
           {showPrices && <a class="btn btn-ghost" href="#prices">{c.seePrices}</a>}
         </div>
-        <Pending lang={lang}>{c.trustNote}</Pending>
+        {trust.length > 0 && (
+          <ul class="trust-strip" aria-label={c.trustLabel}>
+            {trust.map((line) => <li><svg class="ts-star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" /></svg>{line}</li>)}
+          </ul>
+        )}
         {portraitOk && !gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
       </div>
       <aside class="hero-card" aria-label={c.heroCard}>
@@ -234,7 +245,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         <div class="about-acts">
           <a class="btn btn-primary" href={r('about')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.meetJohnny.replace(' →', '')}</span></a>
           <div class="signature">
-            <span class="av">{avatar ? <Picture src={avatar.src} formats={['avif', 'webp']} widths={[112]} sizes="56px" fallbackFormat="jpg" alt="" loading="lazy" quality={70} style={`object-position:${avatar.focal}`} /> : 'PR'}</span>
+            <span class="av">{avatar ? <Picture src={avatar.src} formats={['avif', 'webp']} widths={[112]} sizes="56px" fallbackFormat="webp" alt="" loading="lazy" quality={70} style={`object-position:${avatar.focal}`} /> : 'PR'}</span>
             <span><strong>{business.owner}</strong><span>{c.role}</span></span>
           </div>
         </div>

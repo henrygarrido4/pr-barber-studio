@@ -99,6 +99,8 @@ White on cream and translucent on black, 20 px radius, no shadow, lifting on hov
 ### 4.6 Work tile
 4:5 photos with a 20 px radius and a zoom on hover, with the caption (style and service link) below. A scroll-snap strip on phones, four columns from 1024 px.
 
+On the gallery page the tiles are square and open a photo viewer modeled on the Hairline gallery. Every photo fills the same square frame, cropped at its focal point, so photos shot at 4:3 or 4:5 open at the same size as the rest. Below the frame sit the style name, the "See …" service link and Book. The viewer zooms in and fades on open and close, and slides between photos. Arrows, swipe, ←/→ and Esc all work, and a click or tap on the dark area around the photo closes it.
+
 ### 4.7 Price menu
 A name, a dashed leader and the price on one line, with duration and inclusions below. Two columns from 1024 px. It sits straight on black on Home and on a white board on Services.
 

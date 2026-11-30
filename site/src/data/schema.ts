@@ -14,7 +14,8 @@ const ref = (id: string) => ({ '@id': id });
 
 const dayMap: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
 
-export function businessNode(heroImageUrl?: string) {
+/** `imageUrl`: absolute URL of the founder portrait, passed only where the portrait may be shown. */
+export function businessNode(imageUrl?: string) {
   const a = business.address;
   const node: Record<string, unknown> = {
     '@type': 'HairSalon',
@@ -22,7 +23,8 @@ export function businessNode(heroImageUrl?: string) {
     name: business.name,
     url: abs('/'),
   };
-  if (heroImageUrl) node.image = heroImageUrl;
+  if (imageUrl) node.image = imageUrl;
+  node.founder = { '@type': 'Person', '@id': abs('/#johnny'), name: business.owner };
   if (show(business.phone.e164)) node.telephone = business.phone.e164.value;
   if (show(a.street)) {
     node.address = {

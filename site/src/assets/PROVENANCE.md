@@ -14,7 +14,7 @@ Every image shipped by the site. Originals stay in `docs/images/` (copied, not m
 | drop-fade-cross-design.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | full-curly-top-tapered-neckline.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | kids-fade-zigzag-design.jpg | Owner photo (minor) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
-| lightning-bolt-design-low-fade.jpg | Owner photo (treated as minor) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
+| lightning-bolt-design-low-fade.jpg | Owner photo (treated as minor); 44 px white side bars baked into the original cropped off (centered 1112 px square, no retouching) | ★ guardian consent required | ★ not named | Preview only (alternate) until `gates.minorPhotoConsent`; never in a production dist |
 | long-curly-top-burst-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | low-taper-fade-full-beard.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
 | mid-skin-fade-short-crop.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
@@ -42,11 +42,12 @@ Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g11/g12/g14 as 
 
 | File | Source | Consent | Used in | Shipped? |
 |---|---|---|---|---|
-| johnny-portrait.jpg (880×1100, 4:5) | Board-supplied photo of the founder, 2026-11-29 (`docs/images/526482284_18086742973780773_4884467160485636291_n.jpg`, original unchanged). Crop + one global tone grade only, no AI, no retouching: `docs/design/tools/founder-portrait-grade.mjs` (image-plan §6.1) | ★ Owner to confirm it is Johnny Cuevas and approve web use | Home §6 "Meet Johnny", About hero | Preview only until `gates.johnnyPortrait` |
-| johnny-portrait-square.jpg (800×800) | Same source and process | ★ Same | `JohnnyCard` (Haircuts, Fades, Haircut + beard, Book) | Preview only until `gates.johnnyPortrait` |
-| ai-founder-portrait.png (1856×2304, ~4:5) | **AI edit of the owner-supplied photo above** (Prompt 6C, `docs/design/image-prompts.md` §6). Higgsfield MCP connector, model requested `nano_banana_pro` (job status reported `nano_banana_2`), 2k, 4:5, one run, 2 credits, 2026-11-29. Job `71f46d94-16be-46d7-bb51-fad02bc7e974`. Archive copy: `docs/design/generated/ai-founder-portrait-barber.png` (identical) | ★ Owner's written approval of this exact file (also confirm the forearm tattoo matches his real one) | Replaces the real crop everywhere automatically (`src/data/images.ts`) | Preview only until `gates.johnnyPortrait` |
+| johnny-portrait.jpg (880×1100, 4:5) | Board-supplied photo of the founder, 2026-11-29 (`docs/images/526482284_18086742973780773_4884467160485636291_n.jpg`, original unchanged). Crop + one global tone grade only, no AI, no retouching: `docs/design/tools/founder-portrait-grade.mjs` (image-plan §6.1) | ★ Not separately approved (the owner approved the AI edit below) | Nowhere while the AI files exist; fallback only | No |
+| johnny-portrait-square.jpg (800×800) | Same source and process | ★ Same | Same | No |
+| ai-founder-portrait.webp (880×1100, 4:5) | **AI edit of the owner-supplied photo above** (Prompt 6C, `docs/design/image-prompts.md` §6). Higgsfield MCP connector, model requested `nano_banana_pro` (job status reported `nano_banana_2`), 2k, 4:5, one run, 2 credits, 2026-11-29. Job `71f46d94-16be-46d7-bb51-fad02bc7e974`. Original: `docs/design/generated/ai-founder-portrait-barber.png` (1856×2304); resized to 880×1100 WebP q82 with sharp, no other change | Owner confirmed it is Johnny Cuevas, checked the tattoo and approved it for the website, 2026-11-30 | Home hero, About hero (`src/data/images.ts` prefers it over the real crop) | Yes (`gates.johnnyPortrait`) |
+| ai-founder-portrait-square.webp (800×800) | Same original: full-width square taken 35% of the way down the spare height, resized to 800×800 WebP q82 | Same | `JohnnyCard` (Haircuts, Fades, Haircut + beard, Book), Home "Meet Johnny" avatar | Yes |
 
-Production (`PREVIEW_MODE=false`) renders the "PR" monogram in every portrait slot until `gates.johnnyPortrait = true` in `src/config/site.ts`.
+Set `gates.johnnyPortrait = false` in `src/config/site.ts` and production shows the "PR" monogram in every portrait slot again.
 
 ## AI atmosphere (src/assets/ai/)
 

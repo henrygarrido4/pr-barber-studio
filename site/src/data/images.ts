@@ -5,10 +5,11 @@
  * name in image-prompts.md (e.g. `ai-tools-flatlay.png` or `.webp` or `.jpg`) is picked up at
  * build time. No code change needed: drop the file in, rebuild. Missing file → `.atmo-fallback`.
  *
- * Founder portrait: prefers src/assets/team/ai-founder-portrait.* (owner-approved Nano Banana
+ * Founder portrait: prefers src/assets/team/ai-founder-portrait*.webp (owner-approved Nano Banana
  * edit, image-prompts §6) and falls back to the real crop johnny-portrait*.jpg.
  */
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { gates, PREVIEW_MODE } from '../config/site';
 import realPortrait from '../assets/team/johnny-portrait.jpg';
 import realSquare from '../assets/team/johnny-portrait-square.jpg';
@@ -60,9 +61,16 @@ export function founderPortrait(shape: 'tall' | 'square'): Portrait {
 /** Portrait renders in preview builds; production waits for gates.johnnyPortrait (owner approval). */
 export const portraitAllowed = (): boolean => gates.johnnyPortrait || PREVIEW_MODE;
 
+/** Site-relative URL of the tall portrait as a WebP (the business `image` in JSON-LD), or undefined where it may not be shown. */
+export async function portraitSchemaImage(): Promise<string | undefined> {
+  if (!portraitAllowed()) return undefined;
+  const { src } = founderPortrait('tall');
+  return (await getImage({ src, width: src.width, format: 'webp' })).src;
+}
+
 export const portraitAlt = {
-  en: 'Johnny Cuevas, barber at P.R. Barber Studio',
-  es: 'Johnny Cuevas, barbero de P.R. Barber Studio',
+  en: 'Johnny Cuevas, barber and owner of P.R. Barber Studio in Humble, TX',
+  es: 'Johnny Cuevas, barbero y dueño de P.R. Barber Studio en Humble, TX',
 };
 
 /** ★ Preview note while gates.johnnyPortrait is false. */
