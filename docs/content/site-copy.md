@@ -33,7 +33,7 @@ Use the exact SEO slugs below. EN and ES have matching section order. Language s
 | Footer booking note | Booking is handled by SQUIRE. | Las reservas se realizan en SQUIRE. |
 | Footer copyright | © 2026 P.R. Barber Studio | © 2026 P.R. Barber Studio |
 
-**Shared NAP block:** P.R. Barber Studio · ★ 20713 Aldine Westfield Rd, Humble, TX 77338; ★ suite if applicable; ★ phone; ★ approved weekly and holiday hours. Verify exact public name spelling against the owner fact sheet. ES hours labels: Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo; `Cerrado` only for confirmed closed days. EN: Monday–Sunday; `Closed` only when confirmed. Social labels `Instagram`, `Facebook`, `TikTok` appear only with ★ owner-confirmed accounts. Footer NAP and all repeated menu facts must use one shared fact record.
+**Shared NAP block:** P.R. Barber Studio · 20713 Aldine Westfield Rd, Humble, TX 77338 (owner-confirmed 2026-11-30); ★ suite if applicable; ★ phone; ★ approved weekly and holiday hours. Verify exact public name spelling against the owner fact sheet. ES hours labels: Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo; `Cerrado` only for confirmed closed days. EN: Monday–Sunday; `Closed` only when confirmed. Social labels `Instagram`, `Facebook`, `TikTok` appear only with ★ owner-confirmed accounts. Footer NAP and all repeated menu facts must use one shared fact record.
 
 All pages inherit the matching shared header, persistent actions, closing band and footer. `/book/` and `/es/reservar/` use only Call/Directions in the sticky bar, as specified in the wireframe. Body sections below are ordered and are literal customer copy except explicit ★ asset/fact fields and implementation notes.
 
@@ -82,7 +82,7 @@ Check the appointments shown on SQUIRE and choose a time that works for you.
 CTA: **Book on SQUIRE**. No next-day or booking-speed promise.
 
 ### 7. Plan your visit
-★ Find us at 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Suite, phone and weekly hours: use the approved shared NAP block.
+Find us at 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Suite, phone and weekly hours: use the approved shared NAP block.
 CTAs: **Directions**; **Call**; **Visit details** → `/visit/`.
 
 ### 8. Read customer experiences
@@ -152,7 +152,7 @@ Consulta las citas que aparecen en SQUIRE y elige el horario que te convenga.
 CTA: **Reserva en SQUIRE**. Sin promesas de cita para mañana ni de rapidez de reserva.
 
 ### 7. Planea tu visita
-★ Estamos en 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Local, teléfono y horario semanal: usar los datos compartidos aprobados.
+Estamos en 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Local, teléfono y horario semanal: usar los datos compartidos aprobados.
 CTAs: **Cómo llegar**; **Llamar**; **Detalles de la visita** → `/es/visitanos/`.
 
 ### 8. Lee otras experiencias
@@ -866,13 +866,13 @@ CTA: **Reserva en SQUIRE**. Continúa con el cierre y pie compartidos.
 - **Breadcrumb labels:** Home → Visit
 
 ### 1. Find the shop
-★ **20713 Aldine Westfield Rd, Humble, TX 77338.** ★ Suite: owner to confirm; do not print “110” from a directory as verified.
+**20713 Aldine Westfield Rd, Humble, TX 77338.** ★ Suite: owner to confirm; do not print “110” from a directory as verified.
 CTAs: **Directions**; **Call**; **Book on SQUIRE**.
 ★ Verify phone and destination pin before activating links.
 
 ### 2. Map and directions
-Open directions to plan your route to the Humble shop.
-★ Static map must show the approved pin; link to the correct Google Maps destination. No travel-time estimate.
+Find the shop on the map, then open directions to plan your route to Humble.
+Map: Google Maps embed of the street address. No travel-time estimate.
 CTA: **Get directions**.
 
 ### 3. Shop hours
@@ -911,7 +911,7 @@ CTA: **Book on SQUIRE**. Then shared closing band and footer.
 - **Breadcrumb labels:** Inicio → Visítanos
 
 ### 1. Encuentra la barbería
-★ **20713 Aldine Westfield Rd, Humble, TX 77338.** ★ Número de local: confirmar con el dueño; no publicar “110” de un directorio como dato verificado.
+**20713 Aldine Westfield Rd, Humble, TX 77338.** ★ Número de local: confirmar con el dueño; no publicar “110” de un directorio como dato verificado.
 CTAs: **Cómo llegar**; **Llamar**; **Reserva en SQUIRE**.
 ★ Verificar teléfono y ubicación antes de activar los enlaces.
 
@@ -1261,7 +1261,7 @@ CTA: **Book on SQUIRE**.
 **Does a parent or guardian need to stay?** ★ Owner attendance policy required. Withhold until approved and keep consistent with the kids page.
 
 ### 5. Location
-**Where is P.R. Barber Studio?** ★ The source address is 20713 Aldine Westfield Rd, Humble, TX 77338. Confirm the public address, suite and map pin. See [visit details](/visit/).
+**Where is P.R. Barber Studio?** The address is 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Add the suite once confirmed. See [visit details](/visit/).
 
 **Where can I check hours and directions?** Use [the visit page](/visit/) to check hours and directions. ★ Publish weekly and holiday hours only after confirmation.
 
@@ -1318,7 +1318,7 @@ CTA: **Reserva en SQUIRE**.
 **¿Debe quedarse un padre o tutor?** ★ El dueño debe confirmar la política de acompañamiento. No publicar hasta aprobarla; mantener la misma respuesta en la página infantil.
 
 ### 5. Ubicación
-**¿Dónde está P.R. Barber Studio?** ★ La dirección de referencia es 20713 Aldine Westfield Rd, Humble, TX 77338. Confirmar dirección pública, local y ubicación en el mapa. Consulta [los detalles de la visita](/es/visitanos/).
+**¿Dónde está P.R. Barber Studio?** La dirección es 20713 Aldine Westfield Rd, Humble, TX 77338. ★ Añadir el número de local cuando se confirme. Consulta [los detalles de la visita](/es/visitanos/).
 
 **¿Dónde consulto horarios e indicaciones?** Visita [cómo llegar](/es/visitanos/) para consultar el horario y la ubicación. ★ Publicar horarios semanales y festivos solo después de confirmarlos.
 

@@ -16,6 +16,7 @@ import PriceList from '../components/PriceList.astro';
 import Star from '../components/Star.astro';
 import Pending from '../components/Pending.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
+import MapEmbed from '../components/MapEmbed.astro';
 import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
 import { services, svc, minutesLabel } from '../data/services';
@@ -55,7 +56,6 @@ const c = en ? {
   eveH: 'Planning your next cut tonight?',
   visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', visitDetails: 'Visit details →',
   suiteNote: 'Suite number, phone and weekly hours come from the approved shared fact record.',
-  mapTitle: 'Map: open directions', mapSmall: 'A static map image of the approved pin goes here.',
   revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'A few words from clients on Google and SQUIRE.',
   revNote: 'Real 5-star reviews copied word for word from Google and SQUIRE go here (src/data/reviews.ts). This band is hidden in production until then.',
   revOkNote: 'Johnny approves featuring these reviews (questionnaire R-02). Until then this band is hidden in production.',
@@ -101,7 +101,6 @@ const c = en ? {
   eveH: '¿Estás pensando en tu próximo corte esta noche?',
   visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', visitDetails: 'Detalles de la visita →',
   suiteNote: 'Número de local, teléfono y horario semanal salen de los datos compartidos aprobados.',
-  mapTitle: 'Mapa: abrir indicaciones', mapSmall: 'Aquí va la imagen estática del mapa con la ubicación aprobada.',
   revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Lo que dicen nuestros clientes en Google y SQUIRE.',
   revNote: 'Aquí van opiniones reales de 5 estrellas copiadas palabra por palabra de Google y SQUIRE (src/data/reviews.ts). Esta franja se oculta en producción hasta entonces.',
   revOkNote: 'Johnny aprueba mostrar estas opiniones (cuestionario R-02). Hasta entonces esta franja se oculta en producción.',
@@ -382,9 +381,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         </div>
         <p class="mt-4"><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
       </div>
-      <DirLink class="map" location="hero" ariaLabel={u.mapLabel}>
-        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapSmall}</small>}</span>
-      </DirLink>
+      <MapEmbed lang={lang} />
     </div>
   </section>
 

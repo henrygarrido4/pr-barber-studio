@@ -98,7 +98,7 @@ Screenshot refs are relative to `docs/design/screenshots/ui-refresh/before/` (`p
 **Visit `/visit/` (visit-1440, visit-390)**
 1. P2. Mobile hero: the address H2-size text wraps with a ★ on its own line; Directions/Call/Book are three full-width stacked buttons (~190 px).
 2. P2. Hours are printed twice (section + footer), 7 identical "Owner to confirm" rows in preview.
-3. P2. Map is a text placeholder card. Keep it until `P-map` exists, but style it as a map tile (§3.14).
+3. P2. Map was a text placeholder card. Superseded: the board replaced it with a live Google Maps embed (§3.14).
 
 **Book `/book/` (book-1440, book-390)**
 1. P1. 7 consecutive full-width red buttons in "Pick your service" (book-390).
@@ -278,7 +278,7 @@ where `large` = `getImage({ src, width: 1600, format: 'webp' })`. Without JS the
 
 ### 3.14 Map tile (Visit/Home)
 
-- Until `P-map` exists: `.map` keeps the fallback but gains a subtle street-grid pattern (CSS repeating-linear-gradients in `--line-dark`), a centered brass pin, the address and "Get directions →". Whole tile = `DirLink` (keep `directions_click`). 16:10 mobile, 21:9 desktop, `--r-media`.
+- `.map` is a lazy Google Maps embed of the street address (board 2026-11-30; it replaced the CSS street-grid tile and the planned static image). Visit adds the address and "Get directions →" (`directions_click`) under it. 4:3 phone, 16:10 tablet, 21:9 desktop (Visit), `--r-media`.
 
 ### 3.15 CTA band (`CtaBand.astro`)
 

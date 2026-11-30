@@ -40,7 +40,7 @@ export const business = {
   name: 'P.R. Barber Studio',
   owner: 'Johnny Cuevas',
   address: {
-    street: { value: '20713 Aldine Westfield Rd', verified: false, source: 'ICP / directory' } as Fact,
+    street: { value: '20713 Aldine Westfield Rd', verified: true, source: 'Owner-confirmed 2026-11-30 (B-02)' } as Fact,
     /** ★ Suite: directories show "110"; site-copy forbids printing it until the owner confirms. */
     suite: { value: '', verified: false } as Fact,
     city: 'Humble',
@@ -55,7 +55,7 @@ export const business = {
   },
   /** ★ Maps CID linked by a directory; directions use the address until the pin is approved. */
   mapsCid: { value: '11313308101127217153', verified: false, source: 'directory' } as Fact,
-  /** ★ Approved coordinates not supplied: no geo in schema, no static map image yet. */
+  /** ★ Approved coordinates not supplied: no geo in schema. The map embed searches the address instead. */
   geo: { value: null as null | { lat: number; lng: number }, verified: false } as Fact<null | { lat: number; lng: number }>,
   /** ★ Social accounts: none confirmed. Only owner-confirmed handles may be added. */
   sameAs: [] as string[],
@@ -147,6 +147,17 @@ export function directionsUrl(): string {
   const a = business.address;
   const dest = `${business.name}, ${a.street.value}${a.suite.value ? ' ' + a.suite.value : ''}, ${a.city}, ${a.region} ${a.postalCode}`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+}
+
+/**
+ * Keyless Google Maps embed for the Visit and Home map panels (the only iframe check-build.mjs allows).
+ * Address only: adding the shop name drops the pin. `cid=<mapsCid>` would show Google's listing card instead,
+ * but that card prints the unconfirmed "Ste 110", so it waits for the owner to confirm the listing and suite.
+ */
+export function mapEmbedUrl(lang: 'en' | 'es'): string {
+  const a = business.address;
+  const q = `${a.street.value}${a.suite.value ? ' ' + a.suite.value : ''}, ${a.city}, ${a.region} ${a.postalCode}`;
+  return `https://www.google.com/maps?q=${encodeURIComponent(q)}&hl=${lang}&z=15&output=embed`;
 }
 
 /** Google's documented "write a review" link for the place (opens the star dialog). */

@@ -47,7 +47,7 @@ The order follows the Hairline reference (design-system §6). Surfaces alternate
 | 6 | Real work | 2.1 #2 | Work tiles (§4.6) | L | `W-strip-1…8` (starts with `skin-fade-full-beard`) | Scroll-snap on mobile, 4-up from 1024. "See the gallery" button |
 | 7 | Reviews | 2.1 #8 | Testimonial band (§4.8): Google then SQUIRE reviews in one carousel | S | none | Preview only until `gates.reviews`. No stars schema |
 | 8 | FAQ (short) | 2.1 #9 | FAQ split (§4.10), first answer open | D | none | How to book · Walk-ins (★ withheld) · What's included · Ages for kids. "See all questions" → `/faq/` |
-| 9 | Plan your visit | 2.1 #7 | Heading + NAP + hours board / map tile | L | `P-map` when it exists | Call + Directions secondary buttons, "Visit details →" |
+| 9 | Plan your visit | 2.1 #7 | Heading + NAP + hours board / Google Maps embed | L | none | Call + Directions secondary buttons, "Visit details →" |
 | 10 | Closing Book band | 1.3 / 3.1 | CTA band (§4.9) with 🇵🇷 stripe | D | none | Then footer |
 
 ## 2. Services menu: `/services/` · `/es/servicios/`
@@ -135,7 +135,7 @@ Sticky bar here: Call · Directions only (§4.11).
 | # | Section | WS ref | Component(s) | Surface | Images |
 |---|---|---|---|---|---|
 | 1 | Hero: H1 `Visit P.R. Barber Studio in Humble`; address in `--t-h2` text; Directions + Call as ghost buttons and Book on SQUIRE as the only red (primary) button | 2.6 | Inner hero | D | none |
-| 2 | Map | 2.6 | Static map image (linked to Google Maps directions, `directions_click`), 16:9 mobile / 21:9 desktop, radius `--r-2` | L | `P-map` |
+| 2 | Map | 2.6 | Lazy Google Maps embed of the address, 4:3 phone / 16:10 tablet / 21:9 desktop, radius `--r-media`; address + Get directions (`directions_click`) below | L | none |
 | 3 | Hours | 2.6 | Leader rows (footer hours pattern), today highlighted | L (continues) | none |
 | 4 | Finding us: exterior, entrance, parking notes | 2.6 | Feature split (§4.16) | S | `P-exterior`, `P-entrance` (owner photos; section shows text only until they exist) |
 | 5 | Coming from nearby | 2.6 | 4 mini-cards: Atascocita · Kingwood · Spring · IAH, each a short owner-approved drive note | D | none |

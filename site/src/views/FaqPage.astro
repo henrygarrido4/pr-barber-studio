@@ -8,12 +8,15 @@ import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { webPage, breadcrumbList, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
+import { business, addressLines } from '../config/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
+const addr = addressLines().join(', ');
+const addrStar = business.address.street.verified ? undefined : ('fact' as const);
 const a = (k: keyof typeof routes, text: string, hash = '') => `<a class="inline-link" href="${r(k)}${hash}">${text}</a>`;
 
 const c = en ? {
@@ -47,7 +50,7 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
     { q: 'Does a parent or guardian need to stay?', a: 'Owner attendance policy required; kept consistent with the kids page.', star: 'withhold' },
   ] },
   { id: 'location', label: 'Location', items: [
-    { q: 'Where is P.R. Barber Studio?', a: `The address is 20713 Aldine Westfield Rd, Humble, TX 77338. See ${a('visit', 'visit details')}.`, star: 'fact' },
+    { q: 'Where is P.R. Barber Studio?', a: `The address is ${addr}. See ${a('visit', 'visit details')}.`, star: addrStar },
     { q: 'Where can I check hours and directions?', a: `Use ${a('visit', 'the visit page')} to check hours and directions.` },
     { q: 'What about parking or accessibility?', a: 'Owner-approved entrance, parking and accessibility details required, published on the visit page first.', star: 'withhold' },
   ] },
@@ -70,7 +73,7 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
     { q: '¿Debe quedarse un padre o tutor?', a: 'El dueño debe confirmar la política de acompañamiento; misma respuesta en la página infantil.', star: 'withhold' },
   ] },
   { id: 'location', label: 'Ubicación', items: [
-    { q: '¿Dónde está P.R. Barber Studio?', a: `La dirección es 20713 Aldine Westfield Rd, Humble, TX 77338. Consulta ${a('visit', 'los detalles de la visita')}.`, star: 'fact' },
+    { q: '¿Dónde está P.R. Barber Studio?', a: `La dirección es ${addr}. Consulta ${a('visit', 'los detalles de la visita')}.`, star: addrStar },
     { q: '¿Dónde consulto horarios e indicaciones?', a: `Visita ${a('visit', 'cómo llegar')} para consultar el horario y la ubicación.` },
     { q: '¿Hay estacionamiento y acceso adecuado para mis necesidades?', a: 'Se necesitan detalles aprobados de entrada, estacionamiento y accesibilidad, publicados primero en la página de visita.', star: 'withhold' },
   ] },
