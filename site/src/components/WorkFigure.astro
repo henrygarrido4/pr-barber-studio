@@ -36,5 +36,8 @@ const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math
       <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} /></span>
     </a>
   )}
-  <figcaption><p class="style">{photo.caption[lang]}</p></figcaption>
+  <figcaption>
+    <p class="style">{photo.caption[lang]}</p>
+    <a class="link-arrow" href={routes[photo.service][lang]}>{label}</a>
+  </figcaption>
 </figure>
