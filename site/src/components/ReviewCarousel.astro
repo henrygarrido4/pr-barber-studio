@@ -1,0 +1,43 @@
+---
+// Swipeable review cards (scroll-snap). Works without JS as a scrollable row; site.ts adds the prev/next buttons.
+// No autoplay: people read at their own pace (WCAG 2.2.2).
+import Icon from './Icon.astro';
+import { platformLabel, type Review } from '../data/reviews';
+import { t } from '../i18n/ui';
+
+interface Props { lang: 'en' | 'es'; reviews: Review[]; label: string; showPlatform?: boolean }
+const { lang, reviews, label, showPlatform = true } = Astro.props;
+const u = t(lang).reviews;
+---
+{reviews.length > 0 && (
+  <div class="rc" data-carousel role="region" aria-roledescription={u.carousel} aria-label={label}>
+    <ul class="rc-track" data-carousel-track tabindex="0">
+      {reviews.map((r, i) => (
+        <li class="rc-slide" role="group" aria-roledescription={u.slide} aria-label={u.of(i + 1, reviews.length)}>
+          <figure class="rv">
+            <div class="rv-top">
+              <span class="rv-stars" role="img" aria-label={u.stars}>
+                {[1, 2, 3, 4, 5].map(() => <Icon name="star5" />)}
+              </span>
+              {showPlatform && <span class="rv-src">{platformLabel[r.platform]}</span>}
+            </div>
+            <blockquote lang={r.lang}><p>{r.text}</p></blockquote>
+            <figcaption>
+              <span class="rv-name">{r.author}</span>
+              {(showPlatform || r.barber) && (
+                <span class="rv-meta">
+                  {[showPlatform ? platformLabel[r.platform] : '', r.barber ? u.forBarber(r.barber) : ''].filter(Boolean).join(' · ')}
+                </span>
+              )}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="rc-nav" data-carousel-nav hidden>
+      <button type="button" class="rc-btn rc-prev" data-carousel-prev aria-label={u.prev}><Icon name="arrow" /></button>
+      <span class="rc-count" data-carousel-count aria-hidden="true">1 / {reviews.length}</span>
+      <button type="button" class="rc-btn" data-carousel-next aria-label={u.next}><Icon name="arrow" /></button>
+    </div>
+  </div>
+)}

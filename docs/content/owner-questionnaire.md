@@ -94,10 +94,10 @@ When did P.R. Barber Studio open at this address? Has the shop been at another a
 ### K-01 · Your SQUIRE booking page · MUST
 Every "Book" button on the site opens this SQUIRE page. Is it your shop's live booking page?
 - **Answer type:** yes/no (send the right link if no)
-- **What we have now:** https://getsquire.com/discover/barbershop/exclusive-cutz-humble
+- **What we have now:** https://getsquire.com/discover/barbershop/pr-barber-studio-humble (the page the "Book online" button on your Google listing opens)
 
 ### K-02 · The "Exclusive Cutz" name on SQUIRE · SHOULD
-The SQUIRE link above (and your profile there) uses the name **"Exclusive Cutz"**. What is Exclusive Cutz? Should it stay, be renamed to P.R. Barber Studio, or be removed?
+An older SQUIRE link (`exclusive-cutz-humble`) and the website on your Google listing (exclusivecutz.com) use the name **"Exclusive Cutz"**. What is Exclusive Cutz? Should it stay, be renamed to P.R. Barber Studio, or be removed?
 - **Answer type:** pick one + short text
 - Options: ☐ Keep it ☐ Rename it to P.R. Barber Studio ☐ It's an old name, remove it ☐ Other: ______
 
@@ -327,14 +327,14 @@ Do you have your logo as an original file (from the designer or the sign maker)?
 ## 7. Reviews & Google profile
 
 ### R-01 · Your Google review link · SHOULD
-In your Google Business Profile, tap **"Ask for reviews"** (or "Get more reviews") and send us the link. We'll put it on the site and make a QR code for the shop.
-- **Answer type:** link
-- **What we have now:** nothing
+We built a "leave a review" link and QR code from your Google listing (P.R Barber Studio 🇵🇷, 20713 Aldine Westfield Rd Ste 110). Is that listing yours, and is it the one customers should review? If you'd rather use the link from your Google Business Profile (**"Ask for reviews"**), send it and we'll swap it in.
+- **Answer type:** yes/no (or link)
+- **What we have now:** a link and QR built from the listing's Google Place ID, shown on the private preview of the Reviews page
 
 ### R-02 · Reviews to feature · SHOULD
-Pick two or three real reviews of your shop (from Google or SQUIRE) that you'd like on the website. Send a screenshot of each. We'll quote them word for word with the name as it appears there. Are you comfortable with us featuring them? (We'll ask the reviewer if needed.)
-- **Answer type:** upload (screenshots) + yes/no
-- **What we have now:** no reviews on the site. The reviews section stays hidden until we have real ones.
+We picked eight 5-star Google reviews and four 5-star SQUIRE reviews, quoted word for word with the name as it appears there (you can see them on the private preview, home page and Reviews page). Are you comfortable with us featuring them? Tell us if you want any swapped out.
+- **Answer type:** yes/no + any to remove
+- **What we have now:** the 12 reviews on the private preview. They stay hidden on the live site until you say yes.
 
 ### R-03 · Your SQUIRE rating · NICE
 Can we show your SQUIRE star rating and number of reviews on the site? We'll check the live number before publishing. Are those reviews for the shop, for you, or both?
@@ -525,8 +525,8 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | F-06 | SHOULD | `photos.beardLineUp`/`beardShapeUp` labels (slots SV-2/SV-3; PROVENANCE "board-directed") | Services `beardNote` |
 | F-07 | SHOULD | Consent-form offer (website-structure §6); (d) slots: VS-2 entrance (Visit `entNote`), HC-2 `P-ritual`, HB-2/HB-3 before/after (HaircutBeard `pairNote`), gallery, team portraits | image-plan §6.2–6.4 |
 | F-08 | NICE | public/favicon.svg, header mark, schema `logo` | Optional |
-| R-01 | SHOULD | `business.googleReviewUrl` ★ | Reviews `shareNote` + QR |
-| R-02 | SHOULD | **Gate `reviews`** | Reviews `gateNote`/`gNote`/`sNote`, Home `revNote` testimonial band; /reviews/ in sitemap |
+| R-01 | SHOULD | `business.googlePlaceId` ★ | Reviews `placeNote`, "Read all" + share links, QR |
+| R-02 | SHOULD | **Gate `reviews`** | Reviews `gateNote`/`gNote`/`sNote`, Home `revNote`/`revOkNote` review carousel; /reviews/ in sitemap |
 | R-03 | NICE | Home `trustNote` (SQUIRE rating strip); Reviews `sNote` (shop vs Johnny scope) | Never ICP totals |
 | R-04 | NICE | GBP categories (seo-plan §7: primary "Barber shop") | GBP work only |
 | R-05 | NICE | Review program (seo-plan §7) | Neutral ask, no incentives |
@@ -556,7 +556,7 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 
 | Item in code | Count | Covered by |
 |---|---|---|
-| `verified: false` facts in src/config/site.ts (street, suite, phone display, phone e164, mapsCid, geo, googleReviewUrl, squire.shop, squire.johnny) | 9 | B-02, B-03, B-04 ×2, B-08 ×2, R-01, K-01, K-03 |
+| `verified: false` facts in src/config/site.ts (street, suite, phone display, phone e164, mapsCid, geo, googlePlaceId, squire.shop, squire.johnny) | 9 | B-02, B-03, B-04 ×2, B-08 ×2, R-01, K-01, K-03 |
 | Other unconfirmed config: `SITE_URL`, `GA4_ID`, `sameAs`, `hoursVerified` | 4 | A-01, A-03, A-04, B-05 |
 | `null` hours slots | 7 | B-05 |
 | `squire.services` empty links | 8 | K-04 |

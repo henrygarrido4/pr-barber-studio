@@ -10,11 +10,11 @@ Sources: [SEO plan §§1, 3–4, 6](../plans/seo-plan.md), [wireframes §§2–3
 
 Use the exact SEO slugs below. EN and ES have matching section order. Language switch: `Español` / `English`, always to the equivalent URL. Spanish is es-US with tú; preserve the English SQUIRE service name beside its Spanish explanation. A translated site does not claim Spanish-speaking staff. GBP primary category stays **Barber shop**; technical schema remains the SEO plan's **HairSalon #business**. This document requests no additional routes, schema deployment or account changes.
 
-**Booking destinations:** ★ confirm the live shop URL (research candidate: https://getsquire.com/discover/barbershop/exclusive-cutz-humble), Johnny's profile and each service deep link. Never invent a SQUIRE path. If a service deep link is unavailable, use the verified shop link and the exact service label. Call links require ★ approved phone; directions require ★ approved pin. Do not show dead CTA controls.
+**Booking destinations:** ★ confirm the live shop URL (https://getsquire.com/discover/barbershop/pr-barber-studio-humble, the page the shop's Google listing books through), Johnny's profile and each service deep link. Never invent a SQUIRE path. If a service deep link is unavailable, use the verified shop link and the exact service label. Call links require ★ approved phone; directions require ★ approved pin. Do not show dead CTA controls.
 
 **Photo rule:** alt strings below are asset-bound drafts, not claims that the file has been inspected. ★ Match each to an actual owner image, verify style/barber/consent, and revise the description to what is visible. Never add a towel, technique, name or location to alt text if it is not shown/verified. Decorative graphics, dividers and redundant portraits beside an identical name use `alt=""`. Gallery and service proof must be real work; guardian consent for children. Do not use AI atmosphere as evidence of the shop, staff or results.
 
-**Review rule:** research Q-IDs describe other businesses or broader customer experiences; none is a verified P.R. testimonial. No quotation is authorized by that corpus. ★ Review slots require an authentic P.R. review, exact source URL, platform, reviewer display name, displayed date, source ID and permission. Keep verbatim source language, including on ES pages; do not translate a quote and call it verbatim. Suppress unfilled quote/rating/count modules. No aggregate rating or merged Google/SQUIRE total.
+**Review rule:** research Q-IDs describe other businesses or broader customer experiences; none is a verified P.R. testimonial. No quotation is authorized by that corpus. ★ Featured reviews are real, public 5-star reviews of P.R. Barber Studio, copied word for word from Google or SQUIRE with the platform, reviewer display name, source locator, the date as the platform showed it and the day they were copied (cards print no date: both platforms only show relative dates such as "1 year ago", which go stale) ([`src/data/reviews.ts`](../../site/src/data/reviews.ts)). They publish only after Johnny approves featuring them (`gates.reviews`). Keep verbatim source language, including on ES pages; do not translate a quote and call it verbatim. Because only 5-star reviews are featured, copy says "a few of the reviews" and links to every review on the platform; never imply the selection is all of them. Suppress unfilled quote/rating/count modules. No aggregate rating or merged Google/SQUIRE total.
 
 **Measurement:** Q = GSC clicks/impressions/CTR by page and mapped query cluster, EN/ES separately; B = organic eligible sessions with an actual outbound SQUIRE click / eligible organic sessions; T = observed trust-page assists before booking clicks; L = separately recorded GBP/directions actions and controlled local search samples. Establish a baseline in the first complete live 28 days, compare equal periods monthly, and report unavailable account data explicitly. Clicks are booking intentions, never completed appointments. Call and direction clicks are separate actions. AI checks follow SEO plan §6 with exact prompt/platform/date/location and cited URLs; no visibility guarantee.
 
@@ -86,8 +86,8 @@ CTA: **Book on SQUIRE**. No next-day or booking-speed promise.
 CTAs: **Directions**; **Call**; **Visit details** → `/visit/`.
 
 ### 8. Read customer experiences
-Explore customer feedback on Google and SQUIRE. Keep the platforms separate as you compare.
-★ Two or three authentic P.R. review slots, with source IDs and full attribution under the review rule. No supplied research quote qualifies.
+A few words from clients on Google and SQUIRE.
+★ Carousel of the featured reviews under the review rule, Google first, then SQUIRE; each card names its platform.
 CTA: **Read more reviews** → `/reviews/`.
 
 ### 9. Before you book
@@ -156,8 +156,8 @@ CTA: **Reserva en SQUIRE**. Sin promesas de cita para mañana ni de rapidez de r
 CTAs: **Cómo llegar**; **Llamar**; **Detalles de la visita** → `/es/visitanos/`.
 
 ### 8. Lee otras experiencias
-Consulta las opiniones de clientes en Google y SQUIRE. Revisa cada plataforma por separado.
-★ Dos o tres opiniones auténticas de P.R., con ID de fuente y atribución completa. Ninguna cita de la investigación disponible cumple este requisito.
+Lo que dicen nuestros clientes en Google y SQUIRE.
+★ Carrusel de las opiniones destacadas según la regla de opiniones, primero Google y luego SQUIRE; cada tarjeta indica su plataforma. Las opiniones se muestran en su idioma original.
 CTA: **Ver más opiniones** → `/es/opiniones/`.
 
 ### 9. Antes de reservar
@@ -1150,21 +1150,21 @@ CTAs: **Ver servicios** → `/es/servicios/`; **Reserva en SQUIRE**. Continúa c
 ### 1. Read customer experiences
 Explore feedback on each platform before choosing your appointment.
 CTA: **Book on SQUIRE**.
-★ Publication gate: attributable, permissioned P.R. evidence is required for this P1b page. Research contains no qualifying P.R. quote. Hold the route from production and sitemap if this gate is unmet.
+★ Publication gate: Johnny approves featuring the reviews (`gates.reviews`). Until then production hides the review cards and keeps the route out of the sitemap.
 
 ### 2. Google reviews
-Read customer feedback on Google.
-★ Google quote slot: [exact P.R. review text] · [display name] · Google · [displayed date] · [source ID] · [exact review URL] · [permission record]. No Google rating/count until directly verified.
-CTA: **Read on Google** (★ exact verified profile/review link).
+A few of the reviews clients have left on Google.
+★ Carousel of at least six featured 5-star Google reviews (review rule). No Google rating/count until directly verified.
+CTA: **Read all reviews on Google** (★ Maps link built from the Google Place ID).
 
 ### 3. SQUIRE reviews
-Read customer feedback on SQUIRE. These reviews are separate from Google reviews.
-★ SQUIRE quote slot: [exact P.R. review text] · [display name] · SQUIRE · [displayed date] · [source ID] · [exact review URL] · [permission record]. Confirm it is the shop or Johnny's profile and label the scope explicitly. No stale ICP counts.
-CTA: **Read on SQUIRE** (★ verified merchant/review link).
+A few of the reviews clients have left on SQUIRE. These are separate from Google reviews.
+★ Three or four featured 5-star SQUIRE reviews with written comments (review rule), each labeled with the barber it was left for. No stale ICP counts.
+CTA: **Read all reviews on SQUIRE** (★ SQUIRE shop link).
 
 ### 4. Been in? Share your experience
 Thanks for visiting P.R. Barber Studio. If you'd like, share your experience on Google.
-CTA: **Share your experience on Google** (★ verified direct review link and matching QR).
+CTA: **Share your experience on Google**, plus a QR code of the same link (★ Google's write-a-review link built from the Place ID). Caption: "Scan with your phone camera"
 Ask all eligible visitors neutrally; no requested star score, incentive or satisfaction screening. No on-site star markup.
 
 ### 5. Plan your next visit
@@ -1191,21 +1191,21 @@ CTA: **Book on SQUIRE**. Then shared closing band and footer.
 ### 1. Conoce otras experiencias
 Consulta las opiniones en cada plataforma antes de elegir tu cita.
 CTA: **Reserva en SQUIRE**.
-★ Requisito de publicación: evidencia auténtica de P.R. con fuente y permiso. La investigación no contiene citas de P.R. que cumplan el requisito. Mantener la ruta fuera de producción y del sitemap hasta cumplirlo.
+★ Requisito de publicación: Johnny aprueba mostrar las opiniones (`gates.reviews`). Hasta entonces producción oculta las opiniones y deja la ruta fuera del sitemap.
 
 ### 2. Opiniones en Google
-Lee las experiencias de clientes en Google.
-★ Campo de opinión de Google: [texto exacto de la opinión de P.R.] · [nombre público] · Google · [fecha mostrada] · [ID de fuente] · [URL exacta] · [registro de permiso]. Mantener el idioma original de la cita. Sin calificación ni número de opiniones hasta verificarlos directamente.
-CTA: **Leer en Google** (★ enlace exacto verificado).
+Algunas de las opiniones que nuestros clientes han dejado en Google.
+★ Carrusel de al menos seis opiniones destacadas de 5 estrellas de Google (regla de opiniones), en su idioma original. Sin calificación ni número de opiniones hasta verificarlos directamente.
+CTA: **Leer todas las opiniones en Google** (★ enlace de Maps creado con el Place ID de Google).
 
 ### 3. Opiniones en SQUIRE
-Lee las experiencias de clientes en SQUIRE. Estas opiniones son distintas de las de Google.
-★ Campo de opinión de SQUIRE: [texto exacto de la opinión de P.R.] · [nombre público] · SQUIRE · [fecha mostrada] · [ID de fuente] · [URL exacta] · [registro de permiso]. Mantener el idioma original. Confirmar si corresponde a la barbería o al perfil de Johnny y señalarlo. No usar cifras antiguas del ICP.
-CTA: **Leer en SQUIRE** (★ enlace verificado a la barbería o las opiniones).
+Algunas de las opiniones que nuestros clientes han dejado en SQUIRE. Son distintas de las de Google.
+★ Tres o cuatro opiniones destacadas de 5 estrellas de SQUIRE con comentario (regla de opiniones), cada una con el barbero para quien se dejó. No usar cifras antiguas del ICP.
+CTA: **Leer todas las opiniones en SQUIRE** (★ enlace de la barbería en SQUIRE).
 
 ### 4. ¿Ya nos visitaste? Comparte tu experiencia
 Gracias por visitar P.R. Barber Studio. Si deseas, comparte tu experiencia en Google.
-CTA: **Compartir tu experiencia en Google** (★ enlace directo verificado y QR correspondiente).
+CTA: **Compartir tu experiencia en Google**, más un código QR del mismo enlace (★ enlace de Google para escribir una opinión, creado con el Place ID). Pie: "Escanéalo con la cámara de tu teléfono"
 Invitación neutral para todos los visitantes elegibles, sin pedir estrellas, ofrecer incentivos ni filtrar por satisfacción. Sin marcado de estrellas.
 
 ### 5. Planea tu próxima visita

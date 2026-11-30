@@ -12,7 +12,7 @@ Published evidence, subject to owner reconfirmation before publication:
 
 | Fact | Evidence | Publication gate |
 |---|---|---|
-| P.R. Barber Studio; 20713 Aldine Westfield Rd, Humble, TX 77338 | ICP and [SQUIRE merchant profile](https://getsquire.com/discover/barbershop/exclusive-cutz-humble) | Confirm exact public name, suite, map pin, phone, hours, domain and social identities; directory suite 110 remains provisional |
+| P.R. Barber Studio; 20713 Aldine Westfield Rd, Humble, TX 77338 | ICP and [SQUIRE merchant profile](https://getsquire.com/discover/barbershop/pr-barber-studio-humble) | Confirm exact public name, suite, map pin, phone, hours, domain and social identities; directory suite 110 remains provisional |
 | Hair Cut $43 / 45 min; haircut + beard line-up $53 / 45 min; haircut + full beard shape-up $63 / 60 min | ICP + research's primary SQUIRE menu | Confirm inclusions, fees and live service links; hot towels are published adult-cut inclusions, not an exclusive local benefit |
 | Kids Cutz $33 / 30 min, ages 5–15 | ICP + SQUIRE research | Confirm age boundaries and parent booking process; no toddler/sensory-specialist claims |
 | Line Up Only $23 / 15 min; Beard Line Up $25 / 30 min; Beard Shape Up $35 / 30 min; Eyebrows $10 / 15 min | ICP menu | Reconcile with current SQUIRE before copying |
@@ -170,7 +170,7 @@ Domain/NAP tokens are placeholders, never deployable values. Example service con
 - Check verified Googlebot, OAI-SearchBot and PerplexityBot access at robots, CDN and WAF layers using current official identity/IP guidance. Search visibility controls are separate from GPTBot training preferences; do not change training settings to pursue citations. Record status/body and server-log evidence; a spoofed user agent alone does not verify a real crawler.
 - Mobile Core Web Vitals goals at the **75th percentile**: LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1. Test home, menu, service and booking in both languages. Use Lighthouse for diagnosis, available CrUX/GSC or privacy-appropriate real-user monitoring for field outcomes; low-traffic “insufficient data” is not a pass. Reserve image space, optimize hero/font delivery, minimize unnecessary scripts; defer heavy embeds and use a map link/static preview. Budget third-party Clarity/analytics without blocking primary content or booking.
 - Verify mobile layout at 360 px and real phone, keyboard focus, readable price table, touch-friendly links and handoff without overlays. Test production SQUIRE merchant and service choices without creating unauthorized appointments. No fabricated competitor performance advantage: research PSI calls failed with 429.
-- Maintain one owner-approved canonical fact record: exact name, address/suite, phone in E.164/display format, hours/holiday hours, pin, booking URL, menu, social IDs and Johnny name. Mirror across footer, visit, schema, GBP, Apple/Bing, SQUIRE and citations. Resolve `exclusive-cutz` alias with SQUIRE support if appropriate; never change a working URL without verifying redirects and merchant identity.
+- Maintain one owner-approved canonical fact record: exact name, address/suite, phone in E.164/display format, hours/holiday hours, pin, booking URL, menu, social IDs and Johnny name. Mirror across footer, visit, schema, GBP, Apple/Bing, SQUIRE and citations. The site books through `pr-barber-studio-humble`, the page the Google listing's "Book online" opens; ask SQUIRE support whether the older `exclusive-cutz-humble` alias should redirect to it.
 
 ## 6. AEO / GEO answer and entity plan
 

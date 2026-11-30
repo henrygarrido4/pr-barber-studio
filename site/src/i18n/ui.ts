@@ -42,6 +42,13 @@ export const ui = {
     youAreHere: "You're here",
     fullService: 'Full service',
     hotTowels: 'Hot towels included',
+    reviews: {
+      carousel: 'carousel', slide: 'review',
+      of: (i: number, n: number) => `${i} of ${n}`,
+      stars: 'Rated 5 out of 5',
+      prev: 'Previous review', next: 'Next review',
+      forBarber: (b: string) => `for ${b}`,
+    },
   },
   es: {
     nav: { services: 'Servicios', kids: 'Niños y familia', gallery: 'Galería', about: 'Nosotros', aboutMenu: 'Conoce a Johnny', visit: 'Visítanos' },
@@ -83,6 +90,13 @@ export const ui = {
     youAreHere: 'Estás aquí',
     fullService: 'Servicio completo',
     hotTowels: 'Toallas calientes',
+    reviews: {
+      carousel: 'carrusel', slide: 'opinión',
+      of: (i: number, n: number) => `${i} de ${n}`,
+      stars: 'Calificación: 5 de 5',
+      prev: 'Opinión anterior', next: 'Opinión siguiente',
+      forBarber: (b: string) => `para ${b}`,
+    },
   },
 } as const;
 
