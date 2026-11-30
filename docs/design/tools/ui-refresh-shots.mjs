@@ -35,6 +35,9 @@ try {
     for (const w of [1440, 390]) {
       const mobile = w < 1024;
       const page = await browser.newPage();
+      // v2 uses CSS scroll-driven reveals (animation-timeline: view()); full-page captures would leave off-screen
+      // sections in their pre-reveal state, so shoot with reduced motion (the static end state).
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.setViewport({ width: w, height: mobile ? 844 : 900, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
       await page.goto(`http://localhost:${port}${p}`, { waitUntil: 'networkidle0' });
       await page.screenshot({ path: path.join(out, `${slug}-${w}-fold.jpg`), type: 'jpeg', quality: 82 });

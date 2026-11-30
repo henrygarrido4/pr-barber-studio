@@ -1,0 +1,654 @@
+{
+ "home-1440": {
+  "overflowX": 0,
+  "height": 8724,
+  "h1": "HAIRCUTS AND BEARD GROOMING IN HUMBLE",
+  "title": "Barber in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14.504px span.",
+   "14.504px span.sr-only",
+   "14px span.",
+   "14px span.sr-only"
+  ]
+ },
+ "home-390": {
+  "overflowX": 0,
+  "height": 9486,
+  "h1": "HAIRCUTS AND BEARD GROOMING IN HUMBLE",
+  "title": "Barber in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "12.6665px span.",
+   "12.6665px span.sr-only",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "services-1440": {
+  "overflowX": 0,
+  "height": 5274,
+  "h1": "Services, prices and what is included",
+  "title": "Haircut & Beard Prices in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14.504px span.",
+   "14.504px span.sr-only",
+   "13px span.chip-inline",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "services-390": {
+  "overflowX": 0,
+  "height": 5003,
+  "h1": "Services, prices and what is included",
+  "title": "Haircut & Beard Prices in Humble | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "12.6665px span.",
+   "12.6665px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px span.chip-inline",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "haircuts-1440": {
+  "overflowX": 0,
+  "height": 6951,
+  "h1": "Men’s haircuts in Humble",
+  "title": "Men's Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-tag here",
+   "13px span.chip-tag",
+   "14px span.",
+   "14px span.sr-only"
+  ]
+ },
+ "haircuts-390": {
+  "overflowX": 0,
+  "height": 7736,
+  "h1": "Men’s haircuts in Humble",
+  "title": "Men's Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-tag here",
+   "13px span.chip-tag",
+   "14px a.act"
+  ]
+ },
+ "fades-1440": {
+  "overflowX": 0,
+  "height": 7185,
+  "h1": "Fades in Humble",
+  "title": "Fades in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-towel",
+   "14px span.",
+   "14px span.sr-only"
+  ]
+ },
+ "fades-390": {
+  "overflowX": 0,
+  "height": 7029,
+  "h1": "Fades in Humble",
+  "title": "Fades in Humble, TX | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "13px span.chip-towel",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "haircut-beard-1440": {
+  "overflowX": 0,
+  "height": 5993,
+  "h1": "Haircut and beard services in Humble",
+  "title": "Haircut & Beard in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "13px span.chip-inline",
+   "14px span.",
+   "14px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "haircut-beard-390": {
+  "overflowX": 0,
+  "height": 6526,
+  "h1": "Haircut and beard services in Humble",
+  "title": "Haircut & Beard in Humble | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px span.chip-tag",
+   "13px span.chip-inline",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "kids-haircuts-1440": {
+  "overflowX": 0,
+  "height": 4149,
+  "h1": "Kids haircuts in Humble",
+  "title": "Kids Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14px span.",
+   "14px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "kids-haircuts-390": {
+  "overflowX": 0,
+  "height": 4923,
+  "h1": "Kids haircuts in Humble",
+  "title": "Kids Haircuts in Humble | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "gallery-1440": {
+  "overflowX": 0,
+  "height": 4404,
+  "h1": "Haircuts and beard work from our shop",
+  "title": "Haircut Gallery | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "gallery-390": {
+  "overflowX": 0,
+  "height": 5407,
+  "h1": "Haircuts and beard work from our shop",
+  "title": "Haircut Gallery | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "reviews-1440": {
+  "overflowX": 0,
+  "height": 2948,
+  "h1": "Customer reviews",
+  "title": "Customer Reviews | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "reviews-390": {
+  "overflowX": 0,
+  "height": 3380,
+  "h1": "Customer reviews",
+  "title": "Customer Reviews | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "about-1440": {
+  "overflowX": 0,
+  "height": 5533,
+  "h1": "Meet Johnny Cuevas",
+  "title": "Meet Johnny Cuevas | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "about-390": {
+  "overflowX": 0,
+  "height": 6236,
+  "h1": "Meet Johnny Cuevas",
+  "title": "Meet Johnny Cuevas | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "visit-1440": {
+  "overflowX": 0,
+  "height": 4770,
+  "h1": "Visit P.R. Barber Studio in Humble",
+  "title": "Visit Our Humble Barbershop | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14.504px span.",
+   "14.504px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "visit-390": {
+  "overflowX": 0,
+  "height": 5366,
+  "h1": "Visit P.R. Barber Studio in Humble",
+  "title": "Visit Our Humble Barbershop | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "12.6665px span.",
+   "12.6665px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "book-1440": {
+  "overflowX": 0,
+  "height": 4779,
+  "h1": "Book your appointment on SQUIRE",
+  "title": "Book Your Appointment | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "book-390": {
+  "overflowX": 0,
+  "height": 5149,
+  "h1": "Book your appointment on SQUIRE",
+  "title": "Book Your Appointment | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "faq-1440": {
+  "overflowX": 0,
+  "height": 3197,
+  "h1": "Questions before your visit",
+  "title": "Barbershop FAQ | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "14px span.",
+   "14px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "faq-390": {
+  "overflowX": 0,
+  "height": 3646,
+  "h1": "Questions before your visit",
+  "title": "Barbershop FAQ | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "404-1440": {
+  "overflowX": 0,
+  "height": 1375,
+  "h1": "Page not found",
+  "title": "Page not found | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visit",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Hours",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only"
+  ]
+ },
+ "404-390": {
+  "overflowX": 0,
+  "height": 1857,
+  "h1": "Page not found",
+  "title": "Page not found | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "14px a.act"
+  ]
+ },
+ "es-home-1440": {
+  "overflowX": 0,
+  "height": 8772,
+  "h1": "CORTES DE CABELLO Y ARREGLO DE BARBA EN HUMBLE",
+  "title": "Barbería en Humble, TX | P.R. Barber Studio",
+  "smallTargets": [
+   {
+    "t": "Visítanos",
+    "w": 233,
+    "h": 22,
+    "cls": ""
+   },
+   {
+    "t": "Horario",
+    "w": 302,
+    "h": 22,
+    "cls": ""
+   }
+  ],
+  "tinyText": [
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "14.504px span.",
+   "14.504px span.sr-only",
+   "14px span.",
+   "14px span.sr-only"
+  ]
+ },
+ "es-home-390": {
+  "overflowX": 0,
+  "height": 9676,
+  "h1": "CORTES DE CABELLO Y ARREGLO DE BARBA EN HUMBLE",
+  "title": "Barbería en Humble, TX | P.R. Barber Studio",
+  "smallTargets": [],
+  "tinyText": [
+   "13px p.eyebrow",
+   "13px span.chip-tag",
+   "10.5px span.",
+   "10.5px span.sr-only",
+   "11.9px span.",
+   "11.9px span.sr-only",
+   "12.6665px span.",
+   "12.6665px span.sr-only",
+   "12.6px span.",
+   "12.6px span.sr-only",
+   "14px a.act"
+  ]
+ }
+}
