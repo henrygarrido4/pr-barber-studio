@@ -7,8 +7,8 @@ import DirLink from '../components/DirLink.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Hours from '../components/Hours.astro';
 import Pending from '../components/Pending.astro';
+import Photo from '../components/Photo.astro';
 import { shopInterior } from '../data/photos';
-import ShopMotion from '../components/ShopMotion.astro';
 import Star from '../components/Star.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -95,7 +95,7 @@ const c = en ? {
   <section class="section surface-sand" aria-labelledby="ent-h">
     <div class="container split reveal">
       <figure class="split-img">
-        <ShopMotion lang={lang} />
+        <Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" />
         <figcaption class="muted">{shopInterior.caption[lang]}</figcaption>
       </figure>
       <div>
