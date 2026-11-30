@@ -12,6 +12,7 @@ import { shopInterior } from '../data/photos';
 import Star from '../components/Star.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import MapEmbed from '../components/MapEmbed.astro';
 import { routes, type Lang } from '../data/routes';
 import { business, addressLines, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { abs, businessNode, webPage, breadcrumbList } from '../data/schema';
@@ -24,17 +25,16 @@ const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const [l1, l2] = addressLines();
-// Keep the ★ on the same line as the last word of the street (no orphan line)
-const cut = l1.lastIndexOf(' ');
+// Keep the last two words of the street (plus any ★) on one line, so "Rd" never wraps alone at 360 px
+const cut = l1.lastIndexOf(' ', l1.lastIndexOf(' ') - 1);
 const [l1a, l1b] = cut > 0 ? [l1.slice(0, cut + 1), l1.slice(cut + 1)] : ['', l1];
 
 const c = en ? {
   title: 'Visit Our Humble Barbershop | P.R. Barber Studio',
   desc: 'Plan your visit to P.R. Barber Studio in Humble. Find location and contact details, review hours and check appointments on SQUIRE.',
   eyebrow: 'Find the shop', h1: 'Visit P.R. Barber Studio in Humble',
-  heroNote: 'Suite: owner to confirm (directories show “110”; not printed until verified). Phone and map pin must be verified before launch.',
-  mapEyebrow: 'Map', mapH: 'Map and directions', mapP: 'Open directions to plan your route to the Humble shop.',
-  mapTitle: 'Get directions', mapNote: 'Static map image of the approved pin goes here (no Google Maps iframe). No travel-time estimate.',
+  heroNote: 'Suite: owner to confirm (directories show “110”; not printed until verified). Phone must be verified before launch.',
+  mapEyebrow: 'Map', mapH: 'Map and directions', mapP: 'Find the shop on the map, then open directions to plan your route to Humble.',
   hoursEyebrow: 'Hours', hoursH: 'Shop hours',
   hoursNote: 'Weekly hours, holiday hours and the shop time zone are owner facts; “today” is highlighted only after they are confirmed. Online booking availability is separate from opening hours.',
   entEyebrow: 'Arriving', entH: 'Entrance, parking and access', entP: 'Get a feel for the shop before you arrive. Entrance and parking details are coming soon.',
@@ -49,9 +49,8 @@ const c = en ? {
   title: 'Visita la barbería en Humble | P.R. Barber Studio',
   desc: 'Planea tu visita a P.R. Barber Studio en Humble. Consulta ubicación, contacto y horarios, y revisa las citas disponibles en SQUIRE.',
   eyebrow: 'Encuentra la barbería', h1: 'Visita P.R. Barber Studio en Humble',
-  heroNote: 'Número de local: confirmar con el dueño (los directorios muestran “110”; no se publica sin verificar). Verificar teléfono y ubicación antes de lanzar.',
-  mapEyebrow: 'Mapa', mapH: 'Mapa e indicaciones', mapP: 'Abre las indicaciones para planear tu ruta a la barbería en Humble.',
-  mapTitle: 'Ver cómo llegar', mapNote: 'Aquí va la imagen estática del mapa con la ubicación aprobada (sin iframe de Google Maps). Sin tiempo estimado de viaje.',
+  heroNote: 'Número de local: confirmar con el dueño (los directorios muestran “110”; no se publica sin verificar). Verificar el teléfono antes de lanzar.',
+  mapEyebrow: 'Mapa', mapH: 'Mapa e indicaciones', mapP: 'Ubica la barbería en el mapa y abre las indicaciones para planear tu ruta a Humble.',
   hoursEyebrow: 'Horario', hoursH: 'Horario de la barbería',
   hoursNote: 'Horario semanal, días festivos y zona horaria son datos del dueño; “hoy” se resalta solo después de confirmarlos. Las citas en línea son distintas del horario de atención.',
   entEyebrow: 'Al llegar', entH: 'Entrada, estacionamiento y acceso', entP: 'Conoce la barbería antes de llegar. Pronto añadiremos detalles de la entrada y el estacionamiento.',
@@ -80,9 +79,8 @@ const schemaImg = await portraitSchemaImage();
   <section class="section surface-light" aria-labelledby="map-h">
     <div class="container">
       <SectionHeading eyebrow={c.mapEyebrow} title={c.mapH} id="map-h" intro={c.mapP} />
-      <DirLink class="map wide reveal" location="hero" ariaLabel={u.mapLabel}>
-        <span class="map-inner"><Icon name="pin" /><strong>{c.mapTitle}</strong><small>{l1}, {l2}</small>{PREVIEW_MODE && <small>★ {c.mapNote}</small>}</span>
-      </DirLink>
+      <MapEmbed lang={lang} class="wide reveal" />
+      <p class="map-foot"><span>{l1}, {l2}</span><DirLink class="link-arrow" location="hero">{u.getDirections} →</DirLink></p>
     </div>
   </section>
 

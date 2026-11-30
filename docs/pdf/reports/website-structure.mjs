@@ -84,7 +84,7 @@ const WF = {
   ] },
   visit: { title: 'Visit', slug: '/visit/ · /es/visitanos/', sec: '§ 2.6', blocks: [
     { l: 'H1 Visit … in Humble', k: 'h1' }, { l: 'Address + Directions + Call', k: 'actions' },
-    { l: 'Static map image (linked)', k: 'map' }, { l: 'Hours table, today highlighted', k: 'table' },
+    { l: 'Google Map embed + directions', k: 'map' }, { l: 'Hours table, today highlighted', k: 'table' },
     { l: 'Exterior & entrance + parking', k: 'textphoto' }, { l: 'Coming from nearby', k: 'list', p: 'U' },
     { l: 'Book band', k: 'band' },
   ] },
@@ -417,7 +417,7 @@ function flowViz() {
   const ay = 200;
   s += line(0, ay - 6, W, ay - 6, `stroke="${C.rule}" stroke-width="0.8"`);
   s += text(0, ay + 6, 'SEPARATE ACTIONS (kept apart from booking clicks)', { size: 7.6, weight: 700, ls: 0.8, fill: C.muted });
-  const side = [['Call', 'tel: link · click_to_call', 'plain text number on desktop'], ['Directions', 'Google Maps, verified pin · directions_click', 'static map image, no iframe']];
+  const side = [['Call', 'tel: link · click_to_call', 'plain text number on desktop'], ['Directions', 'Google Maps, verified pin · directions_click', 'lazy Google Maps embed']];
   side.forEach(([a, b, c], i) => {
     const x = i * 344, y = ay + 14;
     s += rect(x, y, 336, 26, `rx="3" fill="${C.paper}" stroke="${C.ink2}" stroke-width="0.8"`);

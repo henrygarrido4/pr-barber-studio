@@ -81,4 +81,4 @@ Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the he
 3. **Name it exactly.** Put it in `site/src/assets/ai/` using the exact base name from the table above. Only the extension may differ. A wrong name is ignored silently and the slot keeps its fallback. For the founder edit, the file goes in `site/src/assets/team/ai-founder-portrait.jpg` (4:5, 880×1100). An optional `ai-founder-portrait-square.jpg` (800²) is used for the small card; otherwise the 4:5 file is cropped there.
 4. **Rebuild.** `cd site && npm run build && npm run check`. The page picks the file up with no code change (`import.meta.glob` in `src/data/images.ts`). Then add the model, date and approver to the table above.
 
-**Static map (`P-map`):** none yet; needs the approved pin. The map slot is a CSS panel linking to Google Maps directions.
+**Map:** no image. Home and Visit embed Google Maps live (`MapEmbed.astro`).

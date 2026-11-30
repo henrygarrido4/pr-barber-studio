@@ -41,6 +41,7 @@ How should the shop's name be written everywhere (website, Google, SQUIRE)? List
 Is this the exact address customers should use?
 - **Answer type:** yes/no (correct it if no)
 - **What we have now:** 20713 Aldine Westfield Rd, Humble, TX 77338
+- **Answered:** yes, Johnny confirmed it on 2026-11-30.
 
 ### B-03 · Suite or unit number · MUST
 Does the shop have a suite or unit number that should be part of the address?
@@ -482,13 +483,13 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | ID | Prio | Where the answer goes | Unlocks / notes |
 |---|---|---|---|
 | B-01 | MUST | `business.name` (src/config/site.ts); JSON-LD `name` (src/data/schema.ts); GBP/SQUIRE name; site-copy NAP block | Name spelling + 🇵🇷 (website-structure §6) |
-| B-02 | MUST | `business.address.street` ★ | Star on Header/Footer/Home/Visit/FAQ "Where is" (`star: 'fact'`) |
+| B-02 | MUST | `business.address.street` (confirmed 2026-11-30) | Star on Header/Footer/Home/Visit/FAQ "Where is" removed; address in production JSON-LD |
 | B-03 | MUST | `business.address.suite` ★ (currently `''`) | Visit `heroNote`, Home `suiteNote`; `directionsUrl()`, `addressLines()` |
 | B-04 | MUST | `business.phone.display` ★, `business.phone.e164` ★; texting → Book CTA "Text" (site-copy /book/); optional shop email → Footer/Visit contact line (not in code yet) | `telUrl()`, CallLink, StickyBar, Kids fallback contact CTA |
 | B-05 | MUST | `hours.mon…sun` (7 × `null`), `hoursVerified` | Hours.astro table + "today" highlight; `openingHoursSpecification` in schema; Visit `hoursNote` |
 | B-06 | SHOULD | Visit `hoursNote` (holiday hours); GBP special hours | Hours.astro (holiday line); schema special hours |
 | B-07 | SHOULD | FAQ "Can I book while the shop is closed?"; site-copy "24/7" claim check | Book/FAQ copy only |
-| B-08 | MUST | `business.mapsCid` ★, `business.geo` ★ (`null`) | `directionsUrl()`, schema `geo`, static map slots H-4 / VS-1 (`P-map`), Visit `heroNote`/`mapNote` |
+| B-08 | MUST | `business.mapsCid` ★, `business.geo` ★ (`null`) | `directionsUrl()`, schema `geo`, `mapEmbedUrl()` (can switch to the listing card once the CID and suite are confirmed), Visit `heroNote` |
 | B-09 | NICE | About copy; SEO legacy-URL/old-name inventory (seo-plan §B) | Years in business (never inferred) |
 | K-01 | MUST | `squire.shop` ★ | Every BookBtn / `squireUrl()` |
 | K-02 | SHOULD | `squire.shop` slug; SQUIRE listing name; SEO brand-variant filter | ICP "Exclusive Cutz" alias |
@@ -556,11 +557,11 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 
 | Item in code | Count | Covered by |
 |---|---|---|
-| `verified: false` facts in src/config/site.ts (street, suite, phone display, phone e164, mapsCid, geo, googlePlaceId, squire.shop, squire.johnny) | 9 | B-02, B-03, B-04 ×2, B-08 ×2, R-01, K-01, K-03 |
+| `verified: false` facts in src/config/site.ts (suite, phone display, phone e164, mapsCid, geo, googlePlaceId, squire.shop, squire.johnny) | 8 | B-03, B-04 ×2, B-08 ×2, R-01, K-01, K-03 |
 | Other unconfirmed config: `SITE_URL`, `GA4_ID`, `sameAs`, `hoursVerified` | 4 | A-01, A-03, A-04, B-05 |
 | `null` hours slots | 7 | B-05 |
 | `squire.services` empty links | 8 | K-04 |
 | `verified: false` services in src/data/services.ts | 8 | S-01 (+ S-02…S-08 for inclusions) |
 | Gates | 8 | adultPhotoConsent F-02 · minorPhotoConsent F-05 · dadAndSonFlowTested K-06 · reviews R-02 · policies P-01…P-05, L-02 · johnnyBio J-02, J-03 · johnnyPortrait F-01 · hotTowelStep S-03 |
 | `<Pending>` notes in views/components | 44 (EN/ES share one note each) | every note key is listed in the table above |
-| FAQ `star` answers (EN; ES mirrors them) | 8 | B-02, K-03, P-02, S-05, S-06, S-07, P-05, L-03/L-05 |
+| FAQ `star` answers (EN; ES mirrors them) | 7 | K-03, P-02, S-05, S-06, S-07, P-05, L-03/L-05 |

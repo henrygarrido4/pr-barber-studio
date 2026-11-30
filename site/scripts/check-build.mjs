@@ -1,7 +1,7 @@
 // Post-build checks over dist/ (no dependencies). Run: npm run build && npm run check
 // Fails (exit 1) on: missing pages, ≠1 <h1>, wrong <html lang>, canonical not self, non-reciprocal
 // hreflang, broken internal links/anchors, invalid JSON-LD, Review/AggregateRating schema,
-// own JS > 60 KB gzip, more than 2 font files, iframes.
+// own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro).
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -43,7 +43,9 @@ for (const [p, lang, en, es] of pages) {
   else if (alts['en-US'] !== SITE + en || alts['es-US'] !== SITE + es || alts['x-default'] !== SITE + en) errors.push(`${p}: hreflang set wrong ${JSON.stringify(alts)}`);
   const sw = attr(html, /<a class="lang" href="([^"]+)"/g)[0];
   if (sw !== (p === en ? es : en)) errors.push(`${p}: language switch → ${sw}`);
-  if (/<iframe/i.test(html)) errors.push(`${p}: has an iframe`);
+  for (const tag of html.match(/<iframe[^>]*>/gi) || []) {
+    if (!/src="https:\/\/www\.google\.com\/maps\?[^"]*output=embed"/.test(tag) || !/loading="lazy"/.test(tag)) errors.push(`${p}: iframe other than the lazy Maps embed`);
+  }
   if (!/id="hero-book"/.test(html)) errors.push(`${p}: no #hero-book above-the-fold Book button`);
   // JSON-LD
   for (const block of attr(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

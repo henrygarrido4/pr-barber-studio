@@ -80,7 +80,7 @@ Persona key: **R** The Regular · **D** Family Dad · **B** Boricua / Caribbean 
 | 4 | **Kids & Family** | Kids Cutz $33 · 30 min · ages 5–15; "Booking for you and your son? Here's how →" (links the kids page anchor `#dad-and-son`) | Give Family Dad a clear entry on the home page | 1 consented kid-cut photo (guardian consent) | D |
 | 5 | **Meet Johnny** | Portrait, 2–3 sentence approved story, 🇵🇷 heritage line, "Book with Johnny" (his SQUIRE link). If other barbers are confirmed: small cards with name, photo and own booking link | Make the barber the reason to choose the shop; mirror the Dream Chasers "book beside each barber" pattern | Johnny portrait (real), approved bio, barber list | B, R |
 | 6 | **Evening booking band** | "Thinking about tomorrow? Book tonight, in under a minute, on your phone." plus Book | Capture the ~25% of bookings made 6 PM–midnight (ICP §3) without promising a slot | None. Copy only (wording guardrail in §3.3) | R, U |
-| 7 | **Plan your visit** | Address in text, hours, static map image linked to Google Maps directions, Call, "Coming from Atascocita, Kingwood, Spring or IAH? → Visit page" | Answer "where is the shop?" in text (SEO plan §4 home brief) | Exterior/entrance photo for wayfinding | All, U especially |
+| 7 | **Plan your visit** | Address in text, hours, embedded Google Map of the address, Directions, Call, "Coming from Atascocita, Kingwood, Spring or IAH? → Visit page" | Answer "where is the shop?" in text (SEO plan §4 home brief) | Exterior/entrance photo for wayfinding | All, U especially |
 | 8 | **Reviews** | 2–3 attributed quotes, each labelled "Google" or "SQUIRE" with date and a link to the source. "Read more reviews →". No star schema | Social proof without merging platform counts | Permission for each quote | R, U |
 | 9 | **FAQ (short)** | 4 questions: how to book, walk-ins, what's included, ages for kids. Each answers in 1–2 sentences and links to the page that owns the answer | AEO direct answers; remove booking friction | Owner-approved answers (walk-in policy pending) | All |
 | 10 | Footer | §1.3 | | | |
@@ -126,7 +126,7 @@ Shared order (SEO plan §4 service H2 pattern): breadcrumb → **H1 `[Service] i
 
 ### 2.6 Visit: `/visit/` and `/es/visitanos/`
 
-H1 `Visit P.R. Barber Studio in Humble` → address in large text with **Directions** and **Call** buttons → static map image (linked, no embedded iframe) → hours table, with today's hours highlighted → exterior and entrance photos plus parking notes (approved only) → **Coming from nearby** (short honest drive notes from Atascocita, Kingwood, Spring and IAH, approved by the owner; this is where area content lives until an area page passes its gate) → Book band. *Personas:* all; **U** is driven by the nearby section.
+H1 `Visit P.R. Barber Studio in Humble` → address in large text with **Directions** and **Call** buttons → embedded Google Map of the address (lazy-loaded) with a Directions link → hours table, with today's hours highlighted → exterior and entrance photos plus parking notes (approved only) → **Coming from nearby** (short honest drive notes from Atascocita, Kingwood, Spring and IAH, approved by the owner; this is where area content lives until an area page passes its gate) → Book band. *Personas:* all; **U** is driven by the nearby section.
 
 ### 2.7 About: `/about/` and `/es/nosotros/` (owns "Johnny Cuevas barber")
 
@@ -194,7 +194,7 @@ SEO plan rule: this is a scheduling use case, not a bundle or discount. The desi
 ### 3.5 Click-to-call and directions
 
 - Phone appears in the header menu, the sticky bar, the Visit hero, the footer and the "Trouble booking?" block. On desktop it is a plain text number (no `tel:` dead end).
-- Directions links to Google Maps for the verified pin. On iOS the link can offer Apple Maps (see §7). The map is a static image, not an embedded iframe (performance budget).
+- Directions links to Google Maps for the verified pin. On iOS the link can offer Apple Maps (see §7). The map is a keyless Google Maps embed of the street address, lazy-loaded so it costs nothing until the visitor scrolls to it (board 2026-11-30; it replaced the planned static image).
 - The phone number is shown and labelled as "Call", not "Book", so call actions and booking clicks stay separate (SEO plan §8, Gentleman's Quarters row).
 
 ---
@@ -338,7 +338,7 @@ The owner (Johnny) supplies these items. Marketing (Riley and Sam) collects them
 | Hero image (AVIF, WebP fallback, sized `srcset`) | ≤120 KB, preloaded, `fetchpriority="high"`, never lazy |
 | JavaScript (compressed) | ≤60 KB own JS; site works fully without JS except the evening sub-line swap |
 | Fonts | ≤2 WOFF2 files, Latin + Latin-Ext subset (Spanish), `font-display: swap`, preload display face |
-| Third parties | GA4 + Clarity loaded after consent/idle; **no SQUIRE iframe/widget, no Google Maps iframe** (static map image + link) |
+| Third parties | GA4 + Clarity loaded after consent/idle; **no SQUIRE iframe/widget**; the only iframe is the lazy Google Maps embed of the address (Home §9, Visit §2) |
 | Images | Explicit width/height or aspect-ratio on all images; captions are text, not baked into images |
 
 **Schema placement (from SEO plan §5; `@id`s are shared across EN/ES)**
