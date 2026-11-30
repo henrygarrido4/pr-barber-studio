@@ -427,7 +427,8 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 @media (min-width:600px){.svc-cards{grid-template-columns:1fr 1fr}}
 @media (min-width:1024px){.svc-cards{grid-template-columns:repeat(4,1fr)}}
 .svc-card{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:var(--r-card);background:var(--raised,var(--paper));color:var(--muted);text-decoration:none;
-  transition:transform var(--dur-3) var(--ease-out),background-color var(--dur-3)}
+  transition:background-color var(--dur-3) ease-in-out}
+.svc-card h3,.svc-card p,.svc-card .svc-ic,.svc-card .svc-foot{transition:color var(--dur-3) ease-in-out,border-color var(--dur-3) ease-in-out}
 .svc-card h3{font-size:var(--t-h3);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--head,var(--ink))}
 .svc-card .svc-ic{width:56px;height:56px;margin:24px 0 22px;color:var(--gold);stroke-width:1.1}
 .surface-light .svc-card .svc-ic,.surface-sand .svc-card .svc-ic{color:var(--gold-deep)}
@@ -435,10 +436,22 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .svc-card .svc-meta{margin-top:10px;font:600 15px/1.4 var(--font-display);color:var(--accent);opacity:1}
 .svc-card .svc-foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font:700 16px/1 var(--font-display);color:var(--head,var(--ink))}
 .svc-card .svc-body{margin-bottom:24px}
-.svc-card .svc-foot .icon{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transition:transform var(--dur-3) var(--ease-out)}
+.svc-card .svc-foot .icon{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transition:transform var(--dur-3) ease-in-out,background-color var(--dur-3) ease-in-out}
 .svc-card:focus-visible{outline-offset:4px}
 @media (min-width:1024px){.svc-card .svc-ic{width:64px;height:64px;margin:36px 0 34px}}
-@media (hover:hover){.svc-card:hover{transform:translateY(-6px)}.svc-card:hover .svc-foot .icon{transform:rotate(45deg)}}
+/* Reference hover: the card fills gold, the icon and arrow chip turn white, the arrow turns 45°.
+   Text goes ink rather than the reference's white: white on gold is ~1.9:1 and the gold meta line would vanish. */
+@media (hover:hover){
+  .svc-card:hover,.has-corner .svc-card:hover{background:var(--gold)}
+  .svc-card:hover h3,.svc-card:hover p,.svc-card:hover .svc-meta,.svc-card:hover .svc-foot{color:var(--ink)}
+  .svc-card:hover .svc-foot{border-color:rgb(24 24 24 / .15)}
+  .svc-card:hover .svc-ic{color:var(--bone)}
+  .svc-card:hover .svc-foot .icon{background:var(--bone);transform:rotate(45deg)}
+}
+.svc-card:focus-visible{background:var(--gold)}
+.svc-card:focus-visible h3,.svc-card:focus-visible p,.svc-card:focus-visible .svc-foot{color:var(--ink)}
+.svc-card:focus-visible .svc-ic{color:var(--bone)}
+.svc-card:focus-visible .svc-foot .icon{background:var(--bone)}
 
 /* ---------- Price card ---------- */
 .cards{display:grid;gap:var(--grid-gap)}
