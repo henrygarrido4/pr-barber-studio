@@ -76,17 +76,17 @@ const faq: FaqItem[] = en ? [
   { q: '¿Qué debemos llevar?', a: 'Una foto de referencia puede ayudar a explicar el corte.' },
   { q: '¿Tengo que quedarme con mi hijo?', a: 'Confirmar con el dueño si debe permanecer un padre o tutor.', star: 'withhold' },
 ];
-// GBP photos first (g15 hero, g14 split); g03 is the same boy as g15, so it is not used on the same page.
-const kidsPhotos = pick('kidsTaper', 'kidsLine', 'kidsZig', 'bolt');
+// The hero keeps only the AI still-life, so the one real kids photo sits in the split. g15 first: it is already on
+// Home and in the gallery, so the page adds no extra child to the consent list.
+const kidsPhoto = pick('kidsTaper', 'kidsZig', 'bolt')[0];
 const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 ---
 <Base lang={lang} routeKey="kids" title={c.title} description={c.desc}
   schema={[webPage('kids', lang, c.title, c.desc), breadcrumbList('kids', lang), ...serviceNodes(['kids_cutz'], lang), faqPage('kids', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} atmo atmoName="ai-kids-still-life" withSide={!!kidsPhotos[0]}>
+  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} atmo atmoName="ai-kids-still-life">
     {show(kc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="kids_cutz">{kc.book[lang]}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
-    {kidsPhotos[0] && <Photo slot="side" photo={kidsPhotos[0]} lang={lang} sizes="(min-width:1024px) 380px, 100vw" widths={[600, 900]} />}
   </InnerHero>
 
   <section class="section surface-light" id="dad-and-son" aria-labelledby="ds-h">
@@ -107,8 +107,8 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
   </section>
 
   <section class="section surface-sand" aria-labelledby="exp-h">
-    <div class:list={['container split reveal', { 'no-media': !kidsPhotos[1] && !PREVIEW_MODE }]}>
-      {(kidsPhotos[1] || PREVIEW_MODE) && <div class="split-img">{kidsPhotos[1] ? <Photo photo={kidsPhotos[1]} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>}
+    <div class:list={['container split reveal', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
+      {(kidsPhoto || PREVIEW_MODE) && <div class="split-img">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>}
       <div>
         <SectionHeading eyebrow={c.expEyebrow} title={c.expH} id="exp-h" intro={c.expP} />
         <Pending lang={lang}>{c.expNote}</Pending>
