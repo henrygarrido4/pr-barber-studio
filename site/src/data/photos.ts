@@ -146,10 +146,10 @@ export function photoAllowed(ph: Photo): boolean {
 
 export const pick = (...keys: string[]) => keys.map((k) => photos[k]).filter(photoAllowed);
 
-/** Gallery order (image-plan §3): strongest first, kids last. */
+/** Gallery order (image-plan §3): strongest first, kids last. kidsLine stays off: it reads as a duplicate of kidsZig in the grid (it still fills KD-3 on Kids). */
 export const galleryOrder = [
   'fringe', 'skinBeard', 'midCrop', 'taperBeard', 'beardLineUp', 'buzz', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid',
-  'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp', 'kidsTaper', 'kidsLine', 'kidsZig', 'bolt',
+  'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp', 'kidsTaper', 'kidsZig', 'bolt',
 ];
 
 export const capt = (ph: Photo, lang: Lang) => ph.caption[lang];
