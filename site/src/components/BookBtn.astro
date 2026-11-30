@@ -1,4 +1,6 @@
 ---
+// Book on SQUIRE button. variant "sm" = compact outline row/card button (ui-refresh §3.1): the visible text is
+// "Book"/"Reservar" + arrow and the full existing label stays in an .sr-only span (same accessible name, same data-event).
 import { squireUrl } from '../config/site';
 import Icon from './Icon.astro';
 interface Props {
@@ -7,8 +9,17 @@ interface Props {
   class?: string;
   id?: string;
   arrow?: boolean;
+  variant?: 'solid' | 'sm';
 }
-const { service = 'general', location, class: cls = '', id, arrow = false } = Astro.props;
+const { service = 'general', location, class: cls = '', id, arrow = false, variant = 'solid' } = Astro.props;
 const sid = service === 'johnny' ? 'general' : service;
+const sm = variant === 'sm';
+const full = sm ? (await Astro.slots.render('default')).trim() : '';
+const lang = Astro.url.pathname.startsWith('/es/') ? 'es' : 'en';
+const short = lang === 'es' ? 'Reservar' : 'Book';
 ---
-<a id={id} class:list={['btn btn-book', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><slot />{arrow && <Icon name="arrow" />}</a>
+{sm ? (
+  <a id={id} class:list={['btn btn-book-sm', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span aria-hidden="true">{short}</span><span class="sr-only" set:html={full} /><Icon name="arrow" class="trail" /></a>
+) : (
+  <a id={id} class:list={['btn btn-book', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><slot />{arrow && <Icon name="arrow" class="trail" />}</a>
+)}
