@@ -33,8 +33,23 @@ export const PREVIEW_MODE: boolean = String(env.PREVIEW_MODE ?? 'true') !== 'fal
 /** ★ Canonical domain is not decided yet. `.example` is a reserved, obviously-fake TLD. */
 export const SITE_URL: string = (env.SITE_URL as string) || 'https://pr-barber-studio.example';
 
-/** GA4 measurement ID. Empty = no gtag.js is loaded; events still go to window.dataLayer. */
-export const GA4_ID: string = (env.PUBLIC_GA4_ID as string) || '';
+/**
+ * Analytics account IDs: the shop's own, never another site's. Set them as build env vars in the host
+ * (site/.env.example). They are public browser values, not secrets. A value in the wrong format is ignored.
+ * Tags load only in a production build with gates.analyticsNotice open, and only on SITE_URL's hostname
+ * (with or without www), so preview deploys and local runs send nothing (src/scripts/analytics.ts).
+ * GTM and direct GA4 are alternatives: with GTM, GA4 (and any Meta pixel) are tags in the container.
+ */
+const id = (v: string | undefined, re: RegExp) => (v && re.test(v.trim()) ? v.trim() : '');
+export const analyticsIds = {
+  gtm: id(env.PUBLIC_GTM_ID, /^GTM-[A-Z0-9]{4,12}$/),
+  ga4: id(env.PUBLIC_GA4_ID, /^G-[A-Z0-9]{4,16}$/),
+  clarity: id(env.PUBLIC_CLARITY_ID, /^[a-z0-9]{6,16}$/),
+};
+if (analyticsIds.gtm && analyticsIds.ga4) {
+  // Loading both sends every page view twice once the container has a GA4 tag. Pick one.
+  throw new Error('Set PUBLIC_GTM_ID or PUBLIC_GA4_ID, not both. With GTM, add the GA4 tag inside the container.');
+}
 
 export const business = {
   name: 'P.R. Barber Studio',
@@ -141,7 +156,25 @@ export const gates = {
   johnnyPortrait: true,
   /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
   hotTowelStep: false,
+  /**
+   * Owner approved and published a privacy notice that names every analytics tool configured in analyticsIds
+   * (GA4/GTM, Clarity, and any pixel inside the container). Google's and Microsoft's terms require one.
+   * Open only with the approval record in docs/content/privacy-notice.md filled in by the owner, in the change
+   * that publishes the notice pages (npm run check fails otherwise). This is owner approval, not visitor consent:
+   * the site has no consent control, so once open the tags load for every production visitor.
+   * False → production loads no analytics even when IDs are set.
+   */
+  analyticsNotice: false,
 };
+
+/** Analytics config for the page, or null when no tag may load in this build. */
+export function analyticsConfig(): null | { gtm?: string; ga4?: string; clarity?: string; hosts: string[] } {
+  const { gtm, ga4, clarity } = analyticsIds;
+  if (PREVIEW_MODE || !gates.analyticsNotice || !(gtm || ga4 || clarity)) return null;
+  const host = new URL(SITE_URL).hostname;
+  const bare = host.replace(/^www\./, '');
+  return { ...(gtm && { gtm }), ...(ga4 && { ga4 }), ...(clarity && { clarity }), hosts: [bare, `www.${bare}`] };
+}
 
 export const show = (f: { verified: boolean }) => f.verified || PREVIEW_MODE;
 

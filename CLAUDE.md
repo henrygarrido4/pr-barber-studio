@@ -32,7 +32,7 @@ A change that works on the page you looked at usually needs the same change some
 
 ## Verifying
 
-Run these from `site/`: `npm run build && npm run check` for each build mode you touched. If you changed layout, header or menu behavior, also run the matching `scripts/*-check.mjs`. For visible changes, capture screenshots and look at them. The README's command table lists what each check covers.
+Run these from `site/`: `npm run typecheck`, then `npm run build && npm run check` for each build mode you touched. If you changed layout, header or menu behavior, also run the matching `scripts/*-check.mjs`. If you touched CTAs, analytics or `Base.astro`'s head, also run `npm test` and `npm run tracking-check`. CI (`.github/workflows/site-checks.yml`) runs all of these. For visible changes, capture screenshots and look at them. The README's command table lists what each check covers.
 
 ## Documentation
 

@@ -1,0 +1,19 @@
+---
+description: Analytics, CTA events and third-party scripts on the barbershop site
+globs: site/src/scripts/analytics.ts,site/scripts/outbound-check.mjs,docs/content/privacy-notice.md,site/src/layouts/Base.astro,site/src/config/site.ts,site/src/components/BookBtn.astro,site/src/components/CallLink.astro,site/src/components/DirLink.astro,site/scripts/tracking-check.mjs,site/public/_headers,netlify.toml
+alwaysApply: false
+---
+
+# Tracking and third-party scripts
+
+The event contract is SEO plan §9 (`docs/plans/seo-plan.md`); the implementation and account setup are in `docs/auralink-adaptation.md` §Tracking.
+
+- CTAs are plain `<a href>` links with `data-event`, `data-cta-location` and, for booking, `data-service-id`. Use `BookBtn`, `CallLink` and `DirLink`; don't hand-roll tracked links. A new event name or `cta_location` value goes in `EVENTS` / `CTA_LOCATIONS` in `src/scripts/analytics.ts`, in the doc's event table, and in GTM/GA4.
+- `squire_booking_click` means the visitor left for SQUIRE, not that they booked. Never fire or label a completed-booking or lead event without a confirmation the provider actually sends (SQUIRE sends none to this site).
+- Parameters are fixed enums and hosts only. Never send names, phone numbers, emails, free text, query strings or anything typed by a visitor to analytics, Clarity or a tracking URL.
+- Account IDs come only from `PUBLIC_GTM_ID` / `PUBLIC_GA4_ID` / `PUBLIC_CLARITY_ID` (`site/.env.example`), never literals. GTM *or* direct GA4, not both; a Meta pixel goes in the GTM container, not in code.
+- Tags load only through `initAnalytics()`, which needs a production build, `gates.analyticsNotice`, and the production hostname. No `<script src>` tag snippets in markup (`npm run check` fails them). Third-party scripts load after interaction or idle and never block rendering.
+- Adding a third-party origin (script, iframe, font) means updating `site/public/_headers` notes and the privacy notice the owner approved.
+- Same-tab outbound clicks wait for the tag at most `NAV_WAIT_MS` and never when it failed. Never hold modified clicks, middle-clicks, `target`/`download` links or `tel:`, and never lengthen the cap without saying what it costs the booking handoff.
+- `gates.analyticsNotice` is owner approval of `docs/content/privacy-notice.md`, not visitor consent. Open it only with the approval record filled in.
+- After a change here, run `npm test`, `npm run build && npm run check`, `node scripts/behavior-check.mjs` and `npm run tracking-check` (which includes the outbound-click check) from `site/`.

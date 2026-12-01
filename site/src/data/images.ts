@@ -67,6 +67,17 @@ export async function shopSchemaImage(): Promise<string> {
   return (await getImage({ src: shopInterior.src, width: 1200, format: 'jpg' })).src;
 }
 
+export interface SocialImage { url: string; width: number; height: number; alt: string }
+
+/**
+ * Link-preview image (og:image / twitter:image) as a JPG ≤1200 px wide, with its size and alt.
+ * Pages without their own use the shop interior: it has no people in frame, so it needs no consent gate.
+ */
+export async function socialImage(src: ImageMetadata, alt: string): Promise<SocialImage> {
+  const img = await getImage({ src, width: Math.min(1200, src.width), format: 'jpg' });
+  return { url: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height), alt };
+}
+
 /** Site-relative URL of the tall portrait as a WebP (the Person `image` in JSON-LD), or undefined where it may not be shown. */
 export async function portraitSchemaImage(): Promise<string | undefined> {
   if (!portraitAllowed()) return undefined;

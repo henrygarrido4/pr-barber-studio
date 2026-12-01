@@ -1,5 +1,5 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CallLink from '../components/CallLink.astro';
@@ -21,7 +21,7 @@ import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
 import { services, svc, minutesLabel } from '../data/services';
 import { pick, shopInterior } from '../data/photos';
-import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote, shopSchemaImage } from '../data/images';
+import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote, shopSchemaImage, socialImage } from '../data/images';
 import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified, ratings } from '../config/site';
 import { abs, businessNode, webPage, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
@@ -143,8 +143,7 @@ const fp = founderPortrait('tall');
 const hero = portraitOk
   ? { src: fp.src, alt: portraitAlt[lang], focal: '50% 8%' }
   : { src: shopInterior.src, alt: shopInterior.alt[lang], focal: '50% 55%' };
-const ogImg = await getImage({ src: hero.src, width: 1200, format: 'jpg' });
-const ogUrl = ogImg.src;
+const og = await socialImage(hero.src, hero.alt);
 const avatar = portraitOk ? founderPortrait('square') : null;
 const schemaImg = await shopSchemaImage();
 // Hero trust strip: public star ratings as visible text only (no Review/AggregateRating schema).
@@ -178,7 +177,7 @@ const cards = [
 const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : 'Degradados', haircutBeard: en ? 'Haircut + beard' : 'Corte y barba', kids: en ? 'Kids & family' : 'Niños y familia' };
 const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
 ---
-<Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={ogUrl}
+<Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={og}
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
   <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->

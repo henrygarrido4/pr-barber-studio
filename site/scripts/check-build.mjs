@@ -1,7 +1,8 @@
 // Post-build checks over dist/ (no dependencies). Run: npm run build && npm run check
 // Fails (exit 1) on: missing pages, ≠1 <h1>, wrong <html lang>, canonical not self, non-reciprocal
 // hreflang, broken internal links/anchors, invalid JSON-LD, Review/AggregateRating schema,
-// own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro).
+// own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro),
+// a page without a sized og:image + alt, tag scripts in markup, and analytics config in a build that may not load tags.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -71,6 +72,32 @@ for (const [p, lang, en, es] of pages) {
   if (!['/book/', '/es/reservar/'].includes(p) && !/data-cta-location="sticky"/.test(sticky)) errors.push(`${p}: sticky Book missing cta_location=sticky`);
   const books = (html.match(/data-event="squire_booking_click"/g) || []).length;
   if (!books) errors.push(`${p}: no squire_booking_click links`);
+  // Link preview: every page sends a sized image with alt text.
+  for (const prop of ['og:image', 'og:image:width', 'og:image:height', 'og:image:alt']) {
+    if (!new RegExp(`<meta property="${prop}" content="[^"]+"`).test(html)) errors.push(`${p}: no ${prop}`);
+  }
+  // Third-party tags load only through the analytics loader (src/scripts/analytics.ts), never as markup.
+  if (/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|www\.clarity\.ms|connect\.facebook\.net)/.test(html)) errors.push(`${p}: tag script in markup (use the analytics loader)`);
+}
+
+// Analytics: the config that turns tags on ships only in production with gates.analyticsNotice open.
+{
+  const siteTsText = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
+  const noticeOpen = /analyticsNotice:\s*true/.test(siteTsText);
+  const previewBuild = read('/').includes('data-placeholder="pending"');
+  const withConfig = pages.filter(([p]) => fs.existsSync(fileFor(p)) && read(p).includes('id="analytics-config"')).map(([p]) => p);
+  if (withConfig.length && (previewBuild || !noticeOpen)) errors.push(`analytics config shipped in a ${previewBuild ? 'preview' : 'production'} build with the notice gate ${noticeOpen ? 'open' : 'closed'}: ${withConfig.slice(0, 3).join(', ')}…`);
+  const ids = ['PUBLIC_GTM_ID', 'PUBLIC_GA4_ID', 'PUBLIC_CLARITY_ID'].filter((k) => process.env[k]);
+  if (!previewBuild && ids.length && !noticeOpen) warn.push(`${ids.join(', ')} set, but gates.analyticsNotice is false: no tags ship`);
+  if (withConfig.length) {
+    // Tags may only run with the approved privacy notice published and linked (docs/content/privacy-notice.md).
+    const PRIVACY_PAGES = { en: '/privacy/', es: '/es/privacidad/' };
+    for (const pp of Object.values(PRIVACY_PAGES)) if (!fs.existsSync(fileFor(pp))) errors.push(`analytics config ships but the privacy notice ${pp} does not exist`);
+    for (const p of withConfig) { const pp = p.startsWith('/es/') ? PRIVACY_PAGES.es : PRIVACY_PAGES.en; if (!read(p).includes(`href="${pp}"`)) errors.push(`${p}: analytics on, but no link to ${pp}`); }
+    const cfg = JSON.parse(read('/').match(/id="analytics-config">([^<]*)</)?.[1] || 'null');
+    if (!cfg?.hosts?.length || cfg.hosts.some((h) => h.endsWith('.example'))) errors.push('analytics config has no real production hostname (set SITE_URL)');
+  }
+  console.log(`Analytics tags: ${withConfig.length ? `configured on ${withConfig.length} pages` : 'off in this build'}`);
 }
 
 // Budgets

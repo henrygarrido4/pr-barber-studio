@@ -36,6 +36,7 @@ const c = en ? {
   book: 'Choose Hair Cut in SQUIRE for a fade. The source service is $43 for 45 minutes with hot towels.',
   bookNote: 'Booking route needs Johnny’s confirmation; confirm all inclusions and current charges.',
   cmpEyebrow: 'Real examples', cmpH: 'Compare real fade examples',
+  stylesLabel: 'Fade examples (scrolls sideways)',
   defs: [['Low fade', 'The blend sits lower on the head.', 'fringe'], ['Skin fade', 'The shortest section goes down to the skin.', 'buzz'], ['Taper', 'The shorter transition is concentrated around the sideburns and neckline.', 'lowTaper']],
   defsNote: 'Johnny to approve terminology and match each description to his work; captions name the barber once verified.',
   moreH: 'More fades', explore: 'Explore the gallery →',
@@ -58,6 +59,7 @@ const c = en ? {
   book: 'Elige Hair Cut en SQUIRE para un degradado. El servicio de referencia cuesta $43, dura 45 minutos e incluye toallas calientes.',
   bookNote: 'La categoría de reserva necesita confirmación de Johnny; confirmar todas las inclusiones y cargos actuales.',
   cmpEyebrow: 'Ejemplos reales', cmpH: 'Compara ejemplos reales',
+  stylesLabel: 'Ejemplos de degradados (se desplaza hacia los lados)',
   defs: [['Degradado bajo', 'La transición queda más abajo en la cabeza.', 'fringe'], ['Degradado a piel', 'La parte más corta llega hasta la piel.', 'buzz'], ['Taper', 'La transición se concentra en las patillas y la nuca.', 'lowTaper']],
   defsNote: 'Johnny debe aprobar los términos y relacionarlos con sus fotos; los pies nombran al barbero cuando se verifique.',
   moreH: 'Más degradados', explore: 'Explorar la galería →',
@@ -112,7 +114,8 @@ const heroPhoto = photos.midCrop;
   {(defsShown || PREVIEW_MODE) && <section class="section surface-light" aria-labelledby="cmp-h">
     <div class="container">
       <SectionHeading eyebrow={c.cmpEyebrow} title={c.cmpH} id="cmp-h" />
-      <div class="grid-photos fades-styles">
+      {/* A sideways snap strip below 600 px: focusable so the keyboard can scroll it (site.ts drops the tab stop when it fits) */}
+      <div class="grid-photos fades-styles" role="region" aria-label={c.stylesLabel} tabindex="0" data-scroll-region>
         {c.defs.map(([name, def, key]) => photoAllowed(photos[key]) && (
           <figure class="work">
             <Photo photo={photos[key]} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" widths={[360, 600, 900]} />

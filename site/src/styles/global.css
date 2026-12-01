@@ -913,5 +913,7 @@ section.slim{padding:0}
   .grid-photos.fades-styles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
     margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
   .grid-photos.fades-styles > *{scroll-snap-align:start}
+  /* The strip runs edge to edge, so the keyboard focus ring sits inside it */
+  .grid-photos.fades-styles:focus-visible{outline-offset:-3px}
 }
 .surface-light .bottom-line .dots span,.surface-sand .bottom-line .dots span{border-color:var(--cream)}

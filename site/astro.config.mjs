@@ -9,6 +9,7 @@ import { defineConfig } from 'astro/config';
  * AVIF/WebP variants are linked. That ships unlinked full-size originals: the consent-gated
  * minors' photos (preview-only until gates.minorPhotoConsent; check-build.mjs fails if one reaches a production dist) and multi-MB AI PNGs.
  * After the build, delete any image in dist/_astro that no HTML/CSS/JS/XML file references.
+ * @returns {import('astro').AstroIntegration}
  */
 function pruneUnreferencedImages() {
   return {
@@ -16,6 +17,7 @@ function pruneUnreferencedImages() {
     hooks: {
       'astro:build:done': ({ dir, logger }) => {
         const root = fileURLToPath(dir);
+        /** @type {(d: string) => string[]} */
         const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
         const files = walk(root);
         const text = files.filter((f) => /\.(html|css|js|mjs|xml|txt|json|webmanifest)$/i.test(f)).map((f) => fs.readFileSync(f, 'utf8')).join('\n');

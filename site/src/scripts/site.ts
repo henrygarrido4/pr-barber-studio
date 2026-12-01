@@ -1,32 +1,12 @@
-// Site JS (budget ≤60 KB own JS; this is ~2 KB). Everything works without it except the
+// Site JS (budget ≤60 KB own JS; this is ~3 KB). Everything works without it except the
 // sticky-bar reveal (bar is simply always visible without JS) and the gallery filter.
+import { initAnalytics } from './analytics';
 
 const html = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- GA4 event hooks (data attributes) ----------
-   squire_booking_click {cta_location, service_id, destination_host}
-   click_to_call / directions_click {cta_location}
-   Common: page_path, language. No PII. Pushed to dataLayer (gtag if configured). */
-type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
-const w = window as W;
-w.dataLayer = w.dataLayer || [];
-document.addEventListener('click', (e) => {
-  const a = (e.target as Element | null)?.closest?.('a[data-event]') as HTMLAnchorElement | null;
-  if (!a) return;
-  const name = a.dataset.event!;
-  const params: Record<string, string> = {
-    page_path: location.pathname,
-    language: document.body.dataset.lang || 'en',
-    cta_location: a.dataset.ctaLocation || 'unknown',
-  };
-  if (name === 'squire_booking_click') {
-    params.service_id = a.dataset.serviceId || 'general';
-    try { params.destination_host = new URL(a.href).host; } catch { /* ignore */ }
-  }
-  if (typeof w.gtag === 'function') w.gtag('event', name, params);
-  else w.dataLayer!.push({ event: name, ...params });
-});
+/* ---------- Analytics: CTA events (data-event links) and, in production, the tags ---------- */
+initAnalytics();
 
 /* ---------- Button fill origin ----------
    The hover fill (global.css, Buttons) grows from where the pointer entered and shrinks toward
@@ -251,6 +231,18 @@ document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
   strip.addEventListener('scroll', update, { passive: true });
   update();
 });
+
+/* ---------- Sideways scroll regions: a tab stop only while there is something to scroll ----------
+   The markup ships tabindex="0" (keyboard access without JS); where the row fits, drop the empty stop. */
+const scrollers = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-region]'));
+if (scrollers.length) {
+  const syncStops = () => scrollers.forEach((el) => {
+    if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0');
+    else if (document.activeElement !== el) el.removeAttribute('tabindex');
+  });
+  syncStops();
+  addEventListener('resize', syncStops, { passive: true });
+}
 
 /* ---------- Footer Visit/Hours disclosures: closed on mobile, always open on desktop ---------- */
 const folds = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-fold]'));

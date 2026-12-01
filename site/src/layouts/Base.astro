@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { PREVIEW_MODE, GA4_ID, business } from '../config/site';
+import { PREVIEW_MODE, business, analyticsConfig } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
 import { abs, graph } from '../data/schema';
+import { socialImage, type SocialImage } from '../data/images';
+import { shopInterior } from '../data/photos';
 import { t } from '../i18n/ui';
 import Icons from '../components/Icons.astro';
 import Header from '../components/Header.astro';
@@ -17,10 +19,14 @@ interface Props {
   title: string;
   description: string;
   schema?: (object | null | undefined)[];
-  ogImage?: string;
+  /** Link-preview image; defaults to the shop interior. */
+  ogImage?: SocialImage;
   notFound?: boolean;
 }
-const { lang, routeKey, title, description, schema = [], ogImage, notFound = false } = Astro.props;
+const { lang, routeKey, title, description, schema = [], notFound = false } = Astro.props;
+const og = Astro.props.ogImage ?? await socialImage(shopInterior.src, shopInterior.alt[lang]);
+// Present only in production with gates.analyticsNotice open and an ID set (src/scripts/analytics.ts).
+const analytics = analyticsConfig();
 const u = t(lang);
 const isHome = routeKey === 'home';
 const canonical = abs(routes[routeKey][lang]);
@@ -55,16 +61,17 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
     <meta property="og:locale:alternate" content={lang === 'en' ? 'es_US' : 'en_US'} />
-    {ogImage && <meta property="og:image" content={abs(ogImage)} />}
+    <meta property="og:image" content={abs(og.url)} />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    <meta property="og:image:alt" content={og.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={abs(og.url)} />
+    <meta name="twitter:image:alt" content={og.alt} />
     <slot name="head" />
     <script is:inline>document.documentElement.classList.remove('no-js')</script>
     {schema.length > 0 && <JsonLd data={graph(...schema)} />}
-    {GA4_ID && <script is:inline define:vars={{ GA4_ID }}>
-      window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag;
-      gtag('js', new Date()); gtag('config', GA4_ID);
-      addEventListener('load', function(){ setTimeout(function(){ var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID; document.head.appendChild(s); }, 1500); });
-    </script>}
+    {analytics && <script is:inline type="application/json" id="analytics-config" set:html={JSON.stringify(analytics)} />}
   </head>
   <body class:list={[{ 'is-home': isHome }]} data-lang={lang} data-page={routeKey}>
     <a class="skip" href="#main">{u.skip}</a>

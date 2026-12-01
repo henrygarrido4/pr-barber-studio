@@ -1,9 +1,11 @@
 # The Astro site lives in site/, not the repo root.
 # PREVIEW_MODE is left unset on purpose: this deploys the noindex preview (★ markers visible)
 # for owner review. Set PREVIEW_MODE=false only after the owner signs off (see site/README.md).
+# `npm run check` fails the deploy if the build breaks a publication rule (minors' or unconsented photos in
+# production, analytics config without gates.analyticsNotice, broken links or hreflang). Response headers: site/public/_headers.
 [build]
   base = "site"
-  command = "npm run build"
+  command = "npm run build && npm run check"
   publish = "dist"
 
 [build.environment]

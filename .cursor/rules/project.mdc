@@ -1,0 +1,11 @@
+---
+description: P.R. Barber Studio project guidance: where the governing instructions live
+alwaysApply: true
+---
+
+# P.R. Barber Studio
+
+Read `CLAUDE.md` (repo root) and `site/README.md` before changing anything. They govern this project: the ★ / gate rules, the ways to hurt the shop, the surfaces every change must hit (EN + ES, preview + production, one fact record, schema + sitemap, phone first, docs), and the checks to run. This file does not repeat them.
+
+- Business facts, audience, pages, copy and visual identity come from `docs/` (plans, content, design). Engineering patterns adapted from other projects are recorded in `docs/auralink-adaptation.md`; they never override those documents.
+- Never put another business's facts or account IDs (GTM, GA4, Meta, Clarity, booking, forms) in this repo.
