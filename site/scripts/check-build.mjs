@@ -100,7 +100,7 @@ for (const f of aiOut) { const kb = fs.statSync(path.join(astroDir, f)).size / 1
 for (const [p] of pages) { if (/<link[^>]+preload[^>]+_astro\/ai-/.test(read(p))) errors.push(`${p}: preloads an AI atmosphere image`); }
 // Minors' photos (gates.minorPhotoConsent): preview builds show them for board review; a production build
 // (PREVIEW_MODE=false) must not ship any of their files while the gate is closed. Add every new kids file here.
-const MINOR_FILES = ['kids-low-taper-slick-back', 'kids-low-fade-line-design', 'kids-fade-zigzag-design', 'lightning-bolt-design-low-fade'];
+const MINOR_FILES = ['kids-low-taper-slick-back', 'kids-fade-zigzag-design', 'lightning-bolt-design-low-fade'];
 const minorRe = new RegExp(`^(${MINOR_FILES.join('|')})\\.`);
 const minorFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => minorRe.test(f)) : [];
 const isPreview = read('/').includes('data-placeholder="pending"');

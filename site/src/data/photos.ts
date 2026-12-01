@@ -31,7 +31,6 @@ import textMid from '../assets/work/textured-top-mid-skin-fade.jpg';
 import tied from '../assets/work/tied-top-low-fade-hard-part.jpg';
 import undercut from '../assets/work/undercut-high-fade-tied-top.jpg';
 import kidsTaper from '../assets/work/kids-low-taper-slick-back.jpg';
-import kidsLine from '../assets/work/kids-low-fade-line-design.jpg';
 import beardLineUp from '../assets/work/beard-line-up-full-beard.jpg';
 import beardShapeUp from '../assets/work/beard-shape-up-short-beard.jpg';
 import shopInside from '../assets/shop/shop-interior-hex-lights.jpg';
@@ -110,13 +109,10 @@ export const photos: Record<string, Photo> = {
   bolt: p({ key: 'bolt', src: bolt, focal: '50% 45%', tags: ['kids', 'designs'], minor: true, service: 'kids',
     caption: { en: 'Low fade + design', es: 'Degradado bajo + diseño' },
     alt: { en: 'Low fade with a lightning-bolt design.', es: 'Degradado bajo con diseño de rayo.' } }),
-  // Google Business Profile photos (g15, g14, g10, g09). Kids alt text describes the cut, never the child.
+  // Google Business Profile photos (g15, g10, g09). Kids alt text describes the cut, never the child.
   kidsTaper: p({ key: 'kidsTaper', src: kidsTaper, focal: '50% 40%', tags: ['kids'], minor: true, service: 'kids',
     caption: { en: 'Kids low taper', es: 'Taper bajo infantil' },
     alt: { en: 'Low taper fade with a slicked-back top.', es: 'Taper bajo con el cabello peinado hacia atrás.' } }),
-  kidsLine: p({ key: 'kidsLine', src: kidsLine, focal: '50% 40%', tags: ['kids', 'designs'], minor: true, service: 'kids',
-    caption: { en: 'Kids fade + line design', es: 'Degradado infantil + diseño de líneas' },
-    alt: { en: 'Low fade with a lightning-style line design and squared front.', es: 'Degradado bajo con diseño de líneas en zigzag y contorno recto al frente.' } }),
   // SV-2/SV-3 labels ("Line up" / "Shape up") are board-directed, not owner-confirmed (PROVENANCE.md).
   beardLineUp: p({ key: 'beardLineUp', src: beardLineUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
     caption: { en: 'Beard line up', es: 'Delineado de barba' },
@@ -147,7 +143,7 @@ export function photoAllowed(ph: Photo): boolean {
 
 export const pick = (...keys: string[]) => keys.map((k) => photos[k]).filter(photoAllowed);
 
-/** Gallery order (image-plan §3): strongest first, kids last. kidsLine stays off: it reads as a duplicate of kidsZig in the grid, and no page uses it now. */
+/** Gallery order (image-plan §3): strongest first, kids last. */
 export const galleryOrder = [
   'fringe', 'skinBeard', 'midCrop', 'taperBeard', 'beardLineUp', 'buzz', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid',
   'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp', 'kidsTaper', 'kidsZig', 'bolt',

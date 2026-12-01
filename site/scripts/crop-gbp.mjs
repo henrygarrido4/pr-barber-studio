@@ -5,7 +5,6 @@ import sharp from 'sharp';
 const SRC = '../docs/images/google-business-profile';
 const jobs = [
   { g: 'g15', out: 'src/assets/work/kids-low-taper-slick-back.jpg', ratio: 4 / 5, top: 0.06 },
-  { g: 'g14', out: 'src/assets/work/kids-low-fade-line-design.jpg', ratio: 4 / 5, top: 0.15 },
   { g: 'g10', out: 'src/assets/work/beard-line-up-full-beard.jpg', ratio: 4 / 3, top: 0.18 },
   { g: 'g09', out: 'src/assets/work/beard-shape-up-short-beard.jpg', ratio: 4 / 3, top: 0.19 },
   { g: 'g02', out: 'src/assets/shop/shop-interior-hex-lights.jpg', ratio: 4 / 5, top: 0 },

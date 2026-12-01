@@ -48,10 +48,9 @@ const adults = [
   ['beard-shape-up-short-beard', 'Labeled "Beard shape up" (from your Google profile)', { note: 'Question F-06' }],
 ].map(([f, label, x = {}]) => P(`site/src/assets/work/${f}.jpg`, label, { ...x, fields: ADULT }));
 const kids = [
-  ['kids-fade-zigzag-design', 'Fade with a zigzag design'],
+  ['kids-fade-zigzag-design', 'Fade with a zigzag design', { note: 'Different room? (question F-04)' }],
   ['lightning-bolt-design-low-fade', 'Low fade with a lightning-bolt design', { note: 'Is this client under 18? (question F-05)' }],
   ['kids-low-taper-slick-back', 'Low taper, slick back (from your Google profile)'],
-  ['kids-low-fade-line-design', 'Low fade, line design (from your Google profile)', { note: 'Different room? (question F-04)' }],
 ].map(([f, label, x = {}]) => P(`site/src/assets/work/${f}.jpg`, label, { ...x, fields: KID }));
 const otherRoom = [
   P('docs/images/google-business-profile/g11.jpg', 'From your Google profile', { note: 'Different room? (question F-04)' }),
@@ -63,7 +62,7 @@ const N = {
   escobar: num('curly-top-high-skin-fade'), undercut: num('undercut-high'), mohawk: num('curly-mohawk'),
   bolt: num('lightning-bolt'), beardLine: num('beard-line-up'), beardShape: num('beard-shape-up'),
   adultFirst: adults[0].n, adultLast: adults.at(-1).n, kidsFirst: kids[0].n, kidsLast: kids.at(-1).n,
-  g14: num('kids-low-fade-line'), g11: otherRoom[0].n, g12: otherRoom[1].n,
+  g14: num('kids-fade-zigzag'), g11: otherRoom[0].n, g12: otherRoom[1].n, // the zigzag photo is Google profile g14
 };
 const photosRef = '<span data-ref="photos"></span>';
 

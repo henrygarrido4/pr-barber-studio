@@ -122,7 +122,7 @@ export const gates = {
   /** Owner confirmed each adult client agreed to web use of their photo. */
   /** Board confirmed consent for every client photo on the site, 2026-11-30 (audit task). */
   adultPhotoConsent: true,
-  /** Written guardian consent for kids photos (kids-low-taper, kids-low-fade-line-design, kids-fade-zigzag, lightning-bolt). Preview builds show them for board review; production hides them (and they must not reach dist) until true. */
+  /** Written guardian consent for kids photos (kids-low-taper, kids-fade-zigzag, lightning-bolt). Preview builds show them for board review; production hides them (and they must not reach dist) until true. */
   /** Board confirmed written guardian consent, 2026-11-30 (audit task). */
   minorPhotoConsent: true,
   /** Owner tested the dad + son SQUIRE flow. */
