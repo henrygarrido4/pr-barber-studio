@@ -120,7 +120,8 @@ export const ratings = {
 /** Publication gates (site-copy / page-layouts). In production a closed gate hides the module. */
 export const gates = {
   /** Owner confirmed each adult client agreed to web use of their photo. */
-  adultPhotoConsent: false,
+  /** Board confirmed consent for every client photo on the site, 2026-11-30 (audit task). */
+  adultPhotoConsent: true,
   /** Written guardian consent for kids photos (kids-low-taper, kids-low-fade-line-design, kids-fade-zigzag, lightning-bolt). Preview builds show them for board review; production hides them (and they must not reach dist) until true. */
   /** Board confirmed written guardian consent, 2026-11-30 (audit task). */
   minorPhotoConsent: true,

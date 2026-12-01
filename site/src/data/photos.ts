@@ -1,7 +1,8 @@
 /**
  * Owner photo inventory (docs/design/image-plan.md §3). Files are copies of docs/images/*.jpg.
  * Captions show the style only: no photo is attributed to a barber yet (★ owner names the barber per photo).
- * ★ Client consent is unconfirmed for all photos (gates.adultPhotoConsent).
+ * Client consent for the photos on the site was confirmed by the board 2026-11-30 (gates.adultPhotoConsent).
+ * A new client photo still needs its own consent before it ships.
  * Minors (`minor: true`) render in PREVIEW builds only (board instruction 2026-11-29) and in production only once
  * gates.minorPhotoConsent is true; `npm run check` fails if a minor's file reaches a production dist.
  * `gbp-*` keys come from the owner's Google Business Profile (src/assets/PROVENANCE.md).

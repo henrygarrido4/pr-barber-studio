@@ -4,25 +4,25 @@ Every image shipped by the site. Originals stay in `docs/images/` (copied, not m
 
 | File (src/assets/work/) | Source | Client consent | Barber | Shipped? |
 |---|---|---|---|---|
-| buzz-cut-skin-fade-lineup.jpg | Owner photo (docs/images/, 2026-11-28) | ★ unconfirmed | ★ not named | Preview only until consent |
-| coily-top-taper-lineup.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| curly-fringe-low-fade-lineup.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| curly-mohawk-burst-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| curly-top-high-skin-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| curly-top-low-taper-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| curly-top-temple-taper.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| drop-fade-cross-design.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| full-curly-top-tapered-neckline.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
+| buzz-cut-skin-fade-lineup.jpg | Owner photo (docs/images/, 2026-11-28) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| coily-top-taper-lineup.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| curly-fringe-low-fade-lineup.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| curly-mohawk-burst-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| curly-top-high-skin-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| curly-top-low-taper-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| curly-top-temple-taper.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| drop-fade-cross-design.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| full-curly-top-tapered-neckline.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | kids-fade-zigzag-design.jpg | Owner photo (minor) | Guardian consent confirmed by the board 2026-11-30 | ★ not named | Alternate; ships since `gates.minorPhotoConsent` opened 2026-11-30 |
 | lightning-bolt-design-low-fade.jpg | Owner photo (treated as minor); 44 px white side bars baked into the original cropped off (centered 1112 px square, no retouching) | Guardian consent confirmed by the board 2026-11-30 | ★ not named | Alternate; ships since `gates.minorPhotoConsent` opened 2026-11-30 |
-| long-curly-top-burst-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| low-taper-fade-full-beard.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| mid-skin-fade-short-crop.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| skin-fade-full-beard.jpg | Owner photo (home hero / LCP) | ★ unconfirmed | ★ not named | Preview only until consent |
-| textured-crop-taper-neckline.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| textured-top-mid-skin-fade.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| tied-top-low-fade-hard-part.jpg | Owner photo | ★ unconfirmed | ★ not named | Preview only until consent |
-| undercut-high-fade-tied-top.jpg | Owner photo (face tattoos: confirm consent specifically) | ★ unconfirmed | ★ not named | Preview only until consent |
+| long-curly-top-burst-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| low-taper-fade-full-beard.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| mid-skin-fade-short-crop.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| skin-fade-full-beard.jpg | Owner photo (home hero / LCP) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| textured-crop-taper-neckline.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| textured-top-mid-skin-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| tied-top-low-fade-hard-part.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| undercut-high-fade-tied-top.jpg | Owner photo (face tattoos: confirm consent specifically) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 
 ## Google Business Profile photos (src/assets/work/, src/assets/shop/)
 
@@ -32,8 +32,8 @@ Source for every row: **the owner's Google Business Profile** (photo strip on th
 |---|---|---|---|---|---|
 | work/kids-low-taper-slick-back.jpg (1126×1408, 4:5) | g15 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TLhgA9d60DicmrldqRO4K6ZUxDgLP2ub0iKxNgMd-ARmGa7oz6VAB-V068UH8QEfe2aepKJ-8ppjm6fkyMA2WhhmE9CVWdzMk0KiRhcC4_RE2YGxn7WU9czRBtuMwstpWa2vTK-A | H-2, KD-3 | Minor: guardian consent confirmed by the board 2026-11-30 | Ships since `gates.minorPhotoConsent` opened 2026-11-30. g03 (same boy, other angle) not used |
 | work/kids-low-fade-line-design.jpg (827×1034, 4:5) | g14 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TKOW4_GpNnDIQZSOarVuJNNJIr4aGh1r7UmE2qFoGhBAyKXDBXICFmGPnb0w6JBUlgIsl6rGTA4_03Ao1aHK26iF2jHoJ6wP_b6rfACxH73KbTDS_vVg1F5leIQnGAPdQ2ncrrcw | Not used (KD-3 moved to g15, 2026-11-30) | Minor: guardian consent confirmed by the board 2026-11-30 | Same as above. Shot in a different room than most GBP photos: used for the cut only, never as "the shop"; crop drops most of the yellow sign at the top |
-| work/beard-line-up-full-beard.jpg (720×540, 4:3) | g10 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj24m9flusahPqkigGFGaVgU_pz8ppvKIQm59rzCYgeNSBbTIZ0DFXswv4QD0rNJLql3SNgjpyPxx00VS3Um8cNoNzcdAD_rLcsrBhqepxmmVj47cMKOCNx9R3ASKPurvEbgKf8w | SV-2 "Line up" | ★ unconfirmed (adult) | Preview only until `gates.adultPhotoConsent`. **Label is board-directed** (2026-11-29), not owner-confirmed |
-| work/beard-shape-up-short-beard.jpg (888×666, 4:3) | g09 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SVD4aB_RtEidgg-SkyAYdxvD2sM_Efn8yK47fvfYJm9cLmyAxaOTiBRsfnkB-yp3lXWvwAKe4sN7Z9BLSq_eWL1IwqwF9HxHuQqagao0dPGOvHotwWEQIusja9zkO4imCw7bmC | SV-3 "Shape up" | ★ unconfirmed (adult) | Preview only until `gates.adultPhotoConsent`. **Label is board-directed** (2026-11-29), not owner-confirmed |
+| work/beard-line-up-full-beard.jpg (720×540, 4:3) | g10 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Sj24m9flusahPqkigGFGaVgU_pz8ppvKIQm59rzCYgeNSBbTIZ0DFXswv4QD0rNJLql3SNgjpyPxx00VS3Um8cNoNzcdAD_rLcsrBhqepxmmVj47cMKOCNx9R3ASKPurvEbgKf8w | SV-2 "Line up" | Confirmed by the board 2026-11-30 (adult) | Ships since `gates.adultPhotoConsent` opened 2026-11-30. **Label is board-directed** (2026-11-29), not owner-confirmed |
+| work/beard-shape-up-short-beard.jpg (888×666, 4:3) | g09 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SVD4aB_RtEidgg-SkyAYdxvD2sM_Efn8yK47fvfYJm9cLmyAxaOTiBRsfnkB-yp3lXWvwAKe4sN7Z9BLSq_eWL1IwqwF9HxHuQqagao0dPGOvHotwWEQIusja9zkO4imCw7bmC | SV-3 "Shape up" | Confirmed by the board 2026-11-30 (adult) | Ships since `gates.adultPhotoConsent` opened 2026-11-30. **Label is board-directed** (2026-11-29), not owner-confirmed |
 | shop/shop-interior-hex-lights.jpg (1080×1350, 4:5) | g02 | https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QV24ypeUgxAW2pwqmduNQx1jQambrvKxf5pa9r0WWb2IJKngw5RqZJAMZh1ADtOw0S3Ce9NYi6ySSoD3LOePoW9X578gZVGXN9r4l9ndaKY3fK3UVBjZuDlz-G1I2BBNO_hIV-wkIPdT51 | AB-3, VS-2 | n/a (no people in frame) | Yes (preview and production). VS-2 captions it "Inside the shop" / "Dentro de la barbería": it is not the entrance. ★ Owner to confirm it shows the current shop |
 
 Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g11/g12/g14 as "the shop" (different room, possibly a previous shop).

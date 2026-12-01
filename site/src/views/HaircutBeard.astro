@@ -84,7 +84,7 @@ const faq: FaqItem[] = en ? [
   { q: '¿Puedo reservar solo barba?', a: `El menú de referencia lista Beard Line Up Only por $25 y 30 minutos, y Beard Shape Up Only por $35 y 30 minutos. Consulta <a class="inline-link" href="${r('services')}">servicios</a>.`, star: 'fact' },
 ];
 const work = pick('taperBeard');
-// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
+// Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.skinBeard;
 ---
 <Base lang={lang} routeKey="haircutBeard" title={c.title} description={c.desc}

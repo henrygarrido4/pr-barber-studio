@@ -55,6 +55,6 @@ These differ from the baseline on purpose. They hide ★ content in production, 
 ## Who does what
 
 - **Isa** (code): done for F-01 to F-04, F-06, F-07 and F-09 (see the Status column). A before/after comparison of both builds changed only the items listed there: titles, descriptions, canonicals, hreflang, H1s, sitemap.xml and robots.txt are identical.
-- **Board**: approved F-05 and F-10 and confirmed guardian consent for the kids' photos (2026-11-30). Netlify password protection (F-03) is still open; the header stays until production ships, because the preview still carries client photos without adult consent.
+- **Board**: approved F-05 and F-10 and confirmed guardian consent for the kids' photos (2026-11-30). The board also confirmed consent for every client photo on the site, so `gates.adultPhotoConsent` is open and the F-01 hero photos ship again (the `photoAllowed()` guard and build check stay). No password protection (F-03): the header stays while Netlify serves the preview build.
 - **Owner via board**: K-01 (SQUIRE page) settles F-02. Adult photo consent would make F-01 moot for any photo it covers.
 - **After launch** (U items): Rich Results Test on `/`, `/faq/` and `/visit/`; GBP name, address and category match; PSI/CrUX on Home and Visit for F-08.

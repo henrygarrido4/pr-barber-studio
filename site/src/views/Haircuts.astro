@@ -80,7 +80,7 @@ const faq: FaqItem[] = en ? [
   { q: '¿Puedo llevar una foto?', a: 'Una foto puede ayudarte a explicar el largo y la forma que buscas. El resultado depende de tu cabello y del servicio elegido; la foto sirve de referencia, sin prometer una copia exacta.' },
 ];
 const work = pick('textCrop', 'coily', 'undercut', 'longBurst', 'neckline', 'temple');
-// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
+// Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.neckline;
 // HC-2 (image-plan §6.2): the AI towel background only appears once Johnny confirms the hot-towel step
 // (preview shows it next to the ★ steps). The PhotoSoon frame stays on top until the owner's ritual photos arrive.

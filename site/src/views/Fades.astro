@@ -80,7 +80,7 @@ const faq: FaqItem[] = en ? [
 ];
 const defsShown = c.defs.some(([, , key]) => photoAllowed(photos[key]));
 const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk');
-// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
+// Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.midCrop;
 ---
 <Base lang={lang} routeKey="fades" title={c.title} description={c.desc}
