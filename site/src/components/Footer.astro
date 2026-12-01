@@ -27,7 +27,7 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
       <div class="fbrand">
         <h2 class="fh">{u.visitH}</h2>
         <div class="f-info">
-          <address>{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
+          <address>{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
           {show(business.phone.display) && <p><span class="lbl">{u.call}:</span><a class="f-phone" href={telUrl()} data-event="click_to_call" data-cta-location="footer">{business.phone.display.value}</a><Star lang={lang} on={!business.phone.display.verified} /></p>}
           <div class="f-acts">
             <DirLink location="footer"><Icon name="pin" />{u.directions}</DirLink>

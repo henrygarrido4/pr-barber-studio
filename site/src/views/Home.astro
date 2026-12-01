@@ -272,6 +272,8 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         ))}
       </div>
       <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="scissors" /></span><span><Icon name="clipper" /></span></span>{c.svcLine} <a class="book-link" href={r('services')}>{c.svcLink}</a></p>
+      {/* The after-hours booking line lives with the prices; while prices are ★ (hidden in production) it sits here instead (audit F-10). */}
+      {!showPrices && <p class="bottom-line mt-4"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>}
     </div>
   </section>
 

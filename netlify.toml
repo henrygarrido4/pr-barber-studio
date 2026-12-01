@@ -9,7 +9,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# The preview build ships unconsented client and kids' photos. The pages' noindex meta doesn't cover image files,
+# The preview build ships client photos without adult consent. The pages' noindex meta doesn't cover image files,
 # so keep every response out of search and image search. Remove this block in the same change that sets
 # PREVIEW_MODE=false (audit F-03, docs/research/seo-aeo-geo-audit-2026-11.md).
 [[headers]]
