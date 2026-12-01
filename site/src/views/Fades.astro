@@ -80,14 +80,16 @@ const faq: FaqItem[] = en ? [
 ];
 const defsShown = c.defs.some(([, , key]) => photoAllowed(photos[key]));
 const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk');
+// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
+const heroPhoto = photos.midCrop;
 ---
 <Base lang={lang} routeKey="fades" title={c.title} description={c.desc}
   schema={[webPage('fades', lang, c.title, c.desc), breadcrumbList('fades', lang), ...serviceNodes(['hair_cut'], lang), faqPage('fades', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="fades" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide>
+  <InnerHero lang={lang} routeKey="fades" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
     {show(hc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="hair_cut">{hc.book[lang]}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
-    <Photo slot="side" photo={photos.midCrop} lang={lang} sizes="380px" widths={[600, 900]} />
+    {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="fit-h">

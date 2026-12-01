@@ -112,7 +112,8 @@ export const squire = {
  * for the shop's own ratings. The SQUIRE count is a floor ("175+") so it stays true as reviews come in.
  */
 export const ratings = {
-  squire: { value: { rating: '5.0', reviewsAtLeast: 175 }, verified: true, source: 'SQUIRE shop page, read 2026-11-30: 5.0 from 179 reviews' } as Fact<{ rating: string; reviewsAtLeast: number }>,
+  /** ★ Read by the board from squire.shop, which the owner hasn't confirmed is his page (K-01). Preview only until then (audit F-02). */
+  squire: { value: { rating: '5.0', reviewsAtLeast: 175 }, verified: false, source: 'SQUIRE shop page, read 2026-11-30: 5.0 from 179 reviews' } as Fact<{ rating: string; reviewsAtLeast: number }>,
   google: { value: { rating: '4.9' }, verified: true, source: 'Owner-confirmed 2026-11-30' } as Fact<{ rating: string }>,
 };
 

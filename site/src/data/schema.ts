@@ -14,7 +14,7 @@ const ref = (id: string) => ({ '@id': id });
 
 const dayMap: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
 
-/** `imageUrl`: absolute URL of the founder portrait, passed only where the portrait may be shown. */
+/** `imageUrl`: absolute URL of a photo of the shop itself (shopSchemaImage). */
 export function businessNode(imageUrl?: string) {
   const a = business.address;
   const node: Record<string, unknown> = {
@@ -111,11 +111,15 @@ export function serviceNode(s: Service, lang: Lang) {
 export const serviceNodes = (ids: string[], lang: Lang) =>
   services.filter((s) => ids.includes(s.id)).map((s) => serviceNode(s, lang));
 
-export function personJohnny() {
+/** `imageUrl`: absolute URL of the founder portrait, passed only where the portrait may be shown. */
+export function personJohnny(imageUrl?: string) {
   return {
     '@type': 'Person',
     '@id': abs('/#johnny'),
-    name: 'Johnny Cuevas',
+    name: business.owner,
+    // Matches the owner-approved portrait alt (portraitAlt in images.ts). Language-neutral entity, so EN on both.
+    jobTitle: 'Barber and owner',
+    ...(imageUrl ? { image: imageUrl } : {}),
     worksFor: ref(BUSINESS_ID()),
   };
 }

@@ -18,7 +18,7 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 | `npm run dev` | Dev server at http://localhost:4321 |
 | `npm run build` | Static build to `dist/` (preview mode by default; see below) |
 | `npm run preview` | Serve the built `dist/` |
-| `npm run check` | Post-build checks: 24 pages, one H1, `lang`, self-canonical, reciprocal hreflang + x-default, language switch target, internal links/anchors, JSON-LD parses with no Review/AggregateRating, own JS ≤60 KB, ≤2 font files, no iframes |
+| `npm run check` | Post-build checks: 24 pages, one H1, `lang`, self-canonical, reciprocal hreflang + x-default, language switch target, internal links/anchors, JSON-LD parses with no Review/AggregateRating, own JS ≤60 KB, ≤2 font files, no iframes except the Maps embed, and in production no client photo (`adultPhotoConsent`) or minor's photo (`minorPhotoConsent`) while its gate is closed |
 | `node scripts/fold-check.mjs` | Every page at 360×640: hero Book button above the fold; no horizontal scroll at 360 or 320 px |
 | `node scripts/header-check.mjs` | Desktop header fits on one line in EN and ES at 1024/1280/1440 |
 | `node scripts/behavior-check.mjs` | Menu focus/Esc, sticky-bar reveal, GA4 dataLayer events |
@@ -53,7 +53,7 @@ All business facts live in **`src/config/site.ts`**: NAP, phone, hours, SQUIRE l
 
 Keep a separate preview deployment (the default `PREVIEW_MODE`) for owner review. It is noindex.
 
-**Netlify** reads `netlify.toml` at the repo root (base `site`, publish `dist`), which deploys that preview build. For production, set the same env vars above in Site configuration → Environment variables.
+**Netlify** reads `netlify.toml` at the repo root (base `site`, publish `dist`), which deploys that preview build. It also sends `X-Robots-Tag: noindex, nofollow, noimageindex` on every file, because the preview's photos aren't covered by the pages' noindex meta. For production, set the same env vars above in Site configuration → Environment variables and remove that `[[headers]]` block in the same change.
 
 ## Where things are
 

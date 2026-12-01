@@ -16,7 +16,7 @@ import { atmo } from '../data/images';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
-import { photos, pick } from '../data/photos';
+import { photos, pick, photoAllowed } from '../data/photos';
 import { show, gates, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
@@ -80,6 +80,7 @@ const faq: FaqItem[] = en ? [
   { q: '¿Puedo llevar una foto?', a: 'Una foto puede ayudarte a explicar el largo y la forma que buscas. El resultado depende de tu cabello y del servicio elegido; la foto sirve de referencia, sin prometer una copia exacta.' },
 ];
 const work = pick('textCrop', 'coily', 'undercut', 'longBurst', 'neckline', 'temple');
+// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
 const heroPhoto = photos.neckline;
 // HC-2 (image-plan §6.2): the AI towel background only appears once Johnny confirms the hot-towel step
 // (preview shows it next to the ★ steps). The PhotoSoon frame stays on top until the owner's ritual photos arrive.
@@ -87,10 +88,10 @@ const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
 ---
 <Base lang={lang} routeKey="haircuts" title={c.title} description={c.desc}
   schema={[webPage('haircuts', lang, c.title, c.desc), breadcrumbList('haircuts', lang), ...serviceNodes(['hair_cut'], lang), faqPage('haircuts', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="haircuts" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide>
+  <InnerHero lang={lang} routeKey="haircuts" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
     {show(hc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="hair_cut">{hc.book[lang]}</BookBtn></div>
-    <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />
+    {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="fit-h">

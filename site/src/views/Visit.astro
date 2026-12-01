@@ -16,7 +16,7 @@ import MapEmbed from '../components/MapEmbed.astro';
 import { routes, type Lang } from '../data/routes';
 import { business, addressLines, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { abs, businessNode, webPage, breadcrumbList } from '../data/schema';
-import { portraitSchemaImage } from '../data/images';
+import { shopSchemaImage } from '../data/images';
 import { t } from '../i18n/ui';
 
 interface Props { lang: Lang }
@@ -62,7 +62,7 @@ const c = en ? {
   nearLinks: [['services', 'Comparar servicios →'], ['gallery', 'Ver nuestro trabajo →']],
   closingH: 'Elige tu cita antes de venir', closingP: 'Consulta los horarios de SQUIRE para el servicio que necesitas.',
 };
-const schemaImg = await portraitSchemaImage();
+const schemaImg = await shopSchemaImage();
 ---
 <Base lang={lang} routeKey="visit" title={c.title} description={c.desc} schema={[businessNode(schemaImg && abs(schemaImg)), webPage('visit', lang, c.title, c.desc), breadcrumbList('visit', lang)]}>
   <InnerHero lang={lang} routeKey="visit" eyebrow={c.eyebrow} title={c.h1} bgFocal="70% 60%" bgTint>

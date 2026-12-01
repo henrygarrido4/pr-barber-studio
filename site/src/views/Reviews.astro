@@ -93,7 +93,8 @@ const sReviews = featured('squire');
     </section>
   )}
 
-  <section class="section surface-dark" aria-labelledby="share-h">
+  {/* No link or QR without the ★ Place ID: production skips the band instead of printing an empty ask (audit F-04). */}
+  {(reviewLink || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="share-h">
     <div class="container band">
       <div>
         <h2 id="share-h">{c.shareH}</h2>
@@ -107,7 +108,7 @@ const sReviews = featured('squire');
         </figure>
       ) : PREVIEW_MODE && <div class="qr-box" aria-hidden="true">★ {c.qr}</div>}
     </div>
-  </section>
+  </section>}
 
   <CtaBand lang={lang} title={c.planH} text={c.planP} />
 </Base>

@@ -13,6 +13,7 @@ import { getImage } from 'astro:assets';
 import { gates, PREVIEW_MODE } from '../config/site';
 import realPortrait from '../assets/team/johnny-portrait.jpg';
 import realSquare from '../assets/team/johnny-portrait-square.jpg';
+import { shopInterior } from './photos';
 
 type Glob = Record<string, ImageMetadata>;
 const EXT = /\.(avif|webp|png|jpe?g)$/i;
@@ -61,7 +62,12 @@ export function founderPortrait(shape: 'tall' | 'square'): Portrait {
 /** Portrait renders in preview builds; production waits for gates.johnnyPortrait (owner approval). */
 export const portraitAllowed = (): boolean => gates.johnnyPortrait || PREVIEW_MODE;
 
-/** Site-relative URL of the tall portrait as a WebP (the business `image` in JSON-LD), or undefined where it may not be shown. */
+/** Site-relative URL of the shop interior as a JPG: the HairSalon `image` in JSON-LD (the place, not the Person; audit F-06). */
+export async function shopSchemaImage(): Promise<string> {
+  return (await getImage({ src: shopInterior.src, width: 1200, format: 'jpg' })).src;
+}
+
+/** Site-relative URL of the tall portrait as a WebP (the Person `image` in JSON-LD), or undefined where it may not be shown. */
 export async function portraitSchemaImage(): Promise<string | undefined> {
   if (!portraitAllowed()) return undefined;
   const { src } = founderPortrait('tall');

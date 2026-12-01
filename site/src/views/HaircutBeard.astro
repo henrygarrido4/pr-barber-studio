@@ -15,7 +15,7 @@ import JohnnyCard from '../components/JohnnyCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
-import { photos, pick } from '../data/photos';
+import { photos, pick, photoAllowed } from '../data/photos';
 import { show, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
@@ -84,16 +84,18 @@ const faq: FaqItem[] = en ? [
   { q: '¿Puedo reservar solo barba?', a: `El menú de referencia lista Beard Line Up Only por $25 y 30 minutos, y Beard Shape Up Only por $35 y 30 minutos. Consulta <a class="inline-link" href="${r('services')}">servicios</a>.`, star: 'fact' },
 ];
 const work = pick('taperBeard');
+// Hero side photo is a client photo: production drops the side column until gates.adultPhotoConsent (audit F-01).
+const heroPhoto = photos.skinBeard;
 ---
 <Base lang={lang} routeKey="haircutBeard" title={c.title} description={c.desc}
   schema={[webPage('haircutBeard', lang, c.title, c.desc), breadcrumbList('haircutBeard', lang), ...serviceNodes(['haircut_beard_lineup', 'haircut_beard_shapeup'], lang), faqPage('haircutBeard', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="haircutBeard" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide>
+  <InnerHero lang={lang} routeKey="haircutBeard" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
     {show(lu) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
     <div class="btn-row">
       <BookBtn id="hero-book" location="hero" service="haircut_beard_lineup">{lu.book[lang]}</BookBtn>
       <BookBtn location="hero" service="haircut_beard_shapeup">{su.book[lang]}</BookBtn>
     </div>
-    <Photo slot="side" photo={photos.skinBeard} lang={lang} sizes="380px" widths={[600, 900]} />
+    {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="fit-h">

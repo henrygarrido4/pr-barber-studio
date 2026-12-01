@@ -16,7 +16,7 @@ Stack, commands, preview vs production builds, SEO and deploy are covered in [si
 
 1. **Publishing a ★.** Never mark a fact `verified: true`, fill an owner slot, or flip a gate unless the owner's answer is in front of you. A guess that looks right is worse than a visible ★. When in doubt, suppress the component.
 2. **Faking proof.** No invented reviews, ratings, review counts, SQUIRE URLs, social handles or staff. No `Review` or `AggregateRating` schema. AI images are decorative atmosphere only. They never stand in for the shop, Johnny, a barber, a client or a cut. The rules are in [image-plan.md §1](docs/design/image-plan.md).
-3. **Leaking a minor's photo.** Kids' photos ship in preview only until `gates.minorPhotoConsent`. `npm run check` fails a production build that contains one. Don't weaken that check.
+3. **Leaking a minor's photo.** Kids' photos ship in preview only until `gates.minorPhotoConsent`. `npm run check` fails a production build that contains one, and does the same for adult client photos while `gates.adultPhotoConsent` is false. Render client photos through `photoAllowed()` (or `pick()`), never `photos.*` directly. Don't weaken that check.
 4. **Moving originals.** `docs/images/` holds the owner's originals. Copy them into `site/src/assets/` and never move or edit them. Every shipped image gets a row in [PROVENANCE.md](site/src/assets/PROVENANCE.md).
 
 ## Hit every surface

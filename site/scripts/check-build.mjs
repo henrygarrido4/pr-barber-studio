@@ -108,8 +108,17 @@ const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.me
 const minorConsent = /minorPhotoConsent:\s*true/.test(siteTs);
 if (!isPreview && !minorConsent && minorFiles.length) errors.push(`production dist contains minors' photo files (gates.minorPhotoConsent is false): ${minorFiles.join(', ')}`);
 if (!isPreview && !minorConsent) for (const [p] of pages) { if (MINOR_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references a minor's photo in production`); }
+// Adult client photos (gates.adultPhotoConsent): every non-minor file in src/assets/work/ is a client photo,
+// so a production build must not ship or reference any of them while the gate is closed.
+const workDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/assets/work');
+const ADULT_FILES = fs.readdirSync(workDir).map((f) => f.replace(/\.[^.]+$/, '')).filter((n) => !MINOR_FILES.includes(n));
+const adultRe = new RegExp(`^(${ADULT_FILES.join('|')})\\.`);
+const adultFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => adultRe.test(f)) : [];
+const adultConsent = /adultPhotoConsent:\s*true/.test(siteTs);
+if (!isPreview && !adultConsent && adultFiles.length) errors.push(`production dist contains client photo files (gates.adultPhotoConsent is false): ${adultFiles.join(', ')}`);
+if (!isPreview && !adultConsent) for (const [p] of pages) { if (ADULT_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references an unconsented client photo in production`); }
 if (isPreview && !minorFiles.some((f) => f.startsWith(MINOR_FILES[0] + '.'))) errors.push('preview build is missing the Google Business Profile kids photo (H-2/KD-3)');
-console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
+console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} · client photo files: ${adultFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- ')); process.exit(1); }
 console.log('All checks passed.');

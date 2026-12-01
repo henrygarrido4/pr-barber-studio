@@ -52,7 +52,7 @@ All pages inherit the matching shared header, persistent actions, closing band a
 Find your next cut in Humble. Compare the services, see the work and choose your appointment on SQUIRE.
 
 CTAs: **Book on SQUIRE**; **See prices** → `/services/`.
-Trust strip: ★ 5.0 on SQUIRE · 175+ reviews | ★ 4.9 on Google (ES: 5.0 en SQUIRE · más de 175 opiniones | 4.9 en Google). The numbers live in `ratings` in `site/src/config/site.ts`: SQUIRE read on the shop page 2026-11-30 (179 reviews, shown as a 175+ floor so it stays true), Google confirmed by the owner. Visible text only, never Review or AggregateRating schema. Refresh the numbers if either rating drops.
+Trust strip: ★ 5.0 on SQUIRE · 175+ reviews | ★ 4.9 on Google (ES: 5.0 en SQUIRE · más de 175 opiniones | 4.9 en Google). The numbers live in `ratings` in `site/src/config/site.ts`: SQUIRE read on the shop page 2026-11-30 (179 reviews, shown as a 175+ floor so it stays true) and preview-only until the owner confirms that page is his (K-01), Google confirmed by the owner. Visible text only, never Review or AggregateRating schema. Refresh the numbers if either rating drops.
 
 ### 2. See the finish
 Browse haircut and beard photos before choosing a service.
