@@ -10,7 +10,7 @@ Sources: [SEO plan §§1, 3–4, 6](../plans/seo-plan.md), [wireframes §§2–3
 
 Use the exact SEO slugs below. EN and ES have matching section order. Language switch: `Español` / `English`, always to the equivalent URL. Spanish is es-US with tú; preserve the English SQUIRE service name beside its Spanish explanation. A translated site does not claim Spanish-speaking staff. GBP primary category stays **Barber shop**; technical schema remains the SEO plan's **HairSalon #business**. This document requests no additional routes, schema deployment or account changes.
 
-**Booking destinations:** ★ confirm the live shop URL (https://getsquire.com/discover/barbershop/pr-barber-studio-humble, the page the shop's Google listing books through), Johnny's profile and each service deep link. Never invent a SQUIRE path. If a service deep link is unavailable, use the verified shop link and the exact service label. Call links require ★ approved phone; directions require ★ approved pin. Do not show dead CTA controls.
+**Booking destinations:** the live shop URL is https://getsquire.com/discover/barbershop/pr-barber-studio-humble, the page the shop's Google listing books through (owner-confirmed 2026-12-02). ★ Confirm Johnny's profile and each service deep link. Never invent a SQUIRE path. If a service deep link is unavailable, use the verified shop link and the exact service label. Call links use the owner-confirmed phone; directions require ★ approved pin. Do not show dead CTA controls.
 
 **Photo rule:** alt strings below are asset-bound drafts, not claims that the file has been inspected. ★ Match each to an actual owner image, verify style/barber/consent, and revise the description to what is visible. Never add a towel, technique, name or location to alt text if it is not shown/verified. Decorative graphics, dividers and redundant portraits beside an identical name use `alt=""`. Gallery and service proof must be real work; guardian consent for children. Do not use AI atmosphere as evidence of the shop, staff or results.
 
@@ -33,7 +33,7 @@ Use the exact SEO slugs below. EN and ES have matching section order. Language s
 | Footer booking note | Booking is handled by SQUIRE. | Las reservas se realizan en SQUIRE. |
 | Footer copyright | © 2026 P.R. Barber Studio | © 2026 P.R. Barber Studio |
 
-**Shared NAP block:** P.R. Barber Studio · 20713 Aldine Westfield Rd, Humble, TX 77338 (owner-confirmed 2026-11-30); ★ suite if applicable; ★ phone; ★ approved weekly and holiday hours. Verify exact public name spelling against the owner fact sheet. ES hours labels: Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo; `Cerrado` only for confirmed closed days. EN: Monday–Sunday; `Closed` only when confirmed. Social labels `Instagram`, `Facebook`, `TikTok` appear only with ★ owner-confirmed accounts. Footer NAP and all repeated menu facts must use one shared fact record.
+**Shared NAP block:** P.R. Barber Studio · 20713 Aldine Westfield Rd, Humble, TX 77338 (owner-confirmed 2026-11-30); ★ suite if applicable; phone (owner-confirmed 2026-12-02); ★ approved weekly and holiday hours. Verify exact public name spelling against the owner fact sheet. ES hours labels: Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo; `Cerrado` only for confirmed closed days. EN: Monday–Sunday; `Closed` only when confirmed. Social labels `Instagram`, `Facebook`, `TikTok` appear only with ★ owner-confirmed accounts. Footer NAP and all repeated menu facts must use one shared fact record.
 
 All pages inherit the matching shared header, persistent actions, closing band and footer. `/book/` and `/es/reservar/` use only Call/Directions in the sticky bar, as specified in the wireframe. Body sections below are ordered and are literal customer copy except explicit ★ asset/fact fields and implementation notes.
 
@@ -52,7 +52,7 @@ All pages inherit the matching shared header, persistent actions, closing band a
 Find your next cut in Humble. Compare the services, see the work and choose your appointment on SQUIRE.
 
 CTAs: **Book on SQUIRE**; **See prices** → `/services/`.
-Trust strip: ★ 5.0 on SQUIRE · 175+ reviews | ★ 4.9 on Google (ES: 5.0 en SQUIRE · más de 175 opiniones | 4.9 en Google). The numbers live in `ratings` in `site/src/config/site.ts`: SQUIRE read on the shop page 2026-11-30 (179 reviews, shown as a 175+ floor so it stays true) and preview-only until the owner confirms that page is his (K-01), Google confirmed by the owner. Visible text only, never Review or AggregateRating schema. Refresh the numbers if either rating drops.
+Trust strip: 5.0 on SQUIRE · 175+ reviews | 4.9 on Google (ES: 5.0 en SQUIRE · más de 175 opiniones | 4.9 en Google). The numbers live in `ratings` in `site/src/config/site.ts`: SQUIRE read on the shop page 2026-11-30 (179 reviews, shown as a 175+ floor so it stays true) on the page the owner confirmed is his (K-01, 2026-12-02); Google confirmed by the owner. Visible text only, never Review or AggregateRating schema. Refresh the numbers if either rating drops.
 
 ### 2. See the finish
 Browse haircut and beard photos before choosing a service.
@@ -783,7 +783,7 @@ CTA: **Plan a parent-and-child visit** → `/services/kids-haircuts/#dad-and-son
 
 ### 6. Trouble booking?
 Check [the menu](/services/) if you are unsure which service fits. Need help from the shop? Give us a call.
-CTAs: **Call** (★ phone); **Directions** (★ pin). Text appears only if ★ the owner approves texting and supplies the number.
+CTAs: **Call** (owner-confirmed phone); **Directions** (★ pin). Text appears only if ★ the owner approves texting and supplies the number.
 
 ### 7. Booking policies
 Review the terms displayed on SQUIRE before you confirm.
@@ -1160,7 +1160,7 @@ CTA: **Read all reviews on Google** (★ Maps link built from the Google Place I
 ### 3. SQUIRE reviews
 A few of the reviews clients have left on SQUIRE. These are separate from Google reviews.
 ★ Three or four featured 5-star SQUIRE reviews with written comments (review rule), each labeled with the barber it was left for. No stale ICP counts.
-CTA: **Read all reviews on SQUIRE** (★ SQUIRE shop link).
+CTA: **Read all reviews on SQUIRE** (owner-confirmed SQUIRE shop link).
 
 ### 4. Been in? Share your experience
 Thanks for visiting P.R. Barber Studio. If you'd like, share your experience on Google.

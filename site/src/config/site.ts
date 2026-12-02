@@ -64,9 +64,9 @@ export const business = {
     country: 'US',
   },
   phone: {
-    /** ★ Directory listing only (competitor-analysis.md row "Public Google presence"). */
-    display: { value: '(832) 614-5171', verified: false, source: 'directory' } as Fact,
-    e164: { value: '+18326145171', verified: false, source: 'directory' } as Fact,
+    /** Owner-confirmed, relayed by the board 2026-12-02 (first found on a directory listing). */
+    display: { value: '(832) 614-5171', verified: true, source: 'Owner-confirmed (board relay) 2026-12-02' } as Fact,
+    e164: { value: '+18326145171', verified: true, source: 'Owner-confirmed (board relay) 2026-12-02' } as Fact,
   },
   /** ★ Maps CID linked by a directory; directions use the address until the pin is approved. */
   mapsCid: { value: '11313308101127217153', verified: false, source: 'directory' } as Fact,
@@ -101,14 +101,14 @@ export const hoursVerified = false;
 
 /**
  * SQUIRE booking destinations.
- * ★ The shop URL is the page Google's "Book online" button opens for the shop's Google listing (board-confirmed
- *   2026-11-30; it replaced the legacy "exclusive-cutz-humble" research slug). Google's per-click `rwg_token`
- *   parameter is left off on purpose. The owner still confirms it is his live merchant page (K-01).
+ * The shop URL is the page Google's "Book online" button opens for the shop's Google listing (it replaced the legacy
+ *   "exclusive-cutz-humble" research slug). Google's per-click `rwg_token` parameter is left off on purpose. The owner
+ *   confirmed it is his live merchant page (K-01), relayed by the board 2026-12-02.
  * ★ No per-service deep links or Johnny profile link are known. Per site-copy, never invent
  *   a SQUIRE path: until supplied, every service CTA uses the shop link + the exact service label.
  */
 export const squire = {
-  shop: { value: 'https://getsquire.com/discover/barbershop/pr-barber-studio-humble', verified: false, source: 'Google listing "Book online" link' } as Fact,
+  shop: { value: 'https://getsquire.com/discover/barbershop/pr-barber-studio-humble', verified: true, source: 'Google listing "Book online" link; owner-confirmed (board relay) 2026-12-02' } as Fact,
   johnny: { value: '', verified: false } as Fact,
   services: {
     hair_cut: '',
@@ -127,8 +127,8 @@ export const squire = {
  * for the shop's own ratings. The SQUIRE count is a floor ("175+") so it stays true as reviews come in.
  */
 export const ratings = {
-  /** ★ Read by the board from squire.shop, which the owner hasn't confirmed is his page (K-01). Preview only until then (audit F-02). */
-  squire: { value: { rating: '5.0', reviewsAtLeast: 175 }, verified: false, source: 'SQUIRE shop page, read 2026-11-30: 5.0 from 179 reviews' } as Fact<{ rating: string; reviewsAtLeast: number }>,
+  /** Read by the board from squire.shop, which the owner confirmed is his page (K-01, board relay 2026-12-02). */
+  squire: { value: { rating: '5.0', reviewsAtLeast: 175 }, verified: true, source: 'SQUIRE shop page, read 2026-11-30: 5.0 from 179 reviews' } as Fact<{ rating: string; reviewsAtLeast: number }>,
   google: { value: { rating: '4.9' }, verified: true, source: 'Owner-confirmed 2026-11-30' } as Fact<{ rating: string }>,
 };
 
