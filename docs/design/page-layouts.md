@@ -99,7 +99,7 @@ The order follows the Hairline reference (design-system §6). Surfaces alternate
 | 1 | Hero: H1 `Haircut and beard in Humble`, chip "$53 or $63 · 45–60 min", Book (goes to `/book/#services` until the visitor picks; or two buttons "Book Line Up $53" / "Book Shape Up $63") | 2.3 haircut-beard | Inner hero + right photo | D | `W-beard-hero` |
 | 2 | **The decision row**: "Keeping your shape? Line Up. Changing it or growing it out? Shape Up." | 2.3 haircut-beard | Two Service cards side by side (stack on mobile), each with its own Book this | L | none |
 | 3 | Before/after pairs | 2.3 haircut-beard | Compare frames (as services §3) | S | `S-lineup-pair` (owner pairs pending → "Photo coming soon") |
-| 4 | Real examples (3–6) | 2.3 | Image tile grid | D | `W-beard-1` (only 2 real beard photos on file and the other is the hero; show what exists until the owner sends more, never pad with AI) |
+| 4 | Real examples (3–6) | 2.3 | Image tile grid | D | `W-beard-1`, `W-beard-2` (show what exists until the owner sends more, never pad with AI) |
 | 5 | Before you come | 2.3 | Text | L | none |
 | 6 | Questions | 2.3 | FAQ items | L | none |
 | 7 | Book with Johnny card | 2.3 | Barber card | D | `P-johnny` |
@@ -159,7 +159,7 @@ Sticky bar here: Call · Directions only (§4.11).
 |---|---|---|---|---|---|
 | 1 | Hero: H1 `Haircuts and beard work from our shop`, Book on SQUIRE | 2.8 | Inner hero | D | none |
 | 2 | Filter chips: All · Fades · Beard · Kids* (Kids only with guardian consent) | 2.8 | Gallery chips (§4.15), sticky under the header on scroll | L | none |
-| 3 | Photo grid | 2.8 | Square tiles, 2 cols mobile / 3 tablet / 4 desktop, caption below each: "Skin fade · [barber] · Book a Hair Cut →" | L | all 19 `W-*` photos (image-plan §2) |
+| 3 | Photo grid | 2.8 | Square tiles, 2 cols mobile / 3 tablet / 4 desktop, caption below each: "Skin fade · [barber] · Book a Hair Cut →" | L | every work photo the build may show, in `galleryOrder` (image-plan §3) |
 | 4 | Closing Book band | 3.1 | CTA band | D | none |
 
 No JS needed for filtering: chips are links to `?f=fades` server-rendered variants **or** progressive enhancement that hides non-matching tiles; the full grid renders without JS. **No AI or stock image ever appears in the gallery.**

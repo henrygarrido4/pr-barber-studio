@@ -4,7 +4,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 
 ## 1. Rules
 
-1. **Real work first.** The owner's 19 cut photos in `docs/images/*.jpg` fill every hero frame, work tile, service tile and gallery slot. They are the only images that show haircuts, people or the shop.
+1. **Real work first.** The owner's cut photos in `docs/images/*.jpg` fill every hero frame, work tile, service tile and gallery slot. They are the only images that show haircuts, people or the shop.
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (Johnny portrait, exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
@@ -21,7 +21,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 
 ## 3. Owner photo inventory and slot map
 
-All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `object-position` for 4:5 or 16:9 crops.
+All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gives a size). Focal point = `object-position` for 4:5 or 16:9 crops.
 
 | # | File | Style tags (gallery filter) | Slots | Focal point | Notes |
 |---|---|---|---|---|---|
@@ -37,17 +37,19 @@ All files are 1:1 JPEGs (1200×1200, except two at 1040×1040). Focal point = `o
 | 10 | `kids-fade-zigzag-design.jpg` | Kids, Designs | `S-kids` | 55% 45% | ★ Guardian consent |
 | 11 | `lightning-bolt-design-low-fade.jpg` | Kids?, Designs | `W-kids-2` | 50% 45% | ★ Treat as minor until age confirmed |
 | 12 | `long-curly-top-burst-fade.jpg` | Fades | `W-haircuts-4`, `W-fades-4` | 45% 40% | |
-| 13 | `low-taper-fade-full-beard.jpg` | Fades, Beard | `S-haircut-beard` (home tile), `W-beard-1` | 50% 50% | One of only 2 beard photos |
+| 13 | `low-taper-fade-full-beard.jpg` | Fades, Beard | `S-haircut-beard` (home tile), `W-beard-1` | 50% 50% | |
 | 14 | `mid-skin-fade-short-crop.jpg` | Fades | `W-strip-2`, `W-fades-hero` | 45% 50% | |
 | 15 | `skin-fade-full-beard.jpg` | Fades, Beard | `W-strip-1` (first home work tile), `W-beard-hero` | 58% 50% | Cut + beard matches the home H1. It no longer fills the home hero (design-system §5) |
 | 16 | `textured-crop-taper-neckline.jpg` | Fades | `S-haircuts` (home tile), `W-haircuts-1` | 55% 45% | |
 | 17 | `textured-top-mid-skin-fade.jpg` | Fades | `W-strip-7`, `W-fades-2` | 55% 45% | |
 | 18 | `tied-top-low-fade-hard-part.jpg` | Fades | `W-strip-4`, `W-fades-6` | 50% 45% | |
 | 19 | `undercut-high-fade-tied-top.jpg` | Fades | `W-haircuts-3` | 50% 45% | Face tattoos; confirm consent specifically |
+| 20 | `short-crop-low-taper-lineup.jpg` (1170) | Fades | Gallery only | 42% 50% | ★ Client consent. Square crop of a tall phone photo |
+| 21 | `mid-skin-fade-beard-lineup.jpg` (1170) | Fades, Beard | `W-beard-2` | 50% 45% | ★ Client consent. Square crop that leaves out a phone editor's text placeholder |
 
 `docs/images/p.r. barber studio - Google Search.html` is a saved search page, not an image; ignore it.
 
-**Gallery (`/gallery/`):** all 19, in this order so the first screen is the strongest work: 3, 15, 14, 13, 1, 6, 18, 8, 4, 17, 16, 7, 9, 2, 12, 19, 5, then 10 and 11 last (Kids filter, consent-gated). Filters per the WS: Fades · Beard · Kids. "Designs" is an optional fourth chip if Morgan agrees (3 photos qualify).
+**Gallery (`/gallery/`):** every photo the build may show, in the order of `galleryOrder` in `site/src/data/photos.ts`: the strongest work first so the first screen sells, kids photos last (Kids filter, consent-gated). Filters per the WS: Fades · Beard · Kids. "Designs" is an optional fourth chip if Morgan agrees (3 photos qualify).
 
 **Home duplicates check:** the hero is the founder portrait (or the shop interior while the portrait gate is closed, in which case the about block drops the interior). The about block uses the interior + 3, the service cards use icons only, and the 8 strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7. Nothing repeats on the home page.
 

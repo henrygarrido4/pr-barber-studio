@@ -40,7 +40,7 @@ const c = en ? {
   incEyebrow: 'Price', incH: 'Inclusions and price',
   incNote: 'Confirm fees and exact scope with the owner. "Full service" does not mean an unlisted facial, wash or product treatment.',
   diffEyebrow: 'Real work', diffH: 'See the difference', diffP: 'Compare real examples of outline work and a fuller beard reshape.',
-  before: 'Before', after: 'After', pairNote: 'Three to six consented photos, including matched before/after pairs with exact service and barber confirmed. Only one more beard photo is on file today.',
+  before: 'Before', after: 'After', pairNote: 'Three to six consented photos, including matched before/after pairs with exact service and barber confirmed.',
   moreBeard: 'See more beard work →',
   oneEyebrow: 'Just one service', oneH: 'Need only one service?',
   one: `For a haircut without beard work, see <a class="inline-link" href="${r('haircuts')}">Hair Cut</a>. For beard-only options, compare the standalone services in <a class="inline-link" href="${r('services')}">the full menu</a>.`,
@@ -62,7 +62,7 @@ const c = en ? {
   incEyebrow: 'Precio', incH: 'Inclusiones y precio',
   incNote: 'Confirmar cargos y alcance con el dueño. "Servicio completo" no implica un facial, lavado ni tratamiento no listado.',
   diffEyebrow: 'Trabajo real', diffH: 'Mira la diferencia', diffP: 'Compara ejemplos reales de perfilado y de un arreglo que cambia la forma de la barba.',
-  before: 'Antes', after: 'Después', pairNote: 'De tres a seis fotos con permiso, incluyendo pares de antes y después con servicio y barbero confirmados. Hoy solo hay otra foto de barba.',
+  before: 'Antes', after: 'Después', pairNote: 'De tres a seis fotos con permiso, incluyendo pares de antes y después con servicio y barbero confirmados.',
   moreBeard: 'Ver más trabajos de barba →',
   oneEyebrow: 'Un solo servicio', oneH: '¿Solo necesitas un servicio?',
   one: `Si buscas corte sin barba, consulta <a class="inline-link" href="${r('haircuts')}">Hair Cut</a>. Para barba sin corte, compara las opciones individuales en <a class="inline-link" href="${r('services')}">el menú completo</a>.`,
@@ -83,7 +83,8 @@ const faq: FaqItem[] = en ? [
   { q: '¿Las dos opciones incluyen corte de cabello?', a: 'Sí, ambas aparecen como servicios de corte y barba en el menú de referencia. Confirma las inclusiones actuales en SQUIRE.', star: 'fact' },
   { q: '¿Puedo reservar solo barba?', a: `El menú de referencia lista Beard Line Up Only por $25 y 30 minutos, y Beard Shape Up Only por $35 y 30 minutos. Consulta <a class="inline-link" href="${r('services')}">servicios</a>.`, star: 'fact' },
 ];
-const work = pick('taperBeard');
+// A fuller beard and outline work, as diffP promises.
+const work = pick('taperBeard', 'midSkinBeard');
 // Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.skinBeard;
 ---
@@ -125,7 +126,7 @@ const heroPhoto = photos.skinBeard;
         {PREVIEW_MODE && <figure><PhotoSoon lang={lang} class="wide" label={c.after} /></figure>}
         {work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}
       </div>
-      <Pending lang={lang}>{c.pairNote}</Pending>
+      <Pending lang={lang}>{c.pairNote}{work.some((p) => p.consentPending) && ` ${u.photoConsent}`}</Pending>
       <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.moreBeard}</a></p>
     </div>
   </section>}

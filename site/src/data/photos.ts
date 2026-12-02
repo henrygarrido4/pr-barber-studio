@@ -2,7 +2,7 @@
  * Owner photo inventory (docs/design/image-plan.md §3). Files are copies of docs/images/*.jpg.
  * Captions show the style only: no photo is attributed to a barber yet (★ owner names the barber per photo).
  * Client consent for the photos on the site was confirmed by the board 2026-11-30 (gates.adultPhotoConsent).
- * A new client photo still needs its own consent before it ships.
+ * A new client photo still needs its own consent before it ships: mark it `consentPending` until then.
  * Minors (`minor: true`) render in PREVIEW builds only (board instruction 2026-11-29) and in production only once
  * gates.minorPhotoConsent is true; `npm run check` fails if a minor's file reaches a production dist.
  * `gbp-*` keys come from the owner's Google Business Profile (src/assets/PROVENANCE.md).
@@ -33,6 +33,8 @@ import undercut from '../assets/work/undercut-high-fade-tied-top.jpg';
 import kidsTaper from '../assets/work/kids-low-taper-slick-back.jpg';
 import beardLineUp from '../assets/work/beard-line-up-full-beard.jpg';
 import beardShapeUp from '../assets/work/beard-shape-up-short-beard.jpg';
+import cropTaper from '../assets/work/short-crop-low-taper-lineup.jpg';
+import midSkinBeard from '../assets/work/mid-skin-fade-beard-lineup.jpg';
 import shopInside from '../assets/shop/shop-interior-hex-lights.jpg';
 
 export type Tag = 'fades' | 'beard' | 'kids' | 'designs';
@@ -43,6 +45,11 @@ export interface Photo {
   focal: string; // object-position
   tags: Tag[];
   minor?: boolean;
+  /**
+   * ★ This client's consent is not confirmed yet: preview builds only, whatever the gates say. Drop the flag (and the
+   * file from PENDING_FILES in scripts/check-build.mjs) in the change that records the consent in PROVENANCE.md.
+   */
+  consentPending?: boolean;
   caption: { en: string; es: string };
   alt: { en: string; es: string };
   /** Service the caption links to (route key). */
@@ -120,6 +127,13 @@ export const photos: Record<string, Photo> = {
   beardShapeUp: p({ key: 'beardShapeUp', src: beardShapeUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
     caption: { en: 'Beard shape up', es: 'Arreglo de barba' },
     alt: { en: 'Short beard trimmed and shaped close to the jaw.', es: 'Barba corta recortada y perfilada junto a la mandíbula.' } }),
+  // Board-supplied 2026-12-01 (PROVENANCE.md).
+  cropTaper: p({ key: 'cropTaper', src: cropTaper, focal: '42% 50%', tags: ['fades'], consentPending: true, service: 'fades',
+    caption: { en: 'Low taper + line-up', es: 'Taper bajo + delineado' },
+    alt: { en: 'Short crop with a low taper and a sharp line-up.', es: 'Corte corto con taper bajo y delineado definido.' } }),
+  midSkinBeard: p({ key: 'midSkinBeard', src: midSkinBeard, focal: '50% 45%', tags: ['fades', 'beard'], consentPending: true, service: 'haircutBeard',
+    caption: { en: 'Mid skin fade + beard line-up', es: 'Degradado medio a piel + delineado de barba' },
+    alt: { en: 'Short crop with a mid skin fade, a sharp line-up and a lined-up beard.', es: 'Corte corto con degradado medio a piel, delineado definido y barba delineada.' } }),
 };
 
 /**
@@ -137,6 +151,7 @@ export const shopInterior: Photo = {
 
 /** Can this photo be rendered in this build? */
 export function photoAllowed(ph: Photo): boolean {
+  if (ph.consentPending) return PREVIEW_MODE;
   if (ph.minor) return gates.minorPhotoConsent || PREVIEW_MODE;
   return gates.adultPhotoConsent || PREVIEW_MODE;
 }
@@ -145,8 +160,9 @@ export const pick = (...keys: string[]) => keys.map((k) => photos[k]).filter(pho
 
 /** Gallery order (image-plan §3): strongest first, kids last. */
 export const galleryOrder = [
-  'fringe', 'skinBeard', 'midCrop', 'taperBeard', 'beardLineUp', 'buzz', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid',
-  'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp', 'kidsTaper', 'kidsZig', 'bolt',
+  'fringe', 'cropTaper', 'skinBeard', 'midCrop', 'taperBeard', 'beardLineUp', 'buzz', 'lowTaper', 'tied', 'midSkinBeard', 'cross',
+  'mohawk', 'textMid', 'textCrop', 'temple', 'neckline', 'coily', 'longBurst', 'undercut', 'highSkin', 'beardShapeUp',
+  'kidsTaper', 'kidsZig', 'bolt',
 ];
 
 export const capt = (ph: Photo, lang: Lang) => ph.caption[lang];

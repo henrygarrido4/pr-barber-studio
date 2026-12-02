@@ -54,7 +54,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
 <Base lang={lang} routeKey="gallery" title={c.title} description={c.desc} schema={[webPage('gallery', lang, c.title, c.desc), breadcrumbList('gallery', lang)]}>
   <InnerHero lang={lang} routeKey="gallery" eyebrow={c.eyebrow} title={c.h1} lead={c.lead}>
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
-    <Pending lang={lang}>{c.heroNote}</Pending>
+    <Pending lang={lang}>{c.heroNote}{list.some((p) => p.consentPending) && ` ${u.photoConsent}`}</Pending>
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="browse-h" style="padding-top:48px">

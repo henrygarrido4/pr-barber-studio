@@ -13,6 +13,7 @@ import { svc } from '../data/services';
 import { squireUrl } from '../config/site';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
+import Star from './Star.astro';
 interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string; mode?: 'lightbox' | 'gallery'; class?: string }
 const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 42vw, 78vw', linkLabel, mode = 'gallery', class: cls } = Astro.props;
 const label = linkLabel ?? (photo.service === 'haircutBeard'
@@ -38,7 +39,7 @@ const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math
     </a>
   )}
   <figcaption>
-    <p class="style">{photo.caption[lang]}</p>
+    <p class="style">{photo.caption[lang]}<Star lang={lang} on={!!photo.consentPending} /></p>
     <a class="link-arrow" href={routes[photo.service][lang]}>{label}</a>
   </figcaption>
 </figure>

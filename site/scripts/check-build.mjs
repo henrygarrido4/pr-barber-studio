@@ -144,8 +144,15 @@ const adultFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f)
 const adultConsent = /adultPhotoConsent:\s*true/.test(siteTs);
 if (!isPreview && !adultConsent && adultFiles.length) errors.push(`production dist contains client photo files (gates.adultPhotoConsent is false): ${adultFiles.join(', ')}`);
 if (!isPreview && !adultConsent) for (const [p] of pages) { if (ADULT_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references an unconsented client photo in production`); }
+// Client photos whose own consent is still ★ (`consentPending` in src/data/photos.ts): preview only, whatever the gates
+// say. Add every new client photo here until its consent is recorded; remove it in the change that drops the flag.
+const PENDING_FILES = ['short-crop-low-taper-lineup', 'mid-skin-fade-beard-lineup'];
+const pendingRe = new RegExp(`^(${PENDING_FILES.join('|')})\\.`);
+const pendingFiles = PENDING_FILES.length && fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => pendingRe.test(f)) : [];
+if (!isPreview && pendingFiles.length) errors.push(`production dist contains photo files still waiting for client consent: ${pendingFiles.join(', ')}`);
+if (!isPreview) for (const [p] of pages) { if (PENDING_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references a photo still waiting for client consent in production`); }
 if (isPreview && !minorFiles.some((f) => f.startsWith(MINOR_FILES[0] + '.'))) errors.push('preview build is missing the Google Business Profile kids photo (H-2/KD-3)');
-console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} · client photo files: ${adultFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
+console.log(`AI atmosphere outputs: ${aiOut.length} (max ${aiOut.length ? Math.max(...aiOut.map((f) => fs.statSync(path.join(astroDir, f)).size / 1024)).toFixed(0) : 0} KB) · minors' photo files in dist: ${minorFiles.length} · client photo files: ${adultFiles.length} · consent-pending photo files: ${pendingFiles.length} (${isPreview ? 'preview build' : 'production build'})`);
 warn.forEach((w) => console.log('warn:', w));
 if (errors.length) { console.error(`\n${errors.length} problem(s):\n- ` + errors.join('\n- ')); process.exit(1); }
 console.log('All checks passed.');
