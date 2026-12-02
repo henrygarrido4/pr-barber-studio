@@ -127,11 +127,11 @@ export const photos: Record<string, Photo> = {
   beardShapeUp: p({ key: 'beardShapeUp', src: beardShapeUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
     caption: { en: 'Beard shape up', es: 'Arreglo de barba' },
     alt: { en: 'Short beard trimmed and shaped close to the jaw.', es: 'Barba corta recortada y perfilada junto a la mandíbula.' } }),
-  // Board-supplied 2026-12-01 (PROVENANCE.md).
-  cropTaper: p({ key: 'cropTaper', src: cropTaper, focal: '42% 50%', tags: ['fades'], consentPending: true, service: 'fades',
+  // Board-supplied 2026-12-01; client consent board-confirmed 2026-12-02 (PROVENANCE.md).
+  cropTaper: p({ key: 'cropTaper', src: cropTaper, focal: '42% 50%', tags: ['fades'], service: 'fades',
     caption: { en: 'Low taper + line-up', es: 'Taper bajo + delineado' },
     alt: { en: 'Short crop with a low taper and a sharp line-up.', es: 'Corte corto con taper bajo y delineado definido.' } }),
-  midSkinBeard: p({ key: 'midSkinBeard', src: midSkinBeard, focal: '50% 45%', tags: ['fades', 'beard'], consentPending: true, service: 'haircutBeard',
+  midSkinBeard: p({ key: 'midSkinBeard', src: midSkinBeard, focal: '50% 45%', tags: ['fades', 'beard'], service: 'haircutBeard',
     caption: { en: 'Mid skin fade + beard line-up', es: 'Degradado medio a piel + delineado de barba' },
     alt: { en: 'Short crop with a mid skin fade, a sharp line-up and a lined-up beard.', es: 'Corte corto con degradado medio a piel, delineado definido y barba delineada.' } }),
 };

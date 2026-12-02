@@ -44,8 +44,8 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 | 17 | `textured-top-mid-skin-fade.jpg` | Fades | `W-strip-7`, `W-fades-2` | 55% 45% | |
 | 18 | `tied-top-low-fade-hard-part.jpg` | Fades | `W-strip-4`, `W-fades-6` | 50% 45% | |
 | 19 | `undercut-high-fade-tied-top.jpg` | Fades | `W-haircuts-3` | 50% 45% | Face tattoos; confirm consent specifically |
-| 20 | `short-crop-low-taper-lineup.jpg` (1170) | Fades | Gallery only | 42% 50% | ★ Client consent. Square crop of a tall phone photo |
-| 21 | `mid-skin-fade-beard-lineup.jpg` (1170) | Fades, Beard | `W-beard-2` | 50% 45% | ★ Client consent. Square crop that leaves out a phone editor's text placeholder |
+| 20 | `short-crop-low-taper-lineup.jpg` (1170) | Fades | Gallery only | 42% 50% | Square crop of a tall phone photo. Consent confirmed by the board 2026-12-02 |
+| 21 | `mid-skin-fade-beard-lineup.jpg` (1170) | Fades, Beard | `W-beard-2` | 50% 45% | Square crop that leaves out a phone editor's text placeholder. Consent confirmed by the board 2026-12-02 |
 
 `docs/images/p.r. barber studio - Google Search.html` is a saved search page, not an image; ignore it.
 
