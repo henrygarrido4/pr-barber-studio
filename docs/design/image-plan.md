@@ -8,7 +8,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (Johnny portrait, exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
-   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, under a heavy espresso overlay (except `A-corner`, a tools cutout with no background, which sits behind the home service cards with no overlay; board 2026-11-30), never captioned, never in the gallery, About, Visit or any "our shop" context. They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
+   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, under a heavy espresso overlay (except `A-corner`, a tools cutout with no background, which sits behind the home service cards with no overlay; board 2026-11-30), never captioned, never in the gallery grid or any "our shop" photo slot. On Gallery, About and Visit they appear only as the inner-hero background, as tabletop still lifes with no room in them (board 2026-12-07). They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
 3. **Provenance.** Isa keeps `src/assets/PROVENANCE.md` listing every shipped image: source (owner / AI model + date / map provider), consent status, and barber (for owner photos). AI files are prefixed `ai-`.
 4. **Originals stay put.** Copy (don't move) `docs/images/*.jpg` into `src/assets/work/` for the Astro image pipeline.
 
@@ -78,6 +78,9 @@ The Higgsfield MCP connector can generate images (the `A-corner` file and the fo
 | `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Phones `.74 → .90` top to bottom; 1024 px and up `.92` behind the text fading to `.25` on the right, where the subject sits |
 | `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | Same as `A-tools` |
 | `A-kids` | `ai-kids-still-life.webp` | 16:9 | Inner hero: Kids & family | Same as `A-tools` |
+| `A-mirror` | `ai-mirror-detail.webp` | 16:9 | Inner hero: Gallery | Same as `A-tools` |
+| `A-strop` | `ai-strop-still-life.webp` | 16:9 | Inner hero: About (the founder portrait sits on top on the right) | Same as `A-tools` |
+| `A-welcome` | `ai-welcome-counter.webp` | 16:9 | Inner hero: Visit | Same as `A-tools` |
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
 | `A-corner` | `ai-tools-corner.webp` (transparent cutout) | 1:1 | Home Services section, fanned out of the bottom-left corner behind the cards, 1024 px and up only | None: no background to darken, and the cards cover it |
 
@@ -157,7 +160,7 @@ The grade, identical for every pixel: 25% blend toward a smoothstep S-curve (gen
 | VS-1 | Visit `/visit/` · `/es/visitanos/` | Map panel (`MapEmbed.astro`) | none | **Filled** by a live Google Maps embed (board 2026-11-30) | Same as H-4 |
 | VS-2 | Visit | Entrance split (`Visit.astro:93`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` with figcaption "Inside the shop" / "Dentro de la barbería": it is **not** the entrance. A real storefront/entrance photo (`P-entrance`/`P-exterior`) is still wanted here |
 
-Gallery (`/gallery/`) has no empty slot: its inner hero isn't an `atmo` slot and every tile is an owner photo.
+Gallery (`/gallery/`) has no empty slot: every tile is an owner photo, and its inner hero is `A-mirror` (2026-12-07). The About and Visit inner heroes are `A-strop` and `A-welcome`; the real shop interior stays in their page bodies (AB-3, VS-2).
 
 ### 6.3 Totals and why there's no (a)
 

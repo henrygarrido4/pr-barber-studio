@@ -33,13 +33,32 @@ Overhead flat-lay photograph on a dark espresso-brown leather surface: a black c
 Close-up detail photograph of a vintage barber chair: the chrome reclining lever, part of a cracked dark-brown leather armrest and the curve of a porcelain-white base, placed in the right half of the frame and cropped tightly so the room is not visible. The left half falls off into soft dark espresso-brown blur with warm bokeh from distant tungsten bulbs. Low-key warm light, brass and chrome highlights, shallow depth of field, fine film grain. Color palette: espresso brown, aged brass, cream, chrome. No people, no hands, no faces, no mirrors with reflections, no text, no letters, no numbers, no logos, no flags, no signage, no storefront or recognizable shop interior.
 ```
 
-**Composition (§3, §4, §4b):** inner-hero text sits on the left, so these files keep their subject in the right half. The hero darkens the left side and anchors narrow crops at 72% (`InnerHero.astro`).
+**Composition (§3, §4, §4b, §4c):** inner-hero text sits on the left, so these files keep their subject in the right half. The hero darkens the left side and anchors narrow crops at 72% (`InnerHero.astro`).
 
 ## 4b. `A-kids`: Kids & family hero background · `ai-kids-still-life.png` · 16:9
 
 A kid-friendly still life instead of a child: the page's real kids photos are consent-gated, and an AI child would be a fake client.
 ```
 Low-key editorial still-life photograph on a dark walnut counter, a gentle family-friendly barbershop mood: a clear glass apothecary jar with a brass lid filled with colorful swirl lollipops, a small soft-bristle neck-duster brush, a small wide-tooth comb and a little vintage wooden toy car, grouped in the right half of the frame, with soft dark empty space on the left half for text. Warm tungsten light from the right, deep espresso-brown shadows, brass and cream highlights, the lollipops adding small muted pops of red, orange and teal. Shallow depth of field, soft warm bokeh in the dark background, fine film grain. Color palette: dark walnut, espresso brown #17110C, aged brass #C9A57E, cream #F6F1EA. No people, no children, no hands, no faces, no text, no letters, no numbers, no brand names, no logos, no flags, no signage, no storefront, no recognizable room.
+```
+
+## 4c. Gallery, About and Visit hero backgrounds (board request 2026-12-07)
+
+Same composition rule as §3–§4b. These three pages sit closest to "this is our shop", so each prompt is a tabletop still life with no room, chair, window or wall that could pass as the real interior. The real shop photo stays in the page body (About "The shop", Visit entrance split).
+
+**`A-mirror`: Gallery hero · `ai-mirror-detail.png` · 16:9**
+```
+Low-key editorial still-life photograph on a dark walnut barber counter, the finishing moment after a haircut: a vintage oval hand mirror with an aged brass rim lying face-down so no reflection shows, a fine-tooth black cutting comb, a soft neck-duster brush and a few short freshly cut dark hair clippings scattered on the wood, grouped in the right half of the frame, with soft dark empty space on the left half for text. Warm tungsten light from the right, deep espresso-brown shadows, brass and cream highlights, soft warm bokeh in the dark background. Shallow depth of field, fine film grain. Color palette: dark walnut, espresso brown #17110C, aged brass #C9A57E, cream #F6F1EA. No people, no hands, no faces, no reflections, no text, no letters, no numbers, no brand names, no logos, no flags, no signage, no storefront, no recognizable room.
+```
+
+**`A-strop`: About hero · `ai-strop-still-life.png` · 16:9**
+```
+Low-key editorial still-life photograph of traditional barber craft on a dark walnut counter: a worn brown leather razor strop loosely coiled, a closed straight razor with a dark horn handle, a cream ceramic shaving mug holding a badger-hair shaving brush, and a small brass bowl, grouped in the right half of the frame, with soft dark empty space on the left half for text. Warm tungsten light from the right, a faint wisp of steam rising from the mug, deep espresso-brown shadows, brass and cream highlights, soft warm bokeh in the dark background. Shallow depth of field, fine film grain. Color palette: dark walnut, espresso brown #17110C, aged brass #C9A57E, cream #F6F1EA. No people, no hands, no faces, no text, no letters, no numbers, no brand names, no logos, no flags, no signage, no storefront, no recognizable room.
+```
+
+**`A-welcome`: Visit hero · `ai-welcome-counter.png` · 16:9**
+```
+Low-key editorial still-life photograph of a warm welcome on a dark walnut counter: a small brass service bell, a cup of black coffee on a cream ceramic saucer with a thin curl of steam, and a neatly folded cream barber cape, grouped in the right half of the frame, with soft dark empty space on the left half for text. Warm tungsten light from the right, deep espresso-brown shadows, brass and cream highlights, soft warm out-of-focus bokeh from distant bulbs in the dark background. Shallow depth of field, fine film grain. Color palette: dark walnut, espresso brown #17110C, aged brass #C9A57E, cream #F6F1EA. No people, no hands, no faces, no text, no letters, no numbers, no brand names, no logos, no flags, no signage, no door, no window, no storefront, no recognizable room.
 ```
 
 ## 5. `A-towel`: hot-towel decorative panel · `ai-hot-towel.png` · 4:5

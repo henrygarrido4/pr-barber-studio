@@ -69,7 +69,7 @@ const schemaImg = await portraitSchemaImage();
 ---
 <Base lang={lang} routeKey="about" title={c.title} description={c.desc}
   schema={[personJohnny(schemaImg && abs(schemaImg)), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
-  <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} withSide>
+  <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-strop-still-life" withSide>
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="johnny">{u.bookJohnny}</BookBtn></div>
     <Pending lang={lang}>{c.heroNote}</Pending>
     <Portrait slot="side" lang={lang} />

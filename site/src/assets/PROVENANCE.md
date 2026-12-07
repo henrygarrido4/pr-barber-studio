@@ -61,6 +61,9 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 | `ai-tools-flatlay` (16:9) | `A-tools` | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Left-weighted (image-plan §5) |
 | `ai-chair-detail` (16:9) | `A-chair` | Inner heroes: FAQ, Reviews | Left-weighted |
 | `ai-kids-still-life` (16:9) | `A-kids` | Inner hero: Kids & family | Left-weighted |
+| `ai-mirror-detail` (16:9) | `A-mirror` | Inner hero: Gallery | Left-weighted |
+| `ai-strop-still-life` (16:9) | `A-strop` | Inner hero: About | Left-weighted |
+| `ai-welcome-counter` (16:9) | `A-welcome` | Inner hero: Visit | Left-weighted |
 | `ai-hot-towel` (4:5) | `A-towel` | Haircuts §3 inclusions panel (production also needs `gates.hotTowelStep`) | `.70`, "Photo coming soon" frame stays on top |
 | `ai-tools-corner` (1:1, transparent) | `A-corner` | Home Services section corner, 1024 px and up | None (cutout behind the cards; ≤540 px AVIF/WebP) |
 
@@ -72,6 +75,9 @@ Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the he
 | ai-chair-detail.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-11-30. Job `2019e3b9-6bdc-4c0a-b41f-e8678569b6d0`. Original: `docs/design/generated/ai-chair-detail.png`. Prompt: §4 | Board request 2026-11-30; checklist passed (no text, no room) |
 | ai-kids-still-life.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-11-30. Job `569d00bd-cc3f-4a32-8f83-5712311b41f8`. Original: `docs/design/generated/ai-kids-still-life.png`. Prompt: §4b | Board request 2026-11-30; checklist passed (no child, no text, no labels) |
 | ai-tools-corner.webp (1200×1200, from a 2048² PNG) | GPT Image 2.6 (`gpt_image_2_6`) via the Higgsfield MCP connector, transparent background, high quality, 2k, one run, 2026-11-30. Job `f443b75e-9011-41ec-8a7c-501eb2a1dd30`. Original: `docs/design/generated/ai-tools-corner.png`. Prompt: image-prompts.md §5b | Board request 2026-11-30; checklist passed (tools only, no text or logos) |
+| ai-mirror-detail.webp (2400×1340, from a 2752×1536 PNG) | Nano Banana Pro requested (`nano_banana_pro`; job reported `nano_banana_2`), 2k, 16:9, one run, 2 credits, via the Higgsfield MCP connector, 2026-12-07. Job `ce27956e-8abe-4bdd-9dd6-3c758ae640a8`. Original: `docs/design/generated/ai-mirror-detail.png`. Prompt: image-prompts.md §4c | Board request 2026-12-07; checklist passed (mirror face-down, no reflection, no text) |
+| ai-strop-still-life.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-12-07. Job `5bbe698a-98c9-4a6d-8e12-9f7e0f9cf4a9`. Original: `docs/design/generated/ai-strop-still-life.png`. **Retouched:** the razor's tang carried a small etched pseudo-text mark, blurred out locally (one soft 160×55 px patch, no other change) → `ai-strop-still-life-retouched.png`, which is the shipped source. Prompt: §4c | Board request 2026-12-07; checklist passed after the retouch |
+| ai-welcome-counter.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-12-07. Job `18858e36-e8cb-43aa-a71d-0e59a3b1c4d5`. Original: `docs/design/generated/ai-welcome-counter.png`. Prompt: §4c | Board request 2026-12-07; checklist passed (no room, door, window or text) |
 
 ### How to add Higgsfield images
 

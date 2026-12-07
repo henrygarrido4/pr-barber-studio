@@ -31,7 +31,7 @@ function byName(glob: Glob): Record<string, ImageMetadata> {
 const ai = byName(import.meta.glob<ImageMetadata>('../assets/ai/*.{avif,webp,png,jpg,jpeg}', { eager: true, import: 'default' }));
 const team = byName(import.meta.glob<ImageMetadata>('../assets/team/ai-founder-portrait*.{avif,webp,png,jpg,jpeg}', { eager: true, import: 'default' }));
 
-/** Exact AI atmosphere file names (image-prompts.md §1–§5), without extension. */
+/** Exact AI atmosphere file names (image-prompts.md §1–§5b), without extension. */
 export type AtmoName =
   | 'ai-hero-tools-desktop'
   | 'ai-hero-tools-mobile'
@@ -39,6 +39,9 @@ export type AtmoName =
   | 'ai-tools-flatlay'
   | 'ai-chair-detail'
   | 'ai-kids-still-life'
+  | 'ai-mirror-detail'
+  | 'ai-strop-still-life'
+  | 'ai-welcome-counter'
   | 'ai-hot-towel'
   | 'ai-tools-corner';
 
