@@ -39,16 +39,9 @@ Source for every row: **the owner's Google Business Profile** (photo strip on th
 
 Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g14 (the same photo as `work/kids-fade-zigzag-design.jpg`), g11/g12 as "the shop" (different room, possibly a previous shop).
 
-## Team portraits (src/assets/team/)
+## Team portraits
 
-| File | Source | Consent | Used in | Shipped? |
-|---|---|---|---|---|
-| johnny-portrait.jpg (880×1100, 4:5) | Board-supplied photo of the founder, 2026-11-29 (`docs/images/526482284_18086742973780773_4884467160485636291_n.jpg`, original unchanged). Crop + one global tone grade only, no AI, no retouching: `docs/design/tools/founder-portrait-grade.mjs` (image-plan §6.1) | ★ Not separately approved (the owner approved the AI edit below) | Nowhere while the AI files exist; fallback only | No |
-| johnny-portrait-square.jpg (800×800) | Same source and process | ★ Same | Same | No |
-| ai-founder-portrait.webp (880×1100, 4:5) | **AI edit of the owner-supplied photo above** (Prompt 6C, `docs/design/image-prompts.md` §6). Higgsfield MCP connector, model requested `nano_banana_pro` (job status reported `nano_banana_2`), 2k, 4:5, one run, 2 credits, 2026-11-29. Job `71f46d94-16be-46d7-bb51-fad02bc7e974`. Original: `docs/design/generated/ai-founder-portrait-barber.png` (1856×2304); resized to 880×1100 WebP q82 with sharp, no other change | Owner confirmed it is Johnny Cuevas, checked the tattoo and approved it for the website, 2026-11-30 | Home hero, About hero (`src/data/images.ts` prefers it over the real crop) | Yes (`gates.johnnyPortrait`) |
-| ai-founder-portrait-square.webp (800×800) | Same original: full-width square taken 35% of the way down the spare height, resized to 800×800 WebP q82 | Same | `JohnnyCard` (Haircuts, Fades, Haircut + beard, Book), Home "Meet Johnny" avatar | Yes |
-
-Set `gates.johnnyPortrait = false` in `src/config/site.ts` and production shows the "PR" monogram in every portrait slot again.
+None. Johnny has no good photo to share, so no photo of him (real or AI-edited) ships; every portrait slot shows the "PR" monogram (board, 2026-12-09). The earlier real crop and AI edit were deleted from `src/assets/team/`; the owner's original stays in `docs/images/`.
 
 ## AI atmosphere (src/assets/ai/)
 
@@ -56,7 +49,7 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 
 | Exact file name (any of .webp .jpg .png .avif) | Slot | Pages | Overlay |
 |---|---|---|---|
-| `ai-hero-tools-desktop` (16:9) + `ai-hero-tools-mobile` (9:16, used below 1024 px) | `A-hero-bg` | Home hero | `.55 → .80` gradient |
+| `ai-hero-tools-desktop` (1:1) + `ai-hero-tools-mobile` (9:16, used below 1024 px) | `A-hero-bg` | Home hero (eager LCP image, the one `ai-` file that isn't lazy) | Hero gradients (image-plan §5) |
 | `ai-texture-leather-walnut` (3:2) | `A-texture` | Home testimonial band | `.86` |
 | `ai-tools-flatlay` (16:9) | `A-tools` | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Left-weighted (image-plan §5) |
 | `ai-chair-detail` (16:9) | `A-chair` | Inner heroes: FAQ, Reviews | Left-weighted |
@@ -67,7 +60,7 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 | `ai-hot-towel` (4:5) | `A-towel` | Haircuts §3 inclusions panel (production also needs `gates.hotTowelStep`) | `.70`, "Photo coming soon" frame stays on top |
 | `ai-tools-corner` (1:1, transparent) | `A-corner` | Home Services section corner, 1024 px and up | None (cutout behind the cards; ≤540 px AVIF/WebP) |
 
-Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the hero mobile file ≤800 px, the towel ≤900 px). `npm run check` fails if any `ai-*` output is over 80 KB or preloaded. Add a row below for every file you ship:
+Each rendered file is an `alt=""` WebP, lazy except the home hero (≤1600 px wide, quality 45; the home hero quality 62 at 960–1600 px desktop and 480–960 px mobile, the towel ≤900 px). `npm run check` fails if any `ai-*` output is over 80 KB or preloaded. Add a row below for every file you ship:
 
 | File | Model + date | Approved by (Avery checklist, image-prompts.md) |
 |---|---|---|
@@ -78,6 +71,8 @@ Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the he
 | ai-mirror-detail.webp (2400×1340, from a 2752×1536 PNG) | Nano Banana Pro requested (`nano_banana_pro`; job reported `nano_banana_2`), 2k, 16:9, one run, 2 credits, via the Higgsfield MCP connector, 2026-12-07. Job `ce27956e-8abe-4bdd-9dd6-3c758ae640a8`. Original: `docs/design/generated/ai-mirror-detail.png`. Prompt: image-prompts.md §4c | Board request 2026-12-07; checklist passed (mirror face-down, no reflection, no text) |
 | ai-strop-still-life.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-12-07. Job `5bbe698a-98c9-4a6d-8e12-9f7e0f9cf4a9`. Original: `docs/design/generated/ai-strop-still-life.png`. **Retouched:** the razor's tang carried a small etched pseudo-text mark, blurred out locally (one soft 160×55 px patch, no other change) → `ai-strop-still-life-retouched.png`, which is the shipped source. Prompt: §4c | Board request 2026-12-07; checklist passed after the retouch |
 | ai-welcome-counter.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-12-07. Job `18858e36-e8cb-43aa-a71d-0e59a3b1c4d5`. Original: `docs/design/generated/ai-welcome-counter.png`. Prompt: §4c | Board request 2026-12-07; checklist passed (no room, door, window or text) |
+| ai-hero-tools-desktop.webp (1600×1600, from a 2048² PNG) | Nano Banana Pro requested (`nano_banana_pro`; job reported `nano_banana_2`), 2k, 1:1, 2 credits, via the Higgsfield MCP connector, 2026-12-09. Job `2a1c111f-627e-4713-932b-e209304e8f79` (picked over `588ba3e1-8c45-47b5-a3ff-1d1060c77007`, whose background shows a framed emblem and whose clipper carries lettering). Original: `docs/design/generated/ai-hero-tools-desktop.png`. A 24 px dark film border trimmed from each edge, no retouching. Prompt: image-prompts.md §1 | Board request 2026-12-09; checklist passed (tools only, no text, background an unreadable dark blur) |
+| ai-hero-tools-mobile.webp (1080×1935, from a 1536×2752 PNG) | Same model and settings, 9:16, 2026-12-09. Job `ef4c352e-7543-495c-9f93-bf42887a7266` (picked over `f4375aba-5487-492d-b754-b0850fae6ae4`, whose tools sit lower on a lit table). Original: `docs/design/generated/ai-hero-tools-mobile.png`. **Retouched:** the razor's tang carried a small etched pseudo-text mark, blurred out locally (one soft ~105×32 px patch, no other change) → `ai-hero-tools-mobile-retouched.png`, which is the shipped source. Prompt: §1 | Board request 2026-12-09; checklist passed after the retouch |
 
 ### How to add Higgsfield images
 
@@ -85,7 +80,7 @@ Each rendered file is a lazy, `alt=""` WebP (≤1600 px wide, quality 45; the he
 2. **Convert.** Make a WebP of 2400 px wide or less, so the repo stays small. Astro re-encodes it at build time anyway:
    `cwebp -q 82 -resize 2400 0 docs/design/generated/ai-tools-flatlay.png -o site/src/assets/ai/ai-tools-flatlay.webp`
    (No cwebp? `sips -s format jpeg -Z 2400 in.png --out site/src/assets/ai/ai-tools-flatlay.jpg` works too.)
-3. **Name it exactly.** Put it in `site/src/assets/ai/` using the exact base name from the table above. Only the extension may differ. A wrong name is ignored silently and the slot keeps its fallback. For the founder edit, the file goes in `site/src/assets/team/ai-founder-portrait.jpg` (4:5, 880×1100). An optional `ai-founder-portrait-square.jpg` (800²) is used for the small card; otherwise the 4:5 file is cropped there.
+3. **Name it exactly.** Put it in `site/src/assets/ai/` using the exact base name from the table above. Only the extension may differ. A wrong name is ignored silently and the slot keeps its fallback. 
 4. **Rebuild.** `cd site && npm run build && npm run check`. The page picks the file up with no code change (`import.meta.glob` in `src/data/images.ts`). Then add the model, date and approver to the table above.
 
 **Map:** no image. Home and Visit embed Google Maps live (`MapEmbed.astro`).

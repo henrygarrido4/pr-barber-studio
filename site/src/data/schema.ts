@@ -111,15 +111,14 @@ export function serviceNode(s: Service, lang: Lang) {
 export const serviceNodes = (ids: string[], lang: Lang) =>
   services.filter((s) => ids.includes(s.id)).map((s) => serviceNode(s, lang));
 
-/** `imageUrl`: absolute URL of the founder portrait, passed only where the portrait may be shown. */
-export function personJohnny(imageUrl?: string) {
+/** Johnny as a Person. No `image`: no photo of him ships (board, 2026-12-09). */
+export function personJohnny() {
   return {
     '@type': 'Person',
     '@id': abs('/#johnny'),
     name: business.owner,
-    // Matches the owner-approved portrait alt (portraitAlt in images.ts). Language-neutral entity, so EN on both.
+    // Language-neutral entity, so EN on both.
     jobTitle: 'Barber and owner',
-    ...(imageUrl ? { image: imageUrl } : {}),
     worksFor: ref(BUSINESS_ID()),
   };
 }

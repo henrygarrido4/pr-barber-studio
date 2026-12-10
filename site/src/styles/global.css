@@ -282,14 +282,8 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 }
 /* Short phones (≤700 px tall): less photo above the copy so H1 + Book stay above the fold at 360×640 */
 @media (max-width:599px) and (max-height:700px){.hero-inner{padding-top:22vh}.hero h1{font-size:2.125rem}.hero .lead{margin-bottom:18px}}
-/* Portrait hero on phones: a full-height cover box zooms the face until the eyebrow and H1 land on his mouth.
-   Size the box to the photo's 4:5 shape (face scales with width; chin sits at ~50vw) and start the copy below the chin. */
-@media (max-width:599px){
-  .hero--portrait .hero-media{height:auto;aspect-ratio:4/5}
-  .hero--portrait .hero-media::after{background:linear-gradient(180deg,rgb(24 24 24/.15) 0%,rgb(24 24 24/.15) 38%,rgb(24 24 24/.6) 58%,rgb(24 24 24/.9) 76%,var(--ink) 100%)}
-  .hero--portrait .hero-inner{padding-top:max(clamp(200px,40vh,380px),calc(50vw + 28px))}
-}
-@media (max-width:599px) and (max-height:700px){.hero--portrait .hero-inner{padding-top:max(22vh,calc(50vw + 28px))}}
+/* Tools still life on short phones: the copy starts at 22vh, so lift the photo until the mug clears the H1 (crops only dark bokeh). */
+@media (max-width:599px) and (max-height:700px){.hero--tools .hero-media{top:-26vh}}
 .hero-card{border-radius:var(--r-card);background:rgb(24 24 24/.55);border:1px solid rgb(255 255 255/.14);color:var(--bone);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 .hero-card .hc-head{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid rgb(255 255 255/.14);font:600 20px/1.2 var(--font-display);letter-spacing:-.02em}
 .hero-card .hc-head .icon{width:26px;height:26px;color:var(--gold)}
@@ -312,9 +306,6 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
   .hero-inner{grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:48px;padding-top:calc(var(--header-h) + 120px);padding-bottom:88px}
   .hero-copy{max-width:780px}
   .hero-card{align-self:end}
-  /* Portrait: a 62%-wide cover box zooms the face down behind the "Find the shop" card. Match the photo's
-     4:5 shape (width follows the hero's height) so the whole head sits above the card; the left fade hides the edge. */
-  .hero--portrait .hero-media{width:auto;max-width:62%;aspect-ratio:4/5}
 }
 @media (min-width:1440px){.hero h1{max-width:13ch}}
 
@@ -337,11 +328,10 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .inner-hero h1{font-size:var(--t-h1);font-weight:600;line-height:var(--lh-tight);letter-spacing:-.035em;margin-bottom:14px;max-width:18ch}
 .inner-hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.8);max-width:54ch}
 .inner-hero .hero-side img,.inner-hero .hero-side .photo-soon{width:100%;aspect-ratio:16/10;max-height:42vh;object-fit:cover;border-radius:var(--r-media)}
-.inner-hero .hero-side .portrait img{aspect-ratio:4/5;max-height:none}
-.inner-hero .hero-side .portrait-wrap,.inner-hero .hero-side .monogram{max-width:min(100%,calc(36vh * .8));margin-inline:auto}
+.inner-hero .hero-side .monogram{max-width:min(100%,calc(36vh * .8));margin-inline:auto}
 @media (min-width:1024px){
   .inner-hero .hero-side img,.inner-hero .hero-side .photo-soon{aspect-ratio:4/5;max-height:none}
-  .inner-hero .hero-side .portrait-wrap,.inner-hero .hero-side .monogram{max-width:420px;margin:0}
+  .inner-hero .hero-side .monogram{max-width:420px;margin:0}
   .inner-hero .hero-side{position:relative}
   .inner-hero .hero-side > :first-child{box-shadow:0 24px 56px rgb(0 0 0/.4)}
 }
@@ -615,8 +605,7 @@ figure.split-img{margin:0}
 .barber-card{display:grid;gap:28px;align-items:center}
 @media (min-width:600px){.barber-card{grid-template-columns:180px 1fr;gap:48px}}
 @media (min-width:1024px){.barber-card{grid-template-columns:200px minmax(0,760px)}}
-.barber-card .portrait,.barber-card .monogram.small{border-radius:50%}
-.barber-card .portrait img{border-radius:50%}
+.barber-card .monogram.small{border-radius:50%}
 
 /* ---------- Bands ---------- */
 .band{display:grid;gap:28px;text-align:center;justify-items:center}
@@ -884,13 +873,6 @@ section.slim{padding:0}
 .feature-img.has-atmo-img::before{content:"";position:absolute;inset:0;background:rgb(24 24 24/.70)}
 .feature-img.has-atmo-img .photo-soon{position:relative;background:transparent;color:var(--bone);border-color:var(--line-dark)}
 .feature-img.has-atmo-img .photo-soon .icon{color:var(--gold)}
-
-/* ---------- Founder portrait (P-johnny; Portrait.astro) ---------- */
-.portrait-wrap{max-width:420px;width:100%}
-.portrait-wrap.small{max-width:180px}
-.portrait{border-radius:var(--r-media);overflow:hidden;background:var(--ink-2)}
-.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
-.portrait-wrap.small .portrait img{aspect-ratio:1/1}
 
 /* ---------- Reveal on scroll: CSS only, progressive ---------- */
 @supports (animation-timeline: view()) {

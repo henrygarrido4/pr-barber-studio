@@ -148,12 +148,6 @@ export const gates = {
   policies: false,
   /** Approved Johnny bio. */
   johnnyBio: false,
-  /**
-   * Owner confirmed the founder photo is Johnny Cuevas and approved the AI edit
-   * (src/assets/team/ai-founder-portrait*.webp, tattoo checked) for the website, 2026-11-30.
-   * False → production shows the PR monogram instead.
-   */
-  johnnyPortrait: true,
   /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
   hotTowelStep: false,
   /**

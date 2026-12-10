@@ -507,7 +507,7 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | J-04 | NICE | About credentials line; schema Person (seo-plan: no inferred licenses/awards) | |
 | J-05 | SHOULD | About `teamNote`; Book `barberNote` (extra JohnnyCard-style cards); FAQ language answer | ICP "1–2 other barbers" guess |
 | J-06 | NICE | About `shopNote` (culture/heritage/music) | |
-| F-01 | SHOULD | **Gate `johnnyPortrait`** (answered 2026-11-30: AI edit approved, open) | Removed from the owner PDF. Slots H-3, AB-1, HC-3, FD-2, HB-4, BK-2 |
+| F-01 | — | Retired 2026-12-09: no photo of Johnny ships, so `gates.johnnyPortrait` was removed | Removed from the owner PDF. Slots H-3, AB-1, HC-3, FD-2, HB-4, BK-2 show the PR monogram |
 | F-02 | MUST | **Gate `adultPhotoConsent`**; src/assets/PROVENANCE.md consent column | Gallery `heroNote`, Home work strip, all `pick()` photos; undercut (face tattoos) note |
 | F-03 | SHOULD | `photos[].caption` "· Johnny"; Home `captionNote`, About `workNote`, Gallery `heroNote` | PROVENANCE "Barber" column |
 | F-04 | MUST | `photos.highSkin` (remove if not P.R.); GBP g11/g12/g14; `shopInterior` (AB-3, VS-2; About `shopNote`) | image-plan §6.4 item 2; PROVENANCE "Not used" row |
@@ -551,6 +551,6 @@ What's the best way and time to reach you with follow-up questions? Would you ha
 | `null` hours slots | 7 | B-05 |
 | `squire.services` empty links | 8 | K-04 |
 | `verified: false` services in src/data/services.ts | 8 | S-01 (+ S-02…S-08 for inclusions) |
-| Gates | 8 | adultPhotoConsent F-02 · minorPhotoConsent F-05 · dadAndSonFlowTested K-06 · reviews R-02 · policies P-01…P-05, L-02 · johnnyBio J-02, J-03 · johnnyPortrait F-01 · hotTowelStep S-03 |
+| Gates | 7 | adultPhotoConsent F-02 · minorPhotoConsent F-05 · dadAndSonFlowTested K-06 · reviews R-02 · policies P-01…P-05, L-02 · johnnyBio J-02, J-03 · hotTowelStep S-03 |
 | `<Pending>` notes in views/components | 44 (EN/ES share one note each) | every note key is listed in the table above |
 | FAQ `star` answers (EN; ES mirrors them) | 7 | K-03, P-02, S-05, S-06, S-07, P-05, L-03/L-05 |

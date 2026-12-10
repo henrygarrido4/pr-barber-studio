@@ -9,7 +9,7 @@ Updated November 30, 2026 on board direction: "follow the design used at demo.aw
 | Cream page (`#F5EEE7`) alternating with near-black bands (`#181818`); one warm gold accent (`#E7B961`); white cards on cream, translucent cards on black | The promo top bar and "Buy Now" float (theme marketing) |
 | Inter throughout: 600 weight, tight tracking (−0.03em) on headings, 16 px body | Newsletter, social icons (no confirmed handles), blog, team grid (no confirmed staff) |
 | Pill buttons: gold fill, a white circle with a ↗ arrow on the left. On hover a round dark fill grows from the pointer and the circle slides to the right edge | "Trusted by 58,900+ users", star ratings and testimonials with stock portraits. We have no verified numbers or permissioned reviews, and `Review` schema stays banned |
-| Section labels as outlined pills with a gold dot, above a large heading | Stock photos of barbers and clients. Every person shown is a real owner photo or the founder portrait, under the existing gates |
+| Section labels as outlined pills with a gold dot, above a large heading | Stock photos of barbers and clients. Every person shown is a real owner photo, under the existing gates. No photo of Johnny (board 2026-12-09) |
 | Full-bleed photo hero: copy bottom-left, a glass "opening hours" card bottom-right | "Our history" timeline (no confirmed dates) and the video popup |
 | About block: two stacked photos, a rotating circular text badge, two feature rows, a button and a signature | |
 | Four dark service cards: title, large gold line icon, text, rule, "View details ↗" | |
@@ -139,12 +139,9 @@ Chips are pills. ★ markers, owner notes and the preview banner are unchanged a
 
 ## 5. Home hero image (board ask: "a better image")
 
-The reference hero is a large photo of a barber at work. We can't use stock or AI people. The hero therefore uses the best real images we have, in this order:
+The reference hero is a large photo of a barber at work. We can't use stock or AI people, and Johnny has no good photo to share, so the board chose an AI still life of barber tools on a walnut counter (`A-hero-bg`, board 2026-12-09; image-plan §5). It is decorative (`alt=""`) and shows tools only, so it ships in production.
 
-1. **Founder portrait** (`P-johnny`, the studio portrait on a dark backdrop). Its backdrop dissolves into the black left side, so the hero reads as one full-bleed photo. It is shown wherever the portrait itself may be shown: preview builds now, and production once `gates.johnnyPortrait` is true.
-2. **Shop interior** (Google Business Profile g02: hex ceiling lights, chair, barber pole, no people) until then. It already ships in production on About and Visit.
-
-On desktop the photo fills the right 62% from just below the header line. Mobile shows it full-bleed behind the copy. When the hero uses the interior, the about block on Home drops it, so the photo never repeats on the page. The `og:image` follows the hero, so an unconsented photo is never shared as the preview image.
+On desktop a square file fills the right 62% from just below the header line and fades into the black left side. Phones get a 9:16 file full-bleed behind the copy, with the tools in the top ~40% and dark space under the text; on short phones (≤700 px tall) the image moves up so the mug stays clear of the H1. If the files are missing, the hero falls back to the real shop interior (g02) and the about block drops it, so it never repeats on the page. The `og:image` is the shop interior, never the AI image.
 
 ## 6. Home layout
 

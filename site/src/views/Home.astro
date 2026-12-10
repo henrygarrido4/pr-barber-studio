@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CallLink from '../components/CallLink.astro';
@@ -21,7 +21,7 @@ import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
 import { services, svc, minutesLabel } from '../data/services';
 import { pick, shopInterior } from '../data/photos';
-import { atmo, founderPortrait, portraitAllowed, portraitAlt, portraitNote, shopSchemaImage, socialImage } from '../data/images';
+import { atmo, shopSchemaImage, socialImage } from '../data/images';
 import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified, ratings } from '../config/site';
 import { abs, businessNode, webPage, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
@@ -136,15 +136,15 @@ const faq: FaqItem[] = en ? [
   { q: '¿Para qué edades es Kids Cutz?', a: `Kids Cutz aparece para niños de 5 a 15 años. Consulta <a class="inline-link" href="${r('kids')}">los detalles del servicio</a> antes de reservar.`, star: 'fact' },
 ];
 
-// Hero photo: the founder portrait (studio shot on a dark backdrop that dissolves into the page) while the
-// portrait gate allows it; otherwise the real shop interior, which ships in production (no people in frame).
-const portraitOk = portraitAllowed();
-const fp = founderPortrait('tall');
-const hero = portraitOk
-  ? { src: fp.src, alt: portraitAlt[lang], focal: '50% 8%' }
-  : { src: shopInterior.src, alt: shopInterior.alt[lang], focal: '50% 55%' };
-const og = await socialImage(hero.src, hero.alt);
-const avatar = portraitOk ? founderPortrait('square') : null;
+// Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
+// art-directed: square file from 1024 px, tall file below. No photo of Johnny ships. Without the files, the shop interior.
+const heroDesk = atmo('ai-hero-tools-desktop');
+const heroMob = atmo('ai-hero-tools-mobile');
+const heroArt = heroDesk && heroMob ? {
+  desk: await getImage({ src: heroDesk, format: 'webp', widths: [960, 1280, 1600].filter((w) => w <= heroDesk.width), quality: 62 }),
+  mob: await getImage({ src: heroMob, format: 'webp', widths: [480, 720, 960].filter((w) => w <= heroMob.width), quality: 62 }),
+} : null;
+const og = await socialImage(shopInterior.src, shopInterior.alt[lang]);
 const schemaImg = await shopSchemaImage();
 // Hero trust strip: public star ratings as visible text only (no Review/AggregateRating schema).
 const sq = ratings.squire.value, gg = ratings.google.value;
@@ -153,8 +153,8 @@ const trust = [
   show(ratings.google) ? { text: `${gg.rating} ${c.onGoogle}`, star: !ratings.google.verified } : null,
 ].filter((t) => !!t);
 
-// About block: shop interior + one cut. When the hero already shows the interior (portrait gate closed), skip it here.
-const aboutMedia = [portraitOk ? shopInterior : null, ...pick('fringe')].filter((p) => !!p);
+// About block: shop interior + one cut (skip the interior when the hero falls back to it).
+const aboutMedia = [heroArt ? shopInterior : null, ...pick('fringe')].filter((p) => !!p);
 
 // Services corner accent: AI cutout of tools (image-plan §5 `A-corner`), decorative only. Desktop only (CSS).
 const toolsCorner = atmo('ai-tools-corner');
@@ -181,11 +181,19 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
   <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->
-  <section class:list={['hero', { 'hero--portrait': portraitOk }]} aria-labelledby="page-h1">
+  <section class:list={['hero', { 'hero--tools': heroArt }]} aria-labelledby="page-h1">
     <figure class="hero-media">
-      <Picture src={hero.src} formats={['avif', 'webp']} widths={[...[480, 720, 960, 1280].filter((w) => w < hero.src.width), hero.src.width]}
-        sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat={portraitOk ? 'webp' : 'jpg'} alt={hero.alt} loading="eager" decoding="sync" fetchpriority="high" quality={62}
-        style={`object-position:${hero.focal}`} />
+      {heroArt ? (
+        <picture>
+          <source media="(min-width:1024px)" srcset={heroArt.desk.srcSet.attribute} sizes="62vw" type="image/webp" />
+          <img src={heroArt.mob.src} srcset={heroArt.mob.srcSet.attribute} sizes="100vw" width={heroArt.mob.attributes.width} height={heroArt.mob.attributes.height}
+            alt="" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 40%" />
+        </picture>
+      ) : (
+        <Picture src={shopInterior.src} formats={['avif', 'webp']} widths={[...[480, 720, 960, 1280].filter((w) => w < shopInterior.src.width), shopInterior.src.width]}
+          sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat="jpg" alt={shopInterior.alt[lang]} loading="eager" decoding="sync" fetchpriority="high" quality={62}
+          style="object-position:50% 55%" />
+      )}
     </figure>
     <div class="container hero-inner">
       <div class="hero-copy">
@@ -201,7 +209,6 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
             {trust.map((line) => <li><svg class="ts-star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" /></svg>{line.text}<Star lang={lang} on={line.star} /></li>)}
           </ul>
         )}
-        {portraitOk && !gates.johnnyPortrait && <Pending lang={lang}>{portraitNote[lang]}</Pending>}
       </div>
       <aside class="hero-card" aria-label={c.heroCard}>
         <p class="hc-head"><Icon name="pin" />{c.heroCard}</p>
@@ -243,7 +250,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         <div class="about-acts">
           <a class="btn btn-primary" href={r('about')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.meetJohnny.replace(' →', '')}</span></a>
           <div class="signature">
-            <span class="av">{avatar ? <Picture src={avatar.src} formats={['avif', 'webp']} widths={[112]} sizes="56px" fallbackFormat="webp" alt="" loading="lazy" quality={70} style={`object-position:${avatar.focal}`} /> : 'PR'}</span>
+            <span class="av">PR</span>
             <span><strong>{business.owner}</strong><span>{c.role}</span></span>
           </div>
         </div>
