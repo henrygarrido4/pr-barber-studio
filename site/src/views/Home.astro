@@ -51,7 +51,10 @@ const c = en ? {
   kidsPhotoNote: 'Kids photo (from the Google Business Profile) shows in this preview only. It needs written guardian consent before it can appear on the live site.',
   johnnyEyebrow: 'Meet your barber', johnnyH: 'Meet Johnny',
   johnnyText: "See Johnny Cuevas's work and get to know the barber behind the chair.",
-  johnnyNote: "Owner-approved story: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.",
+  // TEMP-JOHNNY-BIO (board, 2026-12-12): temporary line until the owner approves Johnny's real story
+  // (role, Puerto Rico connection, one detail about his approach; questionnaire J-01/J-02). Don't add facts here.
+  johnnyNote: 'Meet Johnny Cuevas, the barber behind the chair at P.R. Barber Studio in Humble, TX. Fades, sharp line-ups and beard work. Book your next cut on SQUIRE.',
+  // END TEMP-JOHNNY-BIO
   meetJohnny: 'Meet Johnny →',
   eveH: 'Planning your next cut tonight?',
   visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', visitDetails: 'Visit details →',
@@ -96,7 +99,9 @@ const c = en ? {
   kidsPhotoNote: 'La foto infantil (del perfil de Google Business) solo se ve en esta vista previa. Necesita permiso escrito del tutor antes de publicarse en el sitio.',
   johnnyEyebrow: 'Tu barbero', johnnyH: 'Conoce a Johnny',
   johnnyText: 'Mira el trabajo de Johnny Cuevas y conoce al barbero detrás de la silla.',
-  johnnyNote: 'Historia aprobada por el dueño: función de Johnny, vínculo con Puerto Rico y un detalle concreto de su manera de trabajar. Sin años, formación ni especialidades inventadas.',
+  // TEMP-JOHNNY-BIO: see the EN entry above.
+  johnnyNote: 'Conoce a Johnny Cuevas, el barbero detrás de la silla en P.R. Barber Studio en Humble, TX. Fades, line-ups bien definidos y arreglo de barba. Reserva tu próximo corte en SQUIRE.',
+  // END TEMP-JOHNNY-BIO
   meetJohnny: 'Conoce a Johnny →',
   eveH: '¿Estás pensando en tu próximo corte esta noche?',
   visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', visitDetails: 'Detalles de la visita →',
@@ -241,7 +246,9 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 class="h2" id="johnny-h">{c.johnnyH}</h2>
         <p class="mt-5">{c.johnnyText}</p>
-        <Pending lang={lang}>{c.johnnyNote}</Pending>
+        {/* TEMP-JOHNNY-BIO: plain paragraph in place of the ★ story note; swap for the owner-approved story. */}
+        <p class="mt-5">{c.johnnyNote}</p>
+        {/* END TEMP-JOHNNY-BIO */}
         <div class="features">
           {c.feats.map((f) => (
             <div class="feature-row"><Icon name={f.icon} /><h3>{f.h}</h3><p>{f.p}</p></div>

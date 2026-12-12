@@ -74,7 +74,8 @@ CTA: **Plan a parent-and-child visit** → `/services/kids-haircuts/#dad-and-son
 
 ### 5. Meet Johnny
 See Johnny Cuevas's work and get to know the barber behind the chair.
-★ Owner-approved story slot: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.
+Meet Johnny Cuevas, the barber behind the chair at P.R. Barber Studio in Humble, TX. Fades, sharp line-ups and beard work. Book your next cut on SQUIRE.
+★ Temporary board copy (`TEMP-JOHNNY-BIO` in `Home.astro`) until the owner approves Johnny's story: his role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.
 CTAs: **Meet Johnny** → `/about/`; **Book with Johnny on SQUIRE**.
 
 ### 6. Planning your next cut tonight?
