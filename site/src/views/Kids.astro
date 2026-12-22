@@ -12,9 +12,9 @@ import Icon from '../components/Icon.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc } from '../data/services';
+import { svc, minutesLabel } from '../data/services';
 import { pick } from '../data/photos';
-import { gates, PREVIEW_MODE, show } from '../config/site';
+import { business, gates, PREVIEW_MODE, show } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -25,56 +25,55 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const kc = svc('kids_cutz');
 
+const { city } = business.address;
 const c = en ? {
-  title: 'Kids Haircuts in Humble | P.R. Barber Studio',
-  desc: 'Explore Kids Cutz in Humble, review age and appointment details, and plan a parent-and-child visit before booking through SQUIRE.',
-  eyebrow: 'Kids Cutz', h1: 'Kids haircuts in Humble', chip: 'Ages 5–15 · 30 min · $33',
-  heroNote: 'Owner to confirm age boundaries, inclusions and duration.',
-  dsEyebrow: 'Parent + child', dsH: 'Booking for you and your child?',
-  dsP: 'Check the options for both haircuts before confirming your visit. This is scheduling guidance, not a bundle or discount.',
+  title: `Kids’ Haircuts in ${city}, ${business.address.region} | ${business.name}`,
+  desc: `Plan a kids’ haircut in ${city}. See how to describe the cut, check appointments on SQUIRE or call ${business.name} to plan haircuts for two.`,
+  eyebrow: kc.name, h1: `Kids’ haircuts in ${city}`,
+  lead: 'Check times on SQUIRE. Questions about ages? Give us a call.',
+  heroNote: `${kc.included.en}. Please check the age range, price and time.`,
+  dsEyebrow: 'Family visits', dsH: 'Getting a haircut too?',
+  dsP: 'Check times for both cuts before you make the trip.',
   steps: [
-    'Choose your adult haircut and check available times.',
-    'Look for a Kids Cutz appointment that works with your first appointment. Book each service separately if the verified flow requires it.',
-    'Check both confirmations before making the trip. Consecutive appointments are not guaranteed; if the times do not work together, contact the shop before booking.',
+    'Look up the adult haircut on the shop’s SQUIRE page.',
+    `Check ${kc.name} for a time that works with yours.`,
+    'Review both appointments. Call the shop if you need help with the timing.',
   ],
-  stepsNote: 'These three steps publish only after the owner tests this exact SQUIRE flow. Until then production shows the fallback line below.',
-  fallback: 'Check both service options in SQUIRE. Contact the shop for help planning a visit for two.',
-  dad: 'Book Dad’s cut on SQUIRE',
-  expEyebrow: 'What to expect', expH: 'What to expect', expP: 'Bring a reference photo and talk with your child about the haircut you have planned.',
-  expNote: 'The source appointment is 30 minutes. Owner to confirm preparation and parent/guardian attendance. Kids photos need written guardian consent.',
-  schoolH: 'Planning a school or weekend haircut?', schoolP: 'Check the calendar ahead of the day you have in mind.', schoolBtn: 'Check Kids Cutz appointments on SQUIRE',
-  faqEyebrow: 'Questions', faqH: 'Kids haircut questions', planVisit: 'Plan your visit →',
+  stepsNote: 'Please test these steps on SQUIRE before we publish them.',
+  fallback: 'If you need appointments close together, call us before booking to ask what’s available.',
+  expEyebrow: 'Before the visit', expH: 'Pick a style together', expP: 'Look at a few photos with your child. Ask how short they want the sides and how much hair they’d like to keep on top.',
+  expNote: 'Does a parent or guardian need to stay? Is there anything families should do before the visit?',
+  schoolH: 'Getting ready for school photos?', schoolP: 'Check available dates on the shop’s SQUIRE page.',
+  faqEyebrow: 'For parents', faqH: 'Kids’ haircut questions', planVisit: 'Plan your visit →',
 } : {
-  title: 'Cortes para niños en Humble | P.R. Barber Studio',
-  desc: 'Conoce Kids Cutz en Humble, revisa las edades y los detalles de la cita, y planea una visita de papá e hijo antes de reservar en SQUIRE.',
-  eyebrow: 'Kids Cutz — corte para niños', h1: 'Cortes para niños en Humble', chip: '5 a 15 años · 30 min · $33',
-  heroNote: 'Confirmar edades, inclusiones y duración con el dueño.',
-  dsEyebrow: 'Papá e hijo', dsH: '¿Se van a cortar el cabello los dos?',
-  dsP: 'Consulta las opciones para ambos cortes antes de confirmar la visita. Esta guía sirve para organizar las citas; no es un paquete ni un descuento.',
+  title: `Cortes para niños en ${city}, ${business.address.region} | ${business.name}`,
+  desc: `Planea un corte para niños en ${city}. Consulta las citas en SQUIRE o llama a ${business.name} para coordinar tu corte y el de tu hijo.`,
+  eyebrow: `${kc.name} — ${kc.gloss.es}`, h1: `Cortes para niños en ${city}`,
+  lead: 'Consulta horarios en SQUIRE. Si tienes dudas sobre las edades que atendemos, llámanos.',
+  heroNote: `${kc.included.es}. Revisa las edades, el precio y la duración.`,
+  dsEyebrow: 'Visitas en familia', dsH: '¿También te vas a cortar el cabello?',
+  dsP: 'Consulta los horarios de ambos cortes antes de venir.',
   steps: [
-    'Elige tu corte de adulto y consulta los horarios disponibles.',
-    'Busca una cita de Kids Cutz que te convenga junto con la primera. Reserva cada servicio por separado si así lo requiere el proceso verificado.',
-    'Revisa las dos confirmaciones antes de venir. No se garantizan citas seguidas; si los horarios no coinciden con tu plan, comunícate con la barbería antes de reservar.',
+    'Busca el corte de adulto en la página de la barbería en SQUIRE.',
+    `Consulta los horarios de ${kc.name} para encontrar uno que te convenga.`,
+    'Revisa las dos citas. Llámanos si necesitas ayuda para coordinarlas.',
   ],
-  stepsNote: 'Estos pasos se publican solo cuando el dueño pruebe este proceso exacto en SQUIRE. Mientras tanto, producción muestra la línea alternativa de abajo.',
-  fallback: 'Consulta las dos opciones de servicio en SQUIRE. Comunícate con la barbería si necesitas ayuda para planear una visita para dos.',
-  dad: 'Reservar el corte de papá en SQUIRE',
-  expEyebrow: 'Qué esperar', expH: 'Qué esperar', expP: 'Trae una foto de referencia y platica con tu hijo sobre el corte que tienen planeado.',
-  expNote: 'La cita de referencia dura 30 minutos. El dueño debe confirmar la preparación y si debe permanecer un padre o tutor. Las fotos de niños necesitan permiso del tutor.',
-  schoolH: '¿Buscas un corte antes de clases o para el fin de semana?', schoolP: 'Consulta el calendario antes del día que tienes en mente.', schoolBtn: 'Consultar citas de Kids Cutz en SQUIRE',
-  faqEyebrow: 'Preguntas', faqH: 'Preguntas sobre cortes para niños', planVisit: 'Planear tu visita →',
+  stepsNote: 'Prueba estos pasos en SQUIRE antes de que los publiquemos.',
+  fallback: 'Si necesitas citas seguidas, llámanos antes de reservar para preguntar por los horarios disponibles.',
+  expEyebrow: 'Antes de venir', expH: 'Elijan juntos el corte', expP: 'Mira algunas fotos con tu hijo. Pregúntale qué tan cortos quiere los lados y cuánto cabello quiere dejarse arriba.',
+  expNote: '¿Debe quedarse un padre o tutor? ¿Hay algo que deban hacer las familias antes de venir?',
+  schoolH: '¿Se acerca la foto escolar?', schoolP: 'Consulta las fechas disponibles en la página de la barbería en SQUIRE.',
+  faqEyebrow: 'Para las familias', faqH: 'Preguntas sobre cortes para niños', planVisit: 'Planear tu visita →',
 };
 
 const faq: FaqItem[] = en ? [
-  { q: 'What ages is Kids Cutz for?', a: 'The source menu lists ages 5–15.', star: 'fact' },
-  { q: 'Can I book for a child under five?', a: 'The source service starts at age five. The owner must approve the under-five policy before this answer goes live.', star: 'withhold' },
-  { q: 'What should we bring?', a: 'A reference photo can help explain the cut.' },
-  { q: 'Do I need to stay with my child?', a: 'Owner to confirm parent/guardian attendance requirements.', star: 'withhold' },
+  { q: `Is ${kc.name} right for my child’s age?`, a: 'Call us with your child’s age so you can check which service to book.' },
+  { q: 'What should we bring?', a: 'A photo of a haircut your child liked can help you explain the length and style.' },
+  { q: 'Do I need to stay during the cut?', a: 'Please confirm the parent or guardian policy.', star: 'withhold' },
 ] : [
-  { q: '¿Para qué edades es Kids Cutz?', a: 'El menú de referencia indica de 5 a 15 años.', star: 'fact' },
-  { q: '¿Puedo reservar para un niño menor de cinco años?', a: 'El servicio de referencia empieza a los cinco años. El dueño debe aprobar la política antes de publicar esta respuesta.', star: 'withhold' },
-  { q: '¿Qué debemos llevar?', a: 'Una foto de referencia puede ayudar a explicar el corte.' },
-  { q: '¿Tengo que quedarme con mi hijo?', a: 'Confirmar con el dueño si debe permanecer un padre o tutor.', star: 'withhold' },
+  { q: `¿Cómo sé si mi hijo tiene la edad para ${kc.name}?`, a: 'Llámanos y dinos la edad de tu hijo para confirmar qué servicio reservar.' },
+  { q: '¿Qué podemos llevar?', a: 'Una foto de un corte que le haya gustado a tu hijo ayuda a explicar el largo y el estilo.' },
+  { q: '¿Tengo que quedarme durante el corte?', a: 'Confirma si debe quedarse un padre o tutor.', star: 'withhold' },
 ];
 // The hero keeps only the AI still-life, so the one real kids photo sits in the split. g15 first: it is already on
 // Home and in the gallery, so the page adds no extra child to the consent list.
@@ -83,10 +82,10 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 ---
 <Base lang={lang} routeKey="kids" title={c.title} description={c.desc}
   schema={[webPage('kids', lang, c.title, c.desc), breadcrumbList('kids', lang), ...serviceNodes(['kids_cutz'], lang), faqPage('kids', lang, faq)]}>
-  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} atmo atmoName="ai-kids-still-life">
-    {show(kc) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
-    <div class="btn-row"><BookBtn id="hero-book" location="hero" service="kids_cutz">{kc.book[lang]}</BookBtn></div>
-    <Pending lang={lang}>{c.heroNote}</Pending>
+  <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-kids-still-life">
+    {show(kc) && <div class="chips" slot="chips"><span class="chip">${kc.price} · {minutesLabel(kc.minutes, lang)}<Star lang={lang} on={!kc.verified} /></span></div>}
+    <div class="btn-row"><BookBtn id="hero-book" location="hero" service="kids_cutz">{u.book}</BookBtn></div>
+    {!kc.verified && <Pending lang={lang}>{c.heroNote}</Pending>}
   </InnerHero>
 
   <section class="section surface-light" id="dad-and-son" aria-labelledby="ds-h">
@@ -95,12 +94,11 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
       {showSteps ? (
         <>
           <ol class="steps row reveal">{c.steps.map((s) => <li><p>{s}</p></li>)}</ol>
-          <Pending lang={lang}>{c.stepsNote} “{c.fallback}”</Pending>
+          {!gates.dadAndSonFlowTested && <Pending lang={lang}>{c.stepsNote}</Pending>}
         </>
       ) : <p class="prose">{c.fallback}</p>}
       <div class="btn-row">
-        <BookBtn location="service" service="hair_cut">{c.dad}</BookBtn>
-        <BookBtn location="service" service="kids_cutz">{kc.book[lang]}</BookBtn>
+        <BookBtn location="service" service="kids_cutz">{u.book}</BookBtn>
         <CallLink class="btn btn-ghost" location="service"><Icon name="phone" />{u.call}</CallLink>
       </div>
     </div>
@@ -108,7 +106,7 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 
   <section class="section surface-sand" aria-labelledby="exp-h">
     <div class:list={['container split reveal', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
-      {(kidsPhoto || PREVIEW_MODE) && <div class="split-img">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>}
+      {(kidsPhoto || PREVIEW_MODE) && <div class="split-img">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} label={u.photoSoon} />}</div>}
       <div>
         <SectionHeading eyebrow={c.expEyebrow} title={c.expH} id="exp-h" intro={c.expP} />
         <Pending lang={lang}>{c.expNote}</Pending>
@@ -116,15 +114,12 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
     </div>
   </section>
 
-  <CtaBand lang={lang} slim stripe={false} surface="surface-dark" id="school-h" title={c.schoolH} text={c.schoolP} service="kids_cutz" bookLabel={c.schoolBtn} call={false} location="service" />
+  <CtaBand lang={lang} slim stripe={false} surface="surface-dark" id="school-h" title={c.schoolH} text={c.schoolP} service="kids_cutz" call={false} location="service" />
 
   <section class="section surface-light faq" aria-labelledby="faq-h">
     <div class="container narrow">
       <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" />
       <Faq items={faq} lang={lang} />
-      <div class="btn-row">
-        <BookBtn location="service" service="kids_cutz">{kc.book[lang]}</BookBtn>
-      </div>
       <p><a class="link-arrow" href={r('visit')}>{c.planVisit}</a></p>
     </div>
   </section>

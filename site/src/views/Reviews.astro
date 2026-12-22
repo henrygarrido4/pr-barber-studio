@@ -12,7 +12,7 @@ import ReviewCarousel from '../components/ReviewCarousel.astro';
 import QRCode from 'qrcode';
 import { type Lang } from '../data/routes';
 import { featured } from '../data/reviews';
-import { business, squire, show, PREVIEW_MODE, googleReviewsUrl, googleWriteReviewUrl } from '../config/site';
+import { business, gates, squire, show, PREVIEW_MODE, googleReviewsUrl, googleWriteReviewUrl } from '../config/site';
 import { webPage, breadcrumbList } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -21,38 +21,44 @@ const { lang } = Astro.props;
 const u = t(lang);
 const en = lang === 'en';
 
+const gReviews = featured('google');
+const sReviews = featured('squire');
+const hasReviews = gReviews.length + sReviews.length > 0;
+const { city } = business.address;
 const c = en ? {
-  title: 'Customer Reviews | P.R. Barber Studio',
-  desc: 'Explore customer feedback for P.R. Barber Studio on Google and SQUIRE. Compare the sources and check appointments for your next visit.',
-  eyebrow: 'Read customer experiences', h1: 'Customer reviews', lead: 'Explore feedback on each platform before choosing your appointment.',
-  gateNote: 'Publication gate: Johnny approves featuring these reviews (questionnaire R-02). Until then production hides the review cards and keeps this page out of the sitemap.',
+  title: `Barbershop Reviews in ${city} | ${business.name}`,
+  desc: `Visit the ${business.name} page on SQUIRE for client reviews and haircut appointments in ${city}. Call the shop with questions before booking.`,
+  eyebrow: `${business.name} · ${city}`, h1: 'Client reviews',
+  lead: hasReviews ? 'Read a selection of client reviews in their original language.' : 'Visit the shop’s page on SQUIRE to read client reviews.',
+  gateNote: 'Please approve the reviews you’d like us to feature.',
   gH: 'Google reviews', gP: 'A few of the reviews clients have left on Google.',
-  gNote: 'At least six 5-star Google reviews, copied word for word with the display name and date, go in src/data/reviews.ts. No Google rating or count until verified directly.',
-  gBtn: 'Read all reviews on Google',
-  sH: 'SQUIRE reviews', sP: 'A few of the reviews clients have left on SQUIRE. These are separate from Google reviews.',
-  sNote: 'Three or four 5-star SQUIRE reviews with written comments, copied word for word with the display name, date and barber, go in src/data/reviews.ts. No stale ICP counts.',
-  sBtn: 'Read all reviews on SQUIRE',
-  shareH: 'Been in? Share your experience', shareP: "Thanks for visiting P.R. Barber Studio. If you'd like, share your experience on Google.",
-  shareBtn: 'Share your experience on Google', qr: 'QR code appears with the verified Google review link',
-  qrAlt: 'Scan to share your experience with P.R. Barber Studio on Google.', qrCap: 'Scan with your phone camera',
-  placeNote: "Google links and QR use the Place ID from Google's own listing for 20713 Aldine Westfield Rd Ste 110 (the same listing as the Maps link). Johnny confirms this is his profile (questionnaire R-01).",
-  planH: 'Plan your next visit', planP: 'Choose your service and view the appointments shown on SQUIRE.',
+  gNote: 'Please choose which Google reviews to feature.',
+  gBtn: 'Read reviews on Google',
+  sH: 'SQUIRE reviews', sP: 'A few of the reviews clients have left on SQUIRE.',
+  sNote: 'Please choose which SQUIRE reviews to feature.',
+  sBtn: 'Open the shop on SQUIRE',
+  shareH: 'How was your visit?', shareP: 'If you’d like, tell us about your experience on Google.',
+  shareBtn: 'Leave a Google review', qr: 'Confirm the Google review link for the QR code.',
+  qrAlt: `Scan to review ${business.name} on Google.`, qrCap: 'Scan with your phone camera',
+  placeNote: 'Please check that the Google links and QR code open the correct shop listing.',
+  planH: 'Plan your next visit', planP: 'Check available times on SQUIRE or call the shop.',
 } : {
-  title: 'Opiniones de clientes | P.R. Barber Studio',
-  desc: 'Consulta opiniones de P.R. Barber Studio en Google y SQUIRE. Revisa cada fuente por separado y busca una cita para tu próxima visita.',
-  eyebrow: 'Conoce otras experiencias', h1: 'Opiniones de clientes', lead: 'Consulta las opiniones en cada plataforma antes de elegir tu cita.',
-  gateNote: 'Requisito de publicación: Johnny aprueba mostrar estas opiniones (cuestionario R-02). Hasta entonces producción oculta las opiniones y deja esta página fuera del sitemap.',
-  gH: 'Opiniones en Google', gP: 'Algunas de las opiniones que nuestros clientes han dejado en Google.',
-  gNote: 'Al menos seis opiniones de 5 estrellas de Google, copiadas palabra por palabra con nombre público y fecha, van en src/data/reviews.ts. Mantener el idioma original. Sin calificación ni número hasta verificarlos.',
-  gBtn: 'Leer todas las opiniones en Google',
-  sH: 'Opiniones en SQUIRE', sP: 'Algunas de las opiniones que nuestros clientes han dejado en SQUIRE. Son distintas de las de Google.',
-  sNote: 'Tres o cuatro opiniones de 5 estrellas de SQUIRE con comentario, copiadas palabra por palabra con nombre, fecha y barbero, van en src/data/reviews.ts. Sin cifras antiguas del ICP.',
-  sBtn: 'Leer todas las opiniones en SQUIRE',
-  shareH: '¿Ya nos visitaste? Comparte tu experiencia', shareP: 'Gracias por visitar P.R. Barber Studio. Si deseas, comparte tu experiencia en Google.',
-  shareBtn: 'Compartir tu experiencia en Google', qr: 'El código QR aparece con el enlace verificado de Google',
-  qrAlt: 'Escanea para compartir tu experiencia con P.R. Barber Studio en Google.', qrCap: 'Escanéalo con la cámara de tu teléfono',
-  placeNote: 'Los enlaces de Google y el QR usan el Place ID de la ficha de Google para 20713 Aldine Westfield Rd Ste 110 (la misma ficha del enlace de Maps). Johnny confirma que es su perfil (cuestionario R-01).',
-  planH: 'Planea tu próxima visita', planP: 'Elige tu servicio y consulta las citas que aparecen en SQUIRE.',
+  title: `Opiniones de la barbería en ${city} | ${business.name}`,
+  desc: `Visita la página de ${business.name} en SQUIRE para leer opiniones y consultar citas en ${city}. Si tienes dudas, llama a la barbería antes de reservar.`,
+  eyebrow: `${business.name} · ${city}`, h1: 'Opiniones de clientes',
+  lead: hasReviews ? 'Lee una selección de opiniones en el idioma en que se escribieron.' : 'Visita la página de la barbería en SQUIRE para leer opiniones de clientes.',
+  gateNote: 'Aprueba las opiniones que te gustaría destacar.',
+  gH: 'Opiniones en Google', gP: 'Algunas de las opiniones que los clientes han dejado en Google.',
+  gNote: 'Elige las opiniones de Google que quieres destacar.',
+  gBtn: 'Leer opiniones en Google',
+  sH: 'Opiniones en SQUIRE', sP: 'Algunas de las opiniones que los clientes han dejado en SQUIRE.',
+  sNote: 'Elige las opiniones de SQUIRE que quieres destacar.',
+  sBtn: 'Ver la barbería en SQUIRE',
+  shareH: '¿Cómo fue tu visita?', shareP: 'Si quieres, cuéntanos tu experiencia en Google.',
+  shareBtn: 'Dejar una opinión en Google', qr: 'Confirma el enlace de Google para el código QR.',
+  qrAlt: `Escanea para dejar una opinión sobre ${business.name} en Google.`, qrCap: 'Escanea con la cámara del teléfono',
+  placeNote: 'Comprueba que los enlaces de Google y el código QR abran la ficha correcta de la barbería.',
+  planH: 'Planea tu próxima visita', planP: 'Consulta las citas disponibles en SQUIRE o llama a la barbería.',
 };
 const googleOk = show(business.googlePlaceId);
 const readLink = googleOk ? googleReviewsUrl() : '';
@@ -61,23 +67,20 @@ const qrSvg = reviewLink
   ? await QRCode.toString(reviewLink, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#181818', light: '#ffffff' } })
   : '';
 const squireLink = show(squire.shop) ? squire.shop.value : '';
-const gReviews = featured('google');
-const sReviews = featured('squire');
 ---
 <Base lang={lang} routeKey="reviews" title={c.title} description={c.desc} schema={[webPage('reviews', lang, c.title, c.desc), breadcrumbList('reviews', lang)]}>
   <InnerHero lang={lang} routeKey="reviews" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-chair-detail">
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
-    <Pending lang={lang}>{c.gateNote}</Pending>
+    {!gates.reviews && <Pending lang={lang}>{c.gateNote}</Pending>}
   </InnerHero>
 
   {(gReviews.length > 0 || PREVIEW_MODE) && (
     <section class="section surface-light" aria-labelledby="g-h">
       <div class="container">
-        <SectionHeading split eyebrow="Google" title={c.gH} id="g-h" intro={c.gP} />
+        <SectionHeading split eyebrow="Google" title={c.gH} id="g-h" intro={gReviews.length ? c.gP : undefined} />
         <ReviewCarousel lang={lang} reviews={gReviews} label={c.gH} showPlatform={false} />
         {gReviews.length === 0 && <Pending lang={lang}>{c.gNote}</Pending>}
         {readLink && <p class="mt-4"><a class="link-arrow" href={readLink}>{c.gBtn} →</a></p>}
-        {!business.googlePlaceId.verified && <Pending lang={lang}>{c.placeNote}</Pending>}
       </div>
     </section>
   )}
@@ -85,7 +88,7 @@ const sReviews = featured('squire');
   {(sReviews.length > 0 || PREVIEW_MODE) && (
     <section class="section surface-sand" aria-labelledby="s-h">
       <div class="container">
-        <SectionHeading split eyebrow="SQUIRE" title={c.sH} id="s-h" intro={c.sP} />
+        <SectionHeading split eyebrow="SQUIRE" title={c.sH} id="s-h" intro={sReviews.length ? c.sP : undefined} />
         <ReviewCarousel lang={lang} reviews={sReviews} label={c.sH} showPlatform={false} />
         {sReviews.length === 0 && <Pending lang={lang}>{c.sNote}</Pending>}
         {squireLink && <p class="mt-4"><a class="link-arrow" href={squireLink}>{c.sBtn} →</a></p>}
@@ -99,6 +102,7 @@ const sReviews = featured('squire');
       <div>
         <h2 id="share-h">{c.shareH}</h2>
         <p>{c.shareP}</p>
+        {!business.googlePlaceId.verified && <Pending lang={lang}>{c.placeNote}</Pending>}
         {reviewLink && <p class="mt-4"><a class="btn btn-ghost" href={reviewLink}>{c.shareBtn}</a></p>}
       </div>
       {qrSvg ? (

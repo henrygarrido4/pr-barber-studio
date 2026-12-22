@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import InnerHero from '../components/InnerHero.astro';
 import BookBtn from '../components/BookBtn.astro';
+import CallLink from '../components/CallLink.astro';
+import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
@@ -11,7 +13,7 @@ import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { photos, pick, photoAllowed, shopInterior } from '../data/photos';
-import { PREVIEW_MODE } from '../config/site';
+import { business, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, personJohnny, BUSINESS_ID, abs } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -21,46 +23,33 @@ const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
+const { city, street } = business.address;
 const c = en ? {
-  title: 'Meet Johnny Cuevas | P.R. Barber Studio',
-  desc: 'Meet Johnny Cuevas at P.R. Barber Studio in Humble. Explore his work, learn about the shop and check appointments on SQUIRE.',
-  eyebrow: 'Meet the barber behind the cut', h1: 'Meet Johnny Cuevas', lead: "Explore Johnny's work before choosing your next appointment.",
-  heroNote: "Confirm Johnny Cuevas's association and current booking profile with the owner.",
-  storyEyebrow: 'The story', storyH: 'Johnny’s story',
-  story: 'P.R. Barber Studio brings haircut and beard services together in Humble. Get a feel for the work and the shop before your first visit.',
-  storyNote: "Owner biography: Johnny's own approved account of his Puerto Rico roots, how he started cutting and what shapes his work today. No biography or credentials supplied yet.",
-  howEyebrow: 'How Johnny works', howH: 'How Johnny works', howP: 'Here are three useful things to discuss when choosing a service:',
-  how: [['The look', 'The length, shape and reference you have in mind.'], ['The service', 'Whether you need a haircut, beard work or both.'], ['The appointment', 'The listed service time and the slot you select on SQUIRE.']],
-  howNote: 'These discussion prompts are replaced by three factual principles only after Johnny approves them. No “always on time” or “never rushed” claims without evidence.',
-  bookCardH: 'Ready when you are', bookCardP: "Go straight to Johnny's appointments on SQUIRE.",
-  workEyebrow: 'Real work', workH: 'See Johnny’s work', workP: 'Look at the details from more than one angle.',
-  workNote: 'Johnny attribution must be verified for every image before captions read “· Johnny”.',
-  explore: 'Explore the gallery →',
-  shopEyebrow: 'The shop', shopH: 'Get a feel for the shop', shopP: 'See the space before you visit, then find the details for getting here.',
-  shopNote: 'Interior photo is from the shop’s Google Business Profile: confirm it shows the current shop. Owner-approved culture, heritage or music description may be added here; nothing is assumed.',
-  planVisit: 'Plan your visit →',
-  teamNote: 'Other barbers: shown only for owner-confirmed team members (name, role, portrait, SQUIRE link). Hidden in production until then.',
-  closingH: 'Choose your appointment', closingP: "Compare the services or go straight to Johnny's available appointments.", seeServices: 'See services →',
+  title: `${business.owner}, Barber in ${city} | ${business.name}`,
+  desc: `Meet ${business.owner} at ${business.name} in ${city}. Browse haircut photos, plan your first visit and check the shop’s availability on SQUIRE.`,
+  eyebrow: business.name, h1: `Meet ${business.owner}`, lead: `Johnny is the barber and owner of ${business.name} in ${city}.`,
+  howEyebrow: 'Your first visit', howH: 'What kind of cut do you have in mind?',
+  how: [['Length', 'How much do you want to keep on top?'], ['Sides and back', 'Show where you want the fade to start or how you like the neckline.'], ['Beard', 'Point out the areas where you want to keep the length.']],
+  bookCardH: 'Looking for Johnny?', bookCardP: 'Call the shop to ask about his availability.',
+  workEyebrow: 'Gallery', workH: 'Haircut ideas', workP: 'Compare the sides, neckline and length on top. Bring a photo of the details you like.',
+  workNote: 'Please identify the barber for each photo if you’d like to add names.',
+  explore: 'See the gallery →',
+  shopEyebrow: 'Location', shopH: `Visit our ${city} barbershop`, shopP: street.verified ? `Find us at ${street.value}. Get directions or call before you head over.` : 'Get directions or call before you head over.',
+  planVisit: 'Map and phone number →',
+  seeServices: 'See all services →',
 } : {
-  title: 'Conoce a Johnny Cuevas | P.R. Barber Studio',
-  desc: 'Conoce a Johnny Cuevas en P.R. Barber Studio, Humble. Mira su trabajo, descubre la barbería y consulta sus citas en SQUIRE.',
-  eyebrow: 'Conoce al barbero detrás del corte', h1: 'Conoce a Johnny Cuevas', lead: 'Mira el trabajo de Johnny antes de elegir tu próxima cita.',
-  heroNote: 'Confirmar con el dueño la relación de Johnny Cuevas con la barbería y su perfil actual de reserva.',
-  storyEyebrow: 'La historia', storyH: 'La historia de Johnny',
-  story: 'P.R. Barber Studio reúne servicios de corte y barba en Humble. Conoce el trabajo y el espacio antes de tu primera visita.',
-  storyNote: 'Biografía del dueño: relato aprobado de Johnny sobre sus raíces en Puerto Rico, sus inicios y lo que influye en su trabajo. Aún no se ha recibido.',
-  howEyebrow: 'Cómo trabaja Johnny', howH: 'Cómo trabaja Johnny', howP: 'Estas tres cosas te ayudan a elegir un servicio:',
-  how: [['El estilo', 'Largo, forma y referencia que tienes en mente.'], ['El servicio', 'Si necesitas corte, barba o ambos.'], ['La cita', 'La duración indicada y el horario que eliges en SQUIRE.']],
-  howNote: 'Estas ideas se sustituyen por tres principios reales solo cuando Johnny los apruebe. Sin prometer puntualidad absoluta ni cortes sin prisas sin evidencia.',
-  bookCardH: 'Cuando quieras', bookCardP: 'Consulta directamente los horarios de Johnny en SQUIRE.',
-  workEyebrow: 'Trabajo real', workH: 'Mira el trabajo de Johnny', workP: 'Observa los detalles desde distintos ángulos.',
-  workNote: 'Verificar la autoría de Johnny en cada foto antes de que los pies digan “· Johnny”.',
-  explore: 'Explorar la galería →',
-  shopEyebrow: 'La barbería', shopH: 'Conoce el espacio', shopP: 'Mira la barbería antes de venir y consulta los detalles para llegar.',
-  shopNote: 'La foto del interior viene del perfil de Google Business: confirmar que muestra la barbería actual. Cualquier descripción de cultura, raíces o música requiere aprobación del dueño.',
-  planVisit: 'Planear tu visita →',
-  teamNote: 'Otros barberos: solo equipo confirmado por el dueño (nombre, función, retrato, enlace de SQUIRE). Oculto en producción hasta entonces.',
-  closingH: 'Elige tu cita', closingP: 'Compara los servicios o consulta directamente los horarios de Johnny.', seeServices: 'Ver servicios →',
+  title: `${business.owner}, barbero en ${city} | ${business.name}`,
+  desc: `Conoce a ${business.owner} en ${business.name}, ${city}. Mira fotos de cortes, planea tu primera visita y consulta las citas de la barbería en SQUIRE.`,
+  eyebrow: business.name, h1: `Conoce a ${business.owner}`, lead: `Johnny es el barbero y dueño de ${business.name} en ${city}.`,
+  howEyebrow: 'Tu primera visita', howH: '¿Qué corte tienes en mente?',
+  how: [['Largo', '¿Cuánto cabello quieres dejarte arriba?'], ['Lados y nuca', 'Muestra dónde quieres que empiece el degradado o cómo te gusta la nuca.'], ['Barba', 'Señala las zonas donde quieres conservar el largo.']],
+  bookCardH: '¿Buscas a Johnny?', bookCardP: 'Llama a la barbería para preguntar por sus horarios.',
+  workEyebrow: 'Galería', workH: 'Ideas para tu corte', workP: 'Compara los lados, la nuca y el largo de arriba. Trae una foto de los detalles que te gustan.',
+  workNote: 'Indica quién hizo cada corte si quieres que agreguemos nombres a las fotos.',
+  explore: 'Ver la galería →',
+  shopEyebrow: 'Ubicación', shopH: `Visítanos en ${city}`, shopP: street.verified ? `Estamos en ${street.value}. Consulta cómo llegar o llámanos antes de salir.` : 'Consulta cómo llegar o llámanos antes de salir.',
+  planVisit: 'Mapa y teléfono →',
+  seeServices: 'Ver todos los servicios →',
 };
 const work = pick('fringe', 'midCrop', 'lowTaper', 'tied', 'cross', 'textMid');
 const featurePhoto = photos.temple;
@@ -68,30 +57,20 @@ const featurePhoto = photos.temple;
 <Base lang={lang} routeKey="about" title={c.title} description={c.desc}
   schema={[personJohnny(), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
   <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-strop-still-life" withSide>
-    <div class="btn-row"><BookBtn id="hero-book" location="hero" service="johnny">{u.bookJohnny}</BookBtn></div>
-    <Pending lang={lang}>{c.heroNote}</Pending>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     <Portrait slot="side" lang={lang} />
   </InnerHero>
 
-  <section class="section surface-light" aria-labelledby="story-h">
-    <div class="container narrow">
-      <SectionHeading eyebrow={c.storyEyebrow} title={c.storyH} id="story-h" />
-      <p class="prose">{c.story}</p>
-      <Pending lang={lang}>{c.storyNote}</Pending>
-    </div>
-  </section>
-
   <section class="section surface-sand" aria-labelledby="how-h">
     <div class="container">
-      <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" intro={c.howP} />
+      <SectionHeading eyebrow={c.howEyebrow} title={c.howH} id="how-h" />
       <div class:list={['feature reveal', { 'no-media': !photoAllowed(featurePhoto) && !PREVIEW_MODE }]}>
-        {(photoAllowed(featurePhoto) || PREVIEW_MODE) && <div class="feature-img">{photoAllowed(featurePhoto) ? <Photo photo={featurePhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} />}</div>}
+        {(photoAllowed(featurePhoto) || PREVIEW_MODE) && <div class="feature-img">{photoAllowed(featurePhoto) ? <Photo photo={featurePhoto} lang={lang} sizes="(min-width:1024px) 480px, 100vw" /> : <PhotoSoon lang={lang} label={u.photoSoon} />}</div>}
         <div class="feature-panel">
           {c.how.map(([h, p]) => <div class="mini"><h3>{h}</h3><p>{p}</p></div>)}
-          <div class="mini dark"><h3>{c.bookCardH}</h3><p>{c.bookCardP}</p><div class="mt-4"><BookBtn location="service" service="johnny" class="btn-full">{u.bookJohnny}</BookBtn></div></div>
+          <div class="mini dark"><h3>{c.bookCardH}</h3><p>{c.bookCardP}</p><div class="mt-4"><CallLink location="service" class="btn btn-ghost btn-full"><Icon name="phone" />{u.call}</CallLink></div></div>
         </div>
       </div>
-      <Pending lang={lang}>{c.howNote}</Pending>
     </div>
   </section>
 
@@ -109,14 +88,12 @@ const featurePhoto = photos.temple;
       <div class="split-img"><Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" /></div>
       <div>
         <SectionHeading eyebrow={c.shopEyebrow} title={c.shopH} id="shop-h" intro={c.shopP} />
-        <Pending lang={lang}>{c.shopNote}</Pending>
         <p><a class="link-arrow" href={r('visit')}>{c.planVisit}</a></p>
-        {PREVIEW_MODE && <Pending lang={lang}>{c.teamNote}</Pending>}
       </div>
     </div>
   </section>
 
-  <CtaBand lang={lang} title={c.closingH} text={c.closingP} service="johnny" bookLabel={u.bookJohnny} call={false}>
+  <CtaBand lang={lang}>
     <p><a class="link-arrow" href={r('services')}>{c.seeServices}</a></p>
   </CtaBand>
 </Base>

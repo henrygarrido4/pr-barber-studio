@@ -1,21 +1,22 @@
-/** Shared copy (site-copy.md "Shared copy" table + design-system labels). */
+/** Shared EN/ES copy for the shop and its booking links. */
+import { business } from '../config/site';
+import type { Service } from '../data/services';
 import type { Lang } from '../data/routes';
 
 export const ui = {
   en: {
     nav: { services: 'Services', kids: 'Kids & Family', gallery: 'Gallery', about: 'About', aboutMenu: 'About Johnny', visit: 'Visit' },
     book: 'Book on SQUIRE',
-    bookJohnny: 'Book with Johnny on SQUIRE',
     call: 'Call',
     directions: 'Directions',
     getDirections: 'Get directions',
-    handoff: 'Booking opens on SQUIRE. Check available appointments there.',
-    closingH: 'Ready to choose your appointment?',
-    closingP: 'Choose your service and check available times on SQUIRE.',
+    handoff: 'All booking links open the shop’s page on SQUIRE.',
+    closingH: 'Ready to book?',
+    closingP: 'Check available times on the shop’s SQUIRE page.',
     footerLinks: { services: 'Services', kids: 'Kids', gallery: 'Gallery', about: 'About', visit: 'Visit', reviews: 'Reviews', faq: 'FAQ', book: 'Book' },
-    footerNote: 'Booking is handled by SQUIRE.',
-    footerBookLine: 'Choose your service and check available times on SQUIRE.',
-    copyright: '© 2026 P.R. Barber Studio',
+    footerNote: 'Online booking through SQUIRE.',
+    footerBookLine: 'Find a time for your next cut.',
+    copyright: `© 2026 ${business.name}`,
     switchLabel: 'Español',
     switchShort: 'ES',
     switchAria: 'Ver esta página en español',
@@ -34,15 +35,14 @@ export const ui = {
     skip: 'Skip to content',
     pending: 'Owner input needed',
     star: 'Unconfirmed: owner to verify',
-    photoSoon: 'Photo coming soon',
+    photoSoon: 'Photo needed',
     photoConsent: 'Photos marked ★ need the client’s consent before they go live.',
-    mapTitle: 'Map: P.R. Barber Studio in Humble, TX',
+    mapTitle: `Map of ${business.name} in ${business.address.city}, ${business.address.region}`,
     min: 'min',
     table: { service: 'Service', time: 'Time', price: 'Price', included: 'Included', scope: 'Scope', book: 'Book' },
     bookThis: 'Book this',
     youAreHere: "You're here",
-    fullService: 'Full service',
-    hotTowels: 'Hot towels included',
+    hotTowels: 'Hot towels',
     reviews: {
       carousel: 'carousel', slide: 'review',
       of: (i: number, n: number) => `${i} of ${n}`,
@@ -54,17 +54,16 @@ export const ui = {
   es: {
     nav: { services: 'Servicios', kids: 'Niños y familia', gallery: 'Galería', about: 'Nosotros', aboutMenu: 'Conoce a Johnny', visit: 'Visítanos' },
     book: 'Reserva en SQUIRE',
-    bookJohnny: 'Reserva con Johnny en SQUIRE',
     call: 'Llamar',
     directions: 'Cómo llegar',
     getDirections: 'Ver cómo llegar',
-    handoff: 'La reserva continúa en SQUIRE. Consulta ahí los horarios disponibles.',
-    closingH: '¿Ya tienes un corte en mente?',
-    closingP: 'Elige tu servicio y consulta los horarios disponibles en SQUIRE.',
+    handoff: 'Todos los enlaces de reserva abren la página de la barbería en SQUIRE.',
+    closingH: '¿Quieres reservar?',
+    closingP: 'Consulta las citas disponibles en la página de la barbería en SQUIRE.',
     footerLinks: { services: 'Servicios', kids: 'Niños', gallery: 'Galería', about: 'Nosotros', visit: 'Visítanos', reviews: 'Opiniones', faq: 'Preguntas frecuentes', book: 'Reservar' },
-    footerNote: 'Las reservas se realizan en SQUIRE.',
-    footerBookLine: 'Elige tu servicio y consulta los horarios disponibles en SQUIRE.',
-    copyright: '© 2026 P.R. Barber Studio',
+    footerNote: 'Reservas en línea con SQUIRE.',
+    footerBookLine: 'Busca una hora para tu próximo corte.',
+    copyright: `© 2026 ${business.name}`,
     switchLabel: 'English',
     switchShort: 'EN',
     switchAria: 'View this page in English',
@@ -83,14 +82,13 @@ export const ui = {
     skip: 'Saltar al contenido',
     pending: 'Falta información del dueño',
     star: 'Sin confirmar: el dueño debe verificarlo',
-    photoSoon: 'Foto próximamente',
+    photoSoon: 'Falta la foto',
     photoConsent: 'Las fotos con ★ necesitan el permiso del cliente antes de publicarse.',
-    mapTitle: 'Mapa: P.R. Barber Studio en Humble, TX',
+    mapTitle: `Mapa de ${business.name} en ${business.address.city}, ${business.address.region}`,
     min: 'min',
     table: { service: 'Servicio', time: 'Duración', price: 'Precio', included: 'Incluye', scope: 'Alcance', book: 'Reservar' },
     bookThis: 'Reservar',
     youAreHere: 'Estás aquí',
-    fullService: 'Servicio completo',
     hotTowels: 'Toallas calientes',
     reviews: {
       carousel: 'carrusel', slide: 'opinión',
@@ -103,3 +101,13 @@ export const ui = {
 } as const;
 
 export const t = (lang: Lang) => ui[lang];
+
+// The menu names identify the options. Booking opens the shop, and the scope
+// of each beard service still needs confirmation, including in Spanish.
+export function menuItem(service: Service): Service {
+  let gloss = service.gloss;
+  if (!service.verified && service.id.includes('beard')) {
+    gloss = { ...gloss, es: service.group === 'adult' ? 'corte y barba' : 'solo barba' };
+  }
+  return { ...service, gloss, book: { en: ui.en.book, es: 'Reservar en SQUIRE' } };
+}
