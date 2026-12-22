@@ -30,14 +30,14 @@ The bilingual (EN + ES) marketing site for PR Barber Studio, Houston, TX.
 
 ## Customer preview, owner preview and production
 
-Local development and Netlify use the customer preview. It hides drafts, applies every production content and photo gate, and keeps indexing and analytics off. To reproduce the Netlify build in `site/`, run `PREVIEW_MODE=customer npm run build && PREVIEW_MODE=customer npm run check`.
+Local development and Netlify deploy previews use the customer preview. It hides drafts, applies every production content and photo gate, and keeps indexing and analytics off. To reproduce a deploy preview in `site/`, run `PREVIEW_MODE=customer npm run build && PREVIEW_MODE=customer npm run check`.
 
 The shop name, address, phone, hours, Instagram, SQUIRE links and publication gates live in **`src/config/site.ts`**. SQUIRE and in-shop prices are in `src/data/services.ts`. The canonical origin is in `src/config/origin.mjs`, visit details are in `src/data/visit.ts`, and photos and consent are in `src/data/photos.ts`. A fact marked `verified: false` is a **★ placeholder**.
 
 - `npm run build` is a **preview** build (default, `PREVIEW_MODE` unset). Every page is `noindex`, `robots.txt` disallows all, the sitemap has no entries, ★ facts show a yellow ★ marker, and owner-pending slots show dashed "★ Owner input needed" notes. Use it for board/owner review.
 - `PREVIEW_MODE=false SITE_URL=https://www.<domain> npm run build` is a **production** build. It suppresses every unverified fact, owner note, unconsented photo and gated module (reviews band and `/reviews/` sitemap entry, policies, dad + son steps, unverified phone and Call links). It also drops unverified prices from the page. Only published pages become indexable. Use the same environment variables for `npm run check` as for the build.
 
-**Never deploy production until** the owner has confirmed the facts in `site.ts`, the prices in `services.ts`, photo consent, and the domain.
+Production publishes approved content only. Keep pending policies and reviews behind their gates until confirmed.
 
 ## SEO / analytics implementation
 
@@ -52,16 +52,13 @@ The shop name, address, phone, hours, Instagram, SQUIRE links and publication ga
   - A plain click or Enter on a Book or Directions link (same tab, another site) waits for GTM/gtag to confirm the event, at most 1 s (`NAV_WAIT_MS`), and leaves at once if the tag script fails. Modified clicks, middle-clicks and `tel:` are never held. Delivery limits: [adaptation doc §Tracking](../docs/auralink-adaptation.md#outbound-clicks-and-delivery-limits).
 - Response headers (`public/_headers`, read by Netlify and Cloudflare Pages): `nosniff`, referrer policy, `X-Frame-Options`, a minimal Permissions-Policy, and a one-year immutable cache for `/_astro/*`. No CSP yet.
 
-## Deploy (Cloudflare Pages)
+## Deploy on Netlify
 
-1. Connect the repo and set **root directory** `site`, **build command** `npm run build && npm run check`, **output** `dist`.
-2. Env vars: `PREVIEW_MODE=false`, `SITE_URL=https://www.<domain>`, `NODE_VERSION=22`, and the shop's own analytics IDs when they exist (`PUBLIC_GTM_ID` or `PUBLIC_GA4_ID`, `PUBLIC_CLARITY_ID`). Tags stay off until `gates.analyticsNotice` is opened.
-3. Add the custom domain in Pages → DNS (CNAME to the Pages project). SSL is automatic. Pick one hostname (www or apex) and 301 the other to it.
-4. After the first deploy: submit `/sitemap.xml` in Search Console and spot-check the canonical/hreflang tags.
+The GitHub production branch `main` deploys to [prbarberstudio.com](https://prbarberstudio.com/). Netlify builds in `site/`, runs `npm run build && npm run check` and publishes `dist/`. Only the production context uses `PREVIEW_MODE=false` and the approved domain. The build checks the response headers, robots directives, sitemap and publication gates.
 
-Keep a separate preview deployment (the default `PREVIEW_MODE`) for owner review. It is noindex.
+Namecheap BasicDNS manages the domain. The root ALIAS points to `apex-loadbalancer.netlify.com` and the `www` CNAME points to `prbarberstudios.netlify.app`. Netlify manages HTTPS and sends `www` traffic to the root domain. No email records are needed for hosting.
 
-**Netlify** reads `netlify.toml` at the repo root (base `site`, build `npm run build && npm run check`, publish `dist`). It sets `PREVIEW_MODE=customer` and sends `X-Robots-Tag: noindex, nofollow, noimageindex` on every file, including photos. At launch, change the mode in that file to `false`, set the approved domain and remove the `[[headers]]` block in the same change.
+Use `npm run dev` to see the same content locally. Preview builds add an `X-Robots-Tag` header to every response, including photos. Keep the owner review build with draft notes local.
 
 ## Where things are
 

@@ -1,5 +1,5 @@
 # Response headers for Netlify and Cloudflare Pages (both read this file from the publish directory).
-# The preview-only X-Robots-Tag lives in ../netlify.toml.
+# The Astro build adds X-Robots-Tag to preview output only.
 #
 # No Content-Security-Policy yet: the pages use inline scripts and styles (Astro, JSON-LD), so a CSP needs
 # hashes and must allow the Maps iframe and whichever analytics hosts are configured (site/README.md,

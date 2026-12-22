@@ -1,8 +1,5 @@
-# The Astro site lives in site/, not the repo root.
-# The customer preview keeps the review site out of search and hides draft content.
-# Set PREVIEW_MODE=false only after the owner signs off (see site/README.md).
-# `npm run check` fails the deploy if the build breaks a publication rule (minors' or unconsented photos in
-# production, analytics config without gates.analyticsNotice, broken links or hreflang). Response headers: site/public/_headers.
+# Only production publishes a sitemap. Branch and pull request builds hide
+# draft content and generate noindex headers for all files, including images.
 [build]
   base = "site"
   command = "npm run build && npm run check"
@@ -12,10 +9,14 @@
   NODE_VERSION = "22"
   PREVIEW_MODE = "customer"
 
-# Netlify serves the customer preview, which must not be indexed. The pages' noindex
-# meta doesn't cover image files, so keep every response out of search and image search. Remove this block in the same change that sets
-# PREVIEW_MODE=false (audit F-03, docs/research/seo-aeo-geo-audit-2026-11.md).
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow, noimageindex"
+[context.production.environment]
+  PREVIEW_MODE = "false"
+  SITE_URL = "https://prbarberstudio.com"
+
+# Keep old shared links working at their original paths, including /es/.
+# Netlify already sends www to the primary domain.
+[[redirects]]
+  from = "https://prbarberstudios.netlify.app/*"
+  to = "https://prbarberstudio.com/:splat"
+  status = 301
+  force = true

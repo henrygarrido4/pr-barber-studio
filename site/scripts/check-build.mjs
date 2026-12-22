@@ -35,6 +35,14 @@ if (mode !== undefined && (isPreview !== (mode !== 'false' && mode !== 'customer
   errors.push('build mode does not match PREVIEW_MODE');
 }
 if (isPreview && !noindex) errors.push('owner preview must not be indexed');
+const headers = fs.readFileSync(path.join(dist, '_headers'), 'utf8');
+const previewHeader = /^\/\*\s*\n\s*X-Robots-Tag: noindex, nofollow, noimageindex$/mi.test(headers);
+if (noindex ? !previewHeader : /^\s*X-Robots-Tag:.*noindex/im.test(headers)) {
+  errors.push('response headers disagree with the indexing mode');
+}
+if (process.env.CONTEXT === 'production' && (noindex || SITE !== defaultOrigin)) {
+  errors.push('Netlify production needs the approved origin and an indexable home page');
+}
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const entries = attr(sitemap, /<url>([\s\S]*?)<\/url>/g);
 const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);

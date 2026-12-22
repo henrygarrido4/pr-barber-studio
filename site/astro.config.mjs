@@ -37,6 +37,20 @@ function pruneUnreferencedImages() {
   };
 }
 
+/** @returns {import('astro').AstroIntegration} */
+function previewHeaders() {
+  return {
+    name: 'preview-headers',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        if (process.env.PREVIEW_MODE === 'false') return;
+        // HTML robots tags alone cannot keep individual photos out of search.
+        fs.appendFileSync(new URL('_headers', dir), '\n/*\n  X-Robots-Tag: noindex, nofollow, noimageindex\n');
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: process.env.SITE_URL || defaultOrigin,
   output: 'static',
@@ -45,5 +59,5 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'auto' },
   image: { responsiveStyles: false },
   compressHTML: true,
-  integrations: [pruneUnreferencedImages()],
+  integrations: [pruneUnreferencedImages(), previewHeaders()],
 });
