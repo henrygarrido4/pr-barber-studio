@@ -3,7 +3,7 @@ import '../styles/global.css';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { PREVIEW_MODE, business, analyticsConfig } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
-import { abs, graph } from '../data/schema';
+import { abs, alternates, graph } from '../data/schema';
 import { socialImage, type SocialImage } from '../data/images';
 import { shopInterior } from '../data/photos';
 import { t } from '../i18n/ui';
@@ -30,9 +30,9 @@ const analytics = analyticsConfig();
 const u = t(lang);
 const isHome = routeKey === 'home';
 const canonical = abs(routes[routeKey][lang]);
-const pair = routes[routeKey];
 const published = isPublished(routeKey) && !notFound;
-const robots = PREVIEW_MODE || !published || notFound ? 'noindex, nofollow' : 'index, follow';
+const indexable = published && !PREVIEW_MODE;
+const robots = indexable ? 'index, follow' : 'noindex, nofollow, noimageindex';
 const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format("woff2")}`;
 ---
 <!doctype html>
@@ -44,30 +44,32 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     {!notFound && <link rel="canonical" href={canonical} />}
-    {published && <>
-      <link rel="alternate" hreflang="en-US" href={abs(pair.en)} />
-      <link rel="alternate" hreflang="es-US" href={abs(pair.es)} />
-      <link rel="alternate" hreflang="x-default" href={abs(pair.en)} />
-    </>}
+    {published && alternates(routeKey).map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
     <meta name="theme-color" content="#181818" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap.xml" />
+    {indexable && <link rel="sitemap" href="/sitemap.xml" />}
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={fontFace} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={business.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
-    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_US' : 'en_US'} />
-    <meta property="og:image" content={abs(og.url)} />
-    <meta property="og:image:width" content={String(og.width)} />
-    <meta property="og:image:height" content={String(og.height)} />
-    <meta property="og:image:alt" content={og.alt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={abs(og.url)} />
-    <meta name="twitter:image:alt" content={og.alt} />
+    {!notFound && <>
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content={business.name} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+      {published && <meta property="og:locale:alternate" content={lang === 'en' ? 'es_US' : 'en_US'} />}
+      <meta property="og:image" content={abs(og.url)} />
+      <meta property="og:image:width" content={String(og.width)} />
+      <meta property="og:image:height" content={String(og.height)} />
+      <meta property="og:image:alt" content={og.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={abs(og.url)} />
+      <meta name="twitter:image:alt" content={og.alt} />
+    </>}
     <slot name="head" />
     <script is:inline>document.documentElement.classList.remove('no-js')</script>
     {schema.length > 0 && <JsonLd data={graph(...schema)} />}
