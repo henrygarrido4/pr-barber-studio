@@ -490,6 +490,15 @@ const stickyRotate = async (browser) => {
     await pg.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await wait(500);
     await expectBar(away, "sticky bar still there over the hero Book button");
+    // A jump can cross the whole button in a single frame on a short screen.
+    await pg.setViewport(landscape);
+    await wait(400);
+    await pg.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await wait(400);
+    await expectBar(usable, "sticky bar missed a jump to the bottom in landscape");
+    await pg.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await wait(400);
+    await expectBar(away, "sticky bar stayed over the top of the page in landscape");
     expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
     await pg.close();
   }
@@ -505,6 +514,10 @@ const galleryTabs = (P) => async (browser) => {
   );
   const total = await pg.$$eval("[data-gallery] a", (as) => as.length);
   expect(total > 0, `${P}: no gallery links to tab through`);
+  expect(
+    await pg.$eval("[data-filter-bar] .container", (el) => el.scrollWidth <= el.clientWidth + 1),
+    `${P}: the last filter is clipped on a small phone`,
+  );
   const settle = () =>
     pg.evaluate(
       () =>

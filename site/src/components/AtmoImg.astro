@@ -6,7 +6,7 @@ import { getImage } from 'astro:assets';
 import { atmo, type AtmoName } from '../data/images';
 interface Props {
   name: AtmoName;
-  /** Optional portrait-orientation file used below 1024px (home hero). */
+  /** Below 1024px use a smaller rendition of the same image or a dedicated portrait crop. */
   mobile?: AtmoName;
   width?: number;
   mobileWidth?: number;
