@@ -40,6 +40,7 @@ function pruneUnreferencedImages() {
 export default defineConfig({
   site: process.env.SITE_URL || 'https://pr-barber-studio.example',
   output: 'static',
+  devToolbar: { enabled: false },
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   image: { responsiveStyles: false },

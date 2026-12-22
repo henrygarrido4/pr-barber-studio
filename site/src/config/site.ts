@@ -7,10 +7,12 @@
  * ★ = unconfirmed. `verified: false` means the value is a research candidate or a
  *     placeholder that the owner has NOT approved yet (see docs/content/site-copy.md).
  *
- * PREVIEW_MODE (default true):
+ * PREVIEW_MODE environment variable:
  *   true  → every page is `noindex`; ★ facts render with a visible ★ marker and
  *           owner-pending slots render as dashed "★ Owner input needed" notes,
  *           so the board can review the full layout.
+ *   customer → same content gates as production, with indexing and analytics off.
+ *              Default for local dev and the Netlify review site.
  *   false → production: unverified facts, owner-pending notes, unconsented photos
  *           and gated pages are suppressed (no ★ ever reaches the public).
  * Set with the env var PREVIEW_MODE=false at build time.
@@ -28,7 +30,10 @@ const env: Record<string, string | undefined> = {
   ...(typeof process !== 'undefined' ? process.env : {}),
 };
 
-export const PREVIEW_MODE: boolean = String(env.PREVIEW_MODE ?? 'true') !== 'false';
+const mode = env.PREVIEW_MODE || (import.meta.env?.DEV ? 'customer' : 'true');
+// Only the owner preview renders draft content. Only an explicit launch enables indexing.
+export const PREVIEW_MODE = mode !== 'false' && mode !== 'customer';
+export const NOINDEX = mode !== 'false';
 
 /** ★ Canonical domain is not decided yet. `.example` is a reserved, obviously-fake TLD. */
 export const SITE_URL: string = (env.SITE_URL as string) || 'https://pr-barber-studio.example';
@@ -164,7 +169,7 @@ export const gates = {
 /** Analytics config for the page, or null when no tag may load in this build. */
 export function analyticsConfig(): null | { gtm?: string; ga4?: string; clarity?: string; hosts: string[] } {
   const { gtm, ga4, clarity } = analyticsIds;
-  if (PREVIEW_MODE || !gates.analyticsNotice || !(gtm || ga4 || clarity)) return null;
+  if (NOINDEX || !gates.analyticsNotice || !(gtm || ga4 || clarity)) return null;
   const host = new URL(SITE_URL).hostname;
   const bare = host.replace(/^www\./, '');
   return { ...(gtm && { gtm }), ...(ga4 && { ga4 }), ...(clarity && { clarity }), hosts: [bare, `www.${bare}`] };

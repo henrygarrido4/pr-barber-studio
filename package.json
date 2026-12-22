@@ -1,0 +1,7 @@
+{
+  "name": "pr-barber-studio",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix site run dev --"
+  }
+}

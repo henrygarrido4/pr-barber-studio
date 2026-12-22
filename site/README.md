@@ -15,7 +15,8 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 | Command | What it does |
 |---|---|
 | `npm install` | Install dependencies (Node 20+). |
-| `npm run dev` | Dev server at http://localhost:4321 |
+| `npm run dev` | Customer view at http://localhost:4321 and http://localhost:4321/es/ (also works from the repo root) |
+| `PREVIEW_MODE=true npm run dev` | Local owner review with draft facts and notes |
 | `npm run build` | Static build to `dist/` (preview mode by default; see below) |
 | `npm run preview` | Serve the built `dist/` |
 | `npm run check` | Checks all 24 pages for unique titles and descriptions, consistent search and social metadata, correct indexing rules, one H1, `lang`, self-canonical, reciprocal hreflang + x-default, language switch target, internal links/anchors, JSON-LD parses with no Review/AggregateRating, sized `og:image` with alt, own JS ≤60 KB, ≤2 font files, no iframes except the Maps embed, no tag `<script src>` in markup, no analytics config unless production with `gates.analyticsNotice` open, and in production no client photo (`adultPhotoConsent`) or minor's photo (`minorPhotoConsent`) while its gate is closed, nor any photo marked `consentPending`. Netlify runs it after every build, so a failure stops the deploy |
@@ -27,7 +28,9 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 | `node scripts/behavior-check.mjs` | Either build mode: menu focus trap/Esc/focus return, visible focus, sticky-bar reveal (no Book on `/book/`), Book/Directions events, Call links present only where the phone may show, fades strip keyboard scrolling |
 | `npm run screenshots [-- /path/ …]` | Full-page PNGs at 390 and 1440 px into `.screenshots/` (uses the system Chrome; set `CHROME_PATH` if it is not at `/Applications/Google Chrome.app`) |
 
-## Preview vs production builds
+## Customer preview, owner preview and production
+
+Local development and Netlify use the customer preview. It hides drafts, applies every production content and photo gate, and keeps indexing and analytics off. To reproduce the Netlify build in `site/`, run `PREVIEW_MODE=customer npm run build && PREVIEW_MODE=customer npm run check`.
 
 All business facts live in **`src/config/site.ts`**: NAP, phone, hours, SQUIRE links, domain and publication gates. Prices are in `src/data/services.ts`, and photos and consent are in `src/data/photos.ts`. A fact marked `verified: false` is a **★ placeholder**.
 
@@ -58,7 +61,7 @@ All business facts live in **`src/config/site.ts`**: NAP, phone, hours, SQUIRE l
 
 Keep a separate preview deployment (the default `PREVIEW_MODE`) for owner review. It is noindex.
 
-**Netlify** reads `netlify.toml` at the repo root (base `site`, build `npm run build && npm run check`, publish `dist`), which deploys that preview build. It also sends `X-Robots-Tag: noindex, nofollow, noimageindex` on every file, because the preview's photos aren't covered by the pages' noindex meta. For production, set the same env vars above in Site configuration → Environment variables and remove that `[[headers]]` block in the same change.
+**Netlify** reads `netlify.toml` at the repo root (base `site`, build `npm run build && npm run check`, publish `dist`). It sets `PREVIEW_MODE=customer` and sends `X-Robots-Tag: noindex, nofollow, noimageindex` on every file, including photos. At launch, change the mode in that file to `false`, set the approved domain and remove the `[[headers]]` block in the same change.
 
 ## Where things are
 

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import { PREVIEW_MODE, business, analyticsConfig } from '../config/site';
+import { NOINDEX, business, analyticsConfig } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
 import { abs, alternates, graph } from '../data/schema';
 import { socialImage, type SocialImage } from '../data/images';
@@ -31,7 +31,7 @@ const u = t(lang);
 const isHome = routeKey === 'home';
 const canonical = abs(routes[routeKey][lang]);
 const published = isPublished(routeKey) && !notFound;
-const indexable = published && !PREVIEW_MODE;
+const indexable = published && !NOINDEX;
 const robots = indexable ? 'index, follow' : 'noindex, nofollow, noimageindex';
 const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format("woff2")}`;
 ---

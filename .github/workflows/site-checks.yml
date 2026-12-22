@@ -1,4 +1,4 @@
-# Site checks on every pull request and push to main: types, unit tests, then both build modes with the
+# Site checks on every pull request and push to main: types, unit tests, then all build modes with the
 # post-build and behavior checks, and the tracking and outbound-click checks against the production build
 # (tags stubbed, every request answered locally, nothing sent).
 name: Site checks
@@ -40,6 +40,10 @@ jobs:
         run: node scripts/behavior-check.mjs
         env:
           CHROME_PATH: /usr/bin/google-chrome
+      - name: Netlify customer preview + checks
+        run: npm run build && npm run check
+        env:
+          PREVIEW_MODE: customer
       - name: Production build + checks
         run: npm run build && npm run check
         env:

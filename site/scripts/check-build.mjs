@@ -26,10 +26,14 @@ const attr = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
 const pages = Object.entries(expected).flatMap(([en, es]) => [[en, 'en-US', en, es], [es, 'es-US', en, es]]);
 const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
 const reviewsOpen = /reviews:\s*true/.test(siteTs);
-const isPreview = read('/').includes('data-placeholder="pending"');
-if (process.env.PREVIEW_MODE !== undefined && isPreview !== (process.env.PREVIEW_MODE !== 'false')) {
+const home = read('/');
+const isPreview = home.includes('data-placeholder="pending"');
+const noindex = home.includes('name="robots" content="noindex');
+const mode = process.env.PREVIEW_MODE;
+if (mode !== undefined && (isPreview !== (mode !== 'false' && mode !== 'customer') || noindex !== (mode !== 'false'))) {
   errors.push('build mode does not match PREVIEW_MODE');
 }
+if (isPreview && !noindex) errors.push('owner preview must not be indexed');
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const entries = attr(sitemap, /<url>([\s\S]*?)<\/url>/g);
 const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);
@@ -67,7 +71,8 @@ for (const [p, lang, en, es] of pages) {
   const canonicals = attr(html, /<link rel="canonical" href="([^"]+)"/g);
   if (canonicals.length !== 1 || canonicals[0] !== canonical) errors.push(`${p}: expected one self-canonical`);
   const published = isPreview || en !== '/reviews/' || reviewsOpen;
-  const shouldIndex = published && !isPreview;
+  if (!isPreview && /data-placeholder=|class="preview-banner/.test(html)) errors.push(`${p}: owner notes in customer content`);
+  const shouldIndex = published && !noindex;
   const robots = attr(html, /<meta name="robots" content="([^"]+)"/g);
   if (robots.length !== 1 || robots[0] !== (shouldIndex ? 'index, follow' : 'noindex, nofollow, noimageindex')) errors.push(`${p}: wrong robots directive`);
   checkAlternates(html, en, es, p, published);
@@ -108,7 +113,7 @@ for (const [p, lang, en, es] of pages) {
 {
   const siteTsText = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
   const noticeOpen = /analyticsNotice:\s*true/.test(siteTsText);
-  const previewBuild = read('/').includes('data-placeholder="pending"');
+  const previewBuild = noindex;
   const withConfig = pages.filter(([p]) => fs.existsSync(fileFor(p)) && read(p).includes('id="analytics-config"')).map(([p]) => p);
   if (withConfig.length && (previewBuild || !noticeOpen)) errors.push(`analytics config shipped in a ${previewBuild ? 'preview' : 'production'} build with the notice gate ${noticeOpen ? 'open' : 'closed'}: ${withConfig.slice(0, 3).join(', ')}…`);
   const ids = ['PUBLIC_GTM_ID', 'PUBLIC_GA4_ID', 'PUBLIC_CLARITY_ID'].filter((k) => process.env[k]);
@@ -138,9 +143,9 @@ if (fonts.length > 2) errors.push(`${fonts.length} font files (budget 2)`);
 // Preview and held pages must never be advertised as indexable URLs.
 if (locs.length !== indexable.size || entries.length !== locs.length || locs.some((loc) => !indexable.has(loc))) errors.push('sitemap: unexpected or duplicate URLs');
 const robotsTxt = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').replace(/^#.*$/gm, '').trim().replace(/\s*\n\s*/g, '\n');
-const directives = isPreview ? 'User-agent: *\nDisallow: /' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml`;
+const directives = noindex ? 'User-agent: *\nDisallow: /' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml`;
 if (robotsTxt !== directives) errors.push('robots.txt does not match the build mode or sitemap');
-if (!isPreview && SITE.endsWith('.example')) warn.push('Local production test uses a reserved domain. Set SITE_URL before launch.');
+if (!noindex && SITE.endsWith('.example')) warn.push('Local production test uses a reserved domain. Set SITE_URL before launch.');
 const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
 if (!notFound.includes('name="robots" content="noindex') || /rel="(?:canonical|alternate)"|property="og:url"/.test(notFound)) errors.push('404: must be noindex without a canonical, hreflang or og:url');
 

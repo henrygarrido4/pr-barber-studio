@@ -1,6 +1,6 @@
 # The Astro site lives in site/, not the repo root.
-# PREVIEW_MODE is left unset on purpose: this deploys the noindex preview (★ markers visible)
-# for owner review. Set PREVIEW_MODE=false only after the owner signs off (see site/README.md).
+# The customer preview keeps the review site out of search and hides draft content.
+# Set PREVIEW_MODE=false only after the owner signs off (see site/README.md).
 # `npm run check` fails the deploy if the build breaks a publication rule (minors' or unconsented photos in
 # production, analytics config without gates.analyticsNotice, broken links or hreflang). Response headers: site/public/_headers.
 [build]
@@ -10,8 +10,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  PREVIEW_MODE = "customer"
 
-# Netlify serves the preview build (★ markers, owner input notes), which must not be indexed. The pages' noindex
+# Netlify serves the customer preview, which must not be indexed. The pages' noindex
 # meta doesn't cover image files, so keep every response out of search and image search. Remove this block in the same change that sets
 # PREVIEW_MODE=false (audit F-03, docs/research/seo-aeo-geo-audit-2026-11.md).
 [[headers]]

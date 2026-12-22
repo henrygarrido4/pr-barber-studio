@@ -1,12 +1,12 @@
 // Sitemap of published canonical URLs only, with reciprocal xhtml:link hreflang alternates.
 import type { APIRoute } from 'astro';
 import { routes, isPublished, type RouteKey } from '../data/routes';
-import { PREVIEW_MODE } from '../config/site';
+import { NOINDEX } from '../config/site';
 import { abs, alternates } from '../data/schema';
 
 export const GET: APIRoute = () => {
   // Build time is not a content change date. Omit lastmod until we have real per-page dates.
-  const urls = PREVIEW_MODE ? [] : (Object.keys(routes) as RouteKey[]).filter(isPublished).flatMap((k) => {
+  const urls = NOINDEX ? [] : (Object.keys(routes) as RouteKey[]).filter(isPublished).flatMap((k) => {
     const alt = alternates(k).map(({ hreflang, href }) =>
       `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`).join('');
     return (['en', 'es'] as const).map((l) => `<url><loc>${abs(routes[k][l])}</loc>${alt}</url>`);
