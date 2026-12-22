@@ -7,6 +7,7 @@ export const ui = {
   en: {
     nav: { services: 'Services', kids: 'Kids & Family', gallery: 'Gallery', about: 'About', aboutMenu: 'About Johnny', visit: 'Visit' },
     book: 'Book on SQUIRE',
+    bookJohnny: 'Book with Johnny on SQUIRE',
     call: 'Call',
     directions: 'Directions',
     getDirections: 'Get directions',
@@ -54,6 +55,7 @@ export const ui = {
   es: {
     nav: { services: 'Servicios', kids: 'Niños y familia', gallery: 'Galería', about: 'Nosotros', aboutMenu: 'Conoce a Johnny', visit: 'Visítanos' },
     book: 'Reserva en SQUIRE',
+    bookJohnny: 'Reserva con Johnny en SQUIRE',
     call: 'Llamar',
     directions: 'Cómo llegar',
     getDirections: 'Ver cómo llegar',

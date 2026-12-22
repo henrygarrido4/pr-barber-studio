@@ -6,7 +6,6 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
-import PhotoSoon from '../components/PhotoSoon.astro';
 import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
@@ -96,10 +95,9 @@ const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
   {show(hc) && <section class="section surface-sand" aria-labelledby="inc-h">
     <div class="container">
       <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
-      <div class:list={['feature reveal', { 'no-media': !PREVIEW_MODE }]}>
-        {PREVIEW_MODE && <div class:list={['feature-img atmo-fallback', { 'has-atmo-img': towel }]}>
-          {towel && <AtmoImg name="ai-hot-towel" width={900} />}
-          <PhotoSoon lang={lang} label={u.photoSoon} />
+      <div class:list={['feature reveal', { 'no-media': !towel }]}>
+        {towel && <div class="feature-img atmo-fallback has-atmo-img">
+          <AtmoImg name="ai-hot-towel" width={900} />
         </div>}
         <div class="feature-panel">
           <div class="mini">

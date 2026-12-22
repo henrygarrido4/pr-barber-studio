@@ -11,6 +11,7 @@ import Pending from '../components/Pending.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
+import { displayName, svc } from '../data/services';
 import { t } from '../i18n/ui';
 import { photos, pick, photoAllowed } from '../data/photos';
 import { business, PREVIEW_MODE } from '../config/site';
@@ -22,6 +23,7 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const u = t(lang);
 const { city } = business.address;
+const cut = displayName(svc('hair_cut'), lang);
 const c = en ? {
   title: `Fades and Tapers in ${city} | ${business.name}`,
   desc: `Compare low fades, skin fades and tapers in ${city}. See how the sides and neckline change with each cut, then check appointments on SQUIRE.`,
@@ -30,7 +32,7 @@ const c = en ? {
   fitEyebrow: 'Choosing a fade', fitH: 'How high should the fade go?',
   fit: 'A low fade keeps more hair above the ears. A higher fade takes the shorter section farther up the sides. You can also tell your barber how short you want the base.',
   bookEyebrow: 'Appointments', bookH: 'Booking a fade',
-  book: 'Tell us which fade you want and whether you’d like beard work too. Ask about the service and price before you book.',
+  book: `Call and describe the fade you want. Ask if you should select “${cut}” on SQUIRE and what it costs. Mention if you’d like beard work too.`,
   bookNote: 'Please confirm which styles you offer, where to find them on SQUIRE and whether prices vary by style.',
   cmpEyebrow: 'Style guide', cmpH: 'Low fade, skin fade or taper?',
   stylesLabel: 'Fade examples (scroll sideways)',
@@ -49,7 +51,7 @@ const c = en ? {
   fitEyebrow: 'Tu estilo', fitH: '¿Hasta dónde quieres el degradado?',
   fit: 'Un degradado bajo deja más cabello por encima de las orejas. En uno alto, la parte corta sube más por los lados. Dile a tu barbero qué tan corta quieres la base.',
   bookEyebrow: 'Citas', bookH: 'Cómo reservar un degradado',
-  book: 'Dinos qué degradado te gusta y si también quieres arreglarte la barba. Pregunta por el servicio y el precio antes de reservar.',
+  book: `Llámanos y cuéntanos qué degradado quieres. Pregunta si debes elegir «${cut}» en SQUIRE y cuánto cuesta. Dinos si también quieres arreglarte la barba.`,
   bookNote: 'Confirma qué estilos ofreces, cómo se reservan en SQUIRE y si el precio cambia según el estilo.',
   cmpEyebrow: 'Guía de estilos', cmpH: '¿Degradado bajo, a piel o taper?',
   stylesLabel: 'Ejemplos de degradados (desplázate hacia los lados)',

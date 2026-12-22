@@ -50,7 +50,8 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
   if (en === '/' || en === '/visit/') {
     const a = shop?.address;
     const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1] ?? '';
-    const address = text(footer.match(/<address\b[^>]*>(.*?)<\/address>/s)?.[1]?.replace(/<br\s*\/?>/g, ' ') ?? '');
+    // Astro can add scoped data attributes to each line break in the footer.
+    const address = text(footer.match(/<address\b[^>]*>(.*?)<\/address>/s)?.[1]?.replace(/<br\b[^>]*>/gi, ' ') ?? '');
     if (shop?.['@id'] !== businessId || !a || address !== `${shop.name} ${a.streetAddress} ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}` ||
         !footer.includes(`href="tel:${shop.telephone}"`)) fail('HairSalon identity, address or phone differs from footer');
   }

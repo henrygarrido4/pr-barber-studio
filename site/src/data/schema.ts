@@ -6,6 +6,7 @@
 import { SITE_URL, business, hours, hoursVerified, squire, squireUrl, addressLines } from '../config/site';
 import { routes, crumbLabel, breadcrumbTrail, type Lang, type RouteKey } from './routes';
 import { services, type Service } from './services';
+import { menuItem } from '../i18n/ui';
 import { photos } from './photos';
 
 export const abs = (path: string) => new URL(path, SITE_URL).href;
@@ -106,7 +107,7 @@ export function serviceNode(s: Service, lang: Lang) {
     '@id': abs(`/#${s.schemaId}`),
     name: s.name,
     // Keep the SQUIRE name in both languages and reuse the translated label displayed beside it.
-    serviceType: s.gloss[lang] || s.name,
+    serviceType: menuItem(s).gloss[lang] || s.name,
     provider: ref(BUSINESS_ID()),
     url: abs(routes[page][lang]) + (s.anchor ? `#${s.anchor[lang]}` : ''),
   };

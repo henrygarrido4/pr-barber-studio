@@ -120,12 +120,12 @@ export const photos: Record<string, Photo> = {
   kidsTaper: p({ key: 'kidsTaper', src: kidsTaper, focal: '50% 40%', tags: ['kids'], minor: true, service: 'kids',
     caption: { en: 'Kids low taper', es: 'Taper bajo infantil' },
     alt: { en: 'Low taper fade with a slicked-back top.', es: 'Taper bajo con el cabello peinado hacia atrás.' } }),
-  // SV-2/SV-3 labels ("Line up" / "Shape up") are board-directed, not owner-confirmed (PROVENANCE.md).
-  beardLineUp: p({ key: 'beardLineUp', src: beardLineUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
-    caption: { en: 'Beard line up', es: 'Delineado de barba' },
+  // Describe the cut until Johnny matches the two photos to the SQUIRE services.
+  beardLineUp: p({ key: 'beardLineUp', src: beardLineUp, focal: '100% 50%', tags: ['beard'], service: 'haircutBeard',
+    caption: { en: 'Full beard with defined edges', es: 'Barba completa con bordes definidos' },
     alt: { en: 'Full beard with sharp, lined-up edges.', es: 'Barba completa con bordes delineados y definidos.' } }),
-  beardShapeUp: p({ key: 'beardShapeUp', src: beardShapeUp, focal: '50% 50%', tags: ['beard'], service: 'haircutBeard',
-    caption: { en: 'Beard shape up', es: 'Arreglo de barba' },
+  beardShapeUp: p({ key: 'beardShapeUp', src: beardShapeUp, focal: '0% 50%', tags: ['beard'], service: 'haircutBeard',
+    caption: { en: 'Short beard', es: 'Barba corta' },
     alt: { en: 'Short beard trimmed and shaped close to the jaw.', es: 'Barba corta recortada y perfilada junto a la mandíbula.' } }),
   // Board-supplied 2026-12-01; client consent board-confirmed 2026-12-02 (PROVENANCE.md).
   cropTaper: p({ key: 'cropTaper', src: cropTaper, focal: '42% 50%', tags: ['fades'], service: 'fades',

@@ -6,7 +6,6 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
-import PhotoSoon from '../components/PhotoSoon.astro';
 import PriceList from '../components/PriceList.astro';
 import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
@@ -39,7 +38,7 @@ const c = en ? {
   incEyebrow: 'Menu details', incH: 'Prices and appointment times',
   incNote: 'Please check both prices, appointment lengths and any extra charges.',
   diffEyebrow: 'Gallery', diffH: 'Haircut and beard photos', diffP: 'Look at how the sides blend into the beard and where the cheek line sits.',
-  before: 'Before', after: 'After', pairNote: 'Do you have matching before and after photos we can use with the client’s permission?',
+  pairNote: 'Do you have matching before and after photos we can use with the client’s permission?',
   moreBeard: 'See more styles →',
   oneEyebrow: 'Other services', oneH: 'Just a cut or just a beard trim?',
   one: `See <a class="inline-link" href="${r('haircuts')}">men’s haircuts</a> or look for beard-only options on the <a class="inline-link" href="${r('services')}">service menu</a>.`,
@@ -58,7 +57,7 @@ const c = en ? {
   incEyebrow: 'Detalles del menú', incH: 'Precios y duración de las citas',
   incNote: 'Confirma los precios, la duración de cada cita y cualquier cargo adicional.',
   diffEyebrow: 'Galería', diffH: 'Fotos de corte y barba', diffP: 'Fíjate en cómo se unen las patillas con la barba y dónde queda la línea de las mejillas.',
-  before: 'Antes', after: 'Después', pairNote: '¿Tienes fotos del antes y después del mismo corte que podamos usar con permiso del cliente?',
+  pairNote: '¿Tienes fotos del antes y después del mismo corte que podamos usar con permiso del cliente?',
   moreBeard: 'Ver más estilos →',
   oneEyebrow: 'Otros servicios', oneH: '¿Solo corte o solo barba?',
   one: `Mira los <a class="inline-link" href="${r('haircuts')}">cortes para hombre</a> o busca las opciones de barba sin corte en el <a class="inline-link" href="${r('services')}">menú de servicios</a>.`,
@@ -112,8 +111,6 @@ const heroPhoto = photos.skinBeard;
     <div class="container">
       <SectionHeading eyebrow={c.diffEyebrow} title={c.diffH} id="diff-h" intro={c.diffP} />
       <div class="grid-photos">
-        {PREVIEW_MODE && <figure><PhotoSoon lang={lang} class="wide" label={c.before} /></figure>}
-        {PREVIEW_MODE && <figure><PhotoSoon lang={lang} class="wide" label={c.after} /></figure>}
         {work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}
       </div>
       <Pending lang={lang}>{c.pairNote}{work.some((p) => p.consentPending) && ` ${u.photoConsent}`}</Pending>
