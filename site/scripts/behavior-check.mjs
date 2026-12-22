@@ -514,10 +514,13 @@ const galleryTabs = (P) => async (browser) => {
   );
   const total = await pg.$$eval("[data-gallery] a", (as) => as.length);
   expect(total > 0, `${P}: no gallery links to tab through`);
-  expect(
-    await pg.$eval("[data-filter-bar] .container", (el) => el.scrollWidth <= el.clientWidth + 1),
-    `${P}: the last filter is clipped on a small phone`,
-  );
+  for (const width of [320, 360]) {
+    await pg.setViewport({ width, height: 640, isMobile: true, hasTouch: true });
+    expect(
+      await pg.$eval("[data-filter-bar] .container", (el) => el.scrollWidth <= el.clientWidth + 1),
+      `${P}: the last filter is clipped at ${width}px`,
+    );
+  }
   const settle = () =>
     pg.evaluate(
       () =>

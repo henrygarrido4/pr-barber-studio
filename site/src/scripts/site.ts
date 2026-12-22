@@ -86,11 +86,12 @@ if (bar) {
     past = false;
     // In landscape the button can start below the fold. Observe one more screen below it
     // so an End key or anchor jump can't skip the observer on the way past the top.
+    // Use the page's own viewport when the website is embedded in the review viewer.
     new IntersectionObserver((entries) => {
       const en = entries[entries.length - 1]; // the newest state: a fast scroll can queue several
       past = !en.isIntersecting && en.boundingClientRect.top < 0;
       sync();
-    }, { rootMargin: '0px 0px 100% 0px' }).observe(heroBook);
+    }, { root: document, rootMargin: '0px 0px 100% 0px' }).observe(heroBook);
   } else sync();
   // Hide while the on-screen keyboard is open: something is being typed in, and the viewport is much shorter than
   // it was at this width. Rotating changes the width, so it starts a new baseline; × scale cancels pinch zoom.

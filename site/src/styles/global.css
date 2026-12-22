@@ -790,6 +790,7 @@ section.slim{padding:0}
 @media (max-width:479px){
   .fchip{flex:1 0 auto;justify-content:center;min-width:44px;padding-inline:clamp(5px,8vw - 19px,18px);font-size:clamp(14px,3.8vw,15px)}
 }
+@media (max-width:359px){.chipbar .container{gap:5px;padding-inline:12px}}
 /* On top of html's scroll-padding: the sticky chip row (69px) under the header */
 [data-gallery] a{scroll-margin-top:64px}
 .gallery-empty{padding:32px 0;text-align:center}
