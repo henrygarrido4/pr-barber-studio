@@ -29,7 +29,7 @@ Updated November 30, 2026 on board direction: "follow the design used at demo.aw
 | `--ink` | `#181818` | Headings on light, dark bands, header on scroll, footer |
 | `--ink-2` / `--ink-3` | `#222222` / `#2C2C2C` | Raised dark surfaces |
 | `--card-dark` | white at 7% | Cards on dark bands (the reference uses white at 10%) |
-| `--stone` | `#666666` | Body text on light |
+| `--stone` | `#585552` | Body text on light |
 | `--smoke` | `#C2C2C2` | Body text on dark |
 | `--gold` | `#E7B961` | Primary buttons, icons and dots, links and active states on dark |
 | `--gold-deep` | `#7C5817` | Gold text and icons on light. Plain `--gold` text fails contrast on cream |
@@ -82,11 +82,11 @@ Numbers match the references in [page-layouts.md](page-layouts.md) and [image-pl
 - **Inline Book** (`BookBtn variant="link"`): an underlined link at the end of a section's bottom line.
 
 ### 4.2 Header
-Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px tall after 24 px of scroll. On mobile it is solid and sticky, with a gold menu button. The wordmark has a gold scissors mark, which drops below 380 px and between 1024 and 1279 px so the bar never wraps in Spanish. The phone number shows from 1480 px.
+Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px tall after 24 px of scroll. On mobile it is solid and sticky, with an outlined menu button. The wordmark has a gold scissors mark, which drops below 380 px and between 1024 and 1279 px so the bar never wraps in Spanish. The phone number shows from 1480 px.
 
 ### 4.3 Hero
-- **A, Home:** a full-bleed photo with the label, H1, lead, Book and See prices at the bottom left, and a glass "Find the shop" card at the bottom right (address, Directions, Call, and hours once they are verified). The image choice is in §5.
-- **B, inner pages ("page header"):** a photo under an ink overlay, then label, H1, breadcrumbs (current page in gold), lead and Book. Services, the service pages, Book, FAQ and Reviews use an `A-` atmosphere file (image-plan §5). About and Gallery use the real shop interior under an 80–95% overlay. Visit uses the same interior cropped to the barber pole and door, under the atmosphere heroes' tint: dark behind the text, lighter on the right.
+- **A, Home:** a full-bleed photo with the label, H1, lead, Book and See prices at the bottom left, when the menu shows prices, and a glass "Find the shop" card at the bottom right (address, Directions, Call, and hours once they are verified). The image choice is in §5.
+- **B, inner pages ("page header"):** a photo under an ink overlay, then label, H1, breadcrumbs (current page in gold), lead and Book. Services, the service pages, Book, FAQ and Reviews use an `A-` atmosphere file (image-plan §5). About, Gallery and Visit use decorative still lifes. The real interior photo appears in the shop information sections.
 
 ### 4.4 Section heading
 Label pill, then the H2, then an optional intro. Centered on service, price, work and review bands. Left-aligned in splits.

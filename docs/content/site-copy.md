@@ -2,6 +2,8 @@
 
 Prepared November 29, 2026 by Sam · Review: Riley · Implementation: Isa.
 
+The November draft below is a reference. For the current English and Spanish copy, use [the page views](../../site/src/views/) and [shared labels](../../site/src/i18n/ui.ts). Until Johnny confirms his profile, booking links go to the shop.
+
 ## Editorial and implementation contract
 
 Sources: [SEO plan §§1, 3–4, 6](../plans/seo-plan.md), [wireframes §§2–3 and voice §4.4](../plans/website-structure.md), [customer evidence](../research/customer-pain-points.md), and all seven pages of the [owner ICP](../PR_Barber_Studio_ICP.pdf). Skills applied: Codingphase SEO Skill and humanizer, read from the board library. This is copy for review, not evidence of publication or owner approval.
@@ -74,8 +76,7 @@ CTA: **Plan a parent-and-child visit** → `/services/kids-haircuts/#dad-and-son
 
 ### 5. Meet Johnny
 See Johnny Cuevas's work and get to know the barber behind the chair.
-Meet Johnny Cuevas, the barber behind the chair at P.R. Barber Studio in Humble, TX. Fades, sharp line-ups and beard work. Book your next cut on SQUIRE.
-★ Temporary board copy (`TEMP-JOHNNY-BIO` in `Home.astro`) until the owner approves Johnny's story: his role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.
+★ Owner-approved story slot: Johnny's role, Puerto Rico connection and one specific detail about his approach. No invented years, training or specialties.
 CTAs: **Meet Johnny** → `/about/`; **Book with Johnny on SQUIRE**.
 
 ### 6. Planning your next cut tonight?
