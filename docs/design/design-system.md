@@ -69,7 +69,7 @@ One self-hosted variable WOFF2 file: Inter, latin subset (covers Spanish), prelo
 - **Container:** 1360 px wide with 40 px gutters, so content is 1280 px (the reference's width). Gutters are 20 px below 600 px and 32 px from 600 px.
 - **Section padding:** 64 px on phones, up to 120 px on desktop.
 - **Elevation:** flat. Cards have no shadow. Only floating UI (menu sheet, lightbox, skip link) is lifted.
-- **Motion:** button fill and arrow slide 400 ms, card lift 4–6 px on hover, photo zoom 1.06 on hover, a slow 18 s rotation on the about badge, and CSS-only scroll reveal. `prefers-reduced-motion` turns all of it off.
+- **Motion** — The scissors close once on the home page as a gold line sweeps beneath the header. The opening photo settles into its frame while the headline rises. The booking button stays still. As visitors scroll, the line tracks their progress, the service cards rise in sequence, the badge turns and photos ease into focus. Hover keeps the 400 ms button fill and arrow slide, 4 px card lift and 1.06× photo zoom. Visitors who prefer reduced motion see the finished layout immediately.
 
 ## 4. Components
 

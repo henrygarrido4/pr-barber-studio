@@ -81,7 +81,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
     {list.length > 0 && (
       <div class="container">
         <ul class="grid-photos g4" data-gallery role="list">
-          {list.map((p) => <li><WorkFigure photo={p} lang={lang} mode="lightbox" sizes="(min-width:1024px) 270px, (min-width:600px) 31vw, 45vw" /></li>)}
+          {list.map((p) => <li><WorkFigure photo={p} lang={lang} mode="lightbox" sizes="auto, (min-width:1360px) 305px, (min-width:1024px) calc(25vw - 35px), (min-width:600px) calc(33.33vw - 32px), calc(50vw - 26px)" /></li>)}
         </ul>
         <div class="gallery-empty" data-gallery-empty hidden>
           <p>{c.empty}</p>

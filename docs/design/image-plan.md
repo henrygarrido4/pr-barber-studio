@@ -53,7 +53,7 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 
 **Home duplicates check:** the hero is the `A-hero-bg` tools still life (the shop interior if its files are missing, in which case the about block drops the interior). The about block uses the interior + 3, the service cards use icons only, and the 8 strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7. Nothing repeats on the home page.
 
-**Rendering spec:** Astro `<Picture>` with `formats={['avif','webp']}`, widths 360/600/900/1200 and `sizes` per component. The home hero image (`A-hero-bg`, or the shop interior) is `loading="eager"` + `fetchpriority="high"` (WS §7). Every owner photo is lazy. `A-` atmosphere images are `<img alt="">` backgrounds of ≤80 KB per rendered file and never preloaded; the home hero is the only eager one.
+**Rendering spec** — Astro `<Picture>` serves AVIF and WebP at widths suited to the layout. The gallery offers a 320 px thumbnail for smaller screens and keeps a separate image for the full-size viewer. Each page gives its hero background `loading="eager"` and `fetchpriority="high"` so it can appear with the headline. Other photos load lazily. Decorative `A-` backgrounds use `<img alt="">`, stay within 80 KB per rendered file and never use preload links.
 
 ## 4. Owner photos still needed (`P-` slots)
 

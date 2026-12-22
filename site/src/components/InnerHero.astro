@@ -20,11 +20,11 @@ const bgLarge = hasAi ? undefined : await getImage({ src: shopInterior.src, widt
 ---
 <section class:list={['inner-hero', { 'has-atmo-img': hasAi, 'bg-tint': bgTint && !hasAi, 'with-photo': withSide, 'side-first': sideFirst }]} aria-labelledby="page-h1">
   {/* The atmosphere files keep their subject in the right half (image-prompts §3–§4b), so narrow crops anchor right. */}
-  {hasAi && <AtmoImg name={atmoName} mobile={atmoName} focal="72% 50%" />}
+  {hasAi && <AtmoImg name={atmoName} mobile={atmoName} focal="72% 50%" eager />}
   {bgSmall && bgLarge && (
     <picture class="ih-bg" aria-hidden="true">
       <source media="(min-width:720px)" srcset={bgLarge.src} type="image/webp" />
-      <img src={bgSmall.src} alt="" decoding="async" width={bgSmall.attributes.width} height={bgSmall.attributes.height} style={`object-position:${bgFocal}`} />
+      <img src={bgSmall.src} alt="" loading="eager" fetchpriority="high" decoding="async" width={bgSmall.attributes.width} height={bgSmall.attributes.height} style={`object-position:${bgFocal}`} />
     </picture>
   )}
   <div class="container">

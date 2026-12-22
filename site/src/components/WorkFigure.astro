@@ -36,7 +36,7 @@ const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math
   {large ? (
     <a class="work-link" href={large.src} data-lightbox data-focal={photo.focal} data-caption={photo.caption[lang]} data-service-href={routes[photo.service][lang]}
       data-service-label={label} data-book-href={squireUrl(serviceId)} data-service-id={serviceId} data-book-label={bookLabel}>
-      <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[360, 600, 900]} /><Icon name="expand" /></span>
+      <span class="ph"><Photo photo={photo} lang={lang} sizes={sizes} widths={[320, 360, 600, 900]} /><Icon name="expand" /></span>
     </a>
   ) : (
     <a class="work-link" href={galleryHref}>

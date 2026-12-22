@@ -215,8 +215,11 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
   .phone-link:hover{color:var(--gold)}
   .site-header .btn{min-height:50px;font-size:16px}
   /* Desktop: the header floats transparently over every page's dark hero and turns solid on scroll */
-  .site-header{position:fixed;inset-inline:0;background:transparent;transition:background-color var(--dur-3) var(--ease-out),height var(--dur-3) var(--ease-out)}
-  .site-header.scrolled{background:var(--ink);height:80px;border-color:transparent;box-shadow:0 1px 0 var(--line-dark)}
+  /* Slide 16px offscreen and recenter the links in the visible 80px, without tweening layout. */
+  .site-header{position:fixed;inset-inline:0;background:transparent;transition:background-color var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
+  .site-header .container{transition:transform var(--dur-3) var(--ease-out)}
+  .site-header.scrolled{background:var(--ink);transform:translateY(-16px);border-color:transparent;box-shadow:0 1px 0 var(--line-dark)}
+  .site-header.scrolled .container{transform:translateY(8px)}
   .no-js .site-header{background:var(--ink)}
 }
 @media (min-width:1024px) and (pointer:coarse){.site-header .btn{min-height:50px}}
@@ -438,7 +441,8 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .svc-cards{display:grid;gap:var(--grid-gap)}
 /* Home services: AI tools cutout fanned out of the bottom-left corner (image-plan §5 `A-corner`). Desktop only;
    it sits under the cards, so it can never hide content. */
-.has-corner{position:relative;isolation:isolate;overflow:hidden}
+/* Clip the tools without creating a scroll container for the service cards. */
+.has-corner{position:relative;isolation:isolate;overflow:clip}
 .has-corner > .container{position:relative;z-index:1}
 /* Same color as --card-dark (7% white on ink), but solid so the tools pass behind the cards */
 .has-corner .svc-card{background:color-mix(in srgb,#fff 7%,var(--ink))}
@@ -603,11 +607,10 @@ figure.split-img{margin:0}
 .about-media.single{padding:0}
 .badge{position:absolute;z-index:2;left:58%;top:16%;width:124px;height:124px;margin-left:-62px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink)}
 @media (max-width:599px){.badge{width:100px;height:100px;margin-left:-50px}}
-.badge svg.ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 18s linear infinite}
+.badge svg.ring{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
 .badge svg.ring text{font:600 9.5px/1 var(--font-display);fill:var(--ink);text-transform:uppercase}
 .badge .badge-core{width:46%;height:46%;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
 .badge .badge-core .icon{width:58%;height:58%;color:var(--ink)}
-@keyframes spin{to{transform:rotate(360deg)}}
 .features{display:grid;gap:22px;margin-top:32px;padding-bottom:32px;border-bottom:1px solid var(--line)}
 .feature-row{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
 @media (min-width:600px){.feature-row{grid-template-columns:52px minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center}.feature-row p{border-left:1px solid var(--line);padding-left:24px}}
@@ -941,12 +944,60 @@ section.slim{padding:0}
 .feature-img.has-atmo-img .photo-soon{position:relative;background:transparent;color:var(--bone);border-color:var(--line-dark)}
 .feature-img.has-atmo-img .photo-soon .icon{color:var(--gold)}
 
-/* ---------- Reveal on scroll: CSS only, progressive ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-    /* Text should keep full contrast even if the reader stops partway through a scroll. */
-    @keyframes reveal{from{transform:translateY(12px)}to{transform:none}}
+/* ---------- Opening motion. Keep the hero image visible and the booking target still. ---------- */
+@media screen and (prefers-reduced-motion:no-preference){
+  /* Both blades pivot at the crossing in the 24 × 24 mark. */
+  .is-home .site-header .logo-mark use{--turn:-16deg;transform-origin:13px 12px;animation:snip 580ms 60ms var(--ease-in-out)}
+  .is-home .site-header .logo-mark use + use{--turn:16deg}
+  @keyframes snip{40%{transform:rotate(var(--turn))}}
+
+  .site-header::before,.site-header::after{position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;transform-origin:left}
+  .site-header::before{content:"";opacity:0;background:linear-gradient(90deg,transparent,var(--gold) 84%,#fff3cd);
+    animation:glint 840ms var(--ease-in-out)}
+  @keyframes glint{
+    from{transform:scaleX(0)}
+    32%,55%{opacity:1}
+    to{transform:scaleX(1);opacity:0}
+  }
+
+  .hero-media{overflow:clip}
+  .hero-media img,.inner-hero > picture img{animation:frame-in 1100ms cubic-bezier(.18,.65,.22,1)}
+  @keyframes frame-in{from{transform:scale(1.055)}}
+  :is(.hero,.inner-hero) h1{animation:rise var(--dur-reveal) var(--ease-out)}
+  :is(.hero,.inner-hero) .lead{--lift:10px;animation:rise var(--dur-reveal) 70ms var(--ease-out) backwards}
+  @keyframes rise{from{translate:0 var(--lift,16px)}to{translate:none}}
+
+  /* Native scroll timelines stop when the page does. No hidden content or script fallback. */
+  @supports (animation-timeline:view()) and (animation-range:cover 0% cover 22%){
+    .site-header::after{content:"";background:var(--gold);transform:scaleX(0);
+      animation:read-page auto linear both;animation-timeline:scroll(root block)}
+    @keyframes read-page{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+    /* Individual translate keeps card hover transforms independent. */
+    .reveal,.cta-band > :first-child{--lift:22px;animation:rise auto ease-out backwards;
+      animation-timeline:view();animation-range:cover var(--lag,0%) cover calc(22% + var(--lag,0%))}
+    .svc-card.reveal{--lift:38px}
+    @media (min-width:600px){
+      .svc-card:nth-child(even){--lag:3%}
+    }
+    @media (min-width:1024px){
+      .svc-card:nth-child(3){--lag:6%}
+      .svc-card:nth-child(4){--lag:9%}
+    }
+    .about-media .am-small{--lift:36px;animation:rise auto ease-out backwards;
+      animation-timeline:view();animation-range:entry 0% entry 85%}
+    .badge svg.ring{animation:badge-turn auto linear both;animation-timeline:view()}
+    @keyframes badge-turn{from{transform:rotate(-54deg)}to{transform:rotate(54deg)}}
+
+    /* Use the tile's timeline outside its clipped photo. Phone strips scroll sideways. */
+    .work{view-timeline:--cut block}
+    @media (max-width:1023px){.strip .work{view-timeline-axis:inline}}
+    @media (max-width:599px){.fades-styles .work{view-timeline-axis:inline}}
+    .work img{animation:develop auto ease-out backwards;animation-timeline:--cut;animation-range:entry 0% entry 90%}
+    @keyframes develop{from{scale:1.085}to{scale:1}}
+
+    .stripe{animation:unfold auto ease-out backwards;animation-timeline:view();animation-range:cover 0% cover 30%}
+    @keyframes unfold{from{transform:scaleX(0)}}
   }
 }
 

@@ -55,6 +55,11 @@ for (const [p] of pages) {
 for (const [p, lang, en, es] of pages) {
   if (!fs.existsSync(fileFor(p))) continue;
   const html = read(p);
+  const images = html.match(/<img\b[^>]*>/g) ?? [];
+  const priority = (tag) => tag.includes('fetchpriority="high"');
+  if (!images[0]?.includes('loading="eager"') || !priority(images[0]) || images.slice(1).some(priority)) {
+    errors.push(`${p}: only the opening image should load eagerly with high priority`);
+  }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${p}: ${h1} <h1>`);
   if (!html.includes(`<html lang="${lang}"`)) errors.push(`${p}: html lang is not ${lang}`);
@@ -140,10 +145,7 @@ const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
 if (!notFound.includes('name="robots" content="noindex') || /rel="(?:canonical|alternate)"|property="og:url"/.test(notFound)) errors.push('404: must be noindex without a canonical, hreflang or og:url');
 
 console.log(`Pages checked: ${pages.length} · sitemap URLs: ${locs.length} · own JS: ${(jsGzip / 1024).toFixed(1)} KB gzip (${js.length} file) · fonts: ${fonts.length} (${fonts.map((f) => path.basename(f)).join(', ')})`);
-const heroImgs = (read('/').match(/<img[^>]*>/g) || []).filter((t) => t.includes('fetchpriority="high"') && t.includes('loading="eager"'));
-console.log(`Home LCP image eager+fetchpriority=high: ${heroImgs.length ? 'yes' : 'NO'}`);
-if (!heroImgs.length) errors.push('home hero image is not eager/high priority');
-// AI atmosphere outputs (image-plan §3/§5): decorative, lazy, ≤80 KB each; never preloaded.
+// AI atmosphere outputs (image-plan §3/§5): decorative, ≤80 KB each, never preloaded.
 const astroDir = path.join(dist, '_astro');
 const aiOut = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => /^ai-(?!founder)/.test(f)) : [];
 for (const f of aiOut) { const kb = fs.statSync(path.join(astroDir, f)).size / 1024; if (kb > 80) errors.push(`${f}: ${kb.toFixed(0)} KB > 80 KB atmosphere budget`); }

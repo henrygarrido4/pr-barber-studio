@@ -6,7 +6,7 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 
 - **Astro 5, static output** (`dist/` is plain HTML/CSS/~1 KB JS). There is no server, database or CMS, so any free static host works.
   Recommended: **Cloudflare Pages** (free, global CDN, free SSL, simple custom-domain DNS). Netlify or GitHub Pages work the same way.
-- **Images:** `astro:assets` `<Picture>` → AVIF + WebP at 360/600/900/1200 w with `sizes`. The home hero is eager and `fetchpriority="high"`, and every other image is lazy.
+- **Images** — `astro:assets` serves responsive images in AVIF and WebP. Each page gives its opening image `loading="eager"` and `fetchpriority="high"`. Photos farther down the page load lazily.
 - **Fonts:** Inter variable, self-hosted from `@fontsource-variable/inter`, latin subset only, which covers Spanish (1 preloaded WOFF2 file).
 - **One third-party embed:** the Home and Visit map is a lazy-loaded, keyless Google Maps iframe of the street address (`MapEmbed.astro`, board 2026-11-30). `npm run check` fails any other iframe. No SQUIRE widget. Booking, call and directions are plain `<a href>` links.
 
