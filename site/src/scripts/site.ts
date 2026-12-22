@@ -28,27 +28,41 @@ const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]');
 const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
 if (sheet && openBtn && backdrop) {
   const focusables = () => Array.from(sheet.querySelectorAll<HTMLElement>('a[href],button'));
+  const desktop = matchMedia('(min-width:1024px)'); // global.css hides the sheet and its button from here up
+  let isOpen = false;
+  let frame = 0;
+  let hideTimer = 0;
   const close = () => {
+    if (!isOpen) return;
+    isOpen = false;
+    cancelAnimationFrame(frame);
     sheet.classList.remove('open');
     backdrop.classList.remove('open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    setTimeout(() => { sheet.hidden = true; backdrop.hidden = true; }, reduced ? 0 : 280);
-    openBtn.focus();
+    const hide = () => { sheet.hidden = true; backdrop.hidden = true; };
+    if (reduced || desktop.matches) hide();
+    else hideTimer = window.setTimeout(hide, 280);
+    // The menu button is gone on desktop: keep the keyboard user in the header
+    (desktop.matches ? document.querySelector<HTMLElement>('.site-header .wordmark') : openBtn)?.focus({ preventScroll: true });
   };
   openBtn.addEventListener('click', () => {
+    if (isOpen) return;
+    isOpen = true;
+    clearTimeout(hideTimer); // reopened while the last close was still sliding out
     sheet.hidden = false; backdrop.hidden = false;
-    requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
       sheet.classList.add('open'); backdrop.classList.add('open');
-      requestAnimationFrame(() => focusables()[0]?.focus());
+      frame = requestAnimationFrame(() => focusables()[0]?.focus());
     });
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
   });
+  desktop.addEventListener('change', (e) => { if (e.matches) close(); });
   sheet.querySelector('[data-menu-close]')?.addEventListener('click', close);
   backdrop.addEventListener('click', close);
   document.addEventListener('keydown', (e) => {
-    if (!sheet.classList.contains('open')) return;
+    if (!isOpen) return;
     if (e.key === 'Escape') { close(); return; }
     if (e.key !== 'Tab') return;
     const f = focusables(); const first = f[0]; const last = f[f.length - 1];
@@ -61,19 +75,38 @@ if (sheet && openBtn && backdrop) {
 const bar = document.querySelector<HTMLElement>('[data-sticky]');
 const heroBook = document.getElementById('hero-book');
 if (bar) {
+  let past = true; // no hero Book button on the page: always on
+  let typing = false; // on-screen keyboard open
+  const sync = () => {
+    bar.classList.toggle('show', past);
+    bar.classList.toggle('kb', typing);
+    bar.inert = !past || typing; // slid off screen: keep its links out of the tab order
+  };
   if (heroBook && 'IntersectionObserver' in window) {
+    past = false;
     new IntersectionObserver((entries) => {
       const en = entries[entries.length - 1]; // the newest state: a fast scroll can queue several
-      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
-      bar.classList.toggle('show', on);
-      bar.inert = !on; // slid off screen: keep its links out of the tab order
+      past = !en.isIntersecting && en.boundingClientRect.top < 0;
+      sync();
     }).observe(heroBook);
-  } else bar.classList.add('show');
-  // Hide while the on-screen keyboard is open
+  } else sync();
+  // Hide while the on-screen keyboard is open: something is being typed in, and the viewport is much shorter than
+  // it was at this width. Rotating changes the width, so it starts a new baseline; × scale cancels pinch zoom.
   const vv = window.visualViewport;
   if (vv) {
-    const base = vv.height;
-    vv.addEventListener('resize', () => bar.classList.toggle('kb', base - vv.height > 150));
+    let width = 0;
+    let tallest = 0;
+    const measure = () => {
+      const w = Math.round(vv.width * vv.scale);
+      const h = vv.height * vv.scale;
+      if (Math.abs(w - width) > 1) { width = w; tallest = 0; }
+      tallest = Math.max(tallest, h);
+      const field = !!document.activeElement?.matches('input,textarea,select,iframe,[contenteditable]');
+      typing = field && Math.max(tallest, html.clientHeight) - h > 150;
+      sync();
+    };
+    measure();
+    vv.addEventListener('resize', measure);
   }
 }
 
