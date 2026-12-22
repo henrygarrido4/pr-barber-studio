@@ -24,7 +24,7 @@ import { pick, shopInterior } from '../data/photos';
 import { atmo, shopSchemaImage, socialImage } from '../data/images';
 import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified, ratings } from '../config/site';
 import { abs, businessNode, webPage, faqPage } from '../data/schema';
-import { t } from '../i18n/ui';
+import { t, menuItem } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -32,113 +32,106 @@ const u = t(lang);
 const r = (k: keyof typeof routes) => routes[k][lang];
 const en = lang === 'en';
 
+const { city, region, street } = business.address;
+const location = `${city}, ${region}`;
+const eyebrow = street.verified ? `${location} · ${street.value}` : location;
+const badge = `${business.name} • ${location} • `;
 const c = en ? {
-  title: 'Barber in Humble, TX | P.R. Barber Studio',
-  desc: 'Explore haircuts, beard services and kids cuts in Humble. See the menu, browse real work and check appointments on SQUIRE.',
-  eyebrow: 'Humble, TX · Aldine Westfield Rd',
-  h1: 'Haircuts and beard grooming in Humble',
-  lead: 'Find your next cut in Humble. Compare the services, see the work and choose your appointment on SQUIRE.',
+  title: `Barber in ${location} | ${business.name}`,
+  desc: `Find men’s haircuts, fades, beard services and kids’ cuts at ${business.name} in ${city}. Browse photos, get directions and book on SQUIRE.`,
+  eyebrow, h1: `Haircuts and beard grooming in ${city}`,
+  lead: 'Check times for men’s cuts, fades and kids’ haircuts on SQUIRE.',
   seePrices: 'See prices',
   trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
-  workEyebrow: 'Real work', workH: 'See the finish', workIntro: 'Browse haircut and beard photos before choosing a service.',
-  seeGallery: 'See the gallery →',
-  captionNote: 'Captions show the style only until the owner names the barber for each photo and confirms client consent.',
-  svcEyebrow: 'Services', svcH: 'Cuts, fades and beard work',
-  priceEyebrow: 'What it costs', priceH: 'Prices at a glance', priceIntro: 'Choose a haircut on its own or add the beard service that fits what you need.',
-  kidsEyebrow: 'Kids & family', kidsH: 'A cut for your child, too',
-  kidsText: 'Kids Cutz is listed for ages 5–15 at $33 for 30 minutes.', kidsText2: 'Planning a visit for yourself and your child? Review the booking guidance before choosing appointments.',
-  kidsLink: 'Plan a parent-and-child visit →', kidsBook: 'Book Kids Cutz on SQUIRE',
-  kidsPhotoNote: 'Kids photo (from the Google Business Profile) shows in this preview only. It needs written guardian consent before it can appear on the live site.',
-  johnnyEyebrow: 'Meet your barber', johnnyH: 'Meet Johnny',
-  johnnyText: "See Johnny Cuevas's work and get to know the barber behind the chair.",
-  // TEMP-JOHNNY-BIO (board, 2026-12-12): temporary line until the owner approves Johnny's real story
-  // (role, Puerto Rico connection, one detail about his approach; questionnaire J-01/J-02). Don't add facts here.
-  johnnyNote: 'Meet Johnny Cuevas, the barber behind the chair at P.R. Barber Studio in Humble, TX. Fades, sharp line-ups and beard work. Book your next cut on SQUIRE.',
-  // END TEMP-JOHNNY-BIO
-  meetJohnny: 'Meet Johnny →',
-  eveH: 'Planning your next cut tonight?',
-  visitEyebrow: 'Plan your visit', visitH: 'Plan your visit', visitDetails: 'Visit details →',
-  suiteNote: 'Suite number, phone and weekly hours come from the approved shared fact record.',
-  revEyebrow: 'Reviews', revH: 'Read customer experiences', revIntro: 'A few words from clients on Google and SQUIRE.',
-  revNote: 'Real 5-star reviews copied word for word from Google and SQUIRE go here (src/data/reviews.ts). This band is hidden in production until then.',
-  revOkNote: 'Johnny approves featuring these reviews (questionnaire R-02). Until then this band is hidden in production.',
-  revMore: 'Read more reviews →',
-  faqEyebrow: 'Before you come', faqH: 'Before you book',
-  faqIntro: 'Quick answers about booking and what each service includes.', faqAll: 'See all questions',
+  workEyebrow: 'Gallery', workH: 'Haircuts and beard styles', workIntro: 'Find a cut you like and show your barber which details you want to keep.',
+  seeGallery: 'See all photos →',
+  captionNote: 'Please identify the barber for each cut before we add names to the photos.',
+  svcEyebrow: 'Services', svcH: 'What kind of cut do you want?',
+  priceEyebrow: 'Menu', priceH: 'Prices and times', priceIntro: 'Check the current price with the shop before booking.',
+  kidsEyebrow: 'Family visits', kidsH: 'Haircuts for kids',
+  kidsText: 'Planning a cut for yourself too? Call us for help finding times that work for both of you.',
+  kidsLink: 'Plan a visit for two →',
+  johnnyEyebrow: 'Your barber', johnnyH: business.owner,
+  johnnyNote: 'Johnny, how did you get started as a barber? Share a few words in your own voice.',
+  meetJohnny: 'About Johnny →',
+  eveH: 'Ready to check times?',
+  visitEyebrow: 'Location', visitH: `Visit our ${city} shop`, visitDetails: 'Map and contact details →',
+  suiteNote: 'Please confirm the weekly hours and whether to add a suite number.',
+  revEyebrow: 'Reviews', revH: 'What clients say', revIntro: 'Selected reviews from Google and SQUIRE.',
+  revNote: 'Please choose which reviews to feature.',
+  revOkNote: 'Please approve the selected reviews before publication.',
+  revMore: 'See more reviews →',
+  faqEyebrow: 'Common questions', faqH: 'Before you book',
+  faqIntro: 'How to book, check prices and plan a family visit.', faqAll: 'See all questions',
   heroCard: 'Find the shop',
-  role: 'Barber', badge: 'P.R. Barber Studio • Humble, TX • ',
+  role: 'Barber', badge,
   feats: [
-    { icon: 'clipper', h: 'Fades and sharp line-ups', p: 'Skin, low and taper fades with a clean line-up.' },
-    { icon: 'calendar', h: 'Book online on SQUIRE', p: 'Choose your service and check open times before you come in.' },
+    { icon: 'clipper', h: 'Have a cut in mind?', p: 'Bring a photo that shows the sides and back.' },
+    { icon: 'calendar', h: 'Prefer a particular barber?', p: 'Call the shop to ask about availability.' },
   ],
-  svcIntro: 'Pick the service that fits, then choose your time on SQUIRE.',
+  svcIntro: 'Start with the style you want or see options for a family visit.',
   svcDesc: {
-    haircuts: 'A haircut on its own, with beard options available if you need them.',
-    fades: 'Use real examples to explain the blend and length you want.',
-    haircutBeard: 'Choose the beard work you need alongside your haircut.',
-    kids: 'A cut for your child, plus tips for booking a visit together.',
+    haircuts: 'See cuts with texture on top or a shorter finish at the neck.',
+    fades: 'Compare low fades, skin fades and tapers.',
+    haircutBeard: 'Plan your cut around the beard length and shape you want.',
+    kids: 'Plan a haircut for your child or a visit for two.',
   },
-  viewDetails: 'View details', svcLine: 'Not sure which one fits?', svcLink: 'Compare the full menu.',
-  kidsCall: 'Call the shop', ages: 'Ages 5–15',
+  viewDetails: 'View details', svcLine: 'Looking for a line-up or eyebrow service?', svcLink: 'See the full menu.',
+  kidsCall: 'Call the shop',
 } : {
-  title: 'Barbería en Humble, TX | P.R. Barber Studio',
-  desc: 'Conoce los cortes, servicios de barba y cortes para niños en Humble. Compara el menú, mira trabajos reales y consulta citas en SQUIRE.',
-  eyebrow: 'Humble, TX · Aldine Westfield Rd',
-  h1: 'Cortes de cabello y arreglo de barba en Humble',
-  lead: 'Explora los servicios, mira los cortes y elige tu cita en Humble desde SQUIRE.',
+  title: `Barbería en ${location} | ${business.name}`,
+  desc: `Cortes para hombre y niño, degradados y arreglo de barba en ${business.name}, ${city}. Mira fotos de cortes, consulta cómo llegar y reserva en SQUIRE.`,
+  eyebrow, h1: `Cortes de cabello y arreglo de barba en ${city}`,
+  lead: 'Consulta en SQUIRE las citas para degradados y cortes de hombre o niño.',
   seePrices: 'Ver precios',
-  trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `más de ${n} opiniones`, onGoogle: 'en Google',
-  workEyebrow: 'Trabajo real', workH: 'Mira cómo queda', workIntro: 'Revisa fotos de cortes y arreglos de barba antes de elegir tu servicio.',
-  seeGallery: 'Ver la galería →',
-  captionNote: 'Los pies de foto muestran solo el estilo hasta que el dueño confirme el barbero y el permiso de cada cliente.',
-  svcEyebrow: 'Servicios', svcH: 'Cortes, degradados y barba',
-  priceEyebrow: 'Precios', priceH: 'Precios de un vistazo', priceIntro: 'Elige solo el corte o acompáñalo con el servicio de barba que necesitas.',
-  kidsEyebrow: 'Niños y familia', kidsH: 'También hay un corte para tu hijo',
-  kidsText: 'Kids Cutz aparece para edades de 5 a 15 años, por $33 y con una duración de 30 minutos.', kidsText2: 'Si planeas cortarte el cabello junto con tu hijo, revisa cómo organizar las citas.',
-  kidsLink: 'Planear la visita de papá e hijo →', kidsBook: 'Reservar Kids Cutz en SQUIRE',
-  kidsPhotoNote: 'La foto infantil (del perfil de Google Business) solo se ve en esta vista previa. Necesita permiso escrito del tutor antes de publicarse en el sitio.',
-  johnnyEyebrow: 'Tu barbero', johnnyH: 'Conoce a Johnny',
-  johnnyText: 'Mira el trabajo de Johnny Cuevas y conoce al barbero detrás de la silla.',
-  // TEMP-JOHNNY-BIO: see the EN entry above.
-  johnnyNote: 'Conoce a Johnny Cuevas, el barbero detrás de la silla en P.R. Barber Studio en Humble, TX. Fades, line-ups bien definidos y arreglo de barba. Reserva tu próximo corte en SQUIRE.',
-  // END TEMP-JOHNNY-BIO
-  meetJohnny: 'Conoce a Johnny →',
-  eveH: '¿Estás pensando en tu próximo corte esta noche?',
-  visitEyebrow: 'Visítanos', visitH: 'Planea tu visita', visitDetails: 'Detalles de la visita →',
-  suiteNote: 'Número de local, teléfono y horario semanal salen de los datos compartidos aprobados.',
-  revEyebrow: 'Opiniones', revH: 'Lee otras experiencias', revIntro: 'Lo que dicen nuestros clientes en Google y SQUIRE.',
-  revNote: 'Aquí van opiniones reales de 5 estrellas copiadas palabra por palabra de Google y SQUIRE (src/data/reviews.ts). Esta franja se oculta en producción hasta entonces.',
-  revOkNote: 'Johnny aprueba mostrar estas opiniones (cuestionario R-02). Hasta entonces esta franja se oculta en producción.',
+  trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `${n}+ opiniones`, onGoogle: 'en Google',
+  workEyebrow: 'Galería', workH: 'Cortes y estilos de barba', workIntro: 'Busca un corte que te guste y muéstrale a tu barbero qué detalles quieres conservar.',
+  seeGallery: 'Ver todas las fotos →',
+  captionNote: 'Indica quién hizo cada corte antes de que agreguemos nombres a las fotos.',
+  svcEyebrow: 'Servicios', svcH: '¿Qué tipo de corte buscas?',
+  priceEyebrow: 'Menú', priceH: 'Precios y duración', priceIntro: 'Confirma el precio actual con la barbería antes de reservar.',
+  kidsEyebrow: 'Visitas en familia', kidsH: 'Cortes para niños',
+  kidsText: '¿También te vas a cortar el cabello? Llámanos para buscar horarios que les convengan a los dos.',
+  kidsLink: 'Planear una visita para dos →',
+  johnnyEyebrow: 'Tu barbero', johnnyH: business.owner,
+  johnnyNote: 'Johnny, ¿cómo empezaste en la barbería? Cuéntanos un poco de tu historia con tus propias palabras.',
+  meetJohnny: 'Sobre Johnny →',
+  eveH: '¿Quieres consultar horarios?',
+  visitEyebrow: 'Ubicación', visitH: `Visítanos en ${city}`, visitDetails: 'Mapa y datos de contacto →',
+  suiteNote: 'Confirma el horario semanal e indica si hace falta agregar el número de local.',
+  revEyebrow: 'Opiniones', revH: 'Lo que dicen los clientes', revIntro: 'Una selección de opiniones de Google y SQUIRE.',
+  revNote: 'Elige las opiniones que quieres destacar.',
+  revOkNote: 'Revisa y aprueba estas opiniones antes de publicarlas.',
   revMore: 'Ver más opiniones →',
-  faqEyebrow: 'Antes de venir', faqH: 'Antes de reservar',
-  faqIntro: 'Respuestas rápidas sobre cómo reservar y qué incluye cada servicio.', faqAll: 'Ver todas las preguntas',
-  heroCard: 'Encuentra la barbería',
-  role: 'Barbero', badge: 'P.R. Barber Studio • Humble, TX • ',
+  faqEyebrow: 'Preguntas frecuentes', faqH: 'Antes de reservar',
+  faqIntro: 'Cómo reservar, confirmar precios y planear una visita en familia.', faqAll: 'Ver todas las preguntas',
+  heroCard: 'Cómo llegar',
+  role: 'Barbero', badge,
   feats: [
-    { icon: 'clipper', h: 'Degradados y delineados precisos', p: 'Degradados a piel, bajos y taper con un delineado limpio.' },
-    { icon: 'calendar', h: 'Reserva en línea en SQUIRE', p: 'Elige tu servicio y consulta los horarios disponibles antes de venir.' },
+    { icon: 'clipper', h: '¿Tienes un corte en mente?', p: 'Trae una foto que muestre los lados y la nuca.' },
+    { icon: 'calendar', h: '¿Prefieres a un barbero en particular?', p: 'Llámanos para preguntar por sus horarios.' },
   ],
-  svcIntro: 'Elige el servicio que necesitas y luego tu horario en SQUIRE.',
+  svcIntro: 'Busca el estilo que te gusta o consulta las opciones para venir en familia.',
   svcDesc: {
-    haircuts: 'Reserva solo el corte o compara las opciones con barba si necesitas ambos servicios.',
-    fades: 'Usa ejemplos reales para explicar qué tan corto lo quieres y cómo te gusta la transición.',
-    haircutBeard: 'Acompaña tu corte con el servicio de barba adecuado.',
-    kids: 'Un corte para tu hijo y consejos para reservar la visita juntos.',
+    haircuts: 'Mira cortes con textura arriba o con la nuca más corta.',
+    fades: 'Compara degradados bajos, a piel y tapers.',
+    haircutBeard: 'Piensa en el largo y la forma que quieres darle a tu barba.',
+    kids: 'Planea un corte para tu hijo o una visita para los dos.',
   },
-  viewDetails: 'Ver detalles', svcLine: '¿No sabes cuál elegir?', svcLink: 'Compara todo el menú.',
-  kidsCall: 'Llama a la barbería', ages: '5 a 15 años',
+  viewDetails: 'Ver detalles', svcLine: '¿Buscas un delineado o un arreglo de cejas?', svcLink: 'Ver todos los servicios.',
+  kidsCall: 'Llama a la barbería',
 };
 
 const faq: FaqItem[] = en ? [
-  { q: 'How do I book?', a: `Choose a service and continue to SQUIRE to check available appointments. See <a class="inline-link" href="${r('book')}">booking guidance</a>.` },
-  { q: 'Do you accept walk-ins?', a: 'Owner answer required: whether walk-ins are accepted and under what conditions. Hidden until confirmed.', star: 'withhold' },
-  { q: 'What is included in a haircut?', a: `The source Hair Cut menu lists hot towels. Confirm the current inclusions in <a class="inline-link" href="${r('services')}">the full menu</a> and SQUIRE before choosing your service.`, star: 'fact' },
-  { q: 'What ages is Kids Cutz for?', a: `Kids Cutz is listed for ages 5–15. See <a class="inline-link" href="${r('kids')}">kids haircut details</a> before booking.`, star: 'fact' },
+  { q: 'How do I book a haircut?', a: `Open the shop’s SQUIRE page to check times and book. See <a class="inline-link" href="${r('book')}">how booking works</a>.` },
+  { q: 'How do I check the price?', a: `Find the service on our <a class="inline-link" href="${r('services')}">menu</a>, then check SQUIRE or call us to confirm the price and what’s included.` },
+  { q: 'Can I plan a cut for my child and myself?', a: `Call us for help coordinating both cuts. See <a class="inline-link" href="${r('kids')}#dad-and-son">tips for a family visit</a>.` },
+  { q: 'Do you take walk-ins?', a: 'Please confirm whether you take walk-ins and when.', star: 'withhold' },
 ] : [
-  { q: '¿Cómo reservo?', a: `Elige tu servicio y continúa en SQUIRE para consultar las citas disponibles. Consulta <a class="inline-link" href="${r('book')}">cómo reservar</a>.` },
-  { q: '¿Aceptan clientes sin cita?', a: 'Confirmar con el dueño si se aceptan y bajo qué condiciones. Oculta hasta confirmarlo.', star: 'withhold' },
-  { q: '¿Qué incluye el corte?', a: `El menú de referencia de Hair Cut incluye toallas calientes. Revisa las inclusiones actuales en <a class="inline-link" href="${r('services')}">el menú completo</a> y en SQUIRE antes de elegir.`, star: 'fact' },
-  { q: '¿Para qué edades es Kids Cutz?', a: `Kids Cutz aparece para niños de 5 a 15 años. Consulta <a class="inline-link" href="${r('kids')}">los detalles del servicio</a> antes de reservar.`, star: 'fact' },
+  { q: '¿Cómo reservo un corte?', a: `Abre la página de la barbería en SQUIRE para consultar horarios y reservar. Mira <a class="inline-link" href="${r('book')}">cómo reservar</a>.` },
+  { q: '¿Cómo confirmo el precio?', a: `Busca el servicio en el <a class="inline-link" href="${r('services')}">menú</a>. Consulta SQUIRE o llámanos para confirmar el precio y lo que incluye.` },
+  { q: '¿Cómo organizo mi corte y el de mi hijo?', a: `Llámanos para coordinar los dos cortes. Consulta los <a class="inline-link" href="${r('kids')}#dad-and-son">consejos para venir en familia</a>.` },
+  { q: '¿Atienden sin cita?', a: 'Confirma si aceptas visitas sin cita y en qué horario.', star: 'withhold' },
 ];
 
 // Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
@@ -174,13 +167,13 @@ const showReviews = homeReviews.length > 0 || PREVIEW_MODE;
 const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
 const hc = svc('hair_cut'), lu = svc('haircut_beard_lineup'), su = svc('haircut_beard_shapeup'), kc = svc('kids_cutz');
 const cards = [
-  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? `${en ? 'From' : 'Desde'} $${hc.price} · ${minutesLabel(hc.minutes, lang)}` : '', star: !hc.verified },
-  { k: 'fades', icon: 'clipper', meta: show(hc) ? `${en ? 'Booked as Hair Cut' : 'Se reserva como Hair Cut'} · $${hc.price}` : '', star: !hc.verified },
+  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? `$${hc.price} · ${minutesLabel(hc.minutes, lang)}` : '', star: !hc.verified },
+  { k: 'fades', icon: 'clipper', meta: '', star: false },
   { k: 'haircutBeard', icon: 'beard', meta: show(lu) && show(su) ? `$${lu.price} ${en ? 'or' : 'o'} $${su.price}` : '', star: !lu.verified || !su.verified },
-  { k: 'kids', icon: 'kid', meta: show(kc) ? `$${kc.price} · ${c.ages}` : '', star: !kc.verified },
+  { k: 'kids', icon: 'kid', meta: show(kc) ? `$${kc.price} · ${minutesLabel(kc.minutes, lang)}` : '', star: !kc.verified },
 ] as const;
 const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : 'Degradados', haircutBeard: en ? 'Haircut + beard' : 'Corte y barba', kids: en ? 'Kids & family' : 'Niños y familia' };
-const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
+const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
 ---
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={og}
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
@@ -245,10 +238,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
       <div class="reveal">
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 class="h2" id="johnny-h">{c.johnnyH}</h2>
-        <p class="mt-5">{c.johnnyText}</p>
-        {/* TEMP-JOHNNY-BIO: plain paragraph in place of the ★ story note; swap for the owner-approved story. */}
-        <p class="mt-5">{c.johnnyNote}</p>
-        {/* END TEMP-JOHNNY-BIO */}
+        {!gates.johnnyBio && <Pending lang={lang}>{c.johnnyNote}</Pending>}
         <div class="features">
           {c.feats.map((f) => (
             <div class="feature-row"><Icon name={f.icon} /><h3>{f.h}</h3><p>{f.p}</p></div>
@@ -285,7 +275,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         ))}
       </div>
       <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="scissors" /></span><span><Icon name="clipper" /></span></span>{c.svcLine} <a class="book-link" href={r('services')}>{c.svcLink}</a></p>
-      {/* The after-hours booking line lives with the prices; while prices are ★ (hidden in production) it sits here instead (audit F-10). */}
+      {/* Keep the booking link here when the price menu is hidden. */}
       {!showPrices && <p class="bottom-line mt-4"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>}
     </div>
   </section>
@@ -296,8 +286,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
       <div class="reveal">
         <p class="eyebrow">{c.kidsEyebrow}</p>
         <h2 class="h2" id="kids-h">{c.kidsH}</h2>
-        {show(kc) && <p class="mt-5">{c.kidsText}<Star lang={lang} on={!kc.verified} /></p>}
-        <p class="mt-4">{c.kidsText2}</p>
+        <p class="mt-4">{c.kidsText}</p>
         {kidsChecks.length > 0 && (
           <ul class="checks">
             {kidsChecks.map((k) => <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check-star" /></svg>{k}<Star lang={lang} on={!kc.verified} /></li>)}
@@ -306,7 +295,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
         )}
         {kidsChecks.length === 0 && <p><a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.kidsLink}</a></p>}
         <div class="why-acts">
-          <BookBtn location="service" service="kids_cutz">{c.kidsBook}</BookBtn>
+          <BookBtn location="service" service="kids_cutz">{u.book}</BookBtn>
           {show(business.phone.display) && (
             <CallLink class="call-box" location="service">
               <span class="ci"><Icon name="phone" /></span>
@@ -317,8 +306,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
       </div>
       {(kidsPhoto || PREVIEW_MODE) && (
         <div class="reveal">
-          <div class="disc"><div class="disc-in">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 86vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} />}</div></div>
-          {!gates.minorPhotoConsent && <Pending lang={lang}>{c.kidsPhotoNote}</Pending>}
+          <div class="disc"><div class="disc-in">{kidsPhoto ? <Photo photo={kidsPhoto} lang={lang} sizes="(min-width:1024px) 460px, 86vw" widths={[360, 600, 900]} /> : <PhotoSoon lang={lang} label={u.photoSoon} />}</div></div>
         </div>
       )}
     </div>
@@ -329,7 +317,7 @@ const kidsChecks = show(kc) ? [c.ages, minutesLabel(kc.minutes, lang, true), `$$
     <section class="section surface-dark bg-tread" id="prices" aria-labelledby="price-h">
       <div class="container">
         <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} id="price-h" intro={c.priceIntro} />
-        <PriceList items={services} lang={lang} caption={c.priceH} twoCol bare />
+        <PriceList items={services.filter(show).map(menuItem)} lang={lang} caption={c.priceH} twoCol bare />
         <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>
       </div>
     </section>

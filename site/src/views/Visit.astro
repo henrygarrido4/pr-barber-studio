@@ -29,38 +29,34 @@ const [l1, l2] = addressLines();
 const cut = l1.lastIndexOf(' ', l1.lastIndexOf(' ') - 1);
 const [l1a, l1b] = cut > 0 ? [l1.slice(0, cut + 1), l1.slice(cut + 1)] : ['', l1];
 
+const { city, street, suite } = business.address;
+const destination = street.verified ? `${l1}, ${l2}` : city;
 const c = en ? {
-  title: 'Visit Our Humble Barbershop | P.R. Barber Studio',
-  desc: 'Plan your visit to P.R. Barber Studio in Humble. Find location and contact details, review hours and check appointments on SQUIRE.',
-  eyebrow: 'Find the shop', h1: 'Visit P.R. Barber Studio in Humble',
-  heroNote: 'Suite: owner to confirm (directories show “110”; not printed until verified). Phone must be verified before launch.',
-  mapEyebrow: 'Map', mapH: 'Map and directions', mapP: 'Find the shop on the map, then open directions to plan your route to Humble.',
-  hoursEyebrow: 'Hours', hoursH: 'Shop hours',
-  hoursNote: 'Weekly hours, holiday hours and the shop time zone are owner facts; “today” is highlighted only after they are confirmed. Online booking availability is separate from opening hours.',
-  entEyebrow: 'Arriving', entH: 'Entrance, parking and access', entP: 'Get a feel for the shop before you arrive. Entrance and parking details are coming soon.',
-  entNote: 'Entrance/landmark description, parking permissions and accessibility details need owner-approved specifics, plus exterior and entrance photos. No claims of free parking or step-free access without verification.',
-  nearEyebrow: 'Nearby', nearH: 'Coming from nearby?', nearP: 'Coming from Atascocita, Kingwood, Spring or the IAH area? Plan your route to our Humble address before setting out.',
-  areas: ['Atascocita', 'Kingwood', 'Spring', 'IAH area'],
-  areaNote: 'Owner-approved road or landmark note',
-  nearNote: 'Any local road, landmark or parking guidance must be approved by the owner. No branch in these areas is implied, and no fixed drive time is promised.',
-  nearLinks: [['services', 'Compare services →'], ['gallery', 'See our work →']],
-  closingH: 'Choose your appointment before the trip', closingP: 'Check the available times on SQUIRE for the service you want.',
+  title: `Barbershop Directions in ${city} | ${business.name}`,
+  desc: `Find ${business.name} at ${destination}. Get directions, call the shop or check haircut appointments on SQUIRE.`,
+  eyebrow: business.name, h1: `Visit our barbershop in ${city}`,
+  heroNote: 'Should we add a suite number? Please check the map pin.',
+  mapEyebrow: 'Directions', mapH: 'Find the shop on Google Maps', mapP: 'Open directions to see a route from your starting point.',
+  hoursEyebrow: 'Your visit', hoursH: 'Shop hours',
+  hoursNote: 'Please confirm your regular hours and any changes for holidays.',
+  entEyebrow: 'Arrival', entH: 'Parking and access', entP: 'If you have questions about parking or getting inside, call the shop before you leave.',
+  entNote: 'Please describe the entrance, where clients can park and any accessible route.',
+  nearEyebrow: 'Your route', nearH: 'Driving to the shop?', nearP: `From Atascocita, Kingwood, Spring or IAH, use ${destination} as your destination. Check traffic before heading out.`,
+  nearLinks: [['services', 'See services →'], ['gallery', 'Browse haircut photos →']],
+  closingH: 'Plan your haircut', closingP: 'Check appointment times on SQUIRE before you head over.',
 } : {
-  title: 'Visita la barbería en Humble | P.R. Barber Studio',
-  desc: 'Planea tu visita a P.R. Barber Studio en Humble. Consulta ubicación, contacto y horarios, y revisa las citas disponibles en SQUIRE.',
-  eyebrow: 'Encuentra la barbería', h1: 'Visita P.R. Barber Studio en Humble',
-  heroNote: 'Número de local: confirmar con el dueño (los directorios muestran “110”; no se publica sin verificar). Verificar el teléfono antes de lanzar.',
-  mapEyebrow: 'Mapa', mapH: 'Mapa e indicaciones', mapP: 'Ubica la barbería en el mapa y abre las indicaciones para planear tu ruta a Humble.',
-  hoursEyebrow: 'Horario', hoursH: 'Horario de la barbería',
-  hoursNote: 'Horario semanal, días festivos y zona horaria son datos del dueño; “hoy” se resalta solo después de confirmarlos. Las citas en línea son distintas del horario de atención.',
-  entEyebrow: 'Al llegar', entH: 'Entrada, estacionamiento y acceso', entP: 'Conoce la barbería antes de llegar. Pronto añadiremos detalles de la entrada y el estacionamiento.',
-  entNote: 'Indicaciones de entrada, referencias, estacionamiento y accesibilidad aprobadas por el dueño, más fotos de la fachada y la entrada. Sin afirmar estacionamiento gratuito ni acceso sin escalones sin verificarlo.',
-  nearEyebrow: 'Cerca', nearH: '¿Vienes de una zona cercana?', nearP: '¿Vienes de Atascocita, Kingwood, Spring o la zona de IAH? Planea la ruta a nuestra dirección en Humble antes de salir.',
-  areas: ['Atascocita', 'Kingwood', 'Spring', 'Zona de IAH'],
-  areaNote: 'Indicación aprobada por el dueño',
-  nearNote: 'Cualquier indicación de calles, referencias o estacionamiento necesita aprobación del dueño. No se anuncian sucursales en esas zonas ni un tiempo fijo de viaje.',
-  nearLinks: [['services', 'Comparar servicios →'], ['gallery', 'Ver nuestro trabajo →']],
-  closingH: 'Elige tu cita antes de venir', closingP: 'Consulta los horarios de SQUIRE para el servicio que necesitas.',
+  title: `Cómo llegar a la barbería en ${city} | ${business.name}`,
+  desc: `Encuentra ${business.name} en ${destination}. Consulta cómo llegar, llama a la barbería o reserva tu corte en SQUIRE.`,
+  eyebrow: business.name, h1: `Visita nuestra barbería en ${city}`,
+  heroNote: '¿Hace falta agregar un número de local? Revisa la ubicación en el mapa.',
+  mapEyebrow: 'Cómo llegar', mapH: 'Encuéntranos en Google Maps', mapP: 'Abre las indicaciones para ver la ruta desde tu punto de partida.',
+  hoursEyebrow: 'Tu visita', hoursH: 'Horario de la barbería',
+  hoursNote: 'Confirma el horario habitual y los cambios para días festivos.',
+  entEyebrow: 'Al llegar', entH: 'Estacionamiento y acceso', entP: 'Si tienes dudas sobre dónde estacionarte o cómo entrar a la barbería, llámanos antes de salir.',
+  entNote: 'Describe la entrada, dónde pueden estacionarse los clientes y las opciones de acceso para personas con movilidad reducida.',
+  nearEyebrow: 'Tu ruta', nearH: '¿Vienes en carro?', nearP: `Si vienes de Atascocita, Kingwood, Spring o el aeropuerto IAH, usa ${destination} como destino. Revisa el tráfico antes de salir.`,
+  nearLinks: [['services', 'Ver servicios →'], ['gallery', 'Ver fotos de cortes →']],
+  closingH: 'Planea tu corte', closingP: 'Consulta las citas disponibles en SQUIRE antes de venir.',
 };
 const schemaImg = await shopSchemaImage();
 ---
@@ -73,7 +69,7 @@ const schemaImg = await shopSchemaImage();
       <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
       <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
     </div>
-    <Pending lang={lang}>{c.heroNote}</Pending>
+    {(!suite.verified || !business.mapsCid.verified) && <Pending lang={lang}>{c.heroNote}</Pending>}
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="map-h">
@@ -88,7 +84,7 @@ const schemaImg = await shopSchemaImage();
     <div class="container narrow">
       <SectionHeading eyebrow={c.hoursEyebrow} title={c.hoursH} id="hours-h" />
       <div class="board"><Hours lang={lang} /></div>
-      <Pending lang={lang}>{c.hoursNote}</Pending>
+      {!hoursVerified && <Pending lang={lang}>{c.hoursNote}</Pending>}
     </div>
   </section>}
 
@@ -108,8 +104,6 @@ const schemaImg = await shopSchemaImage();
   <section class="section surface-dark" aria-labelledby="near-h">
     <div class="container">
       <SectionHeading split eyebrow={c.nearEyebrow} title={c.nearH} id="near-h" intro={c.nearP} />
-      {PREVIEW_MODE && <div class="mini-grid four">{c.areas.map((a) => <div class="mini"><h3>{a}</h3><p>★ {c.areaNote}</p></div>)}</div>}
-      <Pending lang={lang}>{c.nearNote}</Pending>
       <p class="link-row">{c.nearLinks.map(([k, l]) => <a class="link-arrow" href={r(k as keyof typeof routes)}>{l}</a>)}</p>
     </div>
   </section>

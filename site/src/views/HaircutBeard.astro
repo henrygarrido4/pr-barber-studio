@@ -11,79 +11,70 @@ import PriceList from '../components/PriceList.astro';
 import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
-import JohnnyCard from '../components/JohnnyCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc } from '../data/services';
+import { svc, minutesLabel } from '../data/services';
 import { photos, pick, photoAllowed } from '../data/photos';
-import { show, PREVIEW_MODE } from '../config/site';
+import { business, show, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
-import { t } from '../i18n/ui';
+import { t, menuItem } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
-const lu = svc('haircut_beard_lineup');
-const su = svc('haircut_beard_shapeup');
+const lu = menuItem(svc('haircut_beard_lineup'));
+const su = menuItem(svc('haircut_beard_shapeup'));
+const { city } = business.address;
 
 const c = en ? {
-  title: 'Haircut & Beard in Humble | P.R. Barber Studio',
-  desc: 'Compare haircut with beard line-up and full beard shaping in Humble. Review the differences, see real work and book through SQUIRE.',
-  eyebrow: 'Haircut + beard', h1: 'Haircut and beard services in Humble', chip: '$53 or $63 · 45–60 min',
-  lead: 'Choose the beard work you need alongside your haircut.',
-  fitEyebrow: 'Which one?', fitH: 'Which option fits?',
-  fit: 'Keeping the shape and cleaning up the outline? Consider Beard Line Up. Changing the length or overall shape? Consider Beard Shape Up.',
-  fitNote: 'Johnny must approve this decision guide; it does not guarantee a particular result.',
-  pts: { lu: ['Haircut, hot towel and razor detail', 'Exact beard outline scope to confirm'], su: ['Full-service haircut-and-beard tier', 'Length, shaping, tools and hot towels to confirm'] },
-  incEyebrow: 'Price', incH: 'Inclusions and price',
-  incNote: 'Confirm fees and exact scope with the owner. "Full service" does not mean an unlisted facial, wash or product treatment.',
-  diffEyebrow: 'Real work', diffH: 'See the difference', diffP: 'Compare real examples of outline work and a fuller beard reshape.',
-  before: 'Before', after: 'After', pairNote: 'Three to six consented photos, including matched before/after pairs with exact service and barber confirmed.',
-  moreBeard: 'See more beard work →',
-  oneEyebrow: 'Just one service', oneH: 'Need only one service?',
-  one: `For a haircut without beard work, see <a class="inline-link" href="${r('haircuts')}">Hair Cut</a>. For beard-only options, compare the standalone services in <a class="inline-link" href="${r('services')}">the full menu</a>.`,
-  prepEyebrow: 'Prep', prepH: 'Before you come',
-  prep: `Think about the beard length you want to keep and the outline you prefer. Bring a reference if you have one. <a class="inline-link" href="${r('visit')}">Find visit details</a>.`,
-  prepNote: 'Owner-specific preparation instructions, if any.',
-  faqEyebrow: 'Questions', faqH: 'Beard service questions',
-  johnnyH: 'Book with Johnny', johnnyP: 'Choose the confirmed service that fits the beard work you want.',
+  title: `Haircut and Beard Services in ${city} | ${business.name}`,
+  desc: `Plan a haircut and beard appointment in ${city}. Browse beard styles, find the service names and check times on the ${business.name} page on SQUIRE.`,
+  eyebrow: 'Haircut and beard', h1: `Haircut and beard services in ${city}`,
+  lead: 'Want a cut and beard work in one visit? Check the shop’s menu on SQUIRE.',
+  fitEyebrow: 'Service menu', fitH: 'Beard Line Up or Beard Shape Up?',
+  fit: 'Want to keep the length or change the shape? Call and describe the look you want so you can check which service to book.',
+  fitNote: 'Please explain what’s different about these services and what each one includes.',
+  incEyebrow: 'Menu details', incH: 'Prices and appointment times',
+  incNote: 'Please check both prices, appointment lengths and any extra charges.',
+  diffEyebrow: 'Gallery', diffH: 'Haircut and beard photos', diffP: 'Look at how the sides blend into the beard and where the cheek line sits.',
+  before: 'Before', after: 'After', pairNote: 'Do you have matching before and after photos we can use with the client’s permission?',
+  moreBeard: 'See more styles →',
+  oneEyebrow: 'Other services', oneH: 'Just a cut or just a beard trim?',
+  one: `See <a class="inline-link" href="${r('haircuts')}">men’s haircuts</a> or look for beard-only options on the <a class="inline-link" href="${r('services')}">service menu</a>.`,
+  prepEyebrow: 'Your visit', prepH: 'What to tell your barber',
+  prep: `Point out where you want to keep the fullness of your beard. A side photo can help show the shape you want along the jaw. <a class="inline-link" href="${r('visit')}">Get directions</a>.`,
+  faqEyebrow: 'Before booking', faqH: 'Beard service questions',
   caption: 'Haircut and beard options',
 } : {
-  title: 'Corte y barba en Humble | P.R. Barber Studio',
-  desc: 'Compara corte con perfilado o arreglo completo de barba en Humble. Revisa las diferencias, mira trabajos reales y reserva en SQUIRE.',
-  eyebrow: 'Corte y barba', h1: 'Corte y barba en Humble', chip: '$53 o $63 · 45–60 min',
-  lead: 'Acompaña tu corte con el servicio de barba adecuado.',
-  fitEyebrow: '¿Cuál?', fitH: '¿Cuál te conviene?',
-  fit: '¿Quieres conservar la forma y limpiar el contorno? Considera Beard Line Up. ¿Buscas cambiar el largo o la forma general? Considera Beard Shape Up.',
-  fitNote: 'Johnny debe aprobar esta guía; no garantiza un resultado específico.',
-  pts: { lu: ['Corte, toalla caliente y detalle con navaja', 'Alcance exacto del perfilado por confirmar'], su: ['Servicio completo de corte y barba', 'Largo, forma, herramientas y toallas por confirmar'] },
-  incEyebrow: 'Precio', incH: 'Inclusiones y precio',
-  incNote: 'Confirmar cargos y alcance con el dueño. "Servicio completo" no implica un facial, lavado ni tratamiento no listado.',
-  diffEyebrow: 'Trabajo real', diffH: 'Mira la diferencia', diffP: 'Compara ejemplos reales de perfilado y de un arreglo que cambia la forma de la barba.',
-  before: 'Antes', after: 'Después', pairNote: 'De tres a seis fotos con permiso, incluyendo pares de antes y después con servicio y barbero confirmados.',
-  moreBeard: 'Ver más trabajos de barba →',
-  oneEyebrow: 'Un solo servicio', oneH: '¿Solo necesitas un servicio?',
-  one: `Si buscas corte sin barba, consulta <a class="inline-link" href="${r('haircuts')}">Hair Cut</a>. Para barba sin corte, compara las opciones individuales en <a class="inline-link" href="${r('services')}">el menú completo</a>.`,
-  prepEyebrow: 'Antes de venir', prepH: 'Antes de venir',
-  prep: `Piensa qué largo quieres conservar y qué contorno te gusta. Trae una referencia si tienes alguna. <a class="inline-link" href="${r('visit')}">Consulta los detalles de la visita</a>.`,
-  prepNote: 'Indicaciones de preparación del dueño, si las hay.',
-  faqEyebrow: 'Preguntas', faqH: 'Preguntas sobre corte y barba',
-  johnnyH: 'Reserva con Johnny', johnnyP: 'Elige el servicio confirmado que corresponda al arreglo que buscas.',
+  title: `Corte de cabello y barba en ${city} | ${business.name}`,
+  desc: `Planea tu cita de corte y barba en ${city}. Mira estilos de barba, busca el nombre del servicio y consulta los horarios de ${business.name} en SQUIRE.`,
+  eyebrow: 'Corte y barba', h1: `Corte de cabello y barba en ${city}`,
+  lead: '¿Quieres corte y barba en la misma visita? Consulta el menú de la barbería en SQUIRE.',
+  fitEyebrow: 'Menú de servicios', fitH: '¿Beard Line Up o Beard Shape Up?',
+  fit: '¿Quieres conservar el largo o cambiar la forma? Llámanos y describe el estilo que buscas para saber qué servicio reservar.',
+  fitNote: 'Explica la diferencia entre estos servicios y qué incluye cada uno.',
+  incEyebrow: 'Detalles del menú', incH: 'Precios y duración de las citas',
+  incNote: 'Confirma los precios, la duración de cada cita y cualquier cargo adicional.',
+  diffEyebrow: 'Galería', diffH: 'Fotos de corte y barba', diffP: 'Fíjate en cómo se unen las patillas con la barba y dónde queda la línea de las mejillas.',
+  before: 'Antes', after: 'Después', pairNote: '¿Tienes fotos del antes y después del mismo corte que podamos usar con permiso del cliente?',
+  moreBeard: 'Ver más estilos →',
+  oneEyebrow: 'Otros servicios', oneH: '¿Solo corte o solo barba?',
+  one: `Mira los <a class="inline-link" href="${r('haircuts')}">cortes para hombre</a> o busca las opciones de barba sin corte en el <a class="inline-link" href="${r('services')}">menú de servicios</a>.`,
+  prepEyebrow: 'Tu visita', prepH: 'Qué decirle a tu barbero',
+  prep: `Señala dónde quieres mantener el volumen de la barba. Una foto de lado ayuda a mostrar la forma que buscas a lo largo de la mandíbula. <a class="inline-link" href="${r('visit')}">Ver cómo llegar</a>.`,
+  faqEyebrow: 'Antes de reservar', faqH: 'Preguntas sobre el arreglo de barba',
   caption: 'Opciones de corte y barba',
 };
 
 const faq: FaqItem[] = en ? [
-  { q: 'What is line-up versus shape-up?', a: 'A line-up focuses on the outline; a shape-up adjusts overall length and form.', star: 'fact' },
-  { q: 'Do both options include a haircut?', a: 'Yes, the source menu lists both as haircut-and-beard services. Confirm the current inclusions in SQUIRE.', star: 'fact' },
-  { q: 'Can I book beard work without a haircut?', a: `The source menu lists Beard Line Up Only at $25 for 30 minutes and Beard Shape Up Only at $35 for 30 minutes. See <a class="inline-link" href="${r('services')}">services</a>.`, star: 'fact' },
+  { q: 'How do I check the total for a haircut and beard?', a: 'Review the service on SQUIRE. If the price or what’s included is unclear, call the shop before confirming.' },
+  { q: 'What if I want to keep my beard long?', a: 'Tell your barber how much length to leave at the chin and show a photo of the shape you want to keep.' },
 ] : [
-  { q: '¿Qué diferencia hay entre perfilar y dar forma?', a: 'El perfilado se concentra en el contorno; el arreglo completo ajusta el largo y la forma general.', star: 'fact' },
-  { q: '¿Las dos opciones incluyen corte de cabello?', a: 'Sí, ambas aparecen como servicios de corte y barba en el menú de referencia. Confirma las inclusiones actuales en SQUIRE.', star: 'fact' },
-  { q: '¿Puedo reservar solo barba?', a: `El menú de referencia lista Beard Line Up Only por $25 y 30 minutos, y Beard Shape Up Only por $35 y 30 minutos. Consulta <a class="inline-link" href="${r('services')}">servicios</a>.`, star: 'fact' },
+  { q: '¿Cómo confirmo el total del corte y la barba?', a: 'Revisa el servicio en SQUIRE. Si tienes dudas sobre el precio o lo que incluye, llámanos antes de confirmar.' },
+  { q: '¿Y si quiero dejarme la barba larga?', a: 'Dile a tu barbero qué tan larga quieres la barba en la barbilla y muéstrale una foto de la forma que quieres conservar.' },
 ];
-// A fuller beard and outline work, as diffP promises.
 const work = pick('taperBeard', 'midSkinBeard');
 // Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.skinBeard;
@@ -91,11 +82,10 @@ const heroPhoto = photos.skinBeard;
 <Base lang={lang} routeKey="haircutBeard" title={c.title} description={c.desc}
   schema={[webPage('haircutBeard', lang, c.title, c.desc), breadcrumbList('haircutBeard', lang), ...serviceNodes(['haircut_beard_lineup', 'haircut_beard_shapeup'], lang), faqPage('haircutBeard', lang, faq)]}>
   <InnerHero lang={lang} routeKey="haircutBeard" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
-    {show(lu) && <div class="chips" slot="chips"><span class="chip">{c.chip}<Star lang={lang} /></span></div>}
-    <div class="btn-row">
-      <BookBtn id="hero-book" location="hero" service="haircut_beard_lineup">{lu.book[lang]}</BookBtn>
-      <BookBtn location="hero" service="haircut_beard_shapeup">{su.book[lang]}</BookBtn>
-    </div>
+    {show(lu) && show(su) && <div class="chips" slot="chips">
+      {[lu, su].map((s) => <span class="chip">${s.price} · {minutesLabel(s.minutes, lang)}<Star lang={lang} on={!s.verified} /></span>)}
+    </div>}
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
 
@@ -104,19 +94,19 @@ const heroPhoto = photos.skinBeard;
       <SectionHeading center eyebrow={c.fitEyebrow} title={c.fitH} id="fit-h" intro={c.fit} />
       <div class="center"><Pending lang={lang}>{c.fitNote}</Pending></div>
       <div class="cards two mt-6 reveal">
-        <ServiceCard s={lu} lang={lang} icon="razor" points={c.pts.lu} />
-        <ServiceCard s={su} lang={lang} icon="beard" points={c.pts.su} tag={u.fullService} />
+        <ServiceCard s={lu} lang={lang} icon="razor" />
+        <ServiceCard s={su} lang={lang} icon="beard" />
       </div>
     </div>
   </section>
 
-  <section class="section surface-sand" aria-labelledby="inc-h">
+  {(show(lu) || show(su)) && <section class="section surface-sand" aria-labelledby="inc-h">
     <div class="container">
       <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
-      <PriceList items={[lu, su]} lang={lang} caption={c.caption} tags={{ haircut_beard_shapeup: u.fullService }} />
+      <PriceList items={[lu, su].filter(show)} lang={lang} caption={c.caption} />
       <Pending lang={lang}>{c.incNote}</Pending>
     </div>
-  </section>
+  </section>}
 
   {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="diff-h">
     <div class="container">
@@ -142,7 +132,6 @@ const heroPhoto = photos.skinBeard;
     <div class="container narrow">
       <SectionHeading eyebrow={c.prepEyebrow} title={c.prepH} id="prep-h" />
       <p class="prose" set:html={c.prep} />
-      <Pending lang={lang}>{c.prepNote}</Pending>
     </div>
   </section>
 
@@ -153,6 +142,5 @@ const heroPhoto = photos.skinBeard;
     </div>
   </section>
 
-  <JohnnyCard lang={lang} heading={c.johnnyH} text={c.johnnyP} id="johnny-h" />
   <CtaBand lang={lang} />
 </Base>

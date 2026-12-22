@@ -7,6 +7,7 @@ import WorkFigure from '../components/WorkFigure.astro';
 import Pending from '../components/Pending.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
+import { business } from '../config/site';
 import { galleryList, galleryFilterTags } from '../data/photos';
 import Icon from '../components/Icon.astro';
 import { webPage, breadcrumbList } from '../data/schema';
@@ -18,36 +19,35 @@ const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
+const list = galleryList();
+const { city } = business.address;
 const c = en ? {
-  title: 'Haircut Gallery | P.R. Barber Studio',
-  desc: 'Browse haircut and beard photos from P.R. Barber Studio in Humble. Find a style to discuss, compare services and book on SQUIRE.',
-  eyebrow: 'Find a look to discuss', h1: 'Haircuts and beard work from our shop',
-  lead: 'Look at the length, blend and beard shape in real examples before choosing your service.',
-  heroNote: 'Publish only with actual consented P.R. work, verified attribution and matching service labels. Captions name the barber once the owner confirms it. Kids photos stay out until guardian consent.',
-  browseEyebrow: 'Real work', browseH: 'Browse the work',
+  title: `Haircut Gallery in ${city} | ${business.name}`,
+  desc: `Browse fades, tapers, beard styles and kids’ haircuts in ${city}. Find a photo to show your barber and check appointments at ${business.name} on SQUIRE.`,
+  eyebrow: `${business.name} · ${city}`, h1: 'Haircut and beard gallery',
+  lead: 'Find a cut you like. Show your barber the length, fade or beard shape you want.',
+  heroNote: 'Please check the style names. We’ll add barber names only if you confirm who did each cut.',
+  browseEyebrow: 'Style ideas', browseH: 'Find a reference photo',
   filters: [['all', 'All'], ['fades', 'Fades'], ['beard', 'Beard'], ['kids', 'Kids']],
   filterLabel: 'Filter photos',
-  empty: 'No photos in this category yet. Explore the full gallery.', showAll: 'Show all photos',
-  chooseH: 'Choose the service for your look', chooseP: 'Save a reference, then compare what each service includes. A reference helps explain the look; it does not guarantee an identical result.',
+  empty: 'No photos match this filter.', showAll: 'Show all photos',
+  chooseH: 'Which service fits your cut?', chooseP: 'Check the menu or call to ask which service to book. The booking button opens the shop’s SQUIRE page.',
   seeServices: 'See services →',
 } : {
-  title: 'Galería de cortes | P.R. Barber Studio',
-  desc: 'Mira fotos de cortes y barba de P.R. Barber Studio en Humble. Encuentra una referencia, compara servicios y reserva en SQUIRE.',
-  eyebrow: 'Encuentra una referencia para tu corte', h1: 'Cortes y arreglos de barba de nuestra barbería',
-  lead: 'Mira el largo, las transiciones y la forma de la barba en ejemplos reales antes de elegir un servicio.',
-  heroNote: 'Publicar solo trabajos reales de P.R. con permiso, autoría verificada y servicio correcto. Los pies nombrarán al barbero cuando el dueño lo confirme. Las fotos de niños se agregan solo con permiso del tutor.',
-  browseEyebrow: 'Trabajo real', browseH: 'Explora los trabajos',
+  title: `Galería de cortes en ${city} | ${business.name}`,
+  desc: `Mira degradados, tapers, estilos de barba y cortes para niños en ${city}. Elige una foto para tu barbero y consulta las citas de ${business.name} en SQUIRE.`,
+  eyebrow: `${business.name} · ${city}`, h1: 'Galería de cortes y barbas',
+  lead: 'Busca un corte que te guste. Muéstrale a tu barbero el largo, el degradado o la forma de barba que quieres.',
+  heroNote: 'Revisa los nombres de los estilos. Solo agregaremos nombres de barberos si confirmas quién hizo cada corte.',
+  browseEyebrow: 'Ideas para tu corte', browseH: 'Busca una foto de referencia',
   filters: [['all', 'Todos'], ['fades', 'Degradados'], ['beard', 'Barba'], ['kids', 'Niños']],
   filterLabel: 'Filtrar fotos',
-  empty: 'Todavía no hay fotos en esta categoría. Explora la galería completa.', showAll: 'Mostrar todas las fotos',
-  chooseH: 'Elige el servicio para tu estilo', chooseP: 'Guarda una referencia y compara lo que incluye cada servicio. La foto ayuda a explicar el estilo; no garantiza un resultado idéntico.',
+  empty: 'No hay fotos con este filtro.', showAll: 'Mostrar todas las fotos',
+  chooseH: '¿Qué servicio te conviene?', chooseP: 'Consulta el menú o llámanos para saber qué reservar. El botón de reserva abre la página de la barbería en SQUIRE.',
   seeServices: 'Ver servicios →',
 };
-const list = galleryList();
-const hasKids = list.some((p) => p.tags.includes('kids'));
-const filters = c.filters.filter(([k]) => k !== 'kids' || hasKids);
-// §3.0: chips only when ≥2 filters have photos; with 0 photos (production today) a designed empty state
 const withPhotos = galleryFilterTags();
+const filters = c.filters.filter(([k]) => k === 'all' || withPhotos.has(k));
 const showChips = withPhotos.size >= 2;
 const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Previous photo', next: 'Next photo' } : { viewer: 'Visor de fotos', close: 'Cerrar el visor', prev: 'Foto anterior', next: 'Foto siguiente' };
 ---
@@ -63,7 +63,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
       <div class="container">
         <div class="empty-card">
           <Icon name="camera" />
-          <p>{c.lead}</p>
+          <p>{en ? "Bring a photo of a cut you like to your appointment." : "Trae a tu cita una foto de un corte que te guste."}</p>
           <div class="btn-row">
             <a class="link-arrow" href={r('services')}>{c.seeServices}</a>
             <BookBtn location="service" variant="sm">{u.book}</BookBtn>
@@ -108,7 +108,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
         <strong class="style" data-lb-cap></strong>
         <div class="acts">
           <a class="link-arrow" href="#" data-lb-svc></a>
-          <a class="btn btn-book-sm" href="#" data-event="squire_booking_click" data-cta-location="service" data-service-id="general" data-lb-book><span aria-hidden="true">{en ? 'Book' : 'Reservar'}</span><span class="sr-only" data-lb-book-label></span><Icon name="arrow-ne" class="trail" /></a>
+          <a class="btn btn-book-sm" href="#" data-event="squire_booking_click" data-cta-location="service" data-service-id="general" aria-label={u.book} data-lb-book><span aria-hidden="true">{en ? 'Book' : 'Reservar'}</span><span class="sr-only" aria-hidden="true" data-lb-book-label></span><Icon name="arrow-ne" class="trail" /></a>
         </div>
       </div>
     </dialog>
@@ -119,7 +119,6 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
       <SectionHeading split eyebrow={u.nav.services} title={c.chooseH} id="choose-h" intro={c.chooseP} />
       <div class="btn-row">
         <a class="btn btn-ghost" href={r('services')}>{c.seeServices}</a>
-        <BookBtn location="service">{u.book}</BookBtn>
       </div>
     </div>
   </section>
