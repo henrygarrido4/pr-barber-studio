@@ -15,7 +15,7 @@ import { displayName, svc } from '../data/services';
 import { t } from '../i18n/ui';
 import { photos, pick, photoAllowed } from '../data/photos';
 import { business, PREVIEW_MODE } from '../config/site';
-import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
+import { webPage, breadcrumbList, faqPage } from '../data/schema';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -77,7 +77,7 @@ const more = pick('highSkin', 'textMid', 'longBurst', 'cross', 'tied', 'mohawk')
 const heroPhoto = photos.midCrop;
 ---
 <Base lang={lang} routeKey="fades" title={c.title} description={c.desc}
-  schema={[webPage('fades', lang, c.title, c.desc), breadcrumbList('fades', lang), ...serviceNodes(['hair_cut'], lang), faqPage('fades', lang, faq)]}>
+  schema={[webPage('fades', lang, c.title, c.desc), breadcrumbList('fades', lang), faqPage('fades', lang, faq)]}>
   <InnerHero lang={lang} routeKey="fades" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}

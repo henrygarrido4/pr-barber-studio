@@ -68,7 +68,10 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
   const services = nodes.filter((node) => node['@type'] === 'Service');
   const menuRows = [...main.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(([, row]) => row).filter((row) => row.includes('data-service-id='));
   if (en === '/services/' && services.length !== menuRows.length) fail('service count differs from menu');
-  if (en.startsWith('/services/') && !services.length) fail('missing service schema');
+  // The fade guide asks which service to choose. Johnny has not assigned it a SQUIRE menu item.
+  if (en === '/services/fades/') {
+    if (services.length || page.mainEntity?.length) fail('unconfirmed SQUIRE association on fade guide');
+  } else if (en.startsWith('/services/') && !services.length) fail('missing service schema');
   if (new Set(services.map((s) => s['@id'])).size !== services.length) fail('duplicate service ID');
   for (const service of services) {
     if (!URL.canParse(service.url)) { fail(`invalid service URL for ${service.name}`); continue; }

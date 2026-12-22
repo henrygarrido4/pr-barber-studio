@@ -17,11 +17,12 @@ import Icon from './Icon.astro';
 import Star from './Star.astro';
 interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string; mode?: 'lightbox' | 'gallery'; class?: string }
 const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 42vw, 78vw', linkLabel, mode = 'gallery', class: cls } = Astro.props;
-const label = linkLabel ?? (photo.service === 'haircutBeard'
+// Keep the arrow with the last word when a caption wraps in the phone gallery.
+const label = (linkLabel ?? (photo.service === 'haircutBeard'
   ? (lang === 'es' ? 'Ver corte y barba →' : 'See haircut + beard →')
-  : photo.service === 'kids' ? (lang === 'es' ? 'Ver cortes para niños →' : 'See kids haircuts →')
+  : photo.service === 'kids' ? (lang === 'es' ? 'Cortes para niños →' : 'Kids’ haircuts →')
   : photo.service === 'fades' ? (lang === 'es' ? 'Ver degradados →' : 'See fades →')
-  : (lang === 'es' ? 'Ver cortes →' : 'See haircuts →'));
+  : (lang === 'es' ? 'Ver cortes →' : 'See haircuts →'))).replace(/ →$/, '\u00a0→');
 // Which beard service a photo shows (line up, shape up, beard only) isn't confirmed, and hair designs aren't on the
 // menu, so the lightbox books those photos on the shop page without naming a service.
 const general = photo.service === 'haircutBeard' || photo.tags.includes('beard') || photo.tags.includes('designs');
