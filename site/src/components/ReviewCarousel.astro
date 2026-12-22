@@ -13,7 +13,7 @@ const u = t(lang).reviews;
   <div class="rc" data-carousel role="region" aria-roledescription={u.carousel} aria-label={label}>
     <ul class="rc-track" data-carousel-track tabindex="0">
       {reviews.map((r, i) => (
-        <li class="rc-slide" role="group" aria-roledescription={u.slide} aria-label={u.of(i + 1, reviews.length)}>
+        <li class="rc-slide" aria-roledescription={u.slide} aria-label={u.of(i + 1, reviews.length)}>
           <figure class="rv">
             <div class="rv-top">
               <span class="rv-stars" role="img" aria-label={u.stars}>
@@ -36,7 +36,7 @@ const u = t(lang).reviews;
     </ul>
     <div class="rc-nav" data-carousel-nav hidden>
       <button type="button" class="rc-btn rc-prev" data-carousel-prev aria-label={u.prev}><Icon name="arrow" /></button>
-      <span class="rc-count" data-carousel-count aria-hidden="true">1 / {reviews.length}</span>
+      <span class="rc-count" data-carousel-count role="status" aria-live="polite" aria-atomic="true">1 / {reviews.length}</span>
       <button type="button" class="rc-btn" data-carousel-next aria-label={u.next}><Icon name="arrow" /></button>
     </div>
   </div>

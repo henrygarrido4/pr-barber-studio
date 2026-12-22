@@ -92,6 +92,8 @@ if (chipbar) {
   const tiles = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery] [data-tags]'));
   const empty = document.querySelector<HTMLElement>('[data-gallery-empty]');
   const chips = Array.from(chipbar.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const translations = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[hreflang]'),
+    (link) => ({ link, path: link.getAttribute('href')! }));
   const apply = (f: string) => {
     let n = 0;
     tiles.forEach((t) => {
@@ -100,12 +102,16 @@ if (chipbar) {
       if (on) n++;
     });
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === f)));
+    translations.forEach(({ link, path }) => link.setAttribute('href', f === 'all' ? path : path + '#' + f));
     if (empty) empty.hidden = n > 0;
   };
   chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
   empty?.querySelector('button')?.addEventListener('click', () => apply('all'));
   // /gallery/#fades (links from home + service pages) pre-selects that chip
-  const fromHash = () => { const h = location.hash.slice(1); if (chips.some((c) => c.dataset.filter === h)) apply(h); };
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    apply(chips.some((c) => c.dataset.filter === h) ? h : 'all');
+  };
   fromHash();
   addEventListener('hashchange', fromHash);
 }
@@ -125,11 +131,16 @@ document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((rc) => {
     nav.hidden = max <= 1;
     const first = Math.round(track.scrollLeft / s);
     const last = Math.min(slides.length, first + Math.max(1, Math.round((track.clientWidth + 1) / s)));
-    count.textContent = `${last - first > 1 ? `${first + 1}–${last}` : first + 1} / ${slides.length}`;
-    prev.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= max - 1;
+    const position = `${last - first > 1 ? `${first + 1}–${last}` : first + 1} / ${slides.length}`;
+    if (count.textContent !== position) count.textContent = position;
+    // Native disabled buttons lose keyboard focus when the scroll reaches an endpoint.
+    prev.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 1));
   };
-  const go = (dir: number) => track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+  const go = (dir: number) => {
+    if ((dir < 0 ? prev : next).getAttribute('aria-disabled') === 'true') return;
+    track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+  };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
   track.addEventListener('scroll', update, { passive: true });
@@ -224,6 +235,10 @@ if (lb && typeof lb.showModal === 'function') {
 
 /* ---------- Work strip progress track (mobile) ---------- */
 document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
+  strip.addEventListener('focusin', (ev) => {
+    if (strip.scrollWidth <= strip.clientWidth || !(ev.target instanceof HTMLElement) || !ev.target.matches(':focus-visible')) return;
+    ev.target.closest('.work')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
+  });
   const bar = strip.parentElement?.querySelector<HTMLElement>('[data-track] span');
   if (!bar) return;
   const update = () => {
