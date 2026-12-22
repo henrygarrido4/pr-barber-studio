@@ -12,7 +12,7 @@
   --paper:#FFFFFF;
   --ink:#181818; --ink-2:#222222; --ink-3:#2C2C2C;
   --espresso:var(--ink); --espresso-2:var(--ink-2); --espresso-3:var(--ink-3);
-  --stone:#666666; --bone:#FFFFFF; --smoke:#C2C2C2;
+  --stone:#585552; --bone:#FFFFFF; --smoke:#C2C2C2;
   --gold:#E7B961; --gold-deep:#7C5817;
   --brass:var(--gold); --brass-deep:var(--gold-deep);
   --cta:var(--gold); --cta-ink:var(--ink);
@@ -124,6 +124,7 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:var(--r-btn);
   font:700 var(--t-button)/1.15 var(--font-display);letter-spacing:0;text-decoration:none;text-align:center;cursor:pointer;
   transition:color var(--dur-3) var(--ease-in-out),background-color var(--dur-2),border-color var(--dur-2),padding var(--dur-3) var(--ease-in-out)}
+@media (prefers-reduced-motion:no-preference){.btn:active{scale:.98}}
 .btn .icon{width:18px;height:18px;transition:transform var(--dur-3) var(--ease-in-out)}
 .btn-book,.btn-primary{background:var(--cta);color:var(--cta-ink);border:0}
 .btn-book::after,.btn-primary::after,.btn-ghost::after{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:0;aspect-ratio:1;z-index:-1;border-radius:50%;translate:-50% -50%;pointer-events:none;background:var(--ink);transition:width var(--dur-3) var(--ease-in-out)}
@@ -193,9 +194,10 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 @media (max-width:379px){.site-header .logo-mark{display:none}}
 @media (min-width:1024px){.wordmark{font-size:24px}.logo-mark{width:48px;height:48px}.logo-mark .icon{width:24px;height:24px}}
 .lang{font:600 15px/1 var(--font-display);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;color:var(--bone);border-radius:var(--r-sm)}
-.menu-btn{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);border:0;color:var(--ink);cursor:pointer;border-radius:var(--r-sm)}
+.menu-btn{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.24);color:var(--bone);cursor:pointer;border-radius:var(--r-sm);transition:background-color var(--dur-2),color var(--dur-2)}
 .menu-btn .icon{stroke-width:2}
-@media (hover:hover){.lang:hover{color:var(--gold)}}
+.menu-btn:active{background:var(--gold);color:var(--ink)}
+@media (hover:hover){.lang:hover{color:var(--gold)}.menu-btn:hover{background:var(--gold);color:var(--ink)}}
 .desk-nav,.desk-only{display:none}
 @media (min-width:1024px){
   .site-header .container{gap:20px}
@@ -256,7 +258,7 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:7px 16px;border:1px solid var(--line,var(--line-light));border-radius:var(--r-pill);
   font:600 var(--t-label)/1.3 var(--font-display);letter-spacing:0;text-transform:none;color:var(--head,var(--ink));margin-bottom:16px}
 .eyebrow::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.hero .eyebrow,.inner-hero .eyebrow{background:rgb(255 255 255/.1);border-color:transparent;color:var(--bone);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero .eyebrow,.inner-hero .eyebrow{background:rgb(24 24 24/.72);border-color:rgb(255 255 255/.2);color:var(--bone);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
 /* ---------- Home hero: full-bleed photo, copy bottom-left, glass card bottom-right ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--smoke);--head:var(--bone);--muted:var(--smoke);--accent:var(--gold);--focus:var(--focus-dark);--line:var(--line-dark)}
@@ -268,23 +270,43 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .hero-inner{position:relative;display:grid;gap:28px;padding-top:clamp(200px,40vh,380px);padding-bottom:56px}
 .hero h1{font-size:var(--t-hero);font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-bottom:16px;max-width:14ch}
 :lang(es) .hero h1{max-width:16ch}
-.hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.82);max-width:46ch;margin-bottom:26px}
+.hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.9);max-width:46ch;margin-bottom:26px}
 .hero-ctas{display:grid;gap:12px}
 @media (min-width:600px){.hero-ctas{display:flex;flex-wrap:wrap;align-items:center}}
 /* Hero trust strip: public ratings as plain text (gold star icon, not the preview ★ marker).
    Phones stack the two ratings; from 600 px they sit on one line with a divider. */
-.trust-strip{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px;font:500 15px/1.4 var(--font-body);color:rgb(255 255 255/.86)}
+.trust-strip{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:6px;font:600 15px/1.4 var(--font-body);color:var(--bone)}
 .trust-strip li{display:flex;align-items:center;gap:7px}
-.trust-strip .ts-star{width:15px;height:15px;flex:none;fill:var(--gold)}
+.trust-strip .ts-star{width:17px;height:17px;flex:none;fill:var(--gold)}
 @media (min-width:600px){
   .trust-strip{display:flex}
   .trust-strip li + li{border-left:1px solid rgb(255 255 255/.28);padding-left:14px;margin-left:14px}
 }
-/* Short phones (≤700 px tall): less photo above the copy so H1 + Book stay above the fold at 360×640 */
-@media (max-width:599px) and (max-height:700px){.hero-inner{padding-top:22vh}.hero h1{font-size:2.125rem}.hero .lead{margin-bottom:18px}}
-/* Tools still life on short phones: the copy starts at 22vh, so lift the photo until the mug clears the H1 (crops only dark bokeh). */
-@media (max-width:599px) and (max-height:700px){.hero--tools .hero-media{top:-26vh}}
-.hero-card{border-radius:var(--r-card);background:rgb(24 24 24/.55);border:1px solid rgb(255 255 255/.14);color:var(--bone);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+/* Phones: size the photo area from what is left of the first screen (svh, so browser bars count) after the
+   header and the copy (~375 px), so H1, Book and both ratings land above the fold from 360×640 up.
+   --art = photo area height, --shot = rendered photo height. */
+@media (max-width:599px){
+  .hero{--art:clamp(120px,100svh - 472px,400px);--shot:max(min(100svh,880px),178vw)}
+  .hero-inner{padding-top:var(--art)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:8px}
+  .hero-ctas .btn-book{flex:999 1 auto}
+  .hero-ctas .btn-ghost{flex:1 1 auto;padding-inline:16px} /* fills its own row if it wraps (320 px) */
+  .hero .lead{margin-bottom:20px}
+  .trust-strip{margin-top:16px}
+  /* Tools still life: the mug's base sits at 46% of the photo; pin it to the top of the copy so no text covers the tools. */
+  .hero--tools .hero-media{height:var(--shot);top:min(0px,var(--art) - .46*var(--shot))}
+  .hero--tools .hero-media::after{background:linear-gradient(180deg,rgb(24 24 24/.12) 0%,rgb(24 24 24/.12) 36%,rgb(24 24 24/.8) 53%,var(--ink) 66%)}
+}
+/* Tablets: same idea, the photo is width-driven here, so lift it by a share of the width */
+@media (min-width:600px) and (max-width:1023px){.hero--tools .hero-media{top:-10.7vw}}
+/* Narrow phones: H1 keeps two lines in English; Book + prices share one row in Spanish too (tightest at 360 px) */
+@media (max-width:429px){
+  .hero-ctas .btn{font-size:15px}
+  .hero-ctas .btn.btn-book:has(.bi){--bi:36px;--bi-in:7px;--bi-gap:8px;--bi-end:12px}
+  .hero-ctas .btn-ghost{padding-inline:11px}
+}
+@media (max-width:389px){.hero h1{font-size:2.125rem}}
+.hero-card{border-radius:var(--r-card);background:rgb(24 24 24/.72);border:1px solid rgb(255 255 255/.14);color:var(--bone);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 .hero-card .hc-head{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid rgb(255 255 255/.14);font:600 20px/1.2 var(--font-display);letter-spacing:-.02em}
 .hero-card .hc-head .icon{width:26px;height:26px;color:var(--gold)}
 .hero-card .hc-body{padding:18px 24px 22px;display:grid;gap:12px}
@@ -306,6 +328,13 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
   .hero-inner{grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:48px;padding-top:calc(var(--header-h) + 120px);padding-bottom:88px}
   .hero-copy{max-width:780px}
   .hero-card{align-self:end}
+  /* Compact card (Directions | Call on one row) so the mug and tools stay visible above it */
+  .hero-card .hc-head{padding:16px 24px;font-size:18px}
+  .hero-card .hc-body{grid-template-columns:auto auto;justify-content:space-between;column-gap:20px;padding:16px 24px 14px}
+  .hero-card .hc-body > :not(.hc-row){grid-column:1/-1}
+  .hero-card .hc-body > :nth-last-child(1 of :not(.hc-row)){padding-bottom:14px;border-bottom:1px solid rgb(255 255 255/.14)}
+  .hero-card .hc-body{row-gap:6px}
+  .hero-card .hc-row{border-top:0;padding-top:0;gap:8px;font-size:15px;white-space:nowrap}
 }
 @media (min-width:1440px){.hero h1{max-width:13ch}}
 
@@ -326,7 +355,7 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
   .inner-hero.with-photo .container{grid-template-columns:7fr 4fr;align-items:center;gap:72px}
 }
 .inner-hero h1{font-size:var(--t-h1);font-weight:600;line-height:var(--lh-tight);letter-spacing:-.035em;margin-bottom:14px;max-width:18ch}
-.inner-hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.8);max-width:54ch}
+.inner-hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.9);max-width:54ch}
 .inner-hero .hero-side img,.inner-hero .hero-side .photo-soon{width:100%;aspect-ratio:16/10;max-height:42vh;object-fit:cover;border-radius:var(--r-media)}
 .inner-hero .hero-side .monogram{max-width:min(100%,calc(36vh * .8));margin-inline:auto}
 @media (min-width:1024px){
@@ -373,7 +402,8 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .bottom-line .dots .icon{width:16px;height:16px}
 
 /* ---------- Work strip / photo grid ---------- */
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none;overscroll-behavior-x:contain}
+/* Positioned so the links' absolute .sr-only text scrolls with the strip instead of widening the page */
+.strip{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none;overscroll-behavior-x:contain}
 .strip::-webkit-scrollbar{display:none}
 .strip::after{content:"";width:1px}
 @media (min-width:600px){.strip{grid-auto-columns:40%}}
@@ -428,6 +458,14 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .svc-card .svc-body{margin-bottom:24px}
 .svc-card .svc-foot .icon{width:26px;height:26px;padding:6px;border-radius:50%;background:var(--gold);color:var(--ink);stroke-width:2;transition:transform var(--dur-3) ease-in-out,background-color var(--dur-3) ease-in-out}
 .svc-card:focus-visible{outline-offset:4px}
+/* Phones: icon beside the title, tighter card, so four services take about two screens instead of three */
+@media (max-width:599px){
+  .svc-card{padding:22px}
+  .svc-card h3{padding-right:56px}
+  .svc-card .svc-ic{position:absolute;top:16px;right:20px;width:40px;height:40px;margin:0;stroke-width:1.4}
+  .svc-card .svc-body{margin:10px 0 18px}
+  .svc-card .svc-foot{padding-top:16px}
+}
 @media (min-width:1024px){.svc-card .svc-ic{width:64px;height:64px;margin:36px 0 34px}}
 /* Reference hover: the card fills gold, the icon and arrow chip turn white, the arrow turns 45°.
    Text goes ink rather than the reference's white: white on gold is ~1.9:1 and the gold meta line would vanish. */
@@ -568,7 +606,7 @@ figure.split-img{margin:0}
 .features{display:grid;gap:22px;margin-top:32px;padding-bottom:32px;border-bottom:1px solid var(--line)}
 .feature-row{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
 @media (min-width:600px){.feature-row{grid-template-columns:52px minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center}.feature-row p{border-left:1px solid var(--line);padding-left:24px}}
-@media (max-width:599px){.feature-row p{grid-column:2}}
+@media (max-width:599px){.feature-row{row-gap:4px}.feature-row .icon{grid-row:1 / span 2}.feature-row p{grid-column:2}}
 .feature-row .icon{width:44px;height:44px;color:var(--gold-deep);stroke-width:1.2}
 .feature-row h3{font-size:20px;line-height:1.25;letter-spacing:-.02em}
 .about-acts{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;margin-top:32px}
@@ -802,6 +840,8 @@ section.slim{padding:0}
 .f-logo::before,.f-logo::after{content:"";flex:1;height:1px;background:var(--line-dark)}
 .f-logo .wordmark{margin:0;font-size:clamp(22px,20px + .8vw,32px)}
 @media (max-width:599px){.f-logo::before,.f-logo::after{min-width:16px}}
+/* 320 px phones: the side rules would push the page wider than the screen */
+@media (max-width:359px){.f-logo{justify-content:center}.f-logo::before,.f-logo::after{display:none}}
 .fgrid{display:grid;gap:0}
 @media (min-width:1024px){.fgrid{grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:56px}}
 .fbrand{padding-bottom:24px}
@@ -849,19 +889,21 @@ section.slim{padding:0}
 .fbottom a:hover{color:var(--gold)}
 
 /* ---------- Sticky mobile bar ---------- */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:22fr 22fr 56fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
   background:var(--ink);border-top:1px solid var(--line-dark);color:var(--bone);--focus:var(--focus-dark);--head:var(--bone);transform:translateY(110%);transition:transform var(--dur-3) var(--ease-out)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.sticky{background:rgb(24 24 24/.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 .sticky.two{grid-template-columns:1fr 1fr}
 .sticky.show,.no-js .sticky{transform:none}
 .sticky.kb{transform:translateY(110%)!important}
 @media (min-width:1024px){.sticky{display:none}}
-.sticky .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:var(--r-sm);text-decoration:none;font:600 13px/1.1 var(--font-display);text-align:center}
+.sticky .act{padding-inline:6px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:var(--r-sm);text-decoration:none;font:600 13px/1.1 var(--font-display);text-align:center}
 .sticky .act .icon{width:22px;height:22px;color:var(--gold)}
 .sticky .act:active{background:var(--ink-3)}
 @media (hover:hover){.sticky .act:hover{background:var(--ink-3)}}
 .sticky .btn{min-height:48px;padding:0 12px;font-size:15px}
-.sticky .btn-book:has(.bi){--bi-in:4px;--bi-gap:10px;--bi-end:16px}
+.sticky .btn.btn-book:has(.bi){--bi:34px;--bi-in:7px;--bi-gap:8px;--bi-end:10px;white-space:nowrap}
+@media (max-width:379px){.sticky .act{padding-inline:4px}.sticky .btn{font-size:14px}.sticky .btn.btn-book:has(.bi){--bi:28px;--bi-gap:6px;--bi-end:8px}}
+@media (max-width:359px){.sticky .btn.btn-book:has(.bi){padding-inline:8px}.sticky .btn-book .bi{display:none}}
 .sticky:not(.two):has(> :nth-child(2):last-child){grid-template-columns:30fr 70fr}
 
 /* ---------- AI atmosphere drop-in (image-plan §5; AtmoImg.astro) ---------- */
@@ -894,6 +936,8 @@ section.slim{padding:0}
 @media (max-width:599px){
   .grid-photos.fades-styles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
     margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter)}
+  /* Positioned, so the captions' absolute .sr-only text scrolls with the strip instead of widening the page */
+  .grid-photos.fades-styles{position:relative}
   .grid-photos.fades-styles > *{scroll-snap-align:start}
   /* The strip runs edge to edge, so the keyboard focus ring sits inside it */
   .grid-photos.fades-styles:focus-visible{outline-offset:-3px}
