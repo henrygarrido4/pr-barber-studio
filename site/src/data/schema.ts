@@ -1,16 +1,30 @@
 /**
  * JSON-LD builders (SEO plan §5, website-structure §7). One HairSalon `#business` entity shared by EN/ES.
- * No Review / AggregateRating anywhere. Unverified (★) fields are only emitted in PREVIEW_MODE
- * builds, which are `noindex`; production drops them until the owner confirms.
+ * No reviews or ratings. Preview markers belong in visible HTML only. The machine-readable
+ * facts use the same approval rules in both builds.
  */
-import { SITE_URL, business, hours, hoursVerified, squire, show, PREVIEW_MODE, addressLines } from '../config/site';
+import { SITE_URL, business, hours, hoursVerified, squire, squireUrl, addressLines } from '../config/site';
 import { routes, crumbLabel, breadcrumbTrail, type Lang, type RouteKey } from './routes';
 import { services, type Service } from './services';
 import { photos } from './photos';
 
 export const abs = (path: string) => new URL(path, SITE_URL).href;
+// One set of canonical alternates for the HTML head and XML sitemap.
+export function alternates(key: RouteKey) {
+  const { en, es } = routes[key];
+  return [
+    { hreflang: 'en-US', href: abs(en) },
+    { hreflang: 'es-US', href: abs(es) },
+    { hreflang: 'x-default', href: abs(en) },
+  ];
+}
+
 export const BUSINESS_ID = () => abs('/#business');
 const ref = (id: string) => ({ '@id': id });
+
+const reserveAction = () => squire.shop.verified && squire.shop.value
+  ? { '@type': 'ReserveAction', target: squire.shop.value }
+  : undefined;
 
 const dayMap: Record<string, string> = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
 
@@ -24,12 +38,11 @@ export function businessNode(imageUrl?: string) {
     url: abs('/'),
   };
   if (imageUrl) node.image = imageUrl;
-  node.founder = { '@type': 'Person', '@id': abs('/#johnny'), name: business.owner };
-  if (show(business.phone.e164)) node.telephone = business.phone.e164.value;
-  if (show(a.street)) {
+  if (business.phone.e164.verified && business.phone.display.verified) node.telephone = business.phone.e164.value;
+  if (a.street.verified) {
     node.address = {
       '@type': 'PostalAddress',
-      streetAddress: addressLines()[0],
+      streetAddress: a.suite.verified ? addressLines()[0] : a.street.value,
       addressLocality: a.city,
       addressRegion: a.region,
       postalCode: a.postalCode,
@@ -37,15 +50,14 @@ export function businessNode(imageUrl?: string) {
     };
   }
   const hasAllHours = Object.values(hours).every((h) => h !== null);
-  if (hasAllHours && (hoursVerified || PREVIEW_MODE)) {
-    node.openingHoursSpecification = Object.entries(hours)
-      .filter(([, h]) => h && h !== 'closed')
-      .map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: dayMap[d], opens: (h as any).opens, closes: (h as any).closes }));
+  if (hasAllHours && hoursVerified) {
+    node.openingHoursSpecification = Object.entries(hours).flatMap(([d, h]) =>
+      h && h !== 'closed' ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: dayMap[d], opens: h.opens, closes: h.closes }] : []);
   }
-  if (business.geo.value && show(business.geo)) node.geo = { '@type': 'GeoCoordinates', latitude: business.geo.value.lat, longitude: business.geo.value.lng };
-  if (show(business.mapsCid)) node.hasMap = `https://www.google.com/maps?cid=${business.mapsCid.value}`;
+  if (business.geo.value && business.geo.verified) node.geo = { '@type': 'GeoCoordinates', latitude: business.geo.value.lat, longitude: business.geo.value.lng };
+  if (business.mapsCid.verified && business.mapsCid.value) node.hasMap = `https://www.google.com/maps?cid=${business.mapsCid.value}`;
   if (business.sameAs.length) node.sameAs = business.sameAs;
-  if (show(squire.shop)) node.potentialAction = { '@type': 'ReserveAction', target: squire.shop.value };
+  node.potentialAction = reserveAction();
   return node;
 }
 
@@ -58,7 +70,8 @@ export function webPage(key: RouteKey, lang: Lang, title: string, description: s
     name: title,
     description,
     inLanguage: lang === 'en' ? 'en-US' : 'es-US',
-    isPartOf: { '@type': 'WebSite', '@id': abs('/#website'), name: business.name, url: abs('/') },
+    isPartOf: { '@type': 'WebSite', '@id': abs('/#website'), name: business.name, url: abs('/'), publisher: ref(BUSINESS_ID()) },
+    ...(key === 'book' ? { potentialAction: reserveAction() } : {}),
     about: (about ?? [BUSINESS_ID()]).map(ref),
     ...(key !== 'home' ? { breadcrumb: ref(`${url}#breadcrumb`) } : {}),
   };
@@ -92,16 +105,18 @@ export function serviceNode(s: Service, lang: Lang) {
     '@type': 'Service',
     '@id': abs(`/#${s.schemaId}`),
     name: s.name,
-    serviceType: s.group === 'kids' ? 'Children’s haircut' : s.group === 'quick' ? 'Grooming service' : 'Haircut',
+    // Keep the SQUIRE name in both languages and reuse the translated label displayed beside it.
+    serviceType: s.gloss[lang] || s.name,
     provider: ref(BUSINESS_ID()),
     url: abs(routes[page][lang]) + (s.anchor ? `#${s.anchor[lang]}` : ''),
   };
-  if (show(s)) {
+  if (s.verified && squire.shop.verified && squire.shop.value) {
     node.offers = {
       '@type': 'Offer',
       price: s.price.toFixed(2),
       priceCurrency: 'USD',
-      url: squire.services[s.id] || squire.shop.value,
+      url: squireUrl(s.id),
+      itemOffered: ref(abs(`/#${s.schemaId}`)),
       seller: ref(BUSINESS_ID()),
     };
   }
@@ -117,19 +132,22 @@ export function personJohnny() {
     '@type': 'Person',
     '@id': abs('/#johnny'),
     name: business.owner,
-    // Language-neutral entity, so EN on both.
-    jobTitle: 'Barber and owner',
+    // J-01 still asks how to credit Johnny. Only the public barber role is shown.
+    jobTitle: 'Barber',
     worksFor: ref(BUSINESS_ID()),
   };
 }
 
 export function faqPage(key: RouteKey, lang: Lang, items: { q: string; a: string; star?: string }[]) {
+  // Only the dedicated FAQ is a FAQPage. The other views include short excerpts
+  // (including a repeated booking question) alongside their primary content.
+  if (key !== 'faq') return null;
   const approved = items.filter((i) => !i.star);
   if (!approved.length) return null;
   const url = abs(routes[key][lang]);
   return {
     '@type': 'FAQPage',
-    '@id': `${url}#faq`,
+    '@id': `${url}#webpage`,
     mainEntity: approved.map((i) => ({
       '@type': 'Question',
       name: i.q,
@@ -138,9 +156,23 @@ export function faqPage(key: RouteKey, lang: Lang, items: { q: string; a: string
   };
 }
 
-export const graph = (...nodes: (object | null | undefined)[]) => ({
-  '@context': 'https://schema.org',
-  '@graph': nodes.filter(Boolean),
-});
+type Node = { '@type'?: string; '@id'?: string };
+
+/** Connect each page to the entities actually supplied by its view. */
+export function graph(...nodes: (Node | null | undefined)[]) {
+  const data = nodes.filter((node): node is Node => !!node);
+  const faq = data.find((node) => node['@type'] === 'FAQPage');
+  const subjects = data.flatMap((node) =>
+    node['@id'] && ['HairSalon', 'Person', 'Service'].includes(node['@type'] ?? '') ? [ref(node['@id'])] : []);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': data.filter((node) => node !== faq).map((node) => {
+      if (node['@type'] !== 'WebPage') return node;
+      // FAQPage is itself a WebPage. Keep its canonical URL, language and breadcrumb.
+      if (faq) return { ...node, ...faq };
+      return subjects.length ? { ...node, mainEntity: subjects } : node;
+    }),
+  };
+}
 
 export { photos };

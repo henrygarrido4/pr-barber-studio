@@ -3,6 +3,7 @@
 // hreflang, broken internal links/anchors, invalid JSON-LD, Review/AggregateRating schema,
 // own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro),
 // a page without a sized og:image + alt, tag scripts in markup, and analytics config in a build that may not load tags.
+import { checkSearchMetadata } from './check-seo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -23,7 +24,29 @@ const read = (p) => fs.readFileSync(fileFor(p), 'utf8');
 const attr = (html, re) => [...html.matchAll(re)].map((m) => m[1]);
 
 const pages = Object.entries(expected).flatMap(([en, es]) => [[en, 'en-US', en, es], [es, 'es-US', en, es]]);
+const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
+const reviewsOpen = /reviews:\s*true/.test(siteTs);
+const isPreview = read('/').includes('data-placeholder="pending"');
+if (process.env.PREVIEW_MODE !== undefined && isPreview !== (process.env.PREVIEW_MODE !== 'false')) {
+  errors.push('build mode does not match PREVIEW_MODE');
+}
+const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const entries = attr(sitemap, /<url>([\s\S]*?)<\/url>/g);
+const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);
+const indexable = new Set();
 const ids = new Map();
+const titles = new Set();
+const descriptions = new Set();
+
+function checkAlternates(markup, en, es, label, published) {
+  const links = [...markup.matchAll(/<(?:xhtml:)?link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
+  const alts = Object.fromEntries(links.map((m) => [m[1], m[2]]));
+  const validPair = links.length === 3 && alts['en-US'] === SITE + en && alts['es-US'] === SITE + es && alts['x-default'] === SITE + en;
+  if (published ? !validPair : links.length > 0) {
+    errors.push(`${label}: hreflang set wrong ${JSON.stringify(alts)}`);
+  }
+}
+
 for (const [p] of pages) {
   if (!fs.existsSync(fileFor(p))) { errors.push(`missing page ${p}`); continue; }
   ids.set(p, new Set(attr(read(p), /\sid="([^"]+)"/g)));
@@ -35,27 +58,27 @@ for (const [p, lang, en, es] of pages) {
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${p}: ${h1} <h1>`);
   if (!html.includes(`<html lang="${lang}"`)) errors.push(`${p}: html lang is not ${lang}`);
-  const canon = attr(html, /<link rel="canonical" href="([^"]+)"/g)[0];
-  if (canon !== SITE + p) errors.push(`${p}: canonical ${canon}`);
-  const alts = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
-  // An unpublished page (production, gate closed: noindex and no alternates, e.g. /reviews/) is allowed no hreflang set.
-  const unpublished = /<meta name="robots" content="noindex/.test(html) && !Object.keys(alts).length && !html.includes('data-placeholder="pending"');
-  if (unpublished) warn.push(`${p}: unpublished (noindex, no hreflang)`);
-  else if (alts['en-US'] !== SITE + en || alts['es-US'] !== SITE + es || alts['x-default'] !== SITE + en) errors.push(`${p}: hreflang set wrong ${JSON.stringify(alts)}`);
+  const canonical = SITE + p;
+  const canonicals = attr(html, /<link rel="canonical" href="([^"]+)"/g);
+  if (canonicals.length !== 1 || canonicals[0] !== canonical) errors.push(`${p}: expected one self-canonical`);
+  const published = isPreview || en !== '/reviews/' || reviewsOpen;
+  const shouldIndex = published && !isPreview;
+  const robots = attr(html, /<meta name="robots" content="([^"]+)"/g);
+  if (robots.length !== 1 || robots[0] !== (shouldIndex ? 'index, follow' : 'noindex, nofollow, noimageindex')) errors.push(`${p}: wrong robots directive`);
+  checkAlternates(html, en, es, p, published);
+  if (shouldIndex) {
+    indexable.add(canonical);
+    const entry = entries.find((e) => e.includes(`<loc>${canonical}</loc>`));
+    if (!entry) errors.push(`${p}: absent from sitemap`);
+    else checkAlternates(entry, en, es, `sitemap ${p}`, true);
+  }
   const sw = attr(html, /<a class="lang" href="([^"]+)"/g)[0];
   if (sw !== (p === en ? es : en)) errors.push(`${p}: language switch → ${sw}`);
   for (const tag of html.match(/<iframe[^>]*>/gi) || []) {
     if (!/src="https:\/\/www\.google\.com\/maps\?[^"]*output=embed"/.test(tag) || !/loading="lazy"/.test(tag)) errors.push(`${p}: iframe other than the lazy Maps embed`);
   }
   if (!/id="hero-book"/.test(html)) errors.push(`${p}: no #hero-book above-the-fold Book button`);
-  // JSON-LD
-  for (const block of attr(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    try {
-      const j = JSON.parse(block);
-      const s = JSON.stringify(j);
-      if (/"(Review|AggregateRating)"/.test(s)) errors.push(`${p}: Review/AggregateRating in JSON-LD`);
-    } catch (e) { errors.push(`${p}: invalid JSON-LD (${e.message})`); }
-  }
+  checkSearchMetadata({ html, p, lang, en, published, site: SITE, dist, ids, titles, descriptions, errors });
   // Internal links + anchors
   for (const href of attr(html, /<a [^>]*href="([^"]+)"/g)) {
     if (!href.startsWith('/') || href.startsWith('//')) continue;
@@ -72,10 +95,6 @@ for (const [p, lang, en, es] of pages) {
   if (!['/book/', '/es/reservar/'].includes(p) && !/data-cta-location="sticky"/.test(sticky)) errors.push(`${p}: sticky Book missing cta_location=sticky`);
   const books = (html.match(/data-event="squire_booking_click"/g) || []).length;
   if (!books) errors.push(`${p}: no squire_booking_click links`);
-  // Link preview: every page sends a sized image with alt text.
-  for (const prop of ['og:image', 'og:image:width', 'og:image:height', 'og:image:alt']) {
-    if (!new RegExp(`<meta property="${prop}" content="[^"]+"`).test(html)) errors.push(`${p}: no ${prop}`);
-  }
   // Third-party tags load only through the analytics loader (src/scripts/analytics.ts), never as markup.
   if (/<script[^>]+src="https:\/\/(www\.googletagmanager\.com|www\.clarity\.ms|connect\.facebook\.net)/.test(html)) errors.push(`${p}: tag script in markup (use the analytics loader)`);
 }
@@ -111,10 +130,14 @@ const fonts = files.filter((f) => /\.(woff2?|ttf|otf)$/.test(f));
 if (jsGzip > 60 * 1024) errors.push(`own JS ${jsGzip} B gzip > 60 KB`);
 if (fonts.length > 2) errors.push(`${fonts.length} font files (budget 2)`);
 
-// Sitemap
-const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
-const locs = attr(sm, /<loc>([^<]+)<\/loc>/g);
-for (const l of locs) if (!fs.existsSync(fileFor(l.replace(SITE, '')))) errors.push(`sitemap: ${l} has no page`);
+// Preview and held pages must never be advertised as indexable URLs.
+if (locs.length !== indexable.size || entries.length !== locs.length || locs.some((loc) => !indexable.has(loc))) errors.push('sitemap: unexpected or duplicate URLs');
+const robotsTxt = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8').replace(/^#.*$/gm, '').trim().replace(/\s*\n\s*/g, '\n');
+const directives = isPreview ? 'User-agent: *\nDisallow: /' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml`;
+if (robotsTxt !== directives) errors.push('robots.txt does not match the build mode or sitemap');
+if (!isPreview && SITE.endsWith('.example')) warn.push('Local production test uses a reserved domain. Set SITE_URL before launch.');
+const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
+if (!notFound.includes('name="robots" content="noindex') || /rel="(?:canonical|alternate)"|property="og:url"/.test(notFound)) errors.push('404: must be noindex without a canonical, hreflang or og:url');
 
 console.log(`Pages checked: ${pages.length} · sitemap URLs: ${locs.length} · own JS: ${(jsGzip / 1024).toFixed(1)} KB gzip (${js.length} file) · fonts: ${fonts.length} (${fonts.map((f) => path.basename(f)).join(', ')})`);
 const heroImgs = (read('/').match(/<img[^>]*>/g) || []).filter((t) => t.includes('fetchpriority="high"') && t.includes('loading="eager"'));
@@ -130,8 +153,6 @@ for (const [p] of pages) { if (/<link[^>]+preload[^>]+_astro\/ai-/.test(read(p))
 const MINOR_FILES = ['kids-low-taper-slick-back', 'kids-fade-zigzag-design', 'lightning-bolt-design-low-fade'];
 const minorRe = new RegExp(`^(${MINOR_FILES.join('|')})\\.`);
 const minorFiles = fs.existsSync(astroDir) ? fs.readdirSync(astroDir).filter((f) => minorRe.test(f)) : [];
-const isPreview = read('/').includes('data-placeholder="pending"');
-const siteTs = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/config/site.ts'), 'utf8');
 const minorConsent = /minorPhotoConsent:\s*true/.test(siteTs);
 if (!isPreview && !minorConsent && minorFiles.length) errors.push(`production dist contains minors' photo files (gates.minorPhotoConsent is false): ${minorFiles.join(', ')}`);
 if (!isPreview && !minorConsent) for (const [p] of pages) { if (MINOR_FILES.some((n) => read(p).includes(`/_astro/${n}.`))) errors.push(`${p}: references a minor's photo in production`); }
