@@ -57,14 +57,16 @@ if (sheet && openBtn && backdrop) {
   });
 }
 
-/* ---------- Sticky bar: reveal once the hero Book button leaves the viewport ---------- */
+/* ---------- Sticky bar: shown only while the hero Book button is scrolled off the top ---------- */
 const bar = document.querySelector<HTMLElement>('[data-sticky]');
 const heroBook = document.getElementById('hero-book');
 if (bar) {
   if (heroBook && 'IntersectionObserver' in window) {
     new IntersectionObserver((entries) => {
-      const en = entries[0];
-      if (!en.isIntersecting && en.boundingClientRect.top < 0) bar.classList.add('show');
+      const en = entries[entries.length - 1]; // the newest state: a fast scroll can queue several
+      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
+      bar.classList.toggle('show', on);
+      bar.inert = !on; // slid off screen: keep its links out of the tab order
     }).observe(heroBook);
   } else bar.classList.add('show');
   // Hide while the on-screen keyboard is open

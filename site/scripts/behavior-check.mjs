@@ -1,10 +1,14 @@
 // Behavior check on the built site, preview or production (run after `npm run build`). Exit 1 on any failure.
 // - Mobile menu: opens, focus moves in and stays trapped, Esc closes, focus returns to the button.
 // - Keyboard focus is visible (skip link, links).
-// - Sticky bar: hidden until the hero Book button scrolls away; on /book/ it offers no Book button.
+// - Sticky bar: shown only while the hero Book button is scrolled away (hidden and out of the tab order again
+//   on the way back); on /book/ it offers no Book button.
 // - CTA events: Book (sticky + hero), Directions, and Call only where the phone may show. The Call link is
 //   gated: preview shows the ★ phone, production only once business.phone is verified in src/config/site.ts.
 // - The fades style strip scrolls with the keyboard on phones and is no tab stop on desktop.
+// - Menu facts in price lists and service cards: each has a ★ in preview, and production shows none that are unverified.
+// - Booking links open the shop's SQUIRE page, and no label promises Johnny while his profile link is unconfirmed.
+// - Gallery lightbox: beard and design photos book without naming a service, and the event says the same.
 // Navigation is blocked during the test (outbound links are covered by scripts/outbound-check.mjs).
 import fs from "node:fs";
 import path from "node:path";
@@ -28,7 +32,7 @@ const expect = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const PORT = 4796;
+const PORT = Number(process.env.PORT || 4796);
 const server = await serve(PORT);
 const b = await puppeteer.launch({
   executablePath:
@@ -83,8 +87,19 @@ const focusVisible = (pg) =>
     await pg.$eval("[data-sticky]", (e) => e.classList.contains("show")),
     `${P}: sticky bar not shown after scrolling past the hero`,
   );
+  expect(
+    !(await pg.$eval("[data-sticky]", (e) => e.inert)),
+    `${P}: sticky bar shown but not usable (inert)`,
+  );
   await pg.evaluate(() => scrollTo(0, 0));
   await wait(200);
+  expect(
+    await pg.$eval(
+      "[data-sticky]",
+      (e) => !e.classList.contains("show") && e.inert,
+    ),
+    `${P}: sticky bar still shown or focusable back over the hero Book button`,
+  );
 
   await pg.click("[data-menu-open]");
   await wait(350);
@@ -119,6 +134,13 @@ const focusVisible = (pg) =>
       document.activeElement?.hasAttribute("data-menu-open"),
     ),
     `${P}: focus did not return to the menu button`,
+  );
+
+  await pg.evaluate(() => scrollTo(0, 1500));
+  await wait(400);
+  expect(
+    await pg.$eval("[data-sticky]", (e) => e.classList.contains("show")),
+    `${P}: sticky bar not shown again on the second scroll down`,
   );
 
   const tel = await pg.$$eval('a[href^="tel:"]', (as) => as.length);
@@ -231,6 +253,116 @@ const focusVisible = (pg) =>
       callExpected,
     `${P}: sticky Call link ${callExpected ? "missing" : "present while the phone is unverified"}`,
   );
+  expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
+  await pg.close();
+}
+
+// 4. Menu facts and booking links, both languages
+const servicesTs = fs.readFileSync(
+  path.join(here, "../src/data/services.ts"),
+  "utf8",
+);
+const unverified = [
+  ...servicesTs.matchAll(/id: '([a-z_]+)'[^\n]*verified: false/g),
+].map((m) => m[1]);
+const shopUrl = siteTs.match(/shop:\s*\{\s*value:\s*'([^']+)'/)[1];
+const johnnyVerified = /johnny:\s*\{[^}]*verified:\s*true/.test(siteTs);
+await Promise.all(
+  [
+    "/",
+    "/services/",
+    "/services/haircuts/",
+    "/services/fades/",
+    "/services/haircut-beard/",
+    "/book/",
+    "/about/",
+    "/es/",
+    "/es/servicios/",
+    "/es/servicios/cortes/",
+    "/es/servicios/degradados/",
+    "/es/servicios/corte-y-barba/",
+    "/es/reservar/",
+    "/es/nosotros/",
+  ].map(async (P) => {
+    const { pg, errors } = await open(P);
+    const facts = await pg.evaluate(() =>
+      [...document.querySelectorAll(".plist tbody tr, .card:has(.card-foot)")].flatMap(
+        (row) => {
+          const id = row.querySelector("[data-service-id]")?.dataset.serviceId;
+          const sel =
+            ".p-price, td.sr-only, .p-meta, .chip-inline, .price-row, .chip-towel, .chip-tag:not(.here), .stars-list li";
+          return [...row.querySelectorAll(sel)]
+            .filter((e) => e.textContent.trim())
+            .map((e) => ({
+              id,
+              text: e.textContent.trim(),
+              star: !!e.querySelector(".star-mark"),
+            }));
+        },
+      ),
+    );
+    for (const f of facts.filter((f) => unverified.includes(f.id)))
+      expect(
+        preview && f.star,
+        `${P}: unverified ${f.id} "${f.text}" ${preview ? "has no ★" : "shown in production"}`,
+      );
+    const books = await pg.$$eval('[data-event="squire_booking_click"]', (as) =>
+      as.map((a) => [a.href, a.textContent.trim()]),
+    );
+    // Skipped once site.ts has per-service SQUIRE links
+    if (!/^\s+(hair_cut|haircut_\w+|kids_cutz|\w+_only|eyebrows): '.+'/m.test(siteTs))
+      for (const [href, text] of books)
+        if (!johnnyVerified || !text.includes("Johnny"))
+          expect(href === shopUrl, `${P}: "${text}" opens ${href}, not the shop page`);
+    if (!johnnyVerified)
+      expect(
+        !books.some(([, text]) => text.includes("Johnny")),
+        `${P}: a Book label promises Johnny without a confirmed profile link`,
+      );
+    expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
+    await pg.close();
+  }),
+);
+
+// 5. Gallery lightbox: the Book button follows the open photo
+for (const P of ["/gallery/", "/es/galeria/"]) {
+  const { pg, errors } = await open(P);
+  const tiles = await pg.$$eval("[data-lightbox]", (as) =>
+    as.map((a) => a.closest("figure").dataset.tags.split(" ")),
+  );
+  // beard, then a plain haircut, then a design: each must replace the one before it
+  const picks = [
+    tiles.findIndex((t) => t.includes("beard")),
+    tiles.findIndex((t) => t.length === 1 && t[0] === "fades"),
+    tiles.findIndex((t) => t.includes("designs")),
+  ].filter((i) => i >= 0);
+  expect(!tiles.length || picks.length > 1, `${P}: no beard and haircut photos to test`);
+  for (const i of picks) {
+    const want = tiles[i].some((t) => t === "beard" || t === "designs")
+      ? "general"
+      : "hair_cut";
+    const r = await pg.evaluate((n) => {
+      document.querySelectorAll("[data-lightbox]")[n].click();
+      const a = document.querySelector("[data-lb-book]");
+      window.dataLayer.length = 0;
+      a.click();
+      const ev = window.dataLayer.filter((e) => e && e.event);
+      const out = { id: a.dataset.serviceId, href: a.href, label: a.textContent, ev };
+      document.querySelector("[data-lightbox-dialog]").close();
+      return out;
+    }, i);
+    expect(
+      r.id === want &&
+        r.href === shopUrl &&
+        r.ev.length === 1 &&
+        r.ev[0].service_id === want,
+      `${P}: lightbox photo ${i} (${tiles[i]}) books ${JSON.stringify(r)}, expected ${want}`,
+    );
+    expect(
+      want !== "general" || !/line up|perfilado|hair cut|kids/i.test(r.label),
+      `${P}: lightbox photo ${i} (${tiles[i]}) names a service: ${r.label}`,
+    );
+  }
   expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
   await pg.close();
 }
