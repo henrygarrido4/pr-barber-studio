@@ -237,7 +237,7 @@ if (lb && typeof lb.showModal === 'function') {
 document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
   strip.addEventListener('focusin', (ev) => {
     if (strip.scrollWidth <= strip.clientWidth || !(ev.target instanceof HTMLElement) || !ev.target.matches(':focus-visible')) return;
-    ev.target.closest('.work')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
+    ev.target.closest('.work, .strip-end')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
   });
   const bar = strip.parentElement?.querySelector<HTMLElement>('[data-track] span');
   if (!bar) return;
