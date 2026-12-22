@@ -8,6 +8,9 @@
 // - The fades style strip scrolls with the keyboard on phones and is no tab stop on desktop.
 // - Menu facts in price lists and service cards: each has a ★ in preview, and production shows none that are unverified.
 // - Booking links open the shop's SQUIRE page, and no label promises Johnny while his profile link is unconfirmed.
+// - Menu: widening to desktop while it is open unlocks scrolling, and a quick close + reopen stays open.
+// - Rotating a phone keeps the sticky bar on screen and usable; an on-screen keyboard hides it from Tab too.
+// - Gallery at 360x640: tabbing either way keeps each focused link clear of the filter chips and sticky bar.
 // - Gallery lightbox: beard and design photos book without naming a service, and the event says the same.
 // Navigation is blocked during the test (outbound links are covered by scripts/outbound-check.mjs).
 import fs from "node:fs";
@@ -34,19 +37,24 @@ const expect = (ok, msg) => {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const PORT = Number(process.env.PORT || 4796);
 const server = await serve(PORT);
-const b = await puppeteer.launch({
-  executablePath:
-    process.env.CHROME_PATH ||
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  headless: true,
-  args: process.env.CI ? ["--no-sandbox"] : [],
-});
+const launch = () =>
+  puppeteer.launch({
+    executablePath:
+      process.env.CHROME_PATH ||
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    headless: true,
+    args: process.env.CI ? ["--no-sandbox"] : [],
+  });
+const b = await launch();
 const open = async (
   p,
   vp = { width: 390, height: 844, isMobile: true, hasTouch: true },
+  { browser = b, reducedMotion = false } = {},
 ) => {
-  const pg = await b.newPage();
+  const pg = await browser.newPage();
   await pg.setViewport(vp);
+  if (reducedMotion)
+    await pg.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   const errors = [];
   pg.on("pageerror", (e) => errors.push(e.message));
   await pg.evaluateOnNewDocument(() =>
@@ -367,6 +375,202 @@ for (const P of ["/gallery/", "/es/galeria/"]) {
   await pg.close();
 }
 
+// 6. Menu: resize to desktop while open, and close + reopen inside the closing animation
+const sheetState = (pg) =>
+  pg.evaluate(() => {
+    const s = document.getElementById("menu-sheet");
+    const btn = document.querySelector("[data-menu-open]");
+    return {
+      open: s.classList.contains("open"),
+      hidden: s.hidden,
+      backdropHidden: document.querySelector("[data-menu-backdrop]").hidden,
+      expanded: btn.getAttribute("aria-expanded"),
+      locked: document.body.style.overflow === "hidden",
+      focusIn: !!document.activeElement?.closest("#menu-sheet"),
+      focusLost: document.activeElement === document.body,
+    };
+  });
+const isOpen = (s) =>
+  s.open && !s.hidden && !s.backdropHidden && s.expanded === "true" && s.locked && s.focusIn;
+const isClosed = (s) =>
+  !s.open && s.hidden && s.backdropHidden && s.expanded === "false" && !s.locked && !s.focusLost;
+const menuResize = async (browser) => {
+  for (const P of ["/", "/es/"]) {
+    const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
+    const { pg, errors } = await open(P, phone, { browser });
+    const expectState = async (test, msg) => {
+      const s = await sheetState(pg);
+      expect(test(s), `${P}: ${msg} ${JSON.stringify(s)}`);
+    };
+    await pg.click("[data-menu-open]");
+    await wait(350);
+    await expectState(isOpen, "menu not fully open");
+    await pg.setViewport({ ...phone, width: 1100 });
+    await wait(400);
+    await expectState(isClosed, "menu still open or page still locked after widening to 1100 px");
+    await pg.setViewport(phone);
+    await wait(200);
+    await expectState(isClosed, "menu came back after narrowing again");
+    // Fresh page: a failure above must not hide one below
+    await pg.reload({ waitUntil: "networkidle0" });
+    await pg.click("[data-menu-open]");
+    await wait(350);
+    // Timed inside the page, so a slow machine can't miss the 280 ms closing animation
+    await pg.evaluate(async () => {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      await new Promise((r) => setTimeout(r, 60));
+      document.querySelector("[data-menu-open]").click();
+    });
+    await wait(500);
+    await expectState(isOpen, "menu reopened during the closing animation did not stay open");
+    await pg.keyboard.press("Escape");
+    await wait(400);
+    await expectState(isClosed, "menu not closed after the reopen");
+    // Open and close in one task: the queued open frames must not bring the sheet back
+    await pg.evaluate(() => {
+      document.querySelector("[data-menu-open]").click();
+      document.querySelector("[data-menu-close]").click();
+    });
+    await wait(400);
+    await expectState(isClosed, "closing before the first frame left the menu half open");
+    expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
+    await pg.close();
+  }
+};
+
+// 7. Sticky bar: rotation is not a keyboard; a keyboard hides the bar and takes it out of the tab order
+const stickyRotate = async (browser) => {
+  for (const P of ["/", "/es/", "/services/fades/", "/es/servicios/degradados/"]) {
+    const portrait = { width: 390, height: 844, isMobile: true, hasTouch: true };
+    const landscape = { width: 844, height: 390, isMobile: true, hasTouch: true };
+    const { pg, errors } = await open(P, portrait, { browser });
+    const barState = () =>
+      pg.$eval("[data-sticky]", (e) => {
+        const r = e.getBoundingClientRect();
+        const link = e.querySelector("a");
+        link.focus({ preventScroll: true });
+        const focusable = document.activeElement === link;
+        if (focusable) link.blur();
+        return { onScreen: r.top < innerHeight - 1 && r.bottom <= innerHeight + 1, inert: e.inert, focusable };
+      });
+    const usable = (s) => s.onScreen && !s.inert && s.focusable;
+    const away = (s) => !s.onScreen && s.inert && !s.focusable;
+    const expectBar = async (test, msg) => {
+      const s = await barState();
+      expect(test(s), `${P}: ${msg} ${JSON.stringify(s)}`);
+    };
+    await pg.evaluate(() => scrollTo({ top: 2000, behavior: "instant" }));
+    await wait(400);
+    await expectBar(usable, "sticky bar not usable past the hero");
+    await pg.setViewport(landscape);
+    await wait(500);
+    await expectBar(usable, "sticky bar lost after rotating to landscape");
+    await pg.setViewport(portrait);
+    await wait(500);
+    await expectBar(usable, "sticky bar lost after rotating back");
+    // On-screen keyboard: a field has focus and the same-width viewport gets much shorter
+    await pg.evaluate(() => {
+      const f = document.createElement("input");
+      f.id = "kb-probe";
+      f.style.cssText = "position:fixed;top:0;left:0";
+      document.body.append(f);
+      f.focus({ preventScroll: true });
+    });
+    await pg.setViewport({ ...portrait, height: 500 });
+    await wait(500);
+    const kb = await pg.$eval("[data-sticky]", (e) => ({
+      onScreen: e.getBoundingClientRect().top < innerHeight - 1,
+      inert: e.inert,
+    }));
+    expect(!kb.onScreen && kb.inert, `${P}: sticky bar in the way of the keyboard ${JSON.stringify(kb)}`);
+    await pg.setViewport(portrait);
+    await pg.evaluate(() => document.getElementById("kb-probe").remove());
+    await wait(500);
+    await expectBar(usable, "sticky bar not back after the keyboard closed");
+    await pg.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await wait(500);
+    await expectBar(away, "sticky bar still there over the hero Book button");
+    expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
+    await pg.close();
+  }
+};
+
+// 8. Gallery keyboard order on a small phone: nothing covers the focused photo or caption link (+ its 3 px ring)
+// (reduced motion only makes each scroll instant: it ends in the same place)
+const galleryTabs = (P) => async (browser) => {
+  const { pg, errors } = await open(
+    P,
+    { width: 360, height: 640, isMobile: true, hasTouch: true },
+    { browser, reducedMotion: true },
+  );
+  const total = await pg.$$eval("[data-gallery] a", (as) => as.length);
+  expect(total > 0, `${P}: no gallery links to tab through`);
+  const settle = () =>
+    pg.evaluate(
+      () =>
+        new Promise((done) => {
+          let last = -1;
+          let same = 0;
+          const tick = () => {
+            same = scrollY === last ? same + 1 : 0;
+            last = scrollY;
+            if (same >= 3) done();
+            else requestAnimationFrame(tick);
+          };
+          tick();
+        }),
+    );
+  const covered = () =>
+    pg.evaluate(() => {
+      const el = document.activeElement;
+      const i = [...document.querySelectorAll("[data-gallery] a")].indexOf(el);
+      if (i < 0) return { i };
+      const r = el.getBoundingClientRect();
+      const ring = el.matches("[data-lightbox]") ? 0 : 6; // photo rings are drawn inside the photo
+      const top = document.querySelector("[data-filter-bar]").getBoundingClientRect().bottom;
+      const bar = document.querySelector("[data-sticky]");
+      const bottom = bar.classList.contains("show") ? innerHeight - bar.offsetHeight : innerHeight;
+      return { i, above: Math.round(top - (r.top - ring)), below: Math.round(r.bottom + ring - bottom) };
+    });
+  for (const back of [false, true]) {
+    // Start just outside the grid, then walk through every link
+    await pg.evaluate((b) => {
+      const as = [...document.querySelectorAll("[data-gallery] a")];
+      (b ? as[as.length - 1] : [...document.querySelectorAll("[data-filter]")].pop()).focus();
+    }, back);
+    await settle();
+    const seen = new Set();
+    for (let n = 0; n < total; n++) {
+      if (back) await pg.keyboard.down("Shift");
+      await pg.keyboard.press("Tab");
+      if (back) await pg.keyboard.up("Shift");
+      await settle();
+      const c = await covered();
+      if (c.i < 0) break;
+      seen.add(c.i);
+      expect(
+        c.above <= 0 && c.below <= 0,
+        `${P} @360x640: ${back ? "Shift+Tab" : "Tab"} link ${c.i} is covered (px over top/bottom bar: ${c.above}/${c.below})`,
+      );
+    }
+    expect(
+      seen.size >= total - 1,
+      `${P}: ${back ? "Shift+Tab" : "Tab"} reached ${seen.size} of ${total} gallery links`,
+    );
+  }
+  expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
+  await pg.close();
+};
+
+// 6–8 are independent: run them side by side, each in its own browser so it keeps its own focus and frames
+await Promise.all(
+  [menuResize, stickyRotate, galleryTabs("/gallery/"), galleryTabs("/es/galeria/")].map(async (run) => {
+    const browser = await launch();
+    await run(browser);
+    await browser.close();
+  }),
+);
+
 await b.close();
 server.close();
 console.log(
@@ -377,3 +581,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("Behavior checks passed.");
+process.exit(0); // a closed Chrome can leave its pipes open and keep Node waiting
