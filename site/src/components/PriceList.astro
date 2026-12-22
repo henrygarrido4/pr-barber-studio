@@ -16,31 +16,33 @@ const meta = (s: Service) => {
   if (desc) return desc[s.id];
   return hideMeta ? '' : `${minutesLabel(s.minutes, lang)} · ${s.included[lang]}`;
 };
+const hasPrices = items.some(show);
+const hasDetails = items.some((s) => !!meta(s));
 ---
 <div class:list={['board reveal', { bare }]}>
 <table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
   <caption class="sr-only">{caption}</caption>
-  <thead role="rowgroup">
+  <thead role="rowgroup" class="sr-only">
     <tr role="row">
       <th scope="col" role="columnheader">{u.table.service}</th>
-      <th scope="col" role="columnheader">{u.table.price}</th>
-      <th scope="col" role="columnheader">{u.table.time} · {scopeCol ? u.table.scope : u.table.included}</th>
+      {hasPrices && <th scope="col" role="columnheader">{u.table.price}</th>}
+      {hasDetails && <th scope="col" role="columnheader">{!desc && `${u.table.time} · `}{scopeCol ? u.table.scope : u.table.included}</th>}
       <th scope="col" role="columnheader">{u.table.book}</th>
     </tr>
   </thead>
   <tbody role="rowgroup">
     {items.map((s) => (
-      <tr role="row" id={s.anchor ? s.anchor[lang] : undefined}>
+      <tr role="row" class:list={{ 'compact-row': !show(s) }} id={s.anchor ? s.anchor[lang] : undefined}>
         <th scope="row" role="rowheader" class="p-line1-cell">
           <div class="p-line1">
             <span class="p-name">{s.name}{tags[s.id] && show(s) && <span class="chip-inline">{tags[s.id]}<Star lang={lang} on={!s.verified} /></span>}{lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}</span>
-            {show(s) && <><span class="p-leader" aria-hidden="true"></span><span class="p-price">${s.price}<Star lang={lang} on={!s.verified} /></span></>}
+            {show(s) && <><span class="p-leader" aria-hidden="true"></span><span class="p-price" aria-hidden="true">${s.price}<Star lang={lang} on={!s.verified} /></span></>}
           </div>
         </th>
-        <td role="cell" class="sr-only">{show(s) && <>${s.price}<Star lang={lang} on={!s.verified} /></>}</td>
-        <td role="cell" class="p-meta-cell">
+        {hasPrices && <td role="cell" class="sr-only">{show(s) && <>${s.price}<Star lang={lang} on={!s.verified} /></>}</td>}
+        {hasDetails && <td role="cell" class="p-meta-cell">
             <span class="p-meta">{meta(s) && <>{meta(s)}<Star lang={lang} on={!s.verified} /></>}</span>
-        </td>
+        </td>}
         <td role="cell" class="p-book"><BookBtn location={location} service={s.id} variant="sm">{s.book[lang]}</BookBtn></td>
       </tr>
     ))}

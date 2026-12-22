@@ -523,10 +523,13 @@ h3.h3{font-size:var(--t-h3);font-weight:600;line-height:1.25;letter-spacing:-.02
 .board.bare{background:none;padding:0}
 .plist{width:100%;display:block;border-collapse:collapse}
 .plist caption{display:block;text-align:left}
-.plist thead{display:none}
 .plist tbody,.plist td,.plist th{display:block}
 .plist tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l1 l1" "meta book";align-items:center;column-gap:16px;row-gap:6px;padding-block:20px;border-top:1px solid var(--line)}
 .plist tbody tr:first-child{border-top:0}
+.plist .compact-row{grid-template-areas:"l1 book";padding-block:15px}
+.compact-row .p-meta-cell{position:absolute}
+.compact-row .p-name{min-width:0;overflow-wrap:anywhere}
+@media (max-width:429px){.plist .compact-row{column-gap:10px}.compact-row .p-name{font-size:17px}}
 .plist .p-line1-cell{grid-area:l1}
 .plist td.p-meta-cell{grid-area:meta}
 .plist td.p-book{grid-area:book}
