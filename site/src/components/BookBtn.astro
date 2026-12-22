@@ -4,7 +4,8 @@
 // - "sm": compact row/card link; the visible text is "Book"/"Reservar" + a small gold arrow circle and the
 //   full existing label stays in an .sr-only span (same accessible name, same data-event).
 // - "link": inline underlined text link for a section's bottom line.
-import { squireUrl } from '../config/site';
+import { squire, squireUrl } from '../config/site';
+import { t } from '../i18n/ui';
 import Icon from './Icon.astro';
 interface Props {
   service?: string; // 'general' | service id | 'johnny'
@@ -17,15 +18,17 @@ interface Props {
 }
 const { service = 'general', location, class: cls = '', id, variant = 'solid' } = Astro.props;
 const sid = service === 'johnny' ? 'general' : service;
-const sm = variant === 'sm';
-const full = sm ? (await Astro.slots.render('default')).trim() : '';
 const lang = Astro.url.pathname.startsWith('/es/') ? 'es' : 'en';
+// Without a confirmed Johnny profile the link is the shop page, so the label can't promise Johnny.
+const shopOnly = service === 'johnny' && !squire.johnny.verified;
+const href = shopOnly ? squire.shop.value : squireUrl(service);
+const label = shopOnly ? t(lang).book : (await Astro.slots.render('default')).trim();
 const short = lang === 'es' ? 'Reservar' : 'Book';
 ---
-{sm ? (
-  <a id={id} class:list={['btn btn-book-sm', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span aria-hidden="true">{short}</span><span class="sr-only" set:html={full} /><Icon name="arrow-ne" class="trail" /></a>
+{variant === 'sm' ? (
+  <a id={id} class:list={['btn btn-book-sm', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span aria-hidden="true">{short}</span><span class="sr-only" set:html={label} /><Icon name="arrow-ne" class="trail" /></a>
 ) : variant === 'link' ? (
-  <a id={id} class:list={['book-link', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><slot /></a>
+  <a id={id} class:list={['book-link', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid} set:html={label} />
 ) : (
-  <a id={id} class:list={['btn btn-book', cls]} href={squireUrl(service)} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span><slot /></span></a>
+  <a id={id} class:list={['btn btn-book', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span set:html={label} /></a>
 )}

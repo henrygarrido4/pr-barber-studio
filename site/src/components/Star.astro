@@ -5,4 +5,5 @@ interface Props { lang: 'en' | 'es'; on?: boolean }
 const { lang, on = true } = Astro.props;
 const label = lang === 'es' ? 'Sin confirmar: el dueño debe verificarlo' : 'Unconfirmed: owner to verify';
 ---
-{PREVIEW_MODE && on && <span class="star-mark" title={label} data-placeholder="star"><span aria-hidden="true">★</span><span class="sr-only">{label}</span></span>}
+{/* position:relative keeps the absolute .sr-only label inside a sideways scroller; without it the label widens the page. */}
+{PREVIEW_MODE && on && <span class="star-mark" style="position:relative" title={label} data-placeholder="star"><span aria-hidden="true">★</span><span class="sr-only">{label}</span></span>}

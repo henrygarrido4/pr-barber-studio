@@ -60,3 +60,10 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
     </div>
   </div>
 </footer>
+<style>
+  /* The one-line wordmark is wider than a 320 px screen and would make the whole page scroll sideways.
+     Drop the scissors mark, as the header does on narrow phones. */
+  @media (max-width:359px) {
+    .f-logo .logo-mark { display: none; }
+  }
+</style>

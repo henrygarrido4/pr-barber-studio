@@ -1,21 +1,30 @@
 ---
 // "Book with Johnny" barber card. Portrait slot P-johnny: PR monogram (no photo of Johnny ships).
+// The views' heading and text promise Johnny's own SQUIRE profile, so they show only once squire.johnny is
+// verified. Until then the card describes the link it really has: the shop page.
 import { squire } from '../config/site';
+import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Pending from './Pending.astro';
 import Portrait from './Portrait.astro';
 interface Props { lang: 'en' | 'es'; heading: string; text: string; id: string; note?: string }
 const { lang, heading, text, id, note } = Astro.props;
+const es = lang === 'es';
+const card = squire.johnny.verified
+  ? { eyebrow: es ? 'Tu barbero' : 'Your barber', heading, text }
+  : es
+    ? { eyebrow: 'Reservas', heading: '¿Buscas a Johnny?', text: 'El botón abre la página de la barbería en SQUIRE, donde puedes consultar los servicios y horarios disponibles.' }
+    : { eyebrow: 'Booking', heading: 'Looking for Johnny?', text: "The button opens the shop's SQUIRE page, where you can check the services and times available." };
 ---
 <section class="section surface-dark" aria-labelledby={id}>
   <div class="container barber-card reveal">
     <Portrait lang={lang} shape="square" />
     <div>
-      <p class="eyebrow">{lang === 'es' ? 'Tu barbero' : 'Your barber'}</p>
-      <h2 class="h2" id={id}>{heading}</h2>
-      <p class="mt-4 muted">{text}</p>
-      <div class="btn-row"><BookBtn location="service" service="johnny">{lang === 'es' ? 'Reserva con Johnny en SQUIRE' : 'Book with Johnny on SQUIRE'}</BookBtn></div>
-      {!squire.johnny.verified && <Pending lang={lang}>{note ?? (lang === 'es' ? 'Enlace al perfil de Johnny en SQUIRE (por ahora el botón abre la página de la barbería).' : "Johnny's SQUIRE profile link (the button opens the shop page for now).")}</Pending>}
+      <p class="eyebrow">{card.eyebrow}</p>
+      <h2 class="h2" id={id}>{card.heading}</h2>
+      <p class="mt-4 muted">{card.text}</p>
+      <div class="btn-row"><BookBtn location="service" service="johnny">{t(lang).bookJohnny}</BookBtn></div>
+      {!squire.johnny.verified && <Pending lang={lang}>{note ?? (es ? 'Enlace al perfil de Johnny en SQUIRE (por ahora el botón abre la página de la barbería).' : "Johnny's SQUIRE profile link (the button opens the shop page for now).")}</Pending>}
     </div>
   </div>
 </section>
