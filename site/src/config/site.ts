@@ -1,5 +1,5 @@
 /**
- * P.R. Barber Studio: the ONE shared fact record for the site.
+ * PR Barber Studio: the shared fact record for the site.
  *
  * Every business fact the site prints (NAP, phone, hours, booking links, prices)
  * comes from this file, so the footer, Visit page, menu and JSON-LD always match.
@@ -18,6 +18,8 @@
  * Set with the env var PREVIEW_MODE=false at build time.
  */
 
+import { defaultOrigin } from './origin.mjs';
+
 export interface Fact<T = string> {
   value: T;
   verified: boolean;
@@ -35,8 +37,7 @@ const mode = env.PREVIEW_MODE || (import.meta.env?.DEV ? 'customer' : 'true');
 export const PREVIEW_MODE = mode !== 'false' && mode !== 'customer';
 export const NOINDEX = mode !== 'false';
 
-/** ★ Canonical domain is not decided yet. `.example` is a reserved, obviously-fake TLD. */
-export const SITE_URL: string = (env.SITE_URL as string) || 'https://pr-barber-studio.example';
+export const SITE_URL = env.SITE_URL || defaultOrigin;
 
 /**
  * Analytics account IDs: the shop's own, never another site's. Set them as build env vars in the host
@@ -57,15 +58,16 @@ if (analyticsIds.gtm && analyticsIds.ga4) {
 }
 
 export const business = {
-  name: 'P.R. Barber Studio',
+  name: 'PR Barber Studio',
   owner: 'Johnny Cuevas',
+  instagram: 'https://www.instagram.com/johnny_barberpr/',
+  languages: ['English', 'Spanish'],
   address: {
     street: { value: '20713 Aldine Westfield Rd', verified: true, source: 'Owner-confirmed 2026-11-30 (B-02)' } as Fact,
-    /** ★ Suite: directories show "110"; site-copy forbids printing it until the owner confirms. */
-    suite: { value: '', verified: false } as Fact,
-    city: 'Humble',
+    suite: { value: 'Ste 110', verified: true, source: 'Owner worksheet, Dec 22, 2026' } as Fact,
+    city: 'Houston',
     region: 'TX',
-    postalCode: '77338',
+    postalCode: '77073',
     country: 'US',
   },
   phone: {
@@ -77,8 +79,6 @@ export const business = {
   mapsCid: { value: '11313308101127217153', verified: false, source: 'directory' } as Fact,
   /** ★ Approved coordinates not supplied: no geo in schema. The map embed searches the address instead. */
   geo: { value: null as null | { lat: number; lng: number }, verified: false } as Fact<null | { lat: number; lng: number }>,
-  /** ★ Social accounts: none confirmed. Only owner-confirmed handles may be added. */
-  sameAs: [] as string[],
   /**
    * ★ Google Place ID. Feeds the /reviews/ "Read on Google" link, the "Share your experience" link and its QR.
    * Read from Google's own place panel in the board's saved search (docs/images/p.r. barber studio - Google Search.html):
@@ -87,22 +87,25 @@ export const business = {
   googlePlaceId: { value: 'ChIJgcdQuHC1QIYRAaA8CsfxAJ0', verified: false, source: 'Google place panel (saved search)' } as Fact,
 };
 
-/**
- * ★ Weekly hours: all unknown. `null` = owner slot (renders "★ Owner to confirm" in preview,
- * the hours table is hidden in production until every day is filled).
- * Format when known: { opens: '10:00', closes: '19:00' } or 'closed'.
- */
+/** Shop-local hours confirmed on the December 22, 2026 worksheet. */
 export type DayHours = null | 'closed' | { opens: string; closes: string };
+const regularDay = { opens: '09:00', closes: '19:00' };
 export const hours: Record<'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun', DayHours> = {
-  mon: null,
-  tue: null,
-  wed: null,
-  thu: null,
-  fri: null,
-  sat: null,
-  sun: null,
+  mon: regularDay,
+  tue: regularDay,
+  wed: { opens: '09:00', closes: '16:00' },
+  thu: regularDay,
+  fri: regularDay,
+  sat: regularDay,
+  sun: 'closed',
 };
-export const hoursVerified = false;
+export const hoursVerified = true;
+export const holidayHours = [
+  { date: '2026-12-24', hours: 'open' },
+  { date: '2026-12-25', hours: 'closed' },
+  { date: '2026-12-31', hours: { opens: '09:00', closes: '14:00' } },
+  { date: '2027-01-01', hours: 'closed' },
+] as const;
 
 /**
  * SQUIRE booking destinations.
@@ -124,6 +127,8 @@ export const squire = {
     beard_lineup_only: '',
     beard_shapeup_only: '',
     eyebrows: '',
+    hair_cut_with_design: '',
+    facial_treatment: '',
   } as Record<string, string>,
 };
 
@@ -151,8 +156,6 @@ export const gates = {
   reviews: false,
   /** Owner-approved booking policies (cancellation, late, no-show, deposits, walk-ins). */
   policies: false,
-  /** Approved Johnny bio. */
-  johnnyBio: false,
   /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
   hotTowelStep: false,
   /**
@@ -186,8 +189,7 @@ export function directionsUrl(): string {
 
 /**
  * Keyless Google Maps embed for the Visit and Home map panels (the only iframe check-build.mjs allows).
- * Address only: adding the shop name drops the pin. `cid=<mapsCid>` would show Google's listing card instead,
- * but that card prints the unconfirmed "Ste 110", so it waits for the owner to confirm the listing and suite.
+ * Use the confirmed street address and suite until a specific map pin is approved.
  */
 export function mapEmbedUrl(lang: 'en' | 'es'): string {
   const a = business.address;

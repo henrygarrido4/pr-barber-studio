@@ -9,13 +9,12 @@ import Photo from '../components/Photo.astro';
 import Pending from '../components/Pending.astro';
 import Star from '../components/Star.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
-import AtmoImg from '../components/AtmoImg.astro';
-import { atmo } from '../data/images';
+import PriceList from '../components/PriceList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc, minutesLabel } from '../data/services';
+import { svc, priceLabel } from '../data/services';
 import { photos, pick, photoAllowed } from '../data/photos';
-import { business, show, gates, PREVIEW_MODE } from '../config/site';
+import { business, show, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t, menuItem } from '../i18n/ui';
 
@@ -25,6 +24,7 @@ const u = t(lang);
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const hc = menuItem(svc('hair_cut'));
+const design = menuItem(svc('hair_cut_with_design'));
 const { city } = business.address;
 const c = en ? {
   title: `Men’s Haircuts in ${city}, ${business.address.region} | ${business.name}`,
@@ -33,8 +33,7 @@ const c = en ? {
   lead: 'See how different cuts look from the sides and back. Check times on SQUIRE.',
   fitEyebrow: 'Choosing a cut', fitH: 'How short do you want the sides?',
   fit: `For a close blend, look at <a class="inline-link" href="${r('fades')}">fades and tapers</a>. If you wear a beard, see how the sideburns meet the beard in these <a class="inline-link" href="${r('haircutBeard')}">haircut and beard photos</a>.`,
-  incEyebrow: 'Service menu', incH: `${hc.name} details`,
-  incNote: 'Please check the price, time and what’s included. Does the haircut include a hot towel or razor work?',
+  incEyebrow: 'Service menu', incH: 'Haircuts and designs',
   workEyebrow: 'Gallery', workH: 'Men’s haircut photos', workIntro: 'Compare the length on top and the shape of the neckline.',
   more: 'See more haircuts →',
   cmpEyebrow: 'Services', cmpH: 'Haircut or haircut and beard?', cmpIntro: 'Look for these names on the shop’s SQUIRE page. Call us if you need help choosing.',
@@ -50,8 +49,7 @@ const c = en ? {
   lead: 'Mira cómo quedan los cortes de perfil y por detrás. Consulta los horarios en SQUIRE.',
   fitEyebrow: 'Tu corte', fitH: '¿Qué tan cortos quieres los lados?',
   fit: `Si te gustan los lados bien cortos, compara <a class="inline-link" href="${r('fades')}">degradados y tapers</a>. Si usas barba, fíjate en cómo se unen las patillas con la barba en estas <a class="inline-link" href="${r('haircutBeard')}">fotos de corte y barba</a>.`,
-  incEyebrow: 'Menú de servicios', incH: `Detalles de ${hc.name}`,
-  incNote: 'Revisa el precio, la duración y lo que incluye el corte. ¿Usas toalla caliente o navaja en este servicio?',
+  incEyebrow: 'Menú de servicios', incH: 'Cortes y diseños',
   workEyebrow: 'Galería', workH: 'Fotos de cortes para hombre', workIntro: 'Compara el largo de arriba y la forma de la nuca.',
   more: 'Ver más cortes →',
   cmpEyebrow: 'Servicios', cmpH: '¿Solo corte o también barba?', cmpIntro: 'Busca estos nombres en la página de la barbería en SQUIRE. Si necesitas ayuda para elegir, llámanos.',
@@ -74,14 +72,11 @@ const faq: FaqItem[] = en ? [
 const work = pick('textCrop', 'coily', 'undercut', 'longBurst', 'neckline', 'temple');
 // Hero side photo is a client photo: production drops the side column if gates.adultPhotoConsent is ever off (audit F-01).
 const heroPhoto = photos.neckline;
-// HC-2 (image-plan §6.2): the AI towel background only appears once Johnny confirms the hot-towel step
-// (preview shows it beside the unconfirmed menu details).
-const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
 ---
 <Base lang={lang} routeKey="haircuts" title={c.title} description={c.desc}
-  schema={[webPage('haircuts', lang, c.title, c.desc), breadcrumbList('haircuts', lang), ...serviceNodes(['hair_cut'], lang), faqPage('haircuts', lang, faq)]}>
+  schema={[webPage('haircuts', lang, c.title, c.desc), breadcrumbList('haircuts', lang), ...serviceNodes([hc.id, design.id], lang), faqPage('haircuts', lang, faq)]}>
   <InnerHero lang={lang} routeKey="haircuts" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
-    {show(hc) && <div class="chips" slot="chips"><span class="chip">${hc.price} · {minutesLabel(hc.minutes, lang)}<Star lang={lang} on={!hc.verified} /></span></div>}
+    {show(hc) && <div class="chips" slot="chips"><span class="chip">{priceLabel(hc, lang)}<Star lang={lang} on={!hc.verified} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="hair_cut">{u.book}</BookBtn></div>
     {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
@@ -92,24 +87,12 @@ const towel = !!atmo('ai-hot-towel') && (gates.hotTowelStep || PREVIEW_MODE);
     </div>
   </section>
 
-  {show(hc) && <section class="section surface-sand" aria-labelledby="inc-h">
+  <section class="section surface-sand" aria-labelledby="inc-h">
     <div class="container">
       <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
-      <div class:list={['feature reveal', { 'no-media': !towel }]}>
-        {towel && <div class="feature-img atmo-fallback has-atmo-img">
-          <AtmoImg name="ai-hot-towel" width={900} />
-        </div>}
-        <div class="feature-panel">
-          <div class="mini">
-            <h3>${hc.price} · {minutesLabel(hc.minutes, lang)}<Star lang={lang} on={!hc.verified} /></h3>
-            <p>{hc.included[lang]}<Star lang={lang} on={!hc.verified} /></p>
-          </div>
-        </div>
-      </div>
-      <Pending lang={lang}>{c.incNote}</Pending>
-      <div class="btn-row"><BookBtn location="service" service="hair_cut">{u.book}</BookBtn></div>
+      <PriceList items={[hc, design]} lang={lang} caption={c.incH} />
     </div>
-  </section>}
+  </section>
 
   {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-light" aria-labelledby="work-h">
     <div class="container">

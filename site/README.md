@@ -1,6 +1,6 @@
-# P.R. Barber Studio website (Astro)
+# PR Barber Studio website (Astro)
 
-The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
+The bilingual (EN + ES) marketing site for PR Barber Studio, Houston, TX.
 
 ## Stack decision
 
@@ -32,7 +32,7 @@ The bilingual (EN + ES) marketing site for P.R. Barber Studio, Humble TX.
 
 Local development and Netlify use the customer preview. It hides drafts, applies every production content and photo gate, and keeps indexing and analytics off. To reproduce the Netlify build in `site/`, run `PREVIEW_MODE=customer npm run build && PREVIEW_MODE=customer npm run check`.
 
-All business facts live in **`src/config/site.ts`**: NAP, phone, hours, SQUIRE links, domain and publication gates. Prices are in `src/data/services.ts`, and photos and consent are in `src/data/photos.ts`. A fact marked `verified: false` is a **★ placeholder**.
+The shop name, address, phone, hours, Instagram, SQUIRE links and publication gates live in **`src/config/site.ts`**. SQUIRE and in-shop prices are in `src/data/services.ts`. The canonical origin is in `src/config/origin.mjs`, visit details are in `src/data/visit.ts`, and photos and consent are in `src/data/photos.ts`. A fact marked `verified: false` is a **★ placeholder**.
 
 - `npm run build` is a **preview** build (default, `PREVIEW_MODE` unset). Every page is `noindex`, `robots.txt` disallows all, the sitemap has no entries, ★ facts show a yellow ★ marker, and owner-pending slots show dashed "★ Owner input needed" notes. Use it for board/owner review.
 - `PREVIEW_MODE=false SITE_URL=https://www.<domain> npm run build` is a **production** build. It suppresses every unverified fact, owner note, unconsented photo and gated module (reviews band and `/reviews/` sitemap entry, policies, dad + son steps, unverified phone and Call links). It also drops unverified prices from the page. Only published pages become indexable. Use the same environment variables for `npm run check` as for the build.

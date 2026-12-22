@@ -6,15 +6,13 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
-import PriceList from '../components/PriceList.astro';
 import Pending from '../components/Pending.astro';
-import Star from '../components/Star.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc, minutesLabel } from '../data/services';
+import { svc } from '../data/services';
 import { photos, pick, photoAllowed } from '../data/photos';
-import { business, show, PREVIEW_MODE } from '../config/site';
+import { business, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t, menuItem } from '../i18n/ui';
 
@@ -31,12 +29,9 @@ const c = en ? {
   title: `Haircut and Beard Services in ${city} | ${business.name}`,
   desc: `Plan a haircut and beard appointment in ${city}. Browse beard styles, find the service names and check times on the ${business.name} page on SQUIRE.`,
   eyebrow: 'Haircut and beard', h1: `Haircut and beard services in ${city}`,
-  lead: 'Want a cut and beard work in one visit? Check the shop’s menu on SQUIRE.',
+  lead: 'Pair your haircut with a beard line-up or a shape-up.',
   fitEyebrow: 'Service menu', fitH: 'Beard Line Up or Beard Shape Up?',
-  fit: 'Want to keep the length or change the shape? Call and describe the look you want so you can check which service to book.',
-  fitNote: 'Please explain what’s different about these services and what each one includes.',
-  incEyebrow: 'Menu details', incH: 'Prices and appointment times',
-  incNote: 'Please check both prices, appointment lengths and any extra charges.',
+  fit: 'Choose a line-up to clean up the edges of your beard or a shape-up to change its overall shape.',
   diffEyebrow: 'Gallery', diffH: 'Haircut and beard photos', diffP: 'Look at how the sides blend into the beard and where the cheek line sits.',
   pairNote: 'Do you have matching before and after photos we can use with the client’s permission?',
   moreBeard: 'See more styles →',
@@ -45,17 +40,13 @@ const c = en ? {
   prepEyebrow: 'Your visit', prepH: 'What to tell your barber',
   prep: `Point out where you want to keep the fullness of your beard. A side photo can help show the shape you want along the jaw. <a class="inline-link" href="${r('visit')}">Get directions</a>.`,
   faqEyebrow: 'Before booking', faqH: 'Beard service questions',
-  caption: 'Haircut and beard options',
 } : {
   title: `Corte de cabello y barba en ${city} | ${business.name}`,
   desc: `Planea tu cita de corte y barba en ${city}. Mira estilos de barba, busca el nombre del servicio y consulta los horarios de ${business.name} en SQUIRE.`,
   eyebrow: 'Corte y barba', h1: `Corte de cabello y barba en ${city}`,
-  lead: '¿Quieres corte y barba en la misma visita? Consulta el menú de la barbería en SQUIRE.',
+  lead: 'Combina tu corte con un perfilado o un arreglo de barba.',
   fitEyebrow: 'Menú de servicios', fitH: '¿Beard Line Up o Beard Shape Up?',
-  fit: '¿Quieres conservar el largo o cambiar la forma? Llámanos y describe el estilo que buscas para saber qué servicio reservar.',
-  fitNote: 'Explica la diferencia entre estos servicios y qué incluye cada uno.',
-  incEyebrow: 'Detalles del menú', incH: 'Precios y duración de las citas',
-  incNote: 'Confirma los precios, la duración de cada cita y cualquier cargo adicional.',
+  fit: 'Elige el perfilado si quieres definir el contorno de tu barba o el arreglo si quieres darle forma.',
   diffEyebrow: 'Galería', diffH: 'Fotos de corte y barba', diffP: 'Fíjate en cómo se unen las patillas con la barba y dónde queda la línea de las mejillas.',
   pairNote: '¿Tienes fotos del antes y después del mismo corte que podamos usar con permiso del cliente?',
   moreBeard: 'Ver más estilos →',
@@ -64,14 +55,13 @@ const c = en ? {
   prepEyebrow: 'Tu visita', prepH: 'Qué decirle a tu barbero',
   prep: `Señala dónde quieres mantener el volumen de la barba. Una foto de lado ayuda a mostrar la forma que buscas a lo largo de la mandíbula. <a class="inline-link" href="${r('visit')}">Ver cómo llegar</a>.`,
   faqEyebrow: 'Antes de reservar', faqH: 'Preguntas sobre el arreglo de barba',
-  caption: 'Opciones de corte y barba',
 };
 
 const faq: FaqItem[] = en ? [
-  { q: 'How do I check the total for a haircut and beard?', a: 'Review the service on SQUIRE. If the price or what’s included is unclear, call the shop before confirming.' },
+  { q: 'How do I check the total for a haircut and beard?', a: 'Each option above lists the SQUIRE price and the in-shop price. Check the total on SQUIRE before confirming your appointment.' },
   { q: 'What if I want to keep my beard long?', a: 'Tell your barber how much length to leave at the chin and show a photo of the shape you want to keep.' },
 ] : [
-  { q: '¿Cómo confirmo el total del corte y la barba?', a: 'Revisa el servicio en SQUIRE. Si tienes dudas sobre el precio o lo que incluye, llámanos antes de confirmar.' },
+  { q: '¿Cómo confirmo el total del corte y la barba?', a: 'Cada opción muestra el precio de SQUIRE y el de la barbería. Revisa el total en SQUIRE antes de confirmar tu cita.' },
   { q: '¿Y si quiero dejarme la barba larga?', a: 'Dile a tu barbero qué tan larga quieres la barba en la barbilla y muéstrale una foto de la forma que quieres conservar.' },
 ];
 const work = pick('taperBeard', 'midSkinBeard');
@@ -81,9 +71,6 @@ const heroPhoto = photos.skinBeard;
 <Base lang={lang} routeKey="haircutBeard" title={c.title} description={c.desc}
   schema={[webPage('haircutBeard', lang, c.title, c.desc), breadcrumbList('haircutBeard', lang), ...serviceNodes(['haircut_beard_lineup', 'haircut_beard_shapeup'], lang), faqPage('haircutBeard', lang, faq)]}>
   <InnerHero lang={lang} routeKey="haircutBeard" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo withSide={photoAllowed(heroPhoto)}>
-    {show(lu) && show(su) && <div class="chips" slot="chips">
-      {[lu, su].map((s) => <span class="chip">${s.price} · {minutesLabel(s.minutes, lang)}<Star lang={lang} on={!s.verified} /></span>)}
-    </div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
     {photoAllowed(heroPhoto) && <Photo slot="side" photo={heroPhoto} lang={lang} sizes="380px" widths={[600, 900]} />}
   </InnerHero>
@@ -91,21 +78,12 @@ const heroPhoto = photos.skinBeard;
   <section class="section surface-light" aria-labelledby="fit-h">
     <div class="container">
       <SectionHeading center eyebrow={c.fitEyebrow} title={c.fitH} id="fit-h" intro={c.fit} />
-      <div class="center"><Pending lang={lang}>{c.fitNote}</Pending></div>
       <div class="cards two mt-6 reveal">
         <ServiceCard s={lu} lang={lang} icon="razor" />
         <ServiceCard s={su} lang={lang} icon="beard" />
       </div>
     </div>
   </section>
-
-  {(show(lu) || show(su)) && <section class="section surface-sand" aria-labelledby="inc-h">
-    <div class="container">
-      <SectionHeading eyebrow={c.incEyebrow} title={c.incH} id="inc-h" />
-      <PriceList items={[lu, su].filter(show)} lang={lang} caption={c.caption} />
-      <Pending lang={lang}>{c.incNote}</Pending>
-    </div>
-  </section>}
 
   {(work.length > 0 || PREVIEW_MODE) && <section class="section surface-dark" aria-labelledby="diff-h">
     <div class="container">

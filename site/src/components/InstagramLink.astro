@@ -1,0 +1,26 @@
+---
+import { business } from '../config/site';
+import type { Lang } from '../data/routes';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; button?: boolean; compact?: boolean }
+const { lang, button, compact } = Astro.props;
+const label = lang === 'es' ? 'Johnny en Instagram' : 'Johnny on Instagram';
+---
+<a href={business.instagram} target="_blank" rel="noopener noreferrer"
+  class:list={['instagram-link', button && 'btn btn-ghost']}
+  aria-label={`${label} (${lang === 'es' ? 'abre en otra pestaña' : 'opens in a new tab'})`}>
+  <Icon name="instagram" />{compact ? 'Instagram' : label}
+</a>
+<style>
+  .instagram-link:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .instagram-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  .instagram-link .icon { flex: none; width: 21px; height: 21px; }
+</style>

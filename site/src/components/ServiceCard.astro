@@ -1,37 +1,34 @@
 ---
-// Price tier card (ui-refresh §3.8). Price, time, towel chip, points and tag are ★ until the owner confirms the menu.
-// Book is the compact outline button (full label in .sr-only); `solid` for a page's single-service card (Fades).
-import type { Service } from '../data/services';
-import { minutesLabel } from '../data/services';
+import { minutesLabel, priceParts, type Service } from '../data/services';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Icon from './Icon.astro';
 import Star from './Star.astro';
 import { show } from '../config/site';
-interface Props { s: Service; lang: 'en' | 'es'; icon: string; points?: string[]; towel?: boolean; tag?: string; here?: boolean; solid?: boolean }
-const { s, lang, icon, points = [], towel = false, tag, here = false, solid = false } = Astro.props;
+interface Props { s: Service; lang: 'en' | 'es'; icon: string; here?: boolean }
+const { s, lang, icon, here = false } = Astro.props;
 const u = t(lang);
-const visible = show(s);
-const shownTag = visible ? tag : undefined;
-const featured = here || !!shownTag;
 ---
-<article class:list={['card reveal', { featured }]}>
+<article class:list={['card reveal', { featured: here }]}>
   <div class="card-top">
     <span class="ichip"><Icon name={icon} /></span>
-    {here ? <span class="chip-tag here">{u.youAreHere}</span> : shownTag && <span class="chip-tag">{shownTag}<Star lang={lang} on={!s.verified} /></span>}
+    {here && <span class="chip-tag here">{u.youAreHere}</span>}
   </div>
   <h3>{s.name}</h3>
   {lang === 'es' && s.gloss.es && <p class="gloss">{s.gloss.es}</p>}
-  {visible && <p class="price-row"><span class="price">${s.price}</span><span>· {minutesLabel(s.minutes, lang)}</span><Star lang={lang} on={!s.verified} /></p>}
-  {towel && visible && <span class="chip-towel">{u.hotTowels}<Star lang={lang} on={!s.verified} /></span>}
-  {points.length > 0 && visible && (
-    <ul class="stars-list">
-      {points.map((p) => <li><svg class="bullet" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star5" /></svg><span>{p}<Star lang={lang} on={!s.verified} /></span></li>)}
-    </ul>
-  )}
+  <div class="details">
+    {show(s) && <p class="price-row">
+      {priceParts(s, lang).map((part) => <strong>{part}<Star lang={lang} on={!s.verified} /></strong>)}
+      {s.durationVerified && <span>{minutesLabel(s.minutes, lang)}</span>}
+    </p>}
+    {s.description && <p class="mt-4">{s.description[lang]}</p>}
+  </div>
   <div class="card-foot">
-    {solid
-      ? <BookBtn location="service" service={s.id} class="btn-full">{s.book[lang]}</BookBtn>
-      : <BookBtn location="service" service={s.id} variant="sm">{s.book[lang]}</BookBtn>}
+    <BookBtn location="service" service={s.id} variant="sm">{s.book[lang]}</BookBtn>
   </div>
 </article>
+<style>
+  .details { margin-bottom: 24px; }
+  .price-row { color: var(--head); gap: 4px 18px; }
+  .price-row strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>

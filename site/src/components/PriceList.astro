@@ -1,23 +1,24 @@
 ---
-// Dotted-leader price list in a "menu board" (ui-refresh §3.9), as a real <table> with explicit roles (display changes on mobile).
-// Everything in a row beyond the service name (price, time, inclusions, `desc` scope, `tags`) is a menu fact:
-// ★ in preview and dropped from production until the service is verified.
-import type { Service } from '../data/services';
-import { minutesLabel } from '../data/services';
+// Preserve real table roles while the menu switches to a stacked layout on phones.
+import { minutesLabel, priceParts, type Service } from '../data/services';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Star from './Star.astro';
 import { show } from '../config/site';
-interface Props { items: Service[]; lang: 'en' | 'es'; caption: string; scopeCol?: boolean; twoCol?: boolean; location?: 'service' | 'booking_page'; desc?: Record<string, string>; tags?: Record<string, string>; hideMeta?: boolean; /** No card background (sits straight on a dark section). */ bare?: boolean }
-const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', desc, tags = {}, hideMeta = false, bare = false } = Astro.props;
+interface Props {
+  items: Service[];
+  lang: 'en' | 'es';
+  caption: string;
+  scopeCol?: boolean;
+  twoCol?: boolean;
+  location?: 'service' | 'booking_page';
+  bare?: boolean;
+}
+const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', bare = false } = Astro.props;
 const u = t(lang);
-const meta = (s: Service) => {
-  if (!show(s)) return '';
-  if (desc) return desc[s.id];
-  return hideMeta ? '' : `${minutesLabel(s.minutes, lang)} · ${s.included[lang]}`;
-};
 const hasPrices = items.some(show);
-const hasDetails = items.some((s) => !!meta(s));
+const hasTime = items.some((s) => s.durationVerified);
+const hasDetails = hasTime || items.some((s) => s.description);
 ---
 <div class:list={['board reveal', { bare }]}>
 <table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
@@ -26,22 +27,27 @@ const hasDetails = items.some((s) => !!meta(s));
     <tr role="row">
       <th scope="col" role="columnheader">{u.table.service}</th>
       {hasPrices && <th scope="col" role="columnheader">{u.table.price}</th>}
-      {hasDetails && <th scope="col" role="columnheader">{!desc && `${u.table.time} · `}{scopeCol ? u.table.scope : u.table.included}</th>}
+      {hasDetails && <th scope="col" role="columnheader">{hasTime && `${u.table.time} · `}{scopeCol ? u.table.scope : u.table.included}</th>}
       <th scope="col" role="columnheader">{u.table.book}</th>
     </tr>
   </thead>
   <tbody role="rowgroup">
     {items.map((s) => (
-      <tr role="row" class:list={{ 'compact-row': !show(s) }} id={s.anchor ? s.anchor[lang] : undefined}>
+      <tr role="row" id={s.anchor?.[lang]}>
         <th scope="row" role="rowheader" class="p-line1-cell">
           <div class="p-line1">
-            <span class="p-name">{s.name}{tags[s.id] && show(s) && <span class="chip-inline">{tags[s.id]}<Star lang={lang} on={!s.verified} /></span>}{lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}</span>
-            {show(s) && <><span class="p-leader" aria-hidden="true"></span><span class="p-price" aria-hidden="true">${s.price}<Star lang={lang} on={!s.verified} /></span></>}
+            <span class="p-name">{s.name}{lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}</span>
+            {show(s) && <span class="p-leader" aria-hidden="true"></span>}
           </div>
         </th>
-        {hasPrices && <td role="cell" class="sr-only">{show(s) && <>${s.price}<Star lang={lang} on={!s.verified} /></>}</td>}
+        {hasPrices && <td role="cell" class="p-price">
+          {show(s) && priceParts(s, lang).map((part) => (
+            <span>{part}<Star lang={lang} on={!s.verified} /></span>
+          ))}
+        </td>}
         {hasDetails && <td role="cell" class="p-meta-cell">
-            <span class="p-meta">{meta(s) && <>{meta(s)}<Star lang={lang} on={!s.verified} /></>}</span>
+          {s.durationVerified && <span class="p-meta">{minutesLabel(s.minutes, lang)}</span>}
+          {s.description && <span class="p-meta">{s.description[lang]}</span>}
         </td>}
         <td role="cell" class="p-book"><BookBtn location={location} service={s.id} variant="sm">{s.book[lang]}</BookBtn></td>
       </tr>
@@ -49,3 +55,32 @@ const hasDetails = items.some((s) => !!meta(s));
   </tbody>
 </table>
 </div>
+<style>
+  .board { container-type: inline-size; }
+  .plist tbody tr {
+    grid-template-areas: "l1 l1" "meta meta" "prices book";
+    gap: 6px 8px;
+  }
+  .p-name { overflow-wrap: anywhere; }
+  .p-leader { display: none; }
+  .plist td.p-price {
+    grid-area: prices;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+  .p-book { justify-self: end; }
+  .p-meta { max-width: 60ch; }
+  @container (min-width: 40rem) {
+    .plist:not(.plist-2col) tbody tr {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-areas: "l1 prices book" "meta prices book";
+      column-gap: 26px;
+    }
+    .plist:not(.plist-2col) .p-leader { display: block; margin-right: 0; }
+    .plist:not(.plist-2col) td.p-price { flex-direction: column; }
+  }
+</style>

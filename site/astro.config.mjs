@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import { defaultOrigin } from './src/config/origin.mjs';
 
 /**
  * Astro copies every imported original image into dist/_astro even when only resized
@@ -36,9 +37,8 @@ function pruneUnreferencedImages() {
   };
 }
 
-// ★ SITE_URL: the canonical domain is not decided. Override at build time: SITE_URL=https://www.<domain> npm run build
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://pr-barber-studio.example',
+  site: process.env.SITE_URL || defaultOrigin,
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',

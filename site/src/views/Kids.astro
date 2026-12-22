@@ -12,7 +12,8 @@ import Icon from '../components/Icon.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc, minutesLabel } from '../data/services';
+import { svc, priceLabel } from '../data/services';
+import { visitInfo } from '../data/visit';
 import { pick } from '../data/photos';
 import { business, gates, PREVIEW_MODE, show } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
@@ -28,38 +29,36 @@ const kc = svc('kids_cutz');
 const { city } = business.address;
 const c = en ? {
   title: `Kids’ Haircuts in ${city}, ${business.address.region} | ${business.name}`,
-  desc: `Plan a kids’ haircut in ${city}. See how to describe the cut, check appointments on SQUIRE or call ${business.name} to plan haircuts for two.`,
+  desc: `Plan a kids’ haircut at ${business.name} in ${city}. Compare SQUIRE and in-shop prices and see how to book separate appointments for you and your child.`,
   eyebrow: kc.name, h1: `Kids’ haircuts in ${city}`,
   lead: 'Check times on SQUIRE. Questions about ages? Give us a call.',
-  heroNote: `${kc.included.en}. Please check the age range, price and time.`,
+  heroNote: 'What ages do you serve, and how long does a kids’ haircut take?',
   dsEyebrow: 'Family visits', dsH: 'Getting a haircut too?',
-  dsP: 'Check times for both cuts before you make the trip.',
   steps: [
-    'Look up the adult haircut on the shop’s SQUIRE page.',
-    `Check ${kc.name} for a time that works with yours.`,
-    'Review both appointments. Call the shop if you need help with the timing.',
+    'Check available times for both cuts on SQUIRE.',
+    'Book the adult haircut.',
+    `Book ${kc.name} separately and check both appointment times.`,
   ],
   stepsNote: 'Please test these steps on SQUIRE before we publish them.',
-  fallback: 'If you need appointments close together, call us before booking to ask what’s available.',
+  timing: 'Want the appointments close together? Call Johnny before booking to check availability.',
   expEyebrow: 'Before the visit', expH: 'Pick a style together', expP: 'Look at a few photos with your child. Ask how short they want the sides and how much hair they’d like to keep on top.',
   expNote: 'Does a parent or guardian need to stay? Is there anything families should do before the visit?',
   schoolH: 'Getting ready for school photos?', schoolP: 'Check available dates on the shop’s SQUIRE page.',
   faqEyebrow: 'For parents', faqH: 'Kids’ haircut questions', planVisit: 'Plan your visit →',
 } : {
   title: `Cortes para niños en ${city}, ${business.address.region} | ${business.name}`,
-  desc: `Planea un corte para niños en ${city}. Consulta las citas en SQUIRE o llama a ${business.name} para coordinar tu corte y el de tu hijo.`,
+  desc: `Planea un corte para niños en ${business.name}, ${city}. Compara los precios en SQUIRE y en la barbería y reserva citas por separado para ti y tu hijo.`,
   eyebrow: `${kc.name} — ${kc.gloss.es}`, h1: `Cortes para niños en ${city}`,
   lead: 'Consulta horarios en SQUIRE. Si tienes dudas sobre las edades que atendemos, llámanos.',
-  heroNote: `${kc.included.es}. Revisa las edades, el precio y la duración.`,
+  heroNote: '¿Qué edades atiendes y cuánto dura un corte para niños?',
   dsEyebrow: 'Visitas en familia', dsH: '¿También te vas a cortar el cabello?',
-  dsP: 'Consulta los horarios de ambos cortes antes de venir.',
   steps: [
-    'Busca el corte de adulto en la página de la barbería en SQUIRE.',
-    `Consulta los horarios de ${kc.name} para encontrar uno que te convenga.`,
-    'Revisa las dos citas. Llámanos si necesitas ayuda para coordinarlas.',
+    'Consulta en SQUIRE los horarios disponibles para los dos cortes.',
+    'Reserva el corte de adulto.',
+    `Reserva ${kc.name} por separado y revisa la hora de cada cita.`,
   ],
   stepsNote: 'Prueba estos pasos en SQUIRE antes de que los publiquemos.',
-  fallback: 'Si necesitas citas seguidas, llámanos antes de reservar para preguntar por los horarios disponibles.',
+  timing: '¿Quieres las citas seguidas? Llama a Johnny antes de reservar para consultar la disponibilidad.',
   expEyebrow: 'Antes de venir', expH: 'Elijan juntos el corte', expP: 'Mira algunas fotos con tu hijo. Pregúntale qué tan cortos quiere los lados y cuánto cabello quiere dejarse arriba.',
   expNote: '¿Debe quedarse un padre o tutor? ¿Hay algo que deban hacer las familias antes de venir?',
   schoolH: '¿Se acerca la foto escolar?', schoolP: 'Consulta las fechas disponibles en la página de la barbería en SQUIRE.',
@@ -83,20 +82,21 @@ const showSteps = gates.dadAndSonFlowTested || PREVIEW_MODE;
 <Base lang={lang} routeKey="kids" title={c.title} description={c.desc}
   schema={[webPage('kids', lang, c.title, c.desc), breadcrumbList('kids', lang), ...serviceNodes(['kids_cutz'], lang), faqPage('kids', lang, faq)]}>
   <InnerHero lang={lang} routeKey="kids" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-kids-still-life">
-    {show(kc) && <div class="chips" slot="chips"><span class="chip">${kc.price} · {minutesLabel(kc.minutes, lang)}<Star lang={lang} on={!kc.verified} /></span></div>}
+    {show(kc) && <div class="chips" slot="chips"><span class="chip">{priceLabel(kc, lang)}<Star lang={lang} on={!kc.verified} /></span></div>}
     <div class="btn-row"><BookBtn id="hero-book" location="hero" service="kids_cutz">{u.book}</BookBtn></div>
-    {!kc.verified && <Pending lang={lang}>{c.heroNote}</Pending>}
+    {!kc.durationVerified && <Pending lang={lang}>{c.heroNote}</Pending>}
   </InnerHero>
 
   <section class="section surface-light" id="dad-and-son" aria-labelledby="ds-h">
     <div class="container">
-      <SectionHeading eyebrow={c.dsEyebrow} title={c.dsH} id="ds-h" intro={c.dsP} />
-      {showSteps ? (
+      <SectionHeading eyebrow={c.dsEyebrow} title={c.dsH} id="ds-h" intro={visitInfo[lang].family} />
+      {showSteps && (
         <>
           <ol class="steps row reveal">{c.steps.map((s) => <li><p>{s}</p></li>)}</ol>
           {!gates.dadAndSonFlowTested && <Pending lang={lang}>{c.stepsNote}</Pending>}
         </>
-      ) : <p class="prose">{c.fallback}</p>}
+      )}
+      <p class:list={['prose', { 'mt-5': showSteps }]}>{c.timing}</p>
       <div class="btn-row">
         <BookBtn location="service" service="kids_cutz">{u.book}</BookBtn>
         <CallLink class="btn btn-ghost" location="service"><Icon name="phone" />{u.call}</CallLink>

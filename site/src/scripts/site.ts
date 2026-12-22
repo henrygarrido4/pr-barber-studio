@@ -5,6 +5,15 @@ import { initAnalytics } from './analytics';
 const html = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Static pages can stay deployed after the holiday schedule has expired.
+const seasonalHours = document.querySelectorAll<HTMLElement>('[data-holiday-end]');
+if (seasonalHours.length) {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' }).format();
+  seasonalHours.forEach((section) => {
+    if (today > section.dataset.holidayEnd!) section.remove();
+  });
+}
+
 /* ---------- Analytics: CTA events (data-event links) and, in production, the tags ---------- */
 initAnalytics();
 

@@ -14,6 +14,7 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import { routes, type Lang } from '../data/routes';
+import { visitInfo } from '../data/visit';
 import { business, addressLines, PREVIEW_MODE, show, hoursVerified } from '../config/site';
 import { abs, businessNode, webPage, breadcrumbList } from '../data/schema';
 import { shopSchemaImage } from '../data/images';
@@ -22,41 +23,38 @@ import { t } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
+const visit = visitInfo[lang];
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const [l1, l2] = addressLines();
-// Keep the last two words of the street (plus any ★) on one line, so "Rd" never wraps alone at 360 px
+// Keep the suite number together on narrow screens.
 const cut = l1.lastIndexOf(' ', l1.lastIndexOf(' ') - 1);
 const [l1a, l1b] = cut > 0 ? [l1.slice(0, cut + 1), l1.slice(cut + 1)] : ['', l1];
 
-const { city, street, suite } = business.address;
+const { city, street } = business.address;
 const destination = street.verified ? `${l1}, ${l2}` : city;
 const c = en ? {
   title: `Barbershop Directions in ${city} | ${business.name}`,
-  desc: `Find ${business.name} at ${destination}. Get directions, call the shop or check haircut appointments on SQUIRE.`,
-  eyebrow: business.name, h1: `Visit our barbershop in ${city}`,
-  heroNote: 'Google Maps and SQUIRE list different cities and ZIP codes. Which city, ZIP code and suite should customers use? Please check the map pin too.',
+  desc: `Find ${business.name} at ${destination}. Get directions, see shop hours and check how to pay for your haircut.`,
+  eyebrow: business.name, h1: `Visit us in ${city}`,
   mapEyebrow: 'Directions', mapH: 'Find the shop on Google Maps', mapP: 'Open directions to see a route from your starting point.',
   hoursEyebrow: 'Your visit', hoursH: 'Shop hours',
   hoursNote: 'Please confirm your regular hours and any changes for holidays.',
-  entEyebrow: 'Arrival', entH: 'Parking and access', entP: 'If you have questions about parking or getting inside, call the shop before you leave.',
-  entNote: 'Please describe the entrance, where clients can park and any accessible route.',
+  entEyebrow: 'At the shop', entH: 'Before you arrive',
   nearEyebrow: 'Your route', nearH: 'Driving to the shop?', nearP: `From Atascocita, Kingwood, Spring or IAH, use ${destination} as your destination. Check traffic before heading out.`,
   nearLinks: [['services', 'See services →'], ['gallery', 'Browse haircut photos →']],
-  closingH: 'Plan your haircut', closingP: 'Check appointment times on SQUIRE before you head over.',
+  closingH: 'Plan your haircut',
 } : {
   title: `Cómo llegar a la barbería en ${city} | ${business.name}`,
-  desc: `Encuentra ${business.name} en ${destination}. Consulta cómo llegar, llama a la barbería o reserva tu corte en SQUIRE.`,
-  eyebrow: business.name, h1: `Visita nuestra barbería en ${city}`,
-  heroNote: 'Google Maps y SQUIRE muestran ciudades y códigos postales distintos. ¿Qué ciudad, código postal y número de local deben usar los clientes? Revisa también la ubicación en el mapa.',
+  desc: `Encuentra ${business.name} en ${destination}. Consulta cómo llegar, el horario y las formas de pago.`,
+  eyebrow: business.name, h1: `Visítanos en ${city}`,
   mapEyebrow: 'Cómo llegar', mapH: 'Encuéntranos en Google Maps', mapP: 'Abre las indicaciones para ver la ruta desde tu punto de partida.',
   hoursEyebrow: 'Tu visita', hoursH: 'Horario de la barbería',
   hoursNote: 'Confirma el horario habitual y los cambios para días festivos.',
-  entEyebrow: 'Al llegar', entH: 'Estacionamiento y acceso', entP: 'Si tienes dudas sobre dónde estacionarte o cómo entrar a la barbería, llámanos antes de salir.',
-  entNote: 'Describe la entrada, dónde pueden estacionarse los clientes y las opciones de acceso para personas con movilidad reducida.',
+  entEyebrow: 'En la barbería', entH: 'Antes de venir',
   nearEyebrow: 'Tu ruta', nearH: '¿Vienes en carro?', nearP: `Si vienes de Atascocita, Kingwood, Spring o el aeropuerto IAH, usa ${destination} como destino. Revisa el tráfico antes de salir.`,
   nearLinks: [['services', 'Ver servicios →'], ['gallery', 'Ver fotos de cortes →']],
-  closingH: 'Planea tu corte', closingP: 'Consulta las citas disponibles en SQUIRE antes de venir.',
+  closingH: 'Planea tu corte',
 };
 const schemaImg = await shopSchemaImage();
 ---
@@ -69,7 +67,6 @@ const schemaImg = await shopSchemaImage();
       <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
       <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
     </div>
-    {(!suite.verified || !business.mapsCid.verified) && <Pending lang={lang}>{c.heroNote}</Pending>}
   </InnerHero>
 
   <section class="section surface-light" aria-labelledby="map-h">
@@ -80,7 +77,7 @@ const schemaImg = await shopSchemaImage();
     </div>
   </section>
 
-  {(hoursVerified || PREVIEW_MODE) && <section class="section surface-light tight-top" aria-labelledby="hours-h">
+  {(hoursVerified || PREVIEW_MODE) && <section id="hours" class="section surface-light tight-top" aria-labelledby="hours-h">
     <div class="container narrow">
       <SectionHeading eyebrow={c.hoursEyebrow} title={c.hoursH} id="hours-h" />
       <div class="board"><Hours lang={lang} /></div>
@@ -94,10 +91,10 @@ const schemaImg = await shopSchemaImage();
         <Photo photo={shopInterior} lang={lang} sizes="(min-width:1024px) 460px, 100vw" />
         <figcaption class="muted">{shopInterior.caption[lang]}</figcaption>
       </figure>
-      <div>
-        <SectionHeading eyebrow={c.entEyebrow} title={c.entH} id="ent-h" intro={c.entP} />
-        <Pending lang={lang}>{c.entNote}</Pending>
-      </div>
+      <SectionHeading eyebrow={c.entEyebrow} title={c.entH} id="ent-h" intro={visit.parking}>
+        <p class="intro">{visit.languages}</p>
+        <p class="intro">{visit.payments}</p>
+      </SectionHeading>
     </div>
   </section>
 
@@ -108,5 +105,5 @@ const schemaImg = await shopSchemaImage();
     </div>
   </section>
 
-  <CtaBand lang={lang} title={c.closingH} text={c.closingP} />
+  <CtaBand lang={lang} title={c.closingH} text={visit.appointments} />
 </Base>

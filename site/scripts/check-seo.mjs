@@ -65,6 +65,12 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
 
   const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? '';
   const visible = text(main);
+  const profile = html.match(/<footer\b.*?href="(https:\/\/www\.instagram\.com\/[^"]+)"/s)?.[1];
+  if (!profile || (['/', '/book/', '/about/', '/gallery/'].includes(en) && !main.includes(`href="${profile}"`)))
+    fail('missing or inconsistent Instagram link');
+  if (en === '/about/' && !find('Person')?.sameAs?.includes(profile)) fail('Instagram does not match the barber profile');
+  if (en === '/book/' && (!main.includes(`href="${booking}"`) || !main.includes('href="tel:')))
+    fail('booking page needs both SQUIRE and a call link');
   const services = nodes.filter((node) => node['@type'] === 'Service');
   const menuRows = [...main.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(([, row]) => row).filter((row) => row.includes('data-service-id='));
   if (en === '/services/' && services.length !== menuRows.length) fail('service count differs from menu');
@@ -80,14 +86,19 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
     if (url.origin !== site || !target || (url.hash && !target.has(url.hash.slice(1)))) fail(`invalid service URL ${service.url}`);
     if (!visible.includes(service.name) || !visible.includes(service.serviceType) || service.provider?.['@id'] !== businessId ||
         !page.mainEntity?.some((ref) => ref['@id'] === service['@id'])) fail(`service mismatch for ${service.name}`);
-    const offer = service.offers;
+    const [offer, inShop] = Array.isArray(service.offers) ? service.offers : [service.offers];
     if (en === '/services/') {
       const row = menuRows.find((row) => text(row).startsWith(service.name));
       const price = row && !row.includes('data-placeholder="star"') ? text(row).match(/\$(\d+(?:\.\d+)?)/)?.[1] : undefined;
       if (!row || (price ? Number(price) !== Number(offer?.price) : !!offer)) fail(`offer differs from approved menu price for ${service.name}`);
+      const secondPrice = row && text(row).match(/\$(\d+) (?:in shop|en el local)/)?.[1];
+      if (secondPrice ? Number(secondPrice) !== Number(inShop?.price) : !!inShop) fail(`in-shop price mismatch for ${service.name}`);
     }
     if (offer && (offer.priceCurrency !== 'USD' || !visible.includes('$' + Number(offer.price)) ||
         offer.seller?.['@id'] !== businessId || !html.includes(`href="${offer.url}"`))) fail(`offer mismatch for ${service.name}`);
+    if (inShop && (inShop.priceCurrency !== 'USD' || !visible.includes('$' + Number(inShop.price)) ||
+        inShop.availableAtOrFrom?.['@id'] !== businessId || inShop.seller?.['@id'] !== businessId))
+      fail(`in-shop offer mismatch for ${service.name}`);
   }
   if (en === '/faq/') {
     const answers = [...main.matchAll(/<details\b[^>]*>\s*<summary>(.*?)<\/summary>(.*?)<\/details>/gs)]

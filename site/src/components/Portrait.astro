@@ -1,8 +1,9 @@
 ---
 // Founder portrait slot (P-johnny, image-plan §6.1). No photo of Johnny ships (board, 2026-12-09: he has
 // no good photo to share), so every portrait slot renders the PR monogram.
+import { business } from '../config/site';
 interface Props { lang: 'en' | 'es'; shape?: 'tall' | 'square'; class?: string }
 const { lang, shape = 'tall', class: cls } = Astro.props;
 const small = shape === 'square';
 ---
-<div class:list={['monogram', { small }, cls]} role="img" aria-label={lang === 'es' ? 'Monograma de P.R. Barber Studio' : 'P.R. Barber Studio monogram'}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">Johnny Cuevas</i></div>
+<div class:list={['monogram', { small }, cls]} role="img" aria-label={lang === 'es' ? `Monograma de ${business.name}` : `${business.name} monogram`}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">{business.owner}</i></div>

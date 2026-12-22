@@ -104,12 +104,7 @@ export const ui = {
 
 export const t = (lang: Lang) => ui[lang];
 
-// The menu names identify the options. Booking opens the shop, and the scope
-// of each beard service still needs confirmation, including in Spanish.
+// Keep the service label while booking through the confirmed shop page.
 export function menuItem(service: Service): Service {
-  let gloss = service.gloss;
-  if (!service.verified && service.id.includes('beard')) {
-    gloss = { ...gloss, es: service.group === 'adult' ? 'corte y barba' : 'solo barba' };
-  }
-  return { ...service, gloss, book: { en: ui.en.book, es: 'Reservar en SQUIRE' } };
+  return { ...service, book: { en: ui.en.book, es: 'Reservar en SQUIRE' } };
 }

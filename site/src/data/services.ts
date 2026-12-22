@@ -1,6 +1,6 @@
 /**
- * Service menu. ★ Every price, duration, age range and inclusion is from the published source
- * menu (site-copy.md) and is NOT owner-confirmed yet: `verified: false` on all of them.
+ * Johnny's menu. The booking price and in-shop price are distinct where supplied.
+ * A price confirmation does not confirm the duration or any other service details.
  * SQUIRE service names stay in English (site-copy contract); ES adds a Spanish gloss.
  */
 import type { Lang } from './routes';
@@ -9,88 +9,97 @@ export interface Service {
   id: string; // GA4 service_id + SQUIRE key
   name: string; // exact SQUIRE name
   gloss: { en: string; es: string }; // ES explanation ("— corte de cabello"); EN usually empty
-  price: number;
+  price: number; // SQUIRE price
+  inShopPrice?: number;
   minutes: number;
+  durationVerified: boolean;
   verified: boolean;
   group: 'adult' | 'kids' | 'quick';
   /** Short book label per site-copy ("Book Hair Cut on SQUIRE"). */
   book: { en: string; es: string };
-  /** Menu "Included"/"Scope" cell, without the ★ (the UI adds it). */
-  included: { en: string; es: string };
-  /** /book/ one-line description. */
-  short: { en: string; es: string };
+  /** Confirmed service details, safe to show even while the price is pending. */
+  description?: Record<Lang, string>;
   anchor?: { en: string; es: string };
   schemaId: string;
 }
 
 export const services: Service[] = [
   {
-    id: 'hair_cut', name: 'Hair Cut', gloss: { en: '', es: 'corte de cabello' }, price: 43, minutes: 45, verified: false, group: 'adult',
+    id: 'hair_cut', name: 'Hair Cut', gloss: { en: '', es: 'corte de cabello' }, price: 43, inShopPrice: 40, minutes: 45, durationVerified: false, verified: true, group: 'adult',
     book: { en: 'Book Hair Cut on SQUIRE', es: 'Reservar Hair Cut en SQUIRE' },
-    included: { en: 'Hot towels; remaining process to confirm', es: 'Toallas calientes; resto del proceso por confirmar' },
-    short: { en: 'haircut without a beard service.', es: 'corte sin servicio de barba.' },
     schemaId: 'haircut',
   },
   {
-    id: 'haircut_beard_lineup', name: 'Haircut + Beard Line Up', gloss: { en: '', es: 'corte y perfilado de barba' }, price: 53, minutes: 45, verified: false, group: 'adult',
+    id: 'haircut_beard_lineup', name: 'Haircut + Beard Line Up', gloss: { en: '', es: 'corte y perfilado de barba' }, price: 53, inShopPrice: 50, minutes: 45, durationVerified: false, verified: true, group: 'adult',
     book: { en: 'Book Haircut + Beard Line Up on SQUIRE', es: 'Reservar corte y perfilado en SQUIRE' },
-    included: { en: 'Hot towel and razor detail; exact beard scope to confirm', es: 'Toalla caliente y detalle con navaja; alcance exacto por confirmar' },
-    short: { en: 'haircut with beard outline work.', es: 'trabajo en el contorno.' },
+    description: {
+      en: 'Johnny cuts your hair and defines the edges of your beard. The service includes a hot towel and a razor finish.',
+      es: 'Johnny te corta el cabello y perfila el contorno de tu barba. Incluye toalla caliente y acabado con navaja.',
+    },
     schemaId: 'haircut-beard-lineup',
   },
   {
-    id: 'haircut_beard_shapeup', name: 'Haircut + Beard Shape Up', gloss: { en: '', es: 'corte y arreglo completo de barba' }, price: 63, minutes: 60, verified: false, group: 'adult',
+    id: 'haircut_beard_shapeup', name: 'Haircut + Beard Shape Up', gloss: { en: '', es: 'corte y arreglo de barba' }, price: 63, inShopPrice: 60, minutes: 60, durationVerified: false, verified: true, group: 'adult',
     book: { en: 'Book Haircut + Beard Shape Up on SQUIRE', es: 'Reservar corte y arreglo de barba en SQUIRE' },
-    included: { en: 'Full service; exact inclusion list to confirm', es: 'Servicio completo; lista de inclusiones por confirmar' },
-    short: { en: 'haircut with fuller beard shaping.', es: 'trabajo en la forma de la barba.' },
+    description: {
+      en: 'Johnny cuts your hair and shapes your beard. The service includes a hot towel and a razor finish.',
+      es: 'Johnny te corta el cabello y le da forma a tu barba. Incluye toalla caliente y acabado con navaja.',
+    },
     schemaId: 'haircut-beard-shapeup',
   },
   {
-    id: 'kids_cutz', name: 'Kids Cutz', gloss: { en: '', es: 'corte para niños' }, price: 33, minutes: 30, verified: false, group: 'kids',
+    id: 'kids_cutz', name: 'Kids Cutz', gloss: { en: '', es: 'corte para niños' }, price: 33, inShopPrice: 30, minutes: 30, durationVerified: false, verified: true, group: 'kids',
     book: { en: 'Book Kids Cutz on SQUIRE', es: 'Reservar Kids Cutz en SQUIRE' },
-    included: { en: 'Ages 5–15; exact inclusions require confirmation', es: 'Edades de 5 a 15 años; inclusiones exactas por confirmar' },
-    short: { en: "children's haircut.", es: '' },
     schemaId: 'kids-cutz',
   },
   {
-    id: 'line_up_only', name: 'Line Up Only', gloss: { en: '', es: 'delineado de cabello' }, price: 23, minutes: 15, verified: false, group: 'quick',
+    id: 'line_up_only', name: 'Line Up Only', gloss: { en: '', es: 'cerquillo' }, price: 23, inShopPrice: 20, minutes: 15, durationVerified: false, verified: true, group: 'quick',
     book: { en: 'Book Line Up Only on SQUIRE', es: 'Reservar Line Up Only en SQUIRE' },
-    included: { en: 'Confirm description; source wording conflicts', es: 'Confirmar descripción; las fuentes no coinciden' },
-    short: { en: 'hairline service.', es: '' },
+    description: {
+      en: 'Johnny cleans up your front hairline, sideburns and neckline. Book beard work separately.',
+      es: 'Johnny te marca la línea de la frente, las patillas y la nuca. La barba se reserva aparte.',
+    },
     schemaId: 'line-up-only',
   },
   {
-    id: 'beard_lineup_only', name: 'Beard Line Up Only', gloss: { en: '', es: 'perfilado de barba' }, price: 25, minutes: 30, verified: false, group: 'quick',
+    id: 'beard_lineup_only', name: 'Beard Line Up Only', gloss: { en: '', es: 'perfilado de barba' }, price: 25, inShopPrice: 22, minutes: 30, durationVerified: false, verified: true, group: 'quick',
     book: { en: 'Book Beard Line Up Only on SQUIRE', es: 'Reservar perfilado de barba en SQUIRE' },
-    included: { en: 'Confirm scope and inclusions', es: 'Confirmar alcance e inclusiones' },
-    short: { en: 'standalone beard outline service.', es: '' },
+    description: {
+      en: 'Johnny uses a hot towel and cleans up the outline of your beard.',
+      es: 'Johnny aplica una toalla caliente y perfila el contorno de tu barba.',
+    },
     schemaId: 'beard-lineup-only',
   },
   {
-    id: 'beard_shapeup_only', name: 'Beard Shape Up Only', gloss: { en: '', es: 'arreglo de barba' }, price: 35, minutes: 30, verified: false, group: 'quick',
+    id: 'beard_shapeup_only', name: 'Beard Shape Up Only', gloss: { en: '', es: 'arreglo de barba' }, price: 35, inShopPrice: 32, minutes: 30, durationVerified: false, verified: true, group: 'quick',
     book: { en: 'Book Beard Shape Up Only on SQUIRE', es: 'Reservar arreglo de barba en SQUIRE' },
-    included: { en: 'Confirm scope and inclusions', es: 'Confirmar alcance e inclusiones' },
-    short: { en: 'standalone beard shaping.', es: '' },
     schemaId: 'beard-shapeup-only',
   },
   {
-    id: 'eyebrows', name: 'Eyebrows', gloss: { en: '', es: 'arreglo de cejas' }, price: 10, minutes: 15, verified: false, group: 'quick',
+    id: 'eyebrows', name: 'Eyebrows', gloss: { en: '', es: 'arreglo de cejas' }, price: 10, minutes: 15, durationVerified: true, verified: true, group: 'quick',
     book: { en: 'Book Eyebrows on SQUIRE', es: 'Reservar Eyebrows en SQUIRE' },
-    included: { en: 'Confirm technique and standalone/add-on booking', es: 'Confirmar técnica y si se reserva por separado' },
-    short: { en: 'eyebrow service.', es: '' },
     anchor: { en: 'eyebrows', es: 'cejas' },
     schemaId: 'eyebrows',
   },
+  {
+    id: 'hair_cut_with_design', name: 'Hair cut with Design', gloss: { en: '', es: 'corte con diseño' }, price: 65, minutes: 60, durationVerified: true, verified: true, group: 'adult',
+    book: { en: 'Book Hair cut with Design on SQUIRE', es: 'Reservar corte con diseño en SQUIRE' },
+    schemaId: 'hair-cut-with-design',
+  },
+  {
+    id: 'facial_treatment', name: 'Facial treatment', gloss: { en: '', es: 'tratamiento facial' }, price: 15, minutes: 15, durationVerified: true, verified: true, group: 'quick',
+    book: { en: 'Book Facial treatment on SQUIRE', es: 'Reservar tratamiento facial en SQUIRE' },
+    schemaId: 'facial-treatment',
+  },
 ];
 
-/** /book/ ES descriptions follow site-copy exactly (some ES rows have only a gloss). */
-export const bookDescEs: Record<string, string> = {
-  hair_cut: 'corte sin servicio de barba.',
-  haircut_beard_lineup: 'trabajo en el contorno.',
-  haircut_beard_shapeup: 'trabajo en la forma de la barba.',
-  beard_lineup_only: '',
-  beard_shapeup_only: '',
-};
+export function priceParts(s: Service, lang: Lang): string[] {
+  return s.inShopPrice == null
+    ? [`$${s.price}`]
+    : [`$${s.price} SQUIRE`, `$${s.inShopPrice} ${lang === 'es' ? 'en el local' : 'in shop'}`];
+}
+
+export const priceLabel = (s: Service, lang: Lang) => priceParts(s, lang).join(' · ');
 
 export const svc = (id: string) => services.find((s) => s.id === id)!;
 
@@ -98,12 +107,6 @@ export const svc = (id: string) => services.find((s) => s.id === id)!;
 export function displayName(s: Service, lang: Lang): string {
   return lang === 'es' && s.gloss.es ? `${s.name} — ${s.gloss.es}` : s.name;
 }
-
-/** ES /book/ list uses "Beard Line Up Only — perfilado de barba sin corte". */
-export const bookGlossEs: Record<string, string> = {
-  beard_lineup_only: 'perfilado de barba sin corte',
-  beard_shapeup_only: 'arreglo de barba sin corte',
-};
 
 export const minutesLabel = (m: number, lang: Lang, long = false) =>
   long ? (lang === 'es' ? `${m} minutos` : `${m} minutes`) : `${m} min`;

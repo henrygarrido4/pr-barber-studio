@@ -4,6 +4,7 @@ import InnerHero from '../components/InnerHero.astro';
 import BookBtn from '../components/BookBtn.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import WorkFigure from '../components/WorkFigure.astro';
+import InstagramLink from '../components/InstagramLink.astro';
 import Pending from '../components/Pending.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
@@ -23,10 +24,10 @@ const list = galleryList();
 const { city } = business.address;
 const c = en ? {
   title: `Haircut Gallery in ${city} | ${business.name}`,
-  desc: `Browse fades, tapers, beard styles and kids’ haircuts in ${city}. Find a photo to show your barber and check appointments at ${business.name} on SQUIRE.`,
+  desc: `Browse fades, tapers, beard styles and kids’ haircuts in ${city}. See Johnny Cuevas’s work and check appointments at ${business.name} on SQUIRE.`,
   eyebrow: `${business.name} · ${city}`, h1: 'Haircut and beard gallery',
-  lead: 'Find a cut you like. Show your barber the length, fade or beard shape you want.',
-  heroNote: 'Please check the style names. We’ll add barber names only if you confirm who did each cut.',
+  lead: 'Every cut in this gallery is by Johnny Cuevas. Pick a photo to show him at your appointment.',
+  heroNote: 'Please check the style names.',
   browseEyebrow: 'Style ideas', browseH: 'Find a reference photo',
   filters: [['all', 'All'], ['fades', 'Fades'], ['beard', 'Beard'], ['kids', 'Kids']],
   filterLabel: 'Filter photos',
@@ -35,10 +36,10 @@ const c = en ? {
   seeServices: 'See services →',
 } : {
   title: `Galería de cortes en ${city} | ${business.name}`,
-  desc: `Mira degradados, tapers, estilos de barba y cortes para niños en ${city}. Elige una foto para tu barbero y consulta las citas de ${business.name} en SQUIRE.`,
+  desc: `Mira degradados, tapers, estilos de barba y cortes para niños en ${city}. Conoce los cortes de Johnny Cuevas y consulta las citas de ${business.name} en SQUIRE.`,
   eyebrow: `${business.name} · ${city}`, h1: 'Galería de cortes y barbas',
-  lead: 'Busca un corte que te guste. Muéstrale a tu barbero el largo, el degradado o la forma de barba que quieres.',
-  heroNote: 'Revisa los nombres de los estilos. Solo agregaremos nombres de barberos si confirmas quién hizo cada corte.',
+  lead: 'Todos los cortes de esta galería son de Johnny Cuevas. Elige una foto para mostrársela en tu cita.',
+  heroNote: 'Revisa los nombres de los estilos.',
   browseEyebrow: 'Ideas para tu corte', browseH: 'Busca una foto de referencia',
   filters: [['all', 'Todos'], ['fades', 'Degradados'], ['beard', 'Barba'], ['kids', 'Niños']],
   filterLabel: 'Filtrar fotos',
@@ -53,7 +54,7 @@ const lb = en ? { viewer: 'Photo viewer', close: 'Close photo viewer', prev: 'Pr
 ---
 <Base lang={lang} routeKey="gallery" title={c.title} description={c.desc} schema={[webPage('gallery', lang, c.title, c.desc), breadcrumbList('gallery', lang)]}>
   <InnerHero lang={lang} routeKey="gallery" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-mirror-detail">
-    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn><InstagramLink lang={lang} button /></div>
     <Pending lang={lang}>{c.heroNote}{list.some((p) => p.consentPending) && ` ${u.photoConsent}`}</Pending>
   </InnerHero>
 

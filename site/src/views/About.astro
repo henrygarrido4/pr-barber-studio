@@ -8,7 +8,8 @@ import SectionHeading from '../components/SectionHeading.astro';
 import WorkFigure from '../components/WorkFigure.astro';
 import Photo from '../components/Photo.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
-import Pending from '../components/Pending.astro';
+import InstagramLink from '../components/InstagramLink.astro';
+import { visitInfo } from '../data/visit';
 import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
@@ -20,6 +21,7 @@ import { t } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
+const visit = visitInfo[lang];
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
@@ -27,12 +29,11 @@ const { city, street } = business.address;
 const c = en ? {
   title: `${business.owner}, Barber in ${city} | ${business.name}`,
   desc: `Meet ${business.owner} at ${business.name} in ${city}. Browse haircut photos, plan your first visit and check the shop’s availability on SQUIRE.`,
-  eyebrow: business.name, h1: `Meet ${business.owner}`, lead: `Johnny cuts hair at ${business.name} in ${city}.`,
+  eyebrow: business.name, h1: `Meet ${business.owner}`, lead: `Johnny cuts hair at ${business.name} in ${city}. ${visit.languages}`,
   howEyebrow: 'Your first visit', howH: 'What kind of cut do you have in mind?',
   how: [['Length', 'How much do you want to keep on top?'], ['Sides and back', 'Show where you want the fade to start or how you like the neckline.'], ['Beard', 'Point out the areas where you want to keep the length.']],
-  bookCardH: 'Looking for Johnny?', bookCardP: 'Call the shop to ask about his availability.',
-  workEyebrow: 'Gallery', workH: 'Haircut ideas', workP: 'Compare the sides, neckline and length on top. Bring a photo of the details you like.',
-  workNote: 'Please identify the barber for each photo if you’d like to add names.',
+  bookCardH: 'Looking for Johnny?', bookCardP: visit.appointments,
+  workEyebrow: 'Gallery', workH: 'Cuts by Johnny', workP: 'Compare the sides, neckline and length on top. Bring a photo of the details you like.',
   explore: 'See the gallery →',
   shopEyebrow: 'Location', shopH: `Visit our ${city} barbershop`, shopP: street.verified ? `Find us at ${street.value}. Get directions or call before you head over.` : 'Get directions or call before you head over.',
   planVisit: 'Map and phone number →',
@@ -40,12 +41,11 @@ const c = en ? {
 } : {
   title: `${business.owner}, barbero en ${city} | ${business.name}`,
   desc: `Conoce a ${business.owner} en ${business.name}, ${city}. Mira fotos de cortes, planea tu primera visita y consulta las citas de la barbería en SQUIRE.`,
-  eyebrow: business.name, h1: `Conoce a ${business.owner}`, lead: `Johnny es barbero en ${business.name} en ${city}.`,
+  eyebrow: business.name, h1: `Conoce a ${business.owner}`, lead: `Johnny es barbero en ${business.name} en ${city}. ${visit.languages}`,
   howEyebrow: 'Tu primera visita', howH: '¿Qué corte tienes en mente?',
   how: [['Largo', '¿Cuánto cabello quieres dejarte arriba?'], ['Lados y nuca', 'Muestra dónde quieres que empiece el degradado o cómo te gusta la nuca.'], ['Barba', 'Señala las zonas donde quieres conservar el largo.']],
-  bookCardH: '¿Buscas a Johnny?', bookCardP: 'Llama a la barbería para preguntar por sus horarios.',
-  workEyebrow: 'Galería', workH: 'Ideas para tu corte', workP: 'Compara los lados, la nuca y el largo de arriba. Trae una foto de los detalles que te gustan.',
-  workNote: 'Indica quién hizo cada corte si quieres que agreguemos nombres a las fotos.',
+  bookCardH: '¿Buscas a Johnny?', bookCardP: visit.appointments,
+  workEyebrow: 'Galería', workH: 'Cortes de Johnny', workP: 'Compara los lados, la nuca y el largo de arriba. Trae una foto de los detalles que te gustan.',
   explore: 'Ver la galería →',
   shopEyebrow: 'Ubicación', shopH: `Visítanos en ${city}`, shopP: street.verified ? `Estamos en ${street.value}. Consulta cómo llegar o llámanos antes de salir.` : 'Consulta cómo llegar o llámanos antes de salir.',
   planVisit: 'Mapa y teléfono →',
@@ -57,7 +57,7 @@ const featurePhoto = photos.temple;
 <Base lang={lang} routeKey="about" title={c.title} description={c.desc}
   schema={[personJohnny(), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
   <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-strop-still-life" withSide>
-    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn><InstagramLink lang={lang} button /></div>
     <Portrait slot="side" lang={lang} />
   </InnerHero>
 
@@ -78,7 +78,6 @@ const featurePhoto = photos.temple;
     <div class="container">
       <SectionHeading eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workP} />
       <div class="grid-photos">{work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}</div>
-      <Pending lang={lang}>{c.workNote}</Pending>
       <p class="mt-4"><a class="link-arrow" href={r('gallery')}>{c.explore}</a></p>
     </div>
   </section>}

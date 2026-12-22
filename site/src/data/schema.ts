@@ -3,7 +3,8 @@
  * No reviews or ratings. Preview markers belong in visible HTML only. The machine-readable
  * facts use the same approval rules in both builds.
  */
-import { SITE_URL, business, hours, hoursVerified, squire, squireUrl, addressLines } from '../config/site';
+import { SITE_URL, business, hours, hoursVerified, holidayHours, squire, squireUrl, addressLines } from '../config/site';
+import { paymentMethods } from './visit';
 import { routes, crumbLabel, breadcrumbTrail, type Lang, type RouteKey } from './routes';
 import { services, type Service } from './services';
 import { menuItem } from '../i18n/ui';
@@ -37,6 +38,7 @@ export function businessNode(imageUrl?: string) {
     '@id': BUSINESS_ID(),
     name: business.name,
     url: abs('/'),
+    paymentAccepted: paymentMethods,
   };
   if (imageUrl) node.image = imageUrl;
   if (business.phone.e164.verified && business.phone.display.verified) node.telephone = business.phone.e164.value;
@@ -54,10 +56,14 @@ export function businessNode(imageUrl?: string) {
   if (hasAllHours && hoursVerified) {
     node.openingHoursSpecification = Object.entries(hours).flatMap(([d, h]) =>
       h && h !== 'closed' ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: dayMap[d], opens: h.opens, closes: h.closes }] : []);
+    node.specialOpeningHoursSpecification = holidayHours.flatMap(({ date, hours: h }) =>
+      h === 'open' ? [] : [{
+        '@type': 'OpeningHoursSpecification', validFrom: date, validThrough: date,
+        opens: h === 'closed' ? '00:00' : h.opens, closes: h === 'closed' ? '00:00' : h.closes,
+      }]);
   }
   if (business.geo.value && business.geo.verified) node.geo = { '@type': 'GeoCoordinates', latitude: business.geo.value.lat, longitude: business.geo.value.lng };
   if (business.mapsCid.verified && business.mapsCid.value) node.hasMap = `https://www.google.com/maps?cid=${business.mapsCid.value}`;
-  if (business.sameAs.length) node.sameAs = business.sameAs;
   node.potentialAction = reserveAction();
   return node;
 }
@@ -95,6 +101,7 @@ export function breadcrumbList(key: RouteKey, lang: Lang) {
 /** Service page that owns each service (for Service.url). */
 const servicePage: Record<string, RouteKey> = {
   hair_cut: 'haircuts',
+  hair_cut_with_design: 'haircuts',
   haircut_beard_lineup: 'haircutBeard',
   haircut_beard_shapeup: 'haircutBeard',
   kids_cutz: 'kids',
@@ -108,18 +115,29 @@ export function serviceNode(s: Service, lang: Lang) {
     name: s.name,
     // Keep the SQUIRE name in both languages and reuse the translated label displayed beside it.
     serviceType: menuItem(s).gloss[lang] || s.name,
+    description: s.description?.[lang],
     provider: ref(BUSINESS_ID()),
     url: abs(routes[page][lang]) + (s.anchor ? `#${s.anchor[lang]}` : ''),
   };
   if (s.verified && squire.shop.verified && squire.shop.value) {
-    node.offers = {
+    const online = {
       '@type': 'Offer',
+      name: 'SQUIRE',
       price: s.price.toFixed(2),
       priceCurrency: 'USD',
       url: squireUrl(s.id),
       itemOffered: ref(abs(`/#${s.schemaId}`)),
       seller: ref(BUSINESS_ID()),
     };
+    node.offers = s.inShopPrice == null ? online : [online, {
+      '@type': 'Offer',
+      name: lang === 'es' ? 'En la barbería' : 'In shop',
+      price: s.inShopPrice.toFixed(2),
+      priceCurrency: 'USD',
+      availableAtOrFrom: ref(BUSINESS_ID()),
+      itemOffered: ref(abs(`/#${s.schemaId}`)),
+      seller: ref(BUSINESS_ID()),
+    }];
   }
   return node;
 }
@@ -133,7 +151,8 @@ export function personJohnny() {
     '@type': 'Person',
     '@id': abs('/#johnny'),
     name: business.owner,
-    // J-01 still asks how to credit Johnny. Only the public barber role is shown.
+    sameAs: [business.instagram],
+    knowsLanguage: business.languages,
     jobTitle: 'Barber',
     worksFor: ref(BUSINESS_ID()),
   };

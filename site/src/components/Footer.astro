@@ -6,6 +6,7 @@ import BookBtn from './BookBtn.astro';
 import DirLink from './DirLink.astro';
 import Hours from './Hours.astro';
 import Icon from './Icon.astro';
+import InstagramLink from './InstagramLink.astro';
 import Star from './Star.astro';
 import { PREVIEW_MODE, hoursVerified } from '../config/site';
 interface Props { lang: Lang; routeKey: RouteKey }
@@ -31,6 +32,7 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
           {show(business.phone.display) && <p><span class="lbl">{u.call}:</span><a class="f-phone" href={telUrl()} data-event="click_to_call" data-cta-location="footer">{business.phone.display.value}</a><Star lang={lang} on={!business.phone.display.verified} /></p>}
           <div class="f-acts">
             <DirLink location="footer"><Icon name="pin" />{u.directions}</DirLink>
+            <InstagramLink lang={lang} compact />
           </div>
         </div>
       </div>

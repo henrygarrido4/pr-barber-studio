@@ -1,6 +1,6 @@
 /**
  * Owner photo inventory (docs/design/image-plan.md §3). Files are copies of docs/images/*.jpg.
- * Captions show the style only: no photo is attributed to a barber yet (★ owner names the barber per photo).
+ * Johnny Cuevas did every cut in the current gallery. Captions describe each style.
  * Client consent for the photos on the site was confirmed by the board 2026-11-30 (gates.adultPhotoConsent).
  * A new client photo still needs its own consent before it ships: mark it `consentPending` until then.
  * Minors (`minor: true`) render in PREVIEW builds only (board instruction 2026-11-29) and in production only once
@@ -8,7 +8,7 @@
  * `gbp-*` keys come from the owner's Google Business Profile (src/assets/PROVENANCE.md).
  */
 import type { ImageMetadata } from 'astro';
-import { gates, PREVIEW_MODE } from '../config/site';
+import { business, gates, PREVIEW_MODE } from '../config/site';
 import type { Lang } from './routes';
 
 import buzz from '../assets/work/buzz-cut-skin-fade-lineup.jpg';
@@ -144,8 +144,8 @@ export const shopInterior: Photo = {
   key: 'shopInterior', src: shopInside, focal: '50% 40%', tags: [], service: 'haircuts',
   caption: { en: 'Inside the shop', es: 'Dentro de la barbería' },
   alt: {
-    en: 'Inside P.R. Barber Studio: hexagon ceiling lights, a barber chair under a red cape and a barber pole.',
-    es: 'Dentro de P.R. Barber Studio: luces hexagonales en el techo, un sillón de barbero con capa roja y un poste de barbería.',
+    en: `Inside ${business.name}: hexagon ceiling lights, a barber chair under a red cape and a barber pole.`,
+    es: `Dentro de ${business.name}: luces hexagonales en el techo, un sillón de barbero con capa roja y un poste de barbería.`,
   },
 };
 

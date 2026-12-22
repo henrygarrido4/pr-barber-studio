@@ -17,9 +17,11 @@ import Star from '../components/Star.astro';
 import Pending from '../components/Pending.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
 import MapEmbed from '../components/MapEmbed.astro';
+import InstagramLink from '../components/InstagramLink.astro';
+import { visitInfo } from '../data/visit';
 import { featured } from '../data/reviews';
 import { routes, type Lang } from '../data/routes';
-import { services, svc, minutesLabel } from '../data/services';
+import { services, svc, priceLabel, priceParts } from '../data/services';
 import { pick, shopInterior } from '../data/photos';
 import { atmo, shopSchemaImage, socialImage } from '../data/images';
 import { business, addressLines, gates, PREVIEW_MODE, show, hoursVerified, ratings } from '../config/site';
@@ -29,6 +31,7 @@ import { t, menuItem } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
+const visit = visitInfo[lang];
 const r = (k: keyof typeof routes) => routes[k][lang];
 const en = lang === 'en';
 
@@ -43,20 +46,17 @@ const c = en ? {
   lead: 'Check times for men’s cuts, fades and kids’ haircuts on SQUIRE.',
   seePrices: 'See prices',
   trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
-  workEyebrow: 'Gallery', workH: 'Haircuts and beard styles', workIntro: 'Find a cut you like and show your barber which details you want to keep.',
+  workEyebrow: 'Gallery', workH: 'Haircuts and beard styles', workIntro: 'Every cut shown here is by Johnny Cuevas. Bring a photo of your favorite to your appointment.',
   seeGallery: 'See all photos →',
-  captionNote: 'Please identify the barber for each cut before we add names to the photos.',
   svcEyebrow: 'Services', svcH: 'What kind of cut do you want?',
-  priceEyebrow: 'Menu', priceH: 'Prices and times', priceIntro: 'Check the current price with the shop before booking.',
+  priceEyebrow: 'Menu', priceH: 'Service prices', priceIntro: 'Compare SQUIRE and in-shop prices. Call Johnny to check availability.',
   kidsEyebrow: 'Family visits', kidsH: 'Haircuts for kids',
-  kidsText: 'Planning a cut for yourself too? Call us for help finding times that work for both of you.',
+  kidsText: visit.family,
   kidsLink: 'Plan a visit for two →',
   johnnyEyebrow: 'Your barber', johnnyH: business.owner,
-  johnnyNote: 'Johnny, how did you get started as a barber? Share a few words in your own voice.',
   meetJohnny: 'About Johnny →',
   eveH: 'Ready to check times?',
   visitEyebrow: 'Location', visitH: `Visit our ${city} shop`, visitDetails: 'Map and contact details →',
-  suiteNote: 'Please confirm the city, ZIP code, suite number and weekly hours.',
   revEyebrow: 'Reviews', revH: 'What clients say', revIntro: 'Selected reviews from Google and SQUIRE.',
   revNote: 'Please choose which reviews to feature.',
   revOkNote: 'Please approve the selected reviews before publication.',
@@ -64,10 +64,10 @@ const c = en ? {
   faqEyebrow: 'Common questions', faqH: 'Before you book',
   faqIntro: 'How to book, check prices and plan a family visit.', faqAll: 'See all questions',
   heroCard: 'Find the shop',
-  role: 'Barber', badge,
+  badge,
   feats: [
-    { icon: 'clipper', h: 'Have a cut in mind?', p: 'Bring a photo that shows the sides and back.' },
-    { icon: 'calendar', h: 'Prefer a particular barber?', p: 'Call the shop to ask about availability.' },
+    { icon: 'clipper', h: 'Tell Johnny how you like your cut', p: visit.languages },
+    { icon: 'calendar', h: 'Planning a visit?', p: visit.appointments },
   ],
   svcIntro: 'Start with the style you want or see options for a family visit.',
   svcDesc: {
@@ -85,20 +85,17 @@ const c = en ? {
   lead: 'Consulta en SQUIRE las citas para degradados y cortes de hombre o niño.',
   seePrices: 'Ver precios',
   trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `${n}+ opiniones`, onGoogle: 'en Google',
-  workEyebrow: 'Galería', workH: 'Cortes y estilos de barba', workIntro: 'Busca un corte que te guste y muéstrale a tu barbero qué detalles quieres conservar.',
+  workEyebrow: 'Galería', workH: 'Cortes y estilos de barba', workIntro: 'Todos los cortes que ves aquí son de Johnny Cuevas. Trae la foto de tu favorito a la cita.',
   seeGallery: 'Ver todas las fotos →',
-  captionNote: 'Indica quién hizo cada corte antes de que agreguemos nombres a las fotos.',
   svcEyebrow: 'Servicios', svcH: '¿Qué tipo de corte buscas?',
-  priceEyebrow: 'Menú', priceH: 'Precios y duración', priceIntro: 'Confirma el precio actual con la barbería antes de reservar.',
+  priceEyebrow: 'Menú', priceH: 'Precios de los servicios', priceIntro: 'Compara los precios de SQUIRE y de la barbería. Llama a Johnny para consultar disponibilidad.',
   kidsEyebrow: 'Visitas en familia', kidsH: 'Cortes para niños',
-  kidsText: '¿También te vas a cortar el cabello? Llámanos para buscar horarios que les convengan a los dos.',
+  kidsText: visit.family,
   kidsLink: 'Planear una visita para dos →',
   johnnyEyebrow: 'Tu barbero', johnnyH: business.owner,
-  johnnyNote: 'Johnny, ¿cómo empezaste en la barbería? Cuéntanos un poco de tu historia con tus propias palabras.',
   meetJohnny: 'Sobre Johnny →',
   eveH: '¿Quieres consultar horarios?',
   visitEyebrow: 'Ubicación', visitH: `Visítanos en ${city}`, visitDetails: 'Mapa y datos de contacto →',
-  suiteNote: 'Confirma la ciudad, el código postal, el número de local y el horario semanal.',
   revEyebrow: 'Opiniones', revH: 'Lo que dicen los clientes', revIntro: 'Una selección de opiniones de Google y SQUIRE.',
   revNote: 'Elige las opiniones que quieres destacar.',
   revOkNote: 'Revisa y aprueba estas opiniones antes de publicarlas.',
@@ -106,10 +103,10 @@ const c = en ? {
   faqEyebrow: 'Preguntas frecuentes', faqH: 'Antes de reservar',
   faqIntro: 'Cómo reservar, confirmar precios y planear una visita en familia.', faqAll: 'Ver todas las preguntas',
   heroCard: 'Cómo llegar',
-  role: 'Barbero', badge,
+  badge,
   feats: [
-    { icon: 'clipper', h: '¿Tienes un corte en mente?', p: 'Trae una foto que muestre los lados y la nuca.' },
-    { icon: 'calendar', h: '¿Prefieres a un barbero en particular?', p: 'Llámanos para preguntar por sus horarios.' },
+    { icon: 'clipper', h: 'Cuéntale a Johnny cómo te gusta el corte', p: visit.languages },
+    { icon: 'calendar', h: '¿Quieres una cita?', p: visit.appointments },
   ],
   svcIntro: 'Busca el estilo que te gusta o consulta las opciones para venir en familia.',
   svcDesc: {
@@ -124,14 +121,14 @@ const c = en ? {
 
 const faq: FaqItem[] = en ? [
   { q: 'How do I book a haircut?', a: `Open the shop’s SQUIRE page to check times and book. See <a class="inline-link" href="${r('book')}">how booking works</a>.` },
-  { q: 'How do I check the price?', a: `Find the service on our <a class="inline-link" href="${r('services')}">menu</a>, then check SQUIRE or call us to confirm the price and what’s included.` },
-  { q: 'Can I plan a cut for my child and myself?', a: `Call us for help coordinating both cuts. See <a class="inline-link" href="${r('kids')}#dad-and-son">tips for a family visit</a>.` },
-  { q: 'Do you take walk-ins?', a: 'Please confirm whether you take walk-ins and when.', star: 'withhold' },
+  { q: 'How do I check the price?', a: `Compare SQUIRE and in-shop prices on our <a class="inline-link" href="${r('services')}">service menu</a>.` },
+  { q: 'Can I plan a cut for my child and myself?', a: `${visit.family} See <a class="inline-link" href="${r('kids')}#dad-and-son">tips for a family visit</a>.` },
+  { q: 'Do I need an appointment?', a: visit.appointments },
 ] : [
   { q: '¿Cómo reservo un corte?', a: `Abre la página de la barbería en SQUIRE para consultar horarios y reservar. Mira <a class="inline-link" href="${r('book')}">cómo reservar</a>.` },
-  { q: '¿Cómo confirmo el precio?', a: `Busca el servicio en el <a class="inline-link" href="${r('services')}">menú</a>. Consulta SQUIRE o llámanos para confirmar el precio y lo que incluye.` },
-  { q: '¿Cómo organizo mi corte y el de mi hijo?', a: `Llámanos para coordinar los dos cortes. Consulta los <a class="inline-link" href="${r('kids')}#dad-and-son">consejos para venir en familia</a>.` },
-  { q: '¿Atienden sin cita?', a: 'Confirma si aceptas visitas sin cita y en qué horario.', star: 'withhold' },
+  { q: '¿Cómo confirmo el precio?', a: `Compara los precios de SQUIRE y de la barbería en el <a class="inline-link" href="${r('services')}">menú de servicios</a>.` },
+  { q: '¿Cómo organizo mi corte y el de mi hijo?', a: `${visit.family} Consulta los <a class="inline-link" href="${r('kids')}#dad-and-son">consejos para venir en familia</a>.` },
+  { q: '¿Necesito cita?', a: visit.appointments },
 ];
 
 // Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
@@ -165,15 +162,15 @@ const homeReviews = [...featured('google'), ...featured('squire')];
 const showReviews = homeReviews.length > 0 || PREVIEW_MODE;
 // "See prices" and the price menu only when at least one adult price is shown (no empty shells)
 const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
-const hc = svc('hair_cut'), lu = svc('haircut_beard_lineup'), su = svc('haircut_beard_shapeup'), kc = svc('kids_cutz');
+const hc = svc('hair_cut'), kc = svc('kids_cutz');
 const cards = [
-  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? `$${hc.price} · ${minutesLabel(hc.minutes, lang)}` : '', star: !hc.verified },
+  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? priceLabel(hc, lang) : '', star: !hc.verified },
   { k: 'fades', icon: 'clipper', meta: '', star: false },
-  { k: 'haircutBeard', icon: 'beard', meta: show(lu) && show(su) ? `$${lu.price} ${en ? 'or' : 'o'} $${su.price}` : '', star: !lu.verified || !su.verified },
-  { k: 'kids', icon: 'kid', meta: show(kc) ? `$${kc.price} · ${minutesLabel(kc.minutes, lang)}` : '', star: !kc.verified },
+  { k: 'haircutBeard', icon: 'beard', meta: en ? 'Hot towel and razor finish' : 'Toalla caliente y acabado con navaja', star: false },
+  { k: 'kids', icon: 'kid', meta: show(kc) ? priceLabel(kc, lang) : '', star: !kc.verified },
 ] as const;
 const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : 'Degradados', haircutBeard: en ? 'Haircut + beard' : 'Corte y barba', kids: en ? 'Kids & family' : 'Niños y familia' };
-const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$${kc.price}`] : [];
+const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
 ---
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={og}
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
@@ -212,7 +209,7 @@ const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$
         <p class="hc-head"><Icon name="pin" />{c.heroCard}</p>
         <div class="hc-body">
           <address>{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-          {hoursVerified && <Hours lang={lang} />}
+          {hoursVerified && <a class="inline-link" href={`${r('visit')}#hours`}>{en ? 'See shop hours' : 'Ver horario'}</a>}
           <DirLink class="hc-row" location="hero">{u.getDirections}<Icon name="arrow" /></DirLink>
           {show(business.phone.display) && <CallLink class="hc-row" location="hero"><span>{u.call} {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span><Icon name="phone" /></CallLink>}
         </div>
@@ -238,7 +235,6 @@ const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$
       <div class="reveal">
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 class="h2" id="johnny-h">{c.johnnyH}</h2>
-        {!gates.johnnyBio && <Pending lang={lang}>{c.johnnyNote}</Pending>}
         <div class="features">
           {c.feats.map((f) => (
             <div class="feature-row"><Icon name={f.icon} /><h3>{f.h}</h3><p>{f.p}</p></div>
@@ -246,10 +242,7 @@ const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$
         </div>
         <div class="about-acts">
           <a class="btn btn-primary" href={r('about')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.meetJohnny.replace(' →', '')}</span></a>
-          <div class="signature">
-            <span class="av">PR</span>
-            <span><strong>{business.owner}</strong><span>{c.role}</span></span>
-          </div>
+          <InstagramLink lang={lang} />
         </div>
       </div>
     </div>
@@ -333,7 +326,6 @@ const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$
     <div class="track" data-track aria-hidden="true"><span></span></div>
     <div class="container strip-foot">
       <a class="btn btn-primary" href={r('gallery')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.seeGallery.replace(' →', '')}</span></a>
-      <Pending lang={lang} tag="p">{c.captionNote}</Pending>
     </div>
   </section>}
 
@@ -377,7 +369,7 @@ const kidsChecks = show(kc) ? [kc.name, minutesLabel(kc.minutes, lang, true), `$
         <SectionHeading eyebrow={c.visitEyebrow} title={c.visitH} id="visit-h" />
         <address class="nap">{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
         {(hoursVerified || PREVIEW_MODE) && <div class="board"><Hours lang={lang} /></div>}
-        <Pending lang={lang}>{c.suiteNote}</Pending>
+        <p class="mt-4">{visit.payments}</p>
         <div class="acts2">
           <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
           <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>

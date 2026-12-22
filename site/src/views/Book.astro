@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import InnerHero from '../components/InnerHero.astro';
 import BookBtn from '../components/BookBtn.astro';
+import InstagramLink from '../components/InstagramLink.astro';
 import CallLink from '../components/CallLink.astro';
 import DirLink from '../components/DirLink.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -11,12 +12,14 @@ import Icon from '../components/Icon.astro';
 import { business, gates, PREVIEW_MODE } from '../config/site';
 import { routes, type Lang } from '../data/routes';
 import { services } from '../data/services';
+import { visitInfo } from '../data/visit';
 import { webPage, breadcrumbList } from '../data/schema';
 import { t, menuItem } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = t(lang);
+const visit = visitInfo[lang];
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
@@ -24,45 +27,45 @@ const { city } = business.address;
 const c = en ? {
   title: `Book a Haircut in ${city} | ${business.name}`,
   desc: `Book a haircut, beard service or kids’ cut in ${city}. Check availability on the ${business.name} page on SQUIRE or call for help choosing a service.`,
-  eyebrow: business.name, h1: `Book a haircut in ${city}`, lead: 'Check times for haircuts, beard services and kids’ cuts on SQUIRE.',
+  eyebrow: business.name, h1: `Book a haircut in ${city}`, lead: 'Browse Johnny’s cuts on Instagram, then choose a service and time on SQUIRE.',
   pickEyebrow: 'Service menu', pickH: 'What are you booking?',
-  pickNote: 'Please check the price and details for Line Up Only. Should we also list Hair cut with Design and Facial treatment from SQUIRE?',
   seeMenu: 'Compare services →',
-  twoEyebrow: 'Haircuts for two?', twoP: 'Call us if you need help finding times for you and your child.', twoLink: 'Plan a family visit →',
+  twoEyebrow: 'Haircuts for two?', twoLink: 'Plan a family visit →',
   howEyebrow: 'SQUIRE', howH: 'How to book online',
   how: ['Open the shop page and look for the service you want. Check the available times.', 'Check the service, total and time before you confirm your appointment.'],
   howNote: 'Please check these steps against the current booking process.',
-  helpH: 'Need help booking?', helpP: 'Call the shop if you’re unsure which service to choose or want to ask about a particular barber.',
+  helpH: 'Need help booking?', call: 'Call Johnny',
   polEyebrow: 'Before you book', polH: 'Booking policies',
-  polNote: 'Please confirm how to change or cancel a visit and any rules for late arrivals, missed appointments, payments or walk-ins.',
+  polNote: 'Please confirm how to change or cancel a visit and any rules for late arrivals or missed appointments.',
   caption: 'Haircuts and grooming services',
 } : {
   title: `Reserva tu cita en ${city} | ${business.name}`,
   desc: `Reserva un corte, un arreglo de barba o un corte para niños en ${city}. Consulta las citas de ${business.name} en SQUIRE o llama si tienes dudas.`,
-  eyebrow: business.name, h1: `Reserva tu corte en ${city}`, lead: 'Consulta en SQUIRE los horarios para cortes, arreglos de barba y cortes para niños.',
+  eyebrow: business.name, h1: `Reserva tu corte en ${city}`, lead: 'Mira los cortes de Johnny en Instagram y elige tu servicio y horario en SQUIRE.',
   pickEyebrow: 'Menú de servicios', pickH: '¿Qué quieres reservar?',
-  pickNote: 'Confirma el precio y qué incluye Line Up Only. ¿Agregamos también Hair cut with Design y Facial treatment, que aparecen en SQUIRE?',
   seeMenu: 'Comparar servicios →',
-  twoEyebrow: '¿Cortes para dos?', twoP: 'Llámanos si necesitas ayuda para coordinar tu corte y el de tu hijo.', twoLink: 'Planear una visita en familia →',
+  twoEyebrow: '¿Cortes para dos?', twoLink: 'Planear una visita en familia →',
   howEyebrow: 'SQUIRE', howH: 'Cómo reservar en línea',
   how: ['Abre la página de la barbería, busca el servicio que quieres y consulta los horarios disponibles.', 'Revisa el servicio, el total y la hora antes de confirmar tu cita.'],
   howNote: 'Comprueba que estos pasos coincidan con el proceso actual de reserva.',
-  helpH: '¿Necesitas ayuda para reservar?', helpP: 'Llámanos si tienes dudas sobre qué servicio elegir o quieres preguntar por un barbero en particular.',
+  helpH: '¿Necesitas ayuda para reservar?', call: 'Llamar a Johnny',
   polEyebrow: 'Antes de reservar', polH: 'Condiciones de reserva',
-  polNote: 'Confirma cómo cambiar o cancelar una cita y las reglas sobre retrasos, ausencias, pagos y visitas sin cita.',
+  polNote: 'Confirma cómo cambiar o cancelar una cita y las reglas sobre retrasos y ausencias.',
   caption: 'Cortes y servicios de barbería',
 };
 ---
 <Base lang={lang} routeKey="book" title={c.title} description={c.desc} schema={[webPage('book', lang, c.title, c.desc), breadcrumbList('book', lang)]}>
   <InnerHero lang={lang} routeKey="book" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
-    <div class="btn-row"><BookBtn id="hero-book" location="booking_page" arrow>{u.book}</BookBtn></div>
-    <p class="hero-note">{u.handoff}</p>
+    <div class="btn-row">
+      <BookBtn id="hero-book" location="booking_page" arrow>{u.book}</BookBtn>
+      <InstagramLink lang={lang} button />
+    </div>
+    <p class="hero-note">{visit.appointments} <CallLink class="inline-link" location="booking_page">{business.phone.display.value}</CallLink></p>
   </InnerHero>
 
   <section class="section surface-light" id="services" aria-labelledby="pick-h">
     <div class="container">
-      <SectionHeading eyebrow={c.pickEyebrow} title={c.pickH} id="pick-h" />
-      <Pending lang={lang}>{c.pickNote}</Pending>
+      <SectionHeading eyebrow={c.pickEyebrow} title={c.pickH} intro={visit.payments} id="pick-h" />
       <PriceList items={services.map(menuItem)} lang={lang} caption={c.caption} location="booking_page" />
       <p class="mt-4"><a class="link-arrow" href={r('services')}>{c.seeMenu}</a></p>
     </div>
@@ -70,7 +73,7 @@ const c = en ? {
 
   <section class="surface-sand" aria-labelledby="two-h">
     <div class="container band slim-band">
-      <div><h2 id="two-h">{c.twoEyebrow}</h2><p>{c.twoP}</p></div>
+      <div><h2 id="two-h">{c.twoEyebrow}</h2><p>{visit.family}</p></div>
       <a class="link-arrow" href={`${r('kids')}#dad-and-son`}>{c.twoLink}</a>
     </div>
   </section>
@@ -87,9 +90,9 @@ const c = en ? {
   <section class="surface-dark2" aria-labelledby="help-h">
     <div class="stripe" aria-hidden="true"></div>
     <div class="container band cta-band">
-      <div><h2 id="help-h">{c.helpH}</h2><p>{c.helpP}</p></div>
+      <div><h2 id="help-h">{c.helpH}</h2><p>{visit.languages}</p></div>
       <div class="btns">
-        <CallLink class="btn btn-ghost" location="booking_page"><Icon name="phone" />{u.call}</CallLink>
+        <CallLink class="btn btn-ghost" location="booking_page"><Icon name="phone" />{c.call}</CallLink>
         <DirLink class="btn btn-ghost" location="booking_page"><Icon name="pin" />{u.directions}</DirLink>
       </div>
     </div>

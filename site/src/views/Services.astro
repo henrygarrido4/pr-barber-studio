@@ -7,11 +7,13 @@ import PriceList from '../components/PriceList.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
 import Photo from '../components/Photo.astro';
 import { pick } from '../data/photos';
-import Pending from '../components/Pending.astro';
+import CallLink from '../components/CallLink.astro';
+import Icon from '../components/Icon.astro';
+import { visitInfo } from '../data/visit';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { services, svc } from '../data/services';
-import { business, gates, PREVIEW_MODE } from '../config/site';
+import { business, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes } from '../data/schema';
 import { t, menuItem } from '../i18n/ui';
 
@@ -31,16 +33,14 @@ const c = en ? {
   eyebrow: 'Service menu', h1: `Haircuts and beard services in ${city}`,
   lead: 'Find a cut for yourself or your child, then check availability on SQUIRE.',
   adultEyebrow: 'Men’s haircuts', adultH: 'Just a cut or beard work too?',
-  adultIntro: 'Please check the prices, times and service details marked with a star.',
+  adultIntro: 'Compare prices on SQUIRE and at the shop. Choose a haircut, add a design or pair your cut with beard work.',
   links: [['haircuts', 'Men’s haircuts'], ['fades', 'Fade styles'], ['haircutBeard', 'Haircut and beard options']],
   beardEyebrow: 'Beard styles', beardH: 'How much length do you want to keep?',
   beardP: 'Compare the cheeks and jawline in these photos. Call us if you’re unsure which beard service to book.',
-  beardNote: 'Please confirm what Beard Line Up and Beard Shape Up each cover before we match photos to services.',
   compareBeard: 'See haircut and beard services →',
   kidsEyebrow: 'Family visits', kidsH: 'Kids’ haircuts', planFamily: 'Plan a visit with your child →',
-  quickEyebrow: 'Grooming', quickH: 'Line-ups, beards and eyebrows',
-  polEyebrow: 'Appointments', polH: 'Before you book', polP: 'Check the details on SQUIRE or call the shop to confirm the price and what’s included.',
-  polNote: 'Please confirm cancellation, late arrival, missed appointment, payment and walk-in policies.',
+  quickEyebrow: 'Grooming', quickH: 'Line-ups, beards, eyebrows and facials',
+  polEyebrow: 'Appointments', polH: 'Before you book',
   caption: 'Men’s haircut options',
 } : {
   title: `Servicios de barbería en ${city} | ${business.name}`,
@@ -48,16 +48,14 @@ const c = en ? {
   eyebrow: 'Menú de servicios', h1: `Cortes y servicios de barba en ${city}`,
   lead: 'Busca un corte para ti o para tu hijo y consulta los horarios disponibles en SQUIRE.',
   adultEyebrow: 'Cortes para hombre', adultH: '¿Solo corte o también barba?',
-  adultIntro: 'Revisa los precios, la duración y los detalles de los servicios marcados con una estrella.',
+  adultIntro: 'Compara los precios de SQUIRE con los de la barbería. Elige un corte sencillo, con diseño o con arreglo de barba.',
   links: [['haircuts', 'Cortes para hombre'], ['fades', 'Tipos de degradado'], ['haircutBeard', 'Opciones de corte y barba']],
   beardEyebrow: 'Estilos de barba', beardH: '¿Qué tan larga quieres dejarte la barba?',
   beardP: 'Compara el contorno de las mejillas y la mandíbula en estas fotos. Si tienes dudas sobre qué servicio reservar, llámanos.',
-  beardNote: 'Confirma qué incluye cada servicio de barba antes de asociar las fotos con Beard Line Up o Beard Shape Up.',
   compareBeard: 'Ver servicios de corte y barba →',
   kidsEyebrow: 'Visitas en familia', kidsH: 'Cortes para niños', planFamily: 'Planear una visita con tu hijo →',
-  quickEyebrow: 'Otros servicios', quickH: 'Delineados, barba y cejas',
-  polEyebrow: 'Citas', polH: 'Antes de reservar', polP: 'Revisa los detalles en SQUIRE o llámanos para confirmar el precio y lo que incluye el servicio.',
-  polNote: 'Confirma las reglas sobre cancelaciones, retrasos, ausencias, pagos y visitas sin cita.',
+  quickEyebrow: 'Otros servicios', quickH: 'Cerquillo, barba, cejas y facial',
+  polEyebrow: 'Citas', polH: 'Antes de reservar',
   caption: 'Opciones de corte para hombre',
 };
 
@@ -74,8 +72,7 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
 
   <section class="section surface-light" aria-labelledby="adult-h">
     <div class="container">
-      <SectionHeading eyebrow={c.adultEyebrow} title={c.adultH} id="adult-h" />
-      <Pending lang={lang}>{c.adultIntro}</Pending>
+      <SectionHeading eyebrow={c.adultEyebrow} title={c.adultH} id="adult-h" intro={c.adultIntro} />
       <div class="mt-5"><PriceList items={adult} lang={lang} caption={c.caption} /></div>
       <p class="link-row">{c.links.map(([k, l]) => <a class="link-arrow" href={routes[k as 'haircuts'][lang]}>{l} →</a>)}</p>
     </div>
@@ -92,14 +89,13 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
           </figure>
         ))}
       </div>
-      <Pending lang={lang}>{c.beardNote}</Pending>
       <p class="mt-4"><a class="link-arrow" href={r('haircutBeard')}>{c.compareBeard}</a></p>
     </div>
   </section>}
 
   <section class="section surface-light" aria-labelledby="kids-h">
     <div class="container">
-      <SectionHeading eyebrow={c.kidsEyebrow} title={c.kidsH} id="kids-h" />
+      <SectionHeading eyebrow={c.kidsEyebrow} title={c.kidsH} id="kids-h" intro={visitInfo[lang].family} />
       <PriceList items={[kids]} lang={lang} caption={c.kidsH} />
       <p class="mt-4"><a class="link-arrow" href={r('kids')}>{c.planFamily}</a></p>
     </div>
@@ -114,8 +110,10 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
 
   <section class="section surface-sand" aria-labelledby="pol-h">
     <div class="container">
-      <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={c.polP} />
-      {gates.policies ? null : <Pending lang={lang}>{c.polNote}</Pending>}
+      <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={visitInfo[lang].appointments}>
+        <p class="intro">{visitInfo[lang].payments}</p>
+      </SectionHeading>
+      <CallLink location="service" class="btn btn-ghost"><Icon name="phone" />{u.call}</CallLink>
     </div>
   </section>
 

@@ -4,13 +4,14 @@
 // own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro),
 // a page without a sized og:image + alt, tag scripts in markup, and analytics config in a build that may not load tags.
 import { checkSearchMetadata } from './check-seo.mjs';
+import { defaultOrigin } from '../src/config/origin.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
-const SITE = (process.env.SITE_URL || 'https://pr-barber-studio.example').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || defaultOrigin).replace(/\/$/, '');
 const expected = {
   '/': '/es/', '/services/': '/es/servicios/', '/services/haircuts/': '/es/servicios/cortes/',
   '/services/fades/': '/es/servicios/degradados/', '/services/haircut-beard/': '/es/servicios/corte-y-barba/',

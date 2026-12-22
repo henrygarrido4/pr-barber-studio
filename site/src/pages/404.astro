@@ -1,4 +1,5 @@
 ---
+import { business } from '../config/site';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -10,7 +11,7 @@ const quick = [
   [routes.services.en, u.nav.services], [routes.gallery.en, u.nav.gallery], [routes.visit.en, u.nav.visit], [routes.book.en, u.footerLinks.book],
 ];
 ---
-<Base lang="en" routeKey="home" title="Page not found | P.R. Barber Studio" description="This page does not exist." notFound>
+<Base lang="en" routeKey="home" title={`Page not found | ${business.name}`} description="This page does not exist." notFound>
   <section class="inner-hero surface-dark" aria-labelledby="page-h1">
     <div class="container">
       <div>
