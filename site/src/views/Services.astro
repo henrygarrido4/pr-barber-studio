@@ -27,14 +27,14 @@ const [shapeUpPhoto] = pick('beardShapeUp');
 const r = (k: keyof typeof routes) => routes[k][lang];
 
 const { serviceArea } = business;
-const { city } = business.address;
+const { city, region } = business.address;
 const c = en ? {
-  title: `Barber Services in the ${serviceArea} Area | ${business.name}`,
-  desc: `Compare men’s haircuts, fades, beard services and kids’ cuts at ${business.name} in ${city}. Call with questions or check open times on SQUIRE.`,
-  eyebrow: 'Service menu', h1: `Haircuts and beard services in the ${serviceArea} area`,
-  lead: 'Find a cut for yourself or your child, then check availability on SQUIRE.',
+  title: `Barber Services & Prices in ${city}, ${region} | ${business.name}`,
+  desc: `Compare SQUIRE and in-shop prices for men’s haircuts, kids’ cuts, beard trims and line-ups at ${business.name} in ${city}. See what each service includes.`,
+  eyebrow: `Service menu · ${serviceArea} area`, h1: `Haircut and beard prices in ${city}`,
+  lead: 'Compare SQUIRE and in-shop prices for men’s cuts, kids’ haircuts and beard services.',
   adultEyebrow: 'Men’s haircuts', adultH: 'Just a cut or beard work too?',
-  adultIntro: 'Compare prices on SQUIRE and at the shop. Choose a haircut, add a design or pair your cut with beard work.',
+  adultIntro: 'Choose a haircut, add a design or pair your cut with beard work.',
   links: [['haircuts', 'Men’s haircuts'], ['fades', 'Fade styles'], ['haircutBeard', 'Haircut and beard options']],
   beardEyebrow: 'Beard styles', beardH: 'How much length do you want to keep?',
   beardP: 'Compare the cheeks and jawline in these photos. Call us if you’re unsure which beard service to book.',
@@ -44,12 +44,12 @@ const c = en ? {
   polEyebrow: 'Appointments', polH: 'Before you book',
   caption: 'Men’s haircut options',
 } : {
-  title: `Servicios de barbería en el área de ${serviceArea} | ${business.name}`,
-  desc: `Compara cortes para hombre y niño, degradados y servicios de barba en ${business.name}, ${city}. Llama si tienes dudas o consulta las citas en SQUIRE.`,
-  eyebrow: 'Menú de servicios', h1: `Cortes y servicios de barba en el área de ${serviceArea}`,
-  lead: 'Busca un corte para ti o para tu hijo y consulta los horarios disponibles en SQUIRE.',
+  title: `Servicios y precios de barbería en ${city} | ${business.name}`,
+  desc: `Compara los precios en SQUIRE y en ${business.name}, ${city}. Consulta qué incluye cada corte de hombre o niño, perfilado de barba y cerquillo.`,
+  eyebrow: `Menú de servicios · Área de ${serviceArea}`, h1: `Precios de cortes y barba en ${city}`,
+  lead: '¿Cuánto cuesta un corte o un arreglo de barba? Compara los precios en SQUIRE y en la barbería.',
   adultEyebrow: 'Cortes para hombre', adultH: '¿Solo corte o también barba?',
-  adultIntro: 'Compara los precios de SQUIRE con los de la barbería. Elige un corte sencillo, con diseño o con arreglo de barba.',
+  adultIntro: 'Elige un corte sencillo, con diseño o con arreglo de barba.',
   links: [['haircuts', 'Cortes para hombre'], ['fades', 'Tipos de degradado'], ['haircutBeard', 'Opciones de corte y barba']],
   beardEyebrow: 'Estilos de barba', beardH: '¿Qué tan larga quieres dejarte la barba?',
   beardP: 'Compara el contorno de las mejillas y la mandíbula en estas fotos. Si tienes dudas sobre qué servicio reservar, llámanos.',
@@ -114,7 +114,10 @@ const schema = [webPage('services', lang, c.title, c.desc), breadcrumbList('serv
       <SectionHeading eyebrow={c.polEyebrow} title={c.polH} id="pol-h" intro={visitInfo[lang].appointments}>
         <p class="intro">{visitInfo[lang].payments}</p>
       </SectionHeading>
-      <CallLink location="service" class="btn btn-ghost"><Icon name="phone" />{u.call}</CallLink>
+      <div class="btn-row">
+        <CallLink location="service" class="btn btn-ghost"><Icon name="phone" />{u.call}</CallLink>
+        <a class="inline-link" href={r('visit')}>{en ? 'Shop hours and directions' : 'Horario y cómo llegar'}</a>
+      </div>
     </div>
   </section>
 

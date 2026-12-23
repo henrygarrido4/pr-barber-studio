@@ -15,8 +15,8 @@ import { t } from '../i18n/ui';
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import Star from './Star.astro';
-interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string; mode?: 'lightbox' | 'gallery'; class?: string }
-const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 42vw, 78vw', linkLabel, mode = 'gallery', class: cls } = Astro.props;
+interface Props { photo: P; lang: 'en' | 'es'; sizes?: string; linkLabel?: string; galleryFilter?: 'fades' | 'beard' | 'kids'; mode?: 'lightbox' | 'gallery'; class?: string }
+const { photo, lang, sizes = '(min-width:1024px) 270px, (min-width:600px) 42vw, 78vw', linkLabel, galleryFilter, mode = 'gallery', class: cls } = Astro.props;
 // Keep the arrow with the last word when a caption wraps in the phone gallery.
 const label = (linkLabel ?? (photo.service === 'haircutBeard'
   ? (lang === 'es' ? 'Ver corte y barba →' : 'See haircut + beard →')
@@ -28,7 +28,9 @@ const label = (linkLabel ?? (photo.service === 'haircutBeard'
 const general = photo.service === 'haircutBeard' || photo.tags.includes('beard') || photo.tags.includes('designs');
 const serviceId = general ? 'general' : photo.service === 'kids' ? 'kids_cutz' : 'hair_cut';
 const bookLabel = general ? t(lang).book : svc(serviceId).book[lang];
-const filter = (['fades', 'beard', 'kids'] as const).find((f) => photo.tags.includes(f));
+const filter = galleryFilter && photo.tags.includes(galleryFilter)
+  ? galleryFilter
+  : (['fades', 'beard', 'kids'] as const).find((f) => photo.tags.includes(f));
 const galleryHref = routes.gallery[lang] + (filter && galleryHasChips() ? `#${filter}` : '');
 const large = mode === 'lightbox' ? await getImage({ src: photo.src, width: Math.min(1600, photo.src.width), format: 'webp', quality: 74 }) : undefined;
 ---

@@ -83,7 +83,7 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
   if (en === '/book/' && (!main.includes(`href="${booking}"`) || !main.includes('href="tel:')))
     fail('booking page needs both SQUIRE and a call link');
   const services = nodes.filter((node) => node['@type'] === 'Service');
-  const menuRows = [...main.matchAll(/<tr\b[^>]*>(.*?)<\/tr>/gs)].map(([, row]) => row).filter((row) => row.includes('data-service-id='));
+  const menuRows = (main.match(/<tr\b[^>]*>.*?<\/tr>/gs) ?? []).filter((row) => row.includes('data-service-id='));
   if (en === '/services/' && services.length !== menuRows.length) fail('service count differs from menu');
   // The fade guide asks which service to choose. Johnny has not assigned it a SQUIRE menu item.
   if (en === '/services/fades/') {
@@ -100,6 +100,7 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
     const [offer, inShop] = Array.isArray(service.offers) ? service.offers : [service.offers];
     if (en === '/services/') {
       const row = menuRows.find((row) => text(row).startsWith(service.name));
+      if (url.hash && !row?.split('>')[0].includes(`id="${url.hash.slice(1)}"`)) fail(`service link points to the wrong row for ${service.name}`);
       const price = row && !row.includes('data-placeholder="star"') ? text(row).match(/\$(\d+(?:\.\d+)?)/)?.[1] : undefined;
       if (!row || (price ? Number(price) !== Number(offer?.price) : !!offer)) fail(`offer differs from approved menu price for ${service.name}`);
       const secondPrice = row && text(row).match(/\$(\d+) (?:in shop|en el local)/)?.[1];

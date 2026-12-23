@@ -59,6 +59,7 @@ export const services: Service[] = [
       en: 'Johnny cleans up your front hairline, sideburns and neckline. Book beard work separately.',
       es: 'Johnny te marca la línea de la frente, las patillas y la nuca. La barba se reserva aparte.',
     },
+    anchor: { en: 'line-up-only', es: 'cerquillo' },
     schemaId: 'line-up-only',
   },
   {
@@ -68,11 +69,13 @@ export const services: Service[] = [
       en: 'Johnny uses a hot towel and cleans up the outline of your beard.',
       es: 'Johnny aplica una toalla caliente y perfila el contorno de tu barba.',
     },
+    anchor: { en: 'beard-line-up-only', es: 'perfilado-de-barba' },
     schemaId: 'beard-lineup-only',
   },
   {
     id: 'beard_shapeup_only', name: 'Beard Shape Up Only', gloss: { en: '', es: 'arreglo de barba' }, price: 35, inShopPrice: 32, minutes: 30, durationVerified: false, verified: true, group: 'quick',
     book: { en: 'Book Beard Shape Up Only on SQUIRE', es: 'Reservar arreglo de barba en SQUIRE' },
+    anchor: { en: 'beard-shape-up-only', es: 'arreglo-de-barba' },
     schemaId: 'beard-shapeup-only',
   },
   {
@@ -89,6 +92,7 @@ export const services: Service[] = [
   {
     id: 'facial_treatment', name: 'Facial treatment', gloss: { en: '', es: 'tratamiento facial' }, price: 15, minutes: 15, durationVerified: true, verified: true, group: 'quick',
     book: { en: 'Book Facial treatment on SQUIRE', es: 'Reservar tratamiento facial en SQUIRE' },
+    anchor: { en: 'facial-treatment', es: 'tratamiento-facial' },
     schemaId: 'facial-treatment',
   },
 ];
@@ -100,6 +104,13 @@ export function priceParts(s: Service, lang: Lang): string[] {
 }
 
 export const priceLabel = (s: Service, lang: Lang) => priceParts(s, lang).join(' · ');
+
+export function priceInDescription(s: Service, lang: Lang): string {
+  if (!s.verified || s.inShopPrice == null) return '';
+  return lang === 'es'
+    ? ` ($${s.price} en SQUIRE, $${s.inShopPrice} en el local)`
+    : ` ($${s.price} on SQUIRE, $${s.inShopPrice} in shop)`;
+}
 
 export const svc = (id: string) => services.find((s) => s.id === id)!;
 

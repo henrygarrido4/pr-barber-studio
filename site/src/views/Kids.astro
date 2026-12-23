@@ -12,7 +12,7 @@ import Icon from '../components/Icon.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
-import { svc, priceLabel } from '../data/services';
+import { svc, priceInDescription, priceLabel } from '../data/services';
 import { visitInfo } from '../data/visit';
 import { pick } from '../data/photos';
 import { business, gates, PREVIEW_MODE, show } from '../config/site';
@@ -27,11 +27,12 @@ const r = (k: keyof typeof routes) => routes[k][lang];
 const kc = svc('kids_cutz');
 
 const { serviceArea } = business;
-const { city } = business.address;
+const { city, region } = business.address;
+const prices = priceInDescription(kc, lang);
 const c = en ? {
-  title: `Kids’ Haircuts in the ${serviceArea} Area | ${business.name}`,
-  desc: `Plan a kids’ haircut at ${business.name} in ${city}. Compare SQUIRE and in-shop prices and see how to book separate appointments for you and your child.`,
-  eyebrow: kc.name, h1: `Kids’ haircuts in the ${serviceArea} area`,
+  title: `Kids’ Haircuts in ${city}, ${region} | ${business.name}`,
+  desc: `Kids’ haircuts at ${business.name} in ${city}${prices}. See Johnny’s cuts and learn how to book appointments for you and your child.`,
+  eyebrow: `${kc.name} · ${serviceArea} area`, h1: `Kids’ haircuts in ${city}`,
   lead: 'Check times on SQUIRE. Questions about ages? Give us a call.',
   heroNote: 'What ages do you serve, and how long does a kids’ haircut take?',
   dsEyebrow: 'Family visits', dsH: 'Getting a haircut too?',
@@ -47,10 +48,10 @@ const c = en ? {
   schoolH: 'Getting ready for school photos?', schoolP: 'Check available dates on the shop’s SQUIRE page.',
   faqEyebrow: 'For parents', faqH: 'Kids’ haircut questions', planVisit: 'Plan your visit →',
 } : {
-  title: `Cortes para niños en el área de ${serviceArea} | ${business.name}`,
-  desc: `Planea un corte para niños en ${business.name}, ${city}. Compara los precios en SQUIRE y en la barbería y reserva citas por separado para ti y tu hijo.`,
-  eyebrow: `${kc.name} — ${kc.gloss.es}`, h1: `Cortes para niños en el área de ${serviceArea}`,
-  lead: 'Consulta horarios en SQUIRE. Si tienes dudas sobre las edades que atendemos, llámanos.',
+  title: `Cortes para niños en ${city} | ${business.name}`,
+  desc: `Cortes para niños en ${business.name}, ${city}${prices}. Mira fotos y reserva citas separadas para ti y tu hijo.`,
+  eyebrow: `${kc.name} · Área de ${serviceArea}`, h1: `Cortes para niños en ${city}`,
+  lead: `En SQUIRE, busca ${kc.name} para reservar un ${kc.gloss.es}. Llámanos si tienes dudas sobre la edad.`,
   heroNote: '¿Qué edades atiendes y cuánto dura un corte para niños?',
   dsEyebrow: 'Visitas en familia', dsH: '¿También te vas a cortar el cabello?',
   steps: [

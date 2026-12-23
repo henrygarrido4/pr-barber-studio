@@ -1,16 +1,12 @@
 ---
 import { hours, hoursVerified, holidayHours, PREVIEW_MODE } from '../config/site';
+import { formatTime } from '../i18n/hours';
 import { t } from '../i18n/ui';
 import Star from './Star.astro';
 interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const u = t(lang);
-const fmt = (hm: string) => {
-  const [h, m] = hm.split(':').map(Number);
-  const time = String(h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '');
-  if (lang === 'es') return `${time} ${h < 12 ? 'a. m.' : 'p. m.'}`;
-  return `${time} ${h < 12 ? 'AM' : 'PM'}`;
-};
+const fmt = (hm: string) => formatTime(hm, lang);
 const days = (Object.keys(hours) as (keyof typeof hours)[]).map((d) => {
   const v = hours[d];
   return { label: u.days[d], value: v === null ? null : v === 'closed' ? u.closed : `${fmt(v.opens)} – ${fmt(v.closes)}` };

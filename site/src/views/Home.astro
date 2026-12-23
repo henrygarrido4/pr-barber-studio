@@ -36,15 +36,16 @@ const r = (k: keyof typeof routes) => routes[k][lang];
 const en = lang === 'en';
 
 const { serviceArea } = business;
-const { city, region, street } = business.address;
+const { city, region, street, suite } = business.address;
 const location = `${city}, ${region}`;
-const eyebrow = street.verified ? `${location} · ${street.value}` : location;
+const [l1, l2] = addressLines();
+const eyebrow = street.verified ? (suite.verified ? l1 : street.value) : business.name;
 const badge = `${business.name} • ${location} • `;
 const c = en ? {
-  title: `${serviceArea} Area Barber in ${location} | ${business.name}`,
-  desc: `Find men’s haircuts, fades, beard services and kids’ cuts at ${business.name} in ${city}. Browse photos, get directions and book on SQUIRE.`,
-  eyebrow, h1: `Haircuts & beard trims in the ${serviceArea} area`,
-  lead: 'Check times for men’s cuts, fades and kids’ haircuts on SQUIRE.',
+  title: `Barbershop in ${location} – ${serviceArea} Area | ${business.name}`,
+  desc: `Visit ${business.name} in ${city} for fades, men’s haircuts, beard trims and kids’ cuts. Compare prices, see Johnny’s work and book on SQUIRE.`,
+  eyebrow, h1: `Barbershop in ${location}`,
+  lead: `Men’s cuts, fades, beard trims and kids’ haircuts in the ${serviceArea} area. Johnny speaks English and Spanish.`,
   seePrices: 'See prices',
   trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
   workEyebrow: 'Gallery', workH: 'Haircuts and beard styles', workIntro: 'Every cut shown here is by Johnny Cuevas. Bring a photo of your favorite to your appointment.',
@@ -81,9 +82,9 @@ const c = en ? {
   kidsCall: 'Call the shop',
 } : {
   title: `Barbería en ${city}, área de ${serviceArea} | ${business.name}`,
-  desc: `Cortes para hombre y niño, degradados y arreglo de barba en ${business.name}, ${city}. Mira fotos de cortes, consulta cómo llegar y reserva en SQUIRE.`,
-  eyebrow, h1: `Cortes y barba en el área de ${serviceArea}`,
-  lead: 'Consulta en SQUIRE las citas para degradados y cortes de hombre o niño.',
+  desc: `Johnny hace cortes para hombre y niño, degradados y arreglos de barba en ${business.name}, ${city}. Consulta precios, mira fotos y reserva en SQUIRE.`,
+  eyebrow, h1: `Barbería en ${location}`,
+  lead: `Cortes para hombre y niño, degradados y arreglo de barba en el área de ${serviceArea}. Johnny habla español e inglés.`,
   seePrices: 'Ver precios',
   trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `${n}+ opiniones`, onGoogle: 'en Google',
   workEyebrow: 'Galería', workH: 'Cortes y estilos de barba', workIntro: 'Todos los cortes que ves aquí son de Johnny Cuevas. Trae la foto de tu favorito a la cita.',
@@ -156,7 +157,6 @@ const aboutMedia = [heroArt ? shopInterior : null, ...pick('fringe')].filter((p)
 const toolsCorner = atmo('ai-tools-corner');
 const strip = pick('skinBeard', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
 const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
-const [l1, l2] = addressLines();
 // Home band: Google first, then SQUIRE (each card names its platform; counts are never merged).
 // Production shows it only with approved reviews (featured() is empty until gates.reviews): no empty shell.
 const homeReviews = [...featured('google'), ...featured('squire')];

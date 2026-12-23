@@ -6,10 +6,12 @@ import Pending from '../components/Pending.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
+import { svc } from '../data/services';
 import { visitInfo } from '../data/visit';
 import { webPage, breadcrumbList, faqPage } from '../data/schema';
+import { regularHoursSummary } from '../i18n/hours';
 import { t } from '../i18n/ui';
-import { business, addressLines, hoursVerified } from '../config/site';
+import { business, addressLines, squire } from '../config/site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +22,13 @@ const r = (k: keyof typeof routes) => routes[k][lang];
 const addr = addressLines().join(', ');
 const addrStar = business.address.street.verified ? undefined : ('fact' as const);
 const a = (k: keyof typeof routes, text: string, hash = '') => `<a class="inline-link" href="${r(k)}${hash}">${text}</a>`;
+const menuLink = (id: string) => {
+  const { name, anchor } = svc(id);
+  return a('services', name, anchor ? `#${anchor[lang]}` : '');
+};
+const hoursSummary = regularHoursSummary(lang);
+const haircut = svc('hair_cut');
+const compareHaircut = haircut.verified && haircut.inShopPrice != null && squire.shop.verified && squire.shop.value;
 
 const { city } = business.address;
 const c = en ? {
@@ -41,8 +50,10 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
     { q: 'What if I need to change or cancel?', a: 'Call the shop to ask about your appointment and any terms that apply.' },
   ] },
   { id: 'services', label: 'Choosing a service', items: [
-    { q: 'Are the prices on SQUIRE and at the shop the same?', a: `Prices can differ. Compare the SQUIRE and in-shop prices for your cut on our ${a('services', 'service menu')}.` },
-    { q: 'Does Line Up Only include the beard?', a: 'No. Line Up Only covers the front hairline, sideburns and neckline. For just the beard, choose Beard Line Up Only. It includes a hot towel.' },
+    { q: 'Are the prices on SQUIRE and at the shop the same?', a: compareHaircut
+      ? `A ${a('haircuts', haircut.name)} costs $${haircut.inShopPrice} at the shop and $${haircut.price} on SQUIRE. Compare other prices on our ${a('services', 'service menu')}.`
+      : `Check our ${a('services', 'service menu')} or call the shop to confirm the price for your cut.` },
+    { q: 'Does Line Up Only include the beard?', a: `No. ${menuLink('line_up_only')} covers the front hairline, sideburns and neckline. For a hot towel and clean beard edges, choose ${menuLink('beard_lineup_only')}. To reshape your beard without a haircut, choose ${menuLink('beard_shapeup_only')}.` },
     { q: 'Which beard service goes with my haircut?', a: `Choose Beard Line Up to clean up the edges or Beard Shape Up to reshape the beard. Both ${a('haircutBeard', 'haircut and beard combinations')} include a hot towel and a razor finish.` },
     { q: 'What if I want a fade?', a: `Look through the ${a('fades', 'fade styles')} and call us to check which service to book for the cut you want.` },
     { q: 'Can I see examples?', a: `Johnny did every haircut in the ${a('gallery', 'gallery')}. Save a photo to show him the style you like.` },
@@ -54,8 +65,8 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
   ] },
   { id: 'location', label: 'At the shop', items: [
     { q: `Where is ${business.name}?`, a: `We’re at ${addr}. Open the ${a('visit', 'map and directions')}.`, star: addrStar },
-    hoursVerified
-      ? { q: 'When is the shop open?', a: `Check our ${a('visit', 'shop hours', '#hours')}.` }
+    hoursSummary
+      ? { q: 'When is the shop open?', a: `${hoursSummary} Check our ${a('visit', 'shop hours', '#hours')} before visiting on a holiday.` }
       : { q: 'How can I check today’s hours?', a: 'Call before you head over. Available appointments on SQUIRE can differ from shop hours.' },
     { q: 'Where can I park?', a: visit.parking },
     { q: 'How can I pay?', a: visit.payments },
@@ -68,8 +79,10 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
     { q: '¿Y si necesito cambiar o cancelar mi cita?', a: 'Llama a la barbería para preguntar por tu cita y las condiciones que correspondan.' },
   ] },
   { id: 'services', label: 'Cómo elegir un servicio', items: [
-    { q: '¿Cuesta lo mismo en SQUIRE que en la barbería?', a: `Los precios pueden variar. Compara el precio en SQUIRE con el de la barbería en el ${a('services', 'menú de servicios')}.` },
-    { q: '¿El cerquillo incluye la barba?', a: 'No. Line Up Only cubre la línea de la frente, las patillas y la nuca. Si solo quieres perfilarte la barba, elige Beard Line Up Only. Incluye toalla caliente.' },
+    { q: '¿Cuesta lo mismo en SQUIRE que en la barbería?', a: compareHaircut
+      ? `El ${a('haircuts', haircut.gloss.es)} (${haircut.name}) cuesta $${haircut.inShopPrice} en la barbería y $${haircut.price} en SQUIRE. Compara los demás precios en el ${a('services', 'menú de servicios')}.`
+      : `Consulta el ${a('services', 'menú de servicios')} o llámanos para confirmar el precio de tu corte.` },
+    { q: '¿El cerquillo incluye la barba?', a: `No. ${menuLink('line_up_only')} cubre la línea de la frente, las patillas y la nuca. Si solo quieres perfilarte la barba, elige ${menuLink('beard_lineup_only')}. Incluye toalla caliente. Para darle forma a la barba sin cortarte el cabello, elige ${menuLink('beard_shapeup_only')}.` },
     { q: '¿Qué servicio de barba elijo con mi corte?', a: `Elige Beard Line Up para definir el contorno o Beard Shape Up para cambiar la forma de la barba. Las dos opciones de ${a('haircutBeard', 'corte y barba')} incluyen toalla caliente y acabado con navaja.` },
     { q: '¿Y si quiero un degradado?', a: `Compara los ${a('fades', 'tipos de degradado')} y llámanos para saber qué servicio reservar para el corte que buscas.` },
     { q: '¿Puedo ver ejemplos?', a: `Johnny hizo todos los cortes de la ${a('gallery', 'galería')}. Guarda una foto para mostrarle el estilo que te gusta.` },
@@ -81,8 +94,8 @@ const groups: { id: string; label: string; items: FaqItem[] }[] = en ? [
   ] },
   { id: 'location', label: 'En la barbería', items: [
     { q: `¿Dónde está ${business.name}?`, a: `Estamos en ${addr}. Consulta el ${a('visit', 'mapa y las indicaciones')}.`, star: addrStar },
-    hoursVerified
-      ? { q: '¿Cuándo abre la barbería?', a: `Consulta el ${a('visit', 'horario de atención', '#hours')}.` }
+    hoursSummary
+      ? { q: '¿Cuándo abre la barbería?', a: `${hoursSummary} Si vienes un día festivo, consulta el ${a('visit', 'horario de atención', '#hours')} antes de salir.` }
       : { q: '¿Cómo confirmo el horario de hoy?', a: 'Llámanos antes de salir. Las citas en SQUIRE pueden diferir del horario de la barbería.' },
     { q: '¿Dónde puedo estacionarme?', a: visit.parking },
     { q: '¿Cómo puedo pagar?', a: visit.payments },

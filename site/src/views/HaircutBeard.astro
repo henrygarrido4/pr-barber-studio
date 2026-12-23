@@ -11,7 +11,7 @@ import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { svc } from '../data/services';
-import { photos, pick, photoAllowed } from '../data/photos';
+import { galleryHasChips, photos, pick, photoAllowed } from '../data/photos';
 import { business, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, serviceNodes, faqPage } from '../data/schema';
 import { t, menuItem } from '../i18n/ui';
@@ -24,12 +24,12 @@ const r = (k: keyof typeof routes) => routes[k][lang];
 const lu = menuItem(svc('haircut_beard_lineup'));
 const su = menuItem(svc('haircut_beard_shapeup'));
 const { serviceArea } = business;
-const { city } = business.address;
+const { city, region } = business.address;
 
 const c = en ? {
-  title: `Haircut and Beard in the ${serviceArea} Area | ${business.name}`,
-  desc: `Plan a haircut and beard appointment in ${city}. Browse beard styles, find the service names and check times on the ${business.name} page on SQUIRE.`,
-  eyebrow: 'Haircut and beard', h1: `Haircut and beard care in the ${serviceArea} area`,
+  title: `Haircut and Beard Trim in ${city}, ${region} | ${business.name}`,
+  desc: `Choose a beard line-up for clean edges or a shape-up to change the shape of your beard. Both haircut combos at ${business.name} in ${city} include a hot towel.`,
+  eyebrow: `Beard services · ${serviceArea} area`, h1: `Haircut and beard trim in ${city}`,
   lead: 'Pair your haircut with a beard line-up or a shape-up.',
   fitEyebrow: 'Service menu', fitH: 'Beard Line Up or Beard Shape Up?',
   fit: 'Choose a line-up to clean up the edges of your beard or a shape-up to change its overall shape.',
@@ -42,9 +42,9 @@ const c = en ? {
   prep: `Point out where you want to keep the fullness of your beard. A side photo can help show the shape you want along the jaw. <a class="inline-link" href="${r('visit')}">Get directions</a>.`,
   faqEyebrow: 'Before booking', faqH: 'Beard service questions',
 } : {
-  title: `Corte y barba en el área de ${serviceArea} | ${business.name}`,
-  desc: `Planea tu cita de corte y barba en ${city}. Mira estilos de barba, busca el nombre del servicio y consulta los horarios de ${business.name} en SQUIRE.`,
-  eyebrow: 'Corte y barba', h1: `Corte y barba en el área de ${serviceArea}`,
+  title: `Corte y arreglo de barba en ${city} | ${business.name}`,
+  desc: `Elige un perfilado para definir el contorno o un arreglo para darle forma a la barba. Ambos cortes con barba en ${business.name}, ${city}, incluyen toalla caliente.`,
+  eyebrow: `Servicios de barba · Área de ${serviceArea}`, h1: `Corte y arreglo de barba en ${city}`,
   lead: 'Combina tu corte con un perfilado o un arreglo de barba.',
   fitEyebrow: 'Menú de servicios', fitH: '¿Beard Line Up o Beard Shape Up?',
   fit: 'Elige el perfilado si quieres definir el contorno de tu barba o el arreglo si quieres darle forma.',
@@ -90,10 +90,10 @@ const heroPhoto = photos.skinBeard;
     <div class="container">
       <SectionHeading eyebrow={c.diffEyebrow} title={c.diffH} id="diff-h" intro={c.diffP} />
       <div class="grid-photos">
-        {work.map((p) => <WorkFigure photo={p} lang={lang} sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}
+        {work.map((p) => <WorkFigure photo={p} lang={lang} galleryFilter="beard" sizes="(min-width:1024px) 370px, (min-width:600px) 31vw, 45vw" />)}
       </div>
       <Pending lang={lang}>{c.pairNote}{work.some((p) => p.consentPending) && ` ${u.photoConsent}`}</Pending>
-      <p class="mt-5"><a class="link-arrow" href={r('gallery')}>{c.moreBeard}</a></p>
+      <p class="mt-5"><a class="link-arrow" href={r('gallery') + (galleryHasChips() ? '#beard' : '')}>{c.moreBeard}</a></p>
     </div>
   </section>}
 
