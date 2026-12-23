@@ -51,7 +51,6 @@ Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g14 (the same p
 | File | Source | Selected use |
 |---|---|---|
 | `team/ai-founder-johnny-green.webp` | Green portrait generated with Nano Banana 3 in Higgsfield on 2026-12-22 from two supplied photos cropped to Johnny alone. No client appears. | Selected by the site manager for the homepage introduction and About page in English and Spanish. |
-| `team/ai-founder-johnny-golden-hour.webp` | Cinematic portrait generated with Nano Banana 3 in Higgsfield on 2026-12-22 from the same two references. The background is illustrative. | Selected by the site manager for the English and Spanish homepage hero. The real shop interior remains the social preview and business image. |
 
 ## AI atmosphere (src/assets/ai/)
 
@@ -59,6 +58,7 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 
 | Exact file name (any of .webp .jpg .png .avif) | Slot | Pages | Overlay |
 |---|---|---|---|
+| `ai-hero-tools-desktop` (1:1) + `ai-hero-tools-mobile` (9:16, used below 1024 px) | `A-hero-bg` | Home hero (eager LCP image, the one `ai-` file that isn't lazy) | Hero gradients (image-plan §5) |
 | `ai-texture-leather-walnut` (3:2) | `A-texture` | Home testimonial band | `.86` |
 | `ai-tools-flatlay` (16:9) | `A-tools` | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Left-weighted (image-plan §5) |
 | `ai-chair-detail` (16:9) | `A-chair` | Inner heroes: FAQ, Reviews | Left-weighted |
@@ -69,7 +69,7 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 | `ai-hot-towel` (4:5) | `A-towel` | Haircuts §3 inclusions panel (production also needs `gates.hotTowelStep`) | `.70`, "Photo coming soon" frame stays on top |
 | `ai-tools-corner` (1:1, transparent) | `A-corner` | Home Services section corner, 1024 px and up | None (cutout behind the cards; ≤540 px AVIF/WebP) |
 
-Atmosphere images have empty alt text and an 80 KB budget per rendered file. The two tools still lifes from the previous homepage hero remain in the source archive only.
+Each rendered file is an `alt=""` WebP, lazy except the home hero (≤1600 px wide, quality 45; the home hero quality 62 at 960–1600 px desktop and 480–960 px mobile, the towel ≤900 px). `npm run check` fails if any `ai-*` output is over 80 KB or preloaded. Add a row below for every file you ship:
 
 | File | Model + date | Approved by (Avery checklist, image-prompts.md) |
 |---|---|---|

@@ -4,7 +4,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 
 ## 1. Rules
 
-1. **Real work first.** Use real photos for haircuts, clients and the shop. The two portraits in [§6.1](#61-founder-portrait) are specific exceptions for Johnny’s likeness.
+1. **Real work first.** Only real photos show haircuts, clients or the shop. The portrait of Johnny in [§6.1](#61-founder-portrait) is the one exception for a staff likeness.
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
@@ -51,7 +51,7 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 
 **Gallery (`/gallery/`):** every photo the build may show, in the order of `galleryOrder` in `site/src/data/photos.ts`: the strongest work first so the first screen sells, kids photos last (Kids filter, consent-gated). Filters per the WS: Fades · Beard · Kids. "Designs" is an optional fourth chip if Morgan agrees (3 photos qualify).
 
-The homepage opens with the cinematic portrait. The About section pairs the green portrait with haircut 3. The service cards use icons, and the eight strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7.
+**Home duplicates check:** the hero is the `A-hero-bg` tools still life (the shop interior if its files are missing, in which case the about block drops the interior). The about block uses the interior + 3, the service cards use icons only, and the 8 strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7. Nothing repeats on the home page.
 
 **Rendering spec** — Astro `<Picture>` serves AVIF and WebP at widths suited to the layout. The gallery offers a 320 px thumbnail for smaller screens and keeps a separate image for the full-size viewer. Each page gives its hero background `loading="eager"` and `fetchpriority="high"` so it can appear with the headline. Other photos load lazily. Decorative `A-` backgrounds use `<img alt="">`, stay within 80 KB per rendered file and never use preload links.
 
@@ -73,6 +73,7 @@ The Higgsfield MCP connector can generate images (the `A-corner` file and the he
 
 | Slot | File name(s) | Aspect | Used on | Overlay |
 |---|---|---|---|---|
+| `A-hero-bg` | `ai-hero-tools-desktop.webp`, `ai-hero-tools-mobile.webp` | 1:1, 9:16 | Home hero (board 2026-12-09). The square file fills the right 62% from 1024 px; the tall one is full-bleed below, tools in its top ~40% | 1024 px and up: ink fade from the left and bottom. Phones: `.2 → .85 → ink` top to bottom, dark behind the copy |
 | `A-texture` | `ai-texture-leather-walnut.webp` | 3:2 | Not used since v3: the testimonial band is a white card on sand | n/a |
 | `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Phones `.74 → .90` top to bottom; 1024 px and up `.92` behind the text fading to `.25` on the right, where the subject sits |
 | `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | Same as `A-tools` |
@@ -93,13 +94,13 @@ Audit by Avery, November 29, 2026, for Isa to build from. Method: `grep -rnE 'Ph
 
 ### 6.1 Founder portrait
 
-The site manager selected [two portraits](../../site/src/assets/PROVENANCE.md#team-portraits). The cinematic portrait opens the homepage, with Johnny above the text on phones and to its right on desktop. The green portrait keeps its full 4:5 frame in the homepage introduction and on About. Both have localized alt text and no caption. The booking cards retain the PR monogram. Neither portrait appears in the gallery, social previews or structured data.
+The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.md#team-portraits) for the homepage introduction and the About page only. Both show the full 4:5 frame without a caption. The booking cards retain the PR monogram. The portrait stays out of the gallery, social previews and `Person` metadata.
 
 ### 6.2 Slot table
 
 | ID | Page (EN · ES) | Slot (file:line) | Current fallback | Decision | What goes there exactly |
 |---|---|---|---|---|---|
-| H-1 | Home `/` · `/es/` | Hero image | Tools still life | **Cinematic portrait** | Responsive AVIF and WebP. Keep Johnny’s face clear of the location card. |
+| H-1 | Home `/` · `/es/` | Full-bleed hero image (`.hero-media`) | Shop interior (g02) | **Filled** `A-hero-bg` (board 2026-12-09, replacing the founder portrait) | `ai/ai-hero-tools-desktop.webp` (1:1, 1024 px and up) + `ai/ai-hero-tools-mobile.webp` (9:16), one art-directed `<picture>`, `alt=""`, eager LCP image. Ships in production: tools only. `og:image` is the shop interior. Prompts: image-prompts §1 |
 | H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5). Minor: renders in PREVIEW builds only; production shows `PhotoSoon` until `gates.minorPhotoConsent` (check fails if the file reaches a production dist). `kids-fade-zigzag-design.jpg` is the alternate |
 | H-3 | Home | Meet Johnny | Shop interior | **Green portrait** | The badge and real haircut inset sit clear of Johnny’s face. |
 | H-4 | Home | Map panel (`MapEmbed.astro`) | none | **Filled** by a live Google Maps embed (board 2026-11-30) | No image needed. Never AI |
@@ -136,8 +137,8 @@ Gallery (`/gallery/`) has no empty slot: every tile is an owner photo, and its i
 ### 6.3 Totals and why there's no (a)
 
 - **(a) fill now with an owner photo: 0.** Every empty slot promises a subject none of the 19 cut photos shows: a child (kids, consent-gated), a specific beard service, a before/after pair, the hot-towel process, the interior, the entrance, the map or the SQUIRE screen. Dropping a random fade photo into those would mislabel the work, which is exactly what the board brief rules out. The cut photos already fill every slot that just needs "real work" (hero frames, tiles, strips, gallery).
-- **(b) founder portraits** appear in three slots, H-1, H-3 and AB-1 (§6.1).
-- **(c) Nano Banana atmosphere** covers the inner heroes (SV-1, HC-1, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1). HC-2 (`A-towel`) remains gated. H-5 is retired.
+- **(b) founder portrait** appears in two slots, H-3 and AB-1 (§6.1).
+- **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), all covered (image-prompts §7). Filled 2026-11-30: every inner hero (SV-1, HC-1, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1). H-1 filled 2026-12-09 (`A-hero-bg`). Still open: HC-2 (`A-towel`, gated). H-5 is retired.
 - **(d) owner-supplied, fallback kept: 12** (H-2, H-4, AB-3, SV-2, SV-3, HB-2, HB-3, KD-2, KD-3, BK-3, VS-1, VS-2, plus the `P-ritual` photos inside HC-2).
 - Plus AB-2 and H-6 (`A-corner`), already filled.
 

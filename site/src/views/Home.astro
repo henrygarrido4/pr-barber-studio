@@ -1,6 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
-import goldenHour from '../assets/team/ai-founder-johnny-golden-hour.webp';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CallLink from '../components/CallLink.astro';
@@ -135,9 +134,14 @@ const faq: FaqItem[] = en ? [
   { q: '¿Necesito cita?', a: visit.appointments },
 ];
 
-const heroAlt = en
-  ? `${business.owner} at a barber station in warm window light`
-  : `${business.owner} en una estación de barbería con luz cálida de la ventana`;
+// Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
+// art-directed: square file from 1024 px, tall file below. Without the files, the shop interior.
+const heroDesk = atmo('ai-hero-tools-desktop');
+const heroMob = atmo('ai-hero-tools-mobile');
+const heroArt = heroDesk && heroMob ? {
+  desk: await getImage({ src: heroDesk, format: 'webp', widths: [960, 1280, 1600].filter((w) => w <= heroDesk.width), quality: 62 }),
+  mob: await getImage({ src: heroMob, format: 'webp', widths: [480, 720, 960].filter((w) => w <= heroMob.width), quality: 62 }),
+} : null;
 const og = await socialImage(shopInterior.src, shopInterior.alt[lang]);
 const schemaImg = await shopSchemaImage();
 // Hero trust strip: public star ratings as visible text only (no Review/AggregateRating schema).
@@ -173,12 +177,19 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
   <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->
-  <section class="hero" aria-labelledby="page-h1">
+  <section class:list={['hero', { 'hero--tools': heroArt }]} aria-labelledby="page-h1">
     <figure class="hero-media">
-      <Picture src={goldenHour} alt={heroAlt} formats={['avif', 'webp']} fallbackFormat="webp"
-        width={1200} widths={[480, 720, 960, 1200, 1600, 2000, 2400]}
-        sizes="(min-width:1024px) 1152px, (min-width:600px) 105vw, min(170vw, 860px)"
-        loading="eager" decoding="sync" fetchpriority="high" quality={72} />
+      {heroArt ? (
+        <picture>
+          <source media="(min-width:1024px)" srcset={heroArt.desk.srcSet.attribute} sizes="62vw" type="image/webp" />
+          <img src={heroArt.mob.src} srcset={heroArt.mob.srcSet.attribute} sizes="100vw" width={heroArt.mob.attributes.width} height={heroArt.mob.attributes.height}
+            alt="" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 40%" />
+        </picture>
+      ) : (
+        <Picture src={shopInterior.src} formats={['avif', 'webp']} widths={[...[480, 720, 960, 1280].filter((w) => w < shopInterior.src.width), shopInterior.src.width]}
+          sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat="jpg" alt={shopInterior.alt[lang]} loading="eager" decoding="sync" fetchpriority="high" quality={62}
+          style="object-position:50% 55%" />
+      )}
     </figure>
     <div class="container hero-inner">
       <div class="hero-copy">
