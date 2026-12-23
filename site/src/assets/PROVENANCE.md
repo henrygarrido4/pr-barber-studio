@@ -50,7 +50,7 @@ Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g14 (the same p
 
 | File | Source | Selected use |
 |---|---|---|
-| `team/ai-founder-johnny-green.webp` | Green portrait generated with Nano Banana 3 in Higgsfield on 2026-12-22 from two supplied photos cropped to Johnny alone. No client appears. | Selected by the site manager for the homepage introduction and About page in English and Spanish. Both placements identify it as an AI portrait. |
+| `team/ai-founder-johnny-green.webp` | Green portrait generated with Nano Banana 3 in Higgsfield on 2026-12-22 from two supplied photos cropped to Johnny alone. No client appears. | Selected by the site manager for the homepage introduction and About page in English and Spanish. |
 
 ## AI atmosphere (src/assets/ai/)
 

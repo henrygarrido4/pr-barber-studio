@@ -4,7 +4,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 
 ## 1. Rules
 
-1. **Real work first.** Only real photos show haircuts, clients or the shop. The labeled portrait of Johnny in [§6.1](#61-founder-portrait) is the one exception for a staff likeness.
+1. **Real work first.** Only real photos show haircuts, clients or the shop. The portrait of Johnny in [§6.1](#61-founder-portrait) is the one exception for a staff likeness.
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
@@ -94,7 +94,7 @@ Audit by Avery, November 29, 2026, for Isa to build from. Method: `grep -rnE 'Ph
 
 ### 6.1 Founder portrait
 
-The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.md#team-portraits) for the homepage introduction and the About page only. Both show the full 4:5 frame with the caption “AI portrait” or “Retrato con IA”. The booking cards retain the PR monogram. The portrait stays out of the gallery, social previews and `Person` metadata.
+The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.md#team-portraits) for the homepage introduction and the About page only. Both show the full 4:5 frame without a caption. The booking cards retain the PR monogram. The portrait stays out of the gallery, social previews and `Person` metadata.
 
 ### 6.2 Slot table
 

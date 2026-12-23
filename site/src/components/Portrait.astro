@@ -18,10 +18,8 @@ const alt = lang === 'es'
   <Picture src={portrait} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp"
     width={640} widths={[320, 480, 640, 800, 1000, 1280]} sizes={sizes}
     loading={hero ? 'eager' : 'lazy'} decoding="async" quality={75} />
-  <figcaption>{lang === 'es' ? 'Retrato con IA' : 'AI portrait'}</figcaption>
 </figure>
 
 <style>
-  .johnny-portrait{position:relative;overflow:hidden;border-radius:var(--r-media)}
-  figcaption{position:absolute;bottom:12px;left:16px;font-size:.75rem;font-weight:500;color:var(--bone);text-shadow:0 1px 4px #000}
+  .johnny-portrait{overflow:hidden;border-radius:var(--r-media)}
 </style>
