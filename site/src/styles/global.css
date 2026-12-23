@@ -272,12 +272,12 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 
 /* ---------- Home hero: full-bleed photo, copy bottom-left, glass card bottom-right ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--smoke);--head:var(--bone);--muted:var(--smoke);--accent:var(--gold);--focus:var(--focus-dark);--line:var(--line-dark)}
-.hero-media{position:absolute;inset:0;z-index:-2;margin:0}
+.hero{--art:calc(100svh - 472px);--portrait-space:clamp(max(176px,46vw),var(--art),min(82vw,400px))}
+.hero-media{position:absolute;inset:0 0 auto;z-index:-2;margin:0;height:calc(var(--portrait-space) * 1.2)}
 .hero-media picture,.hero-media img{display:block;width:100%;height:100%}
-.hero-media img{object-fit:cover;max-width:none}
-.hero-media{bottom:auto;height:min(100svh,880px)}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(24 24 24/.2) 0%,rgb(24 24 24/.3) 30%,rgb(24 24 24/.85) 62%,var(--ink) 100%)}
-.hero-inner{position:relative;display:grid;gap:28px;padding-top:clamp(200px,40vh,380px);padding-bottom:56px}
+.hero-media img{object-fit:cover;object-position:64% top;max-width:none;transform-origin:60% top}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgb(24 24 24/.2) 72%,var(--ink) 100%)}
+.hero-inner{position:relative;display:grid;gap:28px;padding-top:var(--portrait-space);padding-bottom:56px}
 .hero h1{font-size:var(--t-hero);font-weight:600;line-height:1.08;letter-spacing:-.035em;margin-bottom:16px;max-width:14ch}
 :lang(es) .hero h1{max-width:16ch}
 .hero .lead{font-size:var(--t-lead);line-height:1.6;color:rgb(255 255 255/.9);max-width:46ch;margin-bottom:26px}
@@ -292,23 +292,15 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
   .trust-strip{display:flex}
   .trust-strip li + li{border-left:1px solid rgb(255 255 255/.28);padding-left:14px;margin-left:14px}
 }
-/* Phones: size the photo area from what is left of the first screen (svh, so browser bars count) after the
-   header and the copy (~375 px), so H1, Book and both ratings land above the fold from 360×640 up.
-   --art = photo area height, --shot = rendered photo height. */
+/* Keep the portrait above the copy even when the cookie prompt needs space on a small phone. */
 @media (max-width:599px){
-  .hero{--art:clamp(120px,100svh - 472px,400px);--shot:max(min(100svh,880px),178vw)}
-  .hero-inner{padding-top:var(--art)}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:8px}
   .hero-ctas .btn-book{flex:999 1 auto}
   .hero-ctas .btn-ghost{flex:1 1 auto;padding-inline:16px} /* fills its own row if it wraps (320 px) */
   .hero .lead{margin-bottom:20px}
   .trust-strip{margin-top:16px}
-  /* Tools still life: the mug's base sits at 46% of the photo; pin it to the top of the copy so no text covers the tools. */
-  .hero--tools .hero-media{height:var(--shot);top:min(0px,var(--art) - .46*var(--shot))}
-  .hero--tools .hero-media::after{background:linear-gradient(180deg,rgb(24 24 24/.12) 0%,rgb(24 24 24/.12) 36%,rgb(24 24 24/.8) 53%,var(--ink) 66%)}
 }
-/* Tablets: same idea, the photo is width-driven here, so lift it by a share of the width */
-@media (min-width:600px) and (max-width:1023px){.hero--tools .hero-media{top:-10.7vw}}
+@media (min-width:600px) and (max-width:1023px){.hero{--portrait-space:clamp(46vw,40svh,64vw)}}
 /* Narrow phones: H1 keeps two lines in English; Book + prices share one row in Spanish too (tightest at 360 px) */
 @media (max-width:429px){
   .hero-ctas .btn{font-size:15px}
@@ -328,25 +320,24 @@ strong,b{color:var(--head,var(--ink));font-weight:600}
 .hero-card .hours th,.hero-card .hours td{color:var(--bone);font-size:15px;padding:6px 0}
 .hero-card .hours td:last-child{color:var(--bone)}
 @media (min-width:1024px){
-  .hero{min-height:min(100vh,960px);display:flex;align-items:flex-end}
+  .hero{min-height:clamp(720px,100vh,960px);display:flex;align-items:flex-end}
   .hero > .container{width:100%}
-  /* The photo fills the right ~58% and dissolves into the near-black left side */
-  .hero-media{left:auto;top:72px;width:62%;height:auto;bottom:0}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgb(24 24 24/.55) 22%,rgb(24 24 24/0) 50%),linear-gradient(0deg,rgb(24 24 24/.85) 0%,rgb(24 24 24/0) 40%),linear-gradient(180deg,var(--ink) 0%,rgb(24 24 24/0) 14%)}
-  .hero::before{background:radial-gradient(60% 70% at 18% 75%,rgb(231 185 97/.10) 0%,transparent 70%),linear-gradient(90deg,var(--ink) 0%,var(--ink) 38%,transparent 60%)}
-  .hero-inner{grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:48px;padding-top:calc(var(--header-h) + 120px);padding-bottom:88px}
+  /* Scale the frame to the space between the fixed navigation and the location card. */
+  .hero-media{inset:var(--header-h) max(0px,50% - 800px) auto auto;aspect-ratio:16/9;max-width:78%;height:calc(100% - var(--header-h) - clamp(214px,360px - 16vh,248px))}
+  .hero-media::after{background:linear-gradient(90deg,var(--ink),rgb(24 24 24/.66) 26%,transparent 50%),linear-gradient(0deg,var(--ink),transparent 29%),linear-gradient(180deg,var(--ink),transparent 12%)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 18% 75%,rgb(231 185 97/.10),transparent 70%)}
+  .hero-inner{grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:48px;padding-top:calc(var(--header-h) + 64px);padding-bottom:88px}
   .hero-copy{max-width:780px}
   .hero-card{align-self:end}
-  /* Compact card (Directions | Call on one row) so the mug and tools stay visible above it */
-  .hero-card .hc-head{padding:16px 24px;font-size:18px}
-  .hero-card .hc-body{grid-template-columns:auto auto;justify-content:space-between;column-gap:20px;padding:16px 24px 14px}
+  /* Keep directions and call on one row below the portrait. */
+  .hero-card .hc-head{padding:10px 24px;font-size:18px}
+  .hero-card .hc-body{grid-template-columns:auto auto;justify-content:space-between;gap:4px 20px;padding:12px 24px 10px}
   .hero-card .hc-body > :not(.hc-row){grid-column:1/-1}
-  .hero-card .hc-body > :nth-last-child(1 of :not(.hc-row)){padding-bottom:14px;border-bottom:1px solid rgb(255 255 255/.14)}
-  .hero-card .hc-body{row-gap:6px}
+  .hero-card .hc-body > :nth-last-child(1 of :not(.hc-row)){padding-bottom:8px;border-bottom:1px solid rgb(255 255 255/.14)}
   .hero-card .hc-row{border-top:0;padding-top:0;gap:8px;font-size:15px;white-space:nowrap}
 }
 @media (min-width:1440px){.hero h1{max-width:13ch}}
+@media (min-width:1600px){.hero-media{mask-image:linear-gradient(90deg,#000 77%,transparent)}}
 
 /* ---------- Inner hero: reference "page header" (photo under a dark overlay, title + crumbs) ---------- */
 .inner-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--smoke);--head:var(--bone);--muted:var(--smoke);--accent:var(--gold);--focus:var(--focus-dark);--line:var(--line-dark)}
