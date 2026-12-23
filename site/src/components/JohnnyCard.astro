@@ -1,12 +1,11 @@
 ---
-// "Book with Johnny" barber card. Portrait slot P-johnny: PR monogram (no photo of Johnny ships).
+// The booking card keeps the PR monogram.
 // The views' heading and text promise Johnny's own SQUIRE profile, so they show only once squire.johnny is
 // verified. Until then the card describes the link it really has: the shop page.
-import { squire } from '../config/site';
+import { business, squire } from '../config/site';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Pending from './Pending.astro';
-import Portrait from './Portrait.astro';
 interface Props { lang: 'en' | 'es'; heading: string; text: string; id: string; note?: string }
 const { lang, heading, text, id, note } = Astro.props;
 const es = lang === 'es';
@@ -18,7 +17,9 @@ const card = squire.johnny.verified
 ---
 <section class="section surface-dark" aria-labelledby={id}>
   <div class="container barber-card reveal">
-    <Portrait lang={lang} shape="square" />
+    <div class="monogram small" role="img" aria-label={es ? `Monograma de ${business.name}` : `${business.name} monogram`}>
+      <b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">{business.owner}</i>
+    </div>
     <div>
       <p class="eyebrow">{card.eyebrow}</p>
       <h2 class="h2" id={id}>{card.heading}</h2>

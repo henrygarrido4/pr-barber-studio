@@ -4,7 +4,7 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 
 ## 1. Rules
 
-1. **Real work first.** The owner's cut photos in `docs/images/*.jpg` fill every hero frame, work tile, service tile and gallery slot. They are the only images that show haircuts, people or the shop.
+1. **Real work first.** Only real photos show haircuts, clients or the shop. The labeled portrait of Johnny in [§6.1](#61-founder-portrait) is the one exception for a staff likeness.
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
@@ -59,7 +59,7 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 
 | Slot | What | Used on | Fallback until supplied |
 |---|---|---|---|
-| `P-johnny` | Retired (board 2026-12-09): no photo of Johnny ships, real or AI | Home §6, About hero, Book, service "Book with Johnny" cards | Always the monogram card: "PR" in gold on near-black with a gold rule; text "Johnny Cuevas" |
+| `P-johnny` | Green portrait (see §6.1) | Home introduction and About hero | PR monogram |
 | `P-barber-*` | Other barbers' portraits (if confirmed) | About §6, Book §3 | Section hidden |
 | `P-ritual-1…3` | Hot towel → cut → razor detail | Haircuts §3 | "Photo coming soon" frames over `A-towel` decorative panel |
 | `S-lineup-pair` | Beard Line Up vs Shape Up before/after pairs | Services §3, Haircut + beard §3 | "Photo coming soon" boxes |
@@ -79,7 +79,7 @@ The Higgsfield MCP connector can generate images (the `A-corner` file and the he
 | `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | Same as `A-tools` |
 | `A-kids` | `ai-kids-still-life.webp` | 16:9 | Inner hero: Kids & family | Same as `A-tools` |
 | `A-mirror` | `ai-mirror-detail.webp` | 16:9 | Inner hero: Gallery | Same as `A-tools` |
-| `A-strop` | `ai-strop-still-life.webp` | 16:9 | Inner hero: About (the PR monogram sits on top on the right) | Same as `A-tools` |
+| `A-strop` | `ai-strop-still-life.webp` | 16:9 | About hero background | Same as `A-tools` |
 | `A-welcome` | `ai-welcome-counter.webp` | 16:9 | Inner hero: Visit | Same as `A-tools` |
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
 | `A-corner` | `ai-tools-corner.webp` (transparent cutout) | 1:1 | Home Services section, fanned out of the bottom-left corner behind the cards, 1024 px and up only | None: no background to darken, and the cards cover it |
@@ -90,11 +90,11 @@ Acceptance check before any `A-` file ships (Avery): no people, hands, faces, te
 
 Audit by Avery, November 29, 2026, for Isa to build from. Method: `grep -rnE 'PhotoSoon|monogram|atmo' site/src` plus every `<InnerHero … atmo>`. Each EN view is shared by its ES twin (`/es/…`), so every row covers both languages. Reviewer: Morgan.
 
-**Decision key:** (a) fill now with an existing owner photo · (b) founder portrait (retired 2026-12-09: these slots show the monogram) · (c) Nano Banana prompt (atmosphere only, §5 rules) · (d) must stay owner-supplied, fallback kept.
+**Decision key:** (a) fill now with an existing owner photo · (b) founder portrait (§6.1) · (c) Nano Banana prompt (atmosphere only, §5 rules) · (d) must stay owner-supplied, fallback kept.
 
-### 6.1 Founder portrait (retired)
+### 6.1 Founder portrait
 
-**Superseded 2026-12-09.** Johnny has no good photo to share, so the board decided the site shows no photo of him, real or AI-edited. The graded crop and the AI edit were deleted from `site/src/assets/team/`, `gates.johnnyPortrait` was removed, and the About `Person` JSON-LD has no `image`. Every `P-johnny` slot shows the PR monogram. The owner's original stays in `docs/images/`. Don't add a portrait or AI likeness back unless the board reverses this.
+The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.md#team-portraits) for the homepage introduction and the About page only. Both show the full 4:5 frame with the caption “AI portrait” or “Retrato con IA”. The booking cards retain the PR monogram. The portrait stays out of the gallery, social previews and `Person` metadata.
 
 ### 6.2 Slot table
 
@@ -102,11 +102,11 @@ Audit by Avery, November 29, 2026, for Isa to build from. Method: `grep -rnE 'Ph
 |---|---|---|---|---|---|
 | H-1 | Home `/` · `/es/` | Full-bleed hero image (`.hero-media`) | Shop interior (g02) | **Filled** `A-hero-bg` (board 2026-12-09, replacing the founder portrait) | `ai/ai-hero-tools-desktop.webp` (1:1, 1024 px and up) + `ai/ai-hero-tools-mobile.webp` (9:16), one art-directed `<picture>`, `alt=""`, eager LCP image. Ships in production: tools only. `og:image` is the shop interior. Prompts: image-prompts §1 |
 | H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5). Minor: renders in PREVIEW builds only; production shows `PhotoSoon` until `gates.minorPhotoConsent` (check fails if the file reaches a production dist). `kids-fade-zigzag-design.jpg` is the alternate |
-| H-3 | Home | Meet Johnny signature avatar (`.signature .av`) | "PR" circle | **Monogram** (board 2026-12-09) | "PR" circle, no photo. The about block's photos are the shop interior (AB-3 file) + `W-about` |
+| H-3 | Home | Meet Johnny | Shop interior | **Green portrait** | The badge and real haircut inset sit clear of Johnny’s face. |
 | H-4 | Home | Map panel (`MapEmbed.astro`) | none | **Filled** by a live Google Maps embed (board 2026-11-30) | No image needed. Never AI |
 | H-5 | Home | Testimonial band (`.testi`) | none | **None** since v3 (white card on sand, design-system §4.8) | `A-texture` is no longer used on Home. The section only renders when real reviews exist |
 | H-6 | Home | Services section corner (`.svc-corner`) | none | **Filled** `A-corner` (board 2026-11-30, modeled on the Hairline theme's services section) | `ai/ai-tools-corner.webp`, `alt=""`, lazy, 1024 px and up. Ships in production: it shows tools only |
-| AB-1 | About `/about/` · `/es/nosotros/` | Hero side (`About.astro:72` `.monogram`) | Monogram | **Monogram** (board 2026-12-09) | PR monogram card, no photo |
+| AB-1 | About `/about/` · `/es/nosotros/` | Hero side | Monogram | **Green portrait** | Beside the introduction on desktop and below it on phones. |
 | AB-2 | About | "How Johnny works" feature (`About.astro:87`) | `PhotoSoon` only if consent gate off | Filled already | `curly-top-temple-taper.jpg` (`W-about-1`), no change. |
 | AB-3 | About | "The shop" split (`About.astro:108`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` (4:5): interior, hex ceiling lights, red-caped chair, barber pole. No people, so it ships in production. ★ Owner to confirm it is the current shop. Still never `curly-top-high-skin-fade.jpg`/`curly-mohawk-burst-fade.jpg` |
 | SV-1 | Services `/services/` · `/es/servicios/` | Inner hero background (`Services.astro:71` `atmo`) | Shop interior | **Filled** `A-tools` (2026-11-30) | `ai-tools-flatlay.webp`, overlay per §5. Prompt: image-prompts §3 |
@@ -137,14 +137,14 @@ Gallery (`/gallery/`) has no empty slot: every tile is an owner photo, and its i
 ### 6.3 Totals and why there's no (a)
 
 - **(a) fill now with an owner photo: 0.** Every empty slot promises a subject none of the 19 cut photos shows: a child (kids, consent-gated), a specific beard service, a before/after pair, the hot-towel process, the interior, the entrance, the map or the SQUIRE screen. Dropping a random fade photo into those would mislabel the work, which is exactly what the board brief rules out. The cut photos already fill every slot that just needs "real work" (hero frames, tiles, strips, gallery).
-- **(b) founder portrait: 0.** The six slots (H-3, AB-1, HC-3, FD-2, HB-4, BK-2) show the PR monogram since the board retired the portrait on 2026-12-09.
+- **(b) founder portrait** appears in two slots, H-3 and AB-1 (§6.1).
 - **(c) Nano Banana atmosphere: 11** (H-1, H-5, SV-1, HC-1, HC-2, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1), all covered (image-prompts §7). Filled 2026-11-30: every inner hero (SV-1, HC-1, FD-1, HB-1, KD-1, BK-1, FQ-1, RV-1). H-1 filled 2026-12-09 (`A-hero-bg`). Still open: HC-2 (`A-towel`, gated). H-5 is retired.
 - **(d) owner-supplied, fallback kept: 12** (H-2, H-4, AB-3, SV-2, SV-3, HB-2, HB-3, KD-2, KD-3, BK-3, VS-1, VS-2, plus the `P-ritual` photos inside HC-2).
 - Plus AB-2 and H-6 (`A-corner`), already filled.
 
 ### 6.4 Owner asks raised by this audit
 
-1. Confirm Johnny's role (founder/owner/barber). No portrait is needed: the site shows none (board 2026-12-09).
+1. Confirm Johnny's role (founder/owner/barber).
 2. `curly-top-high-skin-fade.jpg`: the client's cape is printed **"ESCOBARBER SHOP"**. Was this cut done at P.R. Barber Studio? If not, it must come out of the gallery and `W-fades-1`.
 3. `curly-mohawk-burst-fade.jpg`: is the client an adult? If not, treat it like the two kids photos (guardian consent).
 4. Still needed, as before (§4): interior, entrance/exterior, ritual steps (hot towel → cut → razor), beard line-up and shape-up examples, one before/after pair, SQUIRE screenshot.

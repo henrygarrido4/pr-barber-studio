@@ -4,8 +4,6 @@
  * AI atmosphere (`A-` slots): any file in src/assets/ai/ whose base name matches the exact
  * name in image-prompts.md (e.g. `ai-tools-flatlay.png` or `.webp` or `.jpg`) is picked up at
  * build time. No code change needed: drop the file in, rebuild. Missing file → `.atmo-fallback`.
- *
- * No photo of Johnny ships (board, 2026-12-09: he has no good photo to share). Portrait slots show the PR monogram.
  */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';

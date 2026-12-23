@@ -48,7 +48,9 @@ Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g14 (the same p
 
 ## Team portraits
 
-None. Johnny has no good photo to share, so no photo of him (real or AI-edited) ships; every portrait slot shows the "PR" monogram (board, 2026-12-09). The earlier real crop and AI edit were deleted from `src/assets/team/`; the owner's original stays in `docs/images/`.
+| File | Source | Selected use |
+|---|---|---|
+| `team/ai-founder-johnny-green.webp` | Green portrait generated with Nano Banana 3 in Higgsfield on 2026-12-22 from two supplied photos cropped to Johnny alone. No client appears. | Selected by the site manager for the homepage introduction and About page in English and Spanish. Both placements identify it as an AI portrait. |
 
 ## AI atmosphere (src/assets/ai/)
 

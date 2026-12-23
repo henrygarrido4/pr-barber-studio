@@ -6,6 +6,7 @@ import CallLink from '../components/CallLink.astro';
 import DirLink from '../components/DirLink.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
+import Portrait from '../components/Portrait.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import WorkFigure from '../components/WorkFigure.astro';
@@ -134,7 +135,7 @@ const faq: FaqItem[] = en ? [
 ];
 
 // Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
-// art-directed: square file from 1024 px, tall file below. No photo of Johnny ships. Without the files, the shop interior.
+// art-directed: square file from 1024 px, tall file below. Without the files, the shop interior.
 const heroDesk = atmo('ai-hero-tools-desktop');
 const heroMob = atmo('ai-hero-tools-mobile');
 const heroArt = heroDesk && heroMob ? {
@@ -150,8 +151,7 @@ const trust = [
   show(ratings.google) ? { text: `${gg.rating} ${c.onGoogle}`, star: !ratings.google.verified } : null,
 ].filter((t) => !!t);
 
-// About block: shop interior + one cut (skip the interior when the hero falls back to it).
-const aboutMedia = [heroArt ? shopInterior : null, ...pick('fringe')].filter((p) => !!p);
+const aboutCut = pick('fringe')[0];
 
 // Services corner accent: AI cutout of tools (image-plan §5 `A-corner`), decorative only. Desktop only (CSS).
 const toolsCorner = atmo('ai-tools-corner');
@@ -218,21 +218,21 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
     </div>
   </section>
 
-  <!-- 2 About / meet Johnny: stacked photos + rotating badge, two features, button + signature -->
+  <!-- 2 About / meet Johnny -->
   <section class="section surface-light" id="johnny" aria-labelledby="johnny-h">
-    <div class:list={['container about-grid', { 'no-media': aboutMedia.length === 0 }]}>
-      {aboutMedia.length > 0 && (
-        <div class:list={['about-media reveal', { single: aboutMedia.length === 1 }]}>
-          <div class="am-main"><Photo photo={aboutMedia[0]!} lang={lang} sizes="(min-width:1024px) 480px, 80vw" widths={[360, 600, 900]} /></div>
-          {aboutMedia[1] && <div class="am-small"><Photo photo={aboutMedia[1]} lang={lang} sizes="(min-width:1024px) 300px, 45vw" widths={[360, 600]} /></div>}
-          {aboutMedia.length > 1 && (
+    <div class="container about-grid">
+      <div class:list={['about-media reveal', { single: !aboutCut }]}>
+        <Portrait lang={lang} placement="home" />
+        {aboutCut && (
+          <>
+            <div class="am-small"><Photo photo={aboutCut} lang={lang} sizes="(min-width:1024px) 246px, 41vw" widths={[360, 600]} /></div>
             <div class="badge" aria-hidden="true">
               <svg class="ring" viewBox="0 0 100 100"><defs><path id="badge-path" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs><text><textPath href="#badge-path" textLength="248" lengthAdjust="spacing">{c.badge}</textPath></text></svg>
               <span class="badge-core"><Icon name="scissors" /></span>
             </div>
-          )}
-        </div>
-      )}
+          </>
+        )}
+      </div>
       <div class="reveal">
         <p class="eyebrow">{c.johnnyEyebrow}</p>
         <h2 class="h2" id="johnny-h">{c.johnnyH}</h2>

@@ -1,9 +1,27 @@
 ---
-// Founder portrait slot (P-johnny, image-plan §6.1). No photo of Johnny ships (board, 2026-12-09: he has
-// no good photo to share), so every portrait slot renders the PR monogram.
+import { Picture } from 'astro:assets';
+import portrait from '../assets/team/ai-founder-johnny-green.webp';
 import { business } from '../config/site';
-interface Props { lang: 'en' | 'es'; shape?: 'tall' | 'square'; class?: string }
-const { lang, shape = 'tall', class: cls } = Astro.props;
-const small = shape === 'square';
+import type { Lang } from '../data/routes';
+
+interface Props { lang: Lang; placement: 'home' | 'about' }
+const { lang, placement } = Astro.props;
+const hero = placement === 'about';
+const sizes = hero
+  ? '(min-width:1360px) 440px, (min-width:1024px) calc((100vw - 152px) * 4 / 11), min(320px, 100vw - 40px)'
+  : '(min-width:1360px) 492px, (min-width:1024px) calc(41vw - 66px), min(492px, 82vw)';
+const alt = lang === 'es'
+  ? `${business.owner} con gorra negra sobre un fondo verde`
+  : `${business.owner} in a black cap against a green background`;
 ---
-<div class:list={['monogram', { small }, cls]} role="img" aria-label={lang === 'es' ? `Monograma de ${business.name}` : `${business.name} monogram`}><b aria-hidden="true">PR</b><span class="rule" aria-hidden="true"></span><i aria-hidden="true">{business.owner}</i></div>
+<figure class="johnny-portrait">
+  <Picture src={portrait} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp"
+    width={640} widths={[320, 480, 640, 800, 1000, 1280]} sizes={sizes}
+    loading={hero ? 'eager' : 'lazy'} decoding="async" quality={75} />
+  <figcaption>{lang === 'es' ? 'Retrato con IA' : 'AI portrait'}</figcaption>
+</figure>
+
+<style>
+  .johnny-portrait{position:relative;overflow:hidden;border-radius:var(--r-media)}
+  figcaption{position:absolute;bottom:12px;left:16px;font-size:.75rem;font-weight:500;color:var(--bone);text-shadow:0 1px 4px #000}
+</style>

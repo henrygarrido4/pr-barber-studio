@@ -148,7 +148,7 @@ export function serviceNode(s: Service, lang: Lang) {
 export const serviceNodes = (ids: string[], lang: Lang) =>
   services.filter((s) => ids.includes(s.id)).map((s) => serviceNode(s, lang));
 
-/** Johnny as a Person. No `image`: no photo of him ships (board, 2026-12-09). */
+/** Keep the illustrated portrait out of Person metadata. */
 export function personJohnny() {
   return {
     '@type': 'Person',

@@ -59,7 +59,7 @@ const featurePhoto = photos.temple;
   schema={[personJohnny(), webPage('about', lang, c.title, c.desc, [abs('/#johnny'), BUSINESS_ID()]), breadcrumbList('about', lang)]}>
   <InnerHero lang={lang} routeKey="about" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo atmoName="ai-strop-still-life" withSide>
     <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn><InstagramLink lang={lang} button /></div>
-    <Portrait slot="side" lang={lang} />
+    <Portrait slot="side" lang={lang} placement="about" />
   </InnerHero>
 
   <section class="section surface-sand" aria-labelledby="how-h">
