@@ -26,6 +26,13 @@ Every image shipped by the site. Originals stay in `docs/images/` (copied, not m
 | tied-top-low-fade-hard-part.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | undercut-high-fade-tied-top.jpg | Owner photo (face tattoos: confirm consent specifically) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 
+## Studio branding
+
+| File | Source | Use |
+|---|---|---|
+| `src/assets/pr-barber-studio.png` | Original green badge from `PR-Barber-Studio-Green-09.png`, selected for the studio website and SQUIRE | Header, footer, PNG favicon, home screen icon and business metadata |
+| `public/favicon.svg` | Simplified barber pole and two stars from the green badge | Small browser tabs |
+
 ## Google Business Profile photos (src/assets/work/, src/assets/shop/)
 
 Source for every row: **the owner's Google Business Profile** (photo strip on the shop's Google listing), downloaded at full size (`=s2000`) on **2026-11-29 on board instruction** (task "Generate images"). Originals unchanged in `docs/images/google-business-profile/gNN.jpg`; URLs from its `source-urls.txt`. Crops: `site/scripts/crop-gbp.mjs` (full width, slot aspect ratio, no retouching); EXIF/GPS stripped (sharp writes no metadata).

@@ -22,7 +22,7 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
 <footer class="footer surface-dark">
   <div class="container">
     <div class="f-logo">
-      <a class="wordmark" href={routes.home[lang]}><span class="logo-mark" aria-hidden="true"><Icon name="scissors" /></span>{business.name}<svg class="flag" aria-hidden="true" focusable="false"><use href="#flag-pr" /></svg></a>
+      <a class="logo-mark" href={routes.home[lang]} aria-label={business.name}></a>
     </div>
     <div class="fgrid">
       <div class="fbrand">
@@ -62,10 +62,3 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
     </div>
   </div>
 </footer>
-<style>
-  /* The one-line wordmark is wider than a 320 px screen and would make the whole page scroll sideways.
-     Drop the scissors mark, as the header does on narrow phones. */
-  @media (max-width:359px) {
-    .f-logo .logo-mark { display: none; }
-  }
-</style>

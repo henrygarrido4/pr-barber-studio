@@ -69,7 +69,7 @@ One self-hosted variable WOFF2 file: Inter, latin subset (covers Spanish), prelo
 - **Container:** 1360 px wide with 40 px gutters, so content is 1280 px (the reference's width). Gutters are 20 px below 600 px and 32 px from 600 px.
 - **Section padding:** 64 px on phones, up to 120 px on desktop.
 - **Elevation:** flat. Cards have no shadow. Only floating UI (menu sheet, lightbox, skip link) is lifted.
-- **Motion** — The scissors close once on the home page as a gold line sweeps beneath the header. The opening photo settles into its frame while the headline rises. The booking button stays still. As visitors scroll, the line tracks their progress, the service cards rise in sequence, the badge turns and photos ease into focus. Hover keeps the 400 ms button fill and arrow slide, 4 px card lift and 1.06× photo zoom. Visitors who prefer reduced motion see the finished layout immediately.
+- **Motion** — A gold line sweeps beneath the header on the home page. The opening photo settles into its frame while the headline rises. The booking button stays still. As visitors scroll, the line tracks their progress, the service cards rise in sequence, the badge turns and photos ease into focus. Hover keeps the 400 ms button fill and arrow slide, 4 px card lift and 1.06× photo zoom. Visitors who prefer reduced motion see the finished layout immediately.
 
 ## 4. Components
 
@@ -82,7 +82,7 @@ Numbers match the references in [page-layouts.md](page-layouts.md) and [image-pl
 - **Inline Book** (`BookBtn variant="link"`): an underlined link at the end of a section's bottom line.
 
 ### 4.2 Header
-Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px tall after 24 px of scroll. On mobile it is solid and sticky, with an outlined menu button. The wordmark has a gold scissors mark, which drops below 380 px and between 1024 and 1279 px so the bar never wraps in Spanish. The phone number shows from 1480 px.
+Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px tall after 24 px of scroll. On mobile it is solid and sticky, with an outlined menu button. The round green badge, studio name and Puerto Rican flag stay together at all widths. The phone number shows from 1480 px.
 
 ### 4.3 Hero
 - **A, Home:** a full-bleed photo with the label, H1, lead, Book and See prices at the bottom left, when the menu shows prices, and a glass "Find the shop" card at the bottom right (address, Directions, Call, and hours once they are verified). The image choice is in §5.
@@ -117,7 +117,7 @@ Accordion cards (white on light, translucent on black), a chevron that flips, an
 Unchanged in behavior: Call, Directions and a gold Book pill.
 
 ### 4.12 Footer
-The wordmark between two hairlines, then Visit · Explore · Hours · Book, then a centered bar with the language switch, the SQUIRE note and copyright. Hours stays a disclosure on mobile.
+The green badge sits between two tapered gold rules above Visit · Explore · Hours · Book. A centered bar holds the language switch, SQUIRE note and copyright. Hours stays a disclosure on mobile.
 
 ### 4.13 Atmosphere fallback
 `.atmo-fallback` is ink with a faint gold glow, for any dark slot without a photo.

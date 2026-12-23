@@ -9,6 +9,7 @@ import { routes, crumbLabel, breadcrumbTrail, type Lang, type RouteKey } from '.
 import { services, type Service } from './services';
 import { menuItem } from '../i18n/ui';
 import { photos } from './photos';
+import { studioLogo } from './brand';
 
 export const abs = (path: string) => new URL(path, SITE_URL).href;
 // One set of canonical alternates for the HTML head and XML sitemap.
@@ -38,6 +39,7 @@ export function businessNode(imageUrl?: string) {
     '@id': BUSINESS_ID(),
     name: business.name,
     url: abs('/'),
+    logo: abs(studioLogo.src),
     paymentAccepted: paymentMethods,
   };
   if (imageUrl) node.image = imageUrl;
