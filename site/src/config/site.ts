@@ -64,7 +64,7 @@ const mapsPin = { cid: '11313308101127217153', placeId: 'ChIJgcdQuHC1QIYRAaA8Csf
 export const business = {
   name: 'PR Barber Studio',
   owner: 'Johnny Cuevas',
-  instagram: 'https://www.instagram.com/johnny_barberpr/',
+  instagram: 'https://www.instagram.com/johnnythebarberpr/',
   languages: ['English', 'Spanish'],
   // The shop serves the Houston area. Mail and directions use its Humble address.
   serviceArea: 'Houston',
