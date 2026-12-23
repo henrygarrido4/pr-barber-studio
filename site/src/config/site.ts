@@ -192,7 +192,8 @@ export function directionsUrl(): string {
  * Show the existing shop pin instead of geocoding the building or the postal city.
  */
 export function mapEmbedUrl(lang: 'en' | 'es'): string {
-  return `https://www.google.com/maps?cid=${mapsPin.cid}&hl=${lang}&z=16&output=embed`;
+  const locale = lang === 'es' ? 'es-419' : 'en';
+  return `https://www.google.com/maps?cid=${mapsPin.cid}&hl=${locale}&z=16&output=embed`;
 }
 
 /** Google's documented "write a review" link for the place (opens the star dialog). */
