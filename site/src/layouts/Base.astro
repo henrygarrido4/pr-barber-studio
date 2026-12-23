@@ -44,6 +44,9 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
+    {indexable && isHome && lang === 'en' && (
+      <meta name="google-site-verification" content="d9vBClobYGDuO0OKFQND4Wuw5ncrSV2abiCknkt8kpo" />
+    )}
     {!notFound && <link rel="canonical" href={canonical} />}
     {published && alternates(routeKey).map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
