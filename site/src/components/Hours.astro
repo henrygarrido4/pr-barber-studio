@@ -1,23 +1,19 @@
 ---
 import { hours, hoursVerified, holidayHours, PREVIEW_MODE } from '../config/site';
-import { formatTime } from '../i18n/hours';
+import { formatDayHours } from '../i18n/hours';
 import { t } from '../i18n/ui';
 import Star from './Star.astro';
 interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const u = t(lang);
-const fmt = (hm: string) => formatTime(hm, lang);
-const days = (Object.keys(hours) as (keyof typeof hours)[]).map((d) => {
-  const v = hours[d];
-  return { label: u.days[d], value: v === null ? null : v === 'closed' ? u.closed : `${fmt(v.opens)} – ${fmt(v.closes)}` };
-});
+const days = (Object.keys(hours) as (keyof typeof hours)[]).map((d) => ({
+  day: d, label: u.days[d], value: formatDayHours(hours[d], lang),
+}));
 const holidayDate = new Intl.DateTimeFormat(lang === 'es' ? 'es-US' : 'en-US',
   { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const exceptions = holidayHours.map(({ date, hours: v }) => ({
   date, label: holidayDate.format(new Date(date)),
-  value: v === 'closed' ? u.closed : v === 'open'
-    ? (lang === 'es' ? 'Abierto · Llama antes' : 'Open · Call for hours')
-    : `${fmt(v.opens)} – ${fmt(v.closes)}`,
+  value: formatDayHours(v, lang),
 }));
 const visible = hoursVerified || PREVIEW_MODE;
 ---
@@ -26,10 +22,10 @@ const visible = hoursVerified || PREVIEW_MODE;
     <caption class="sr-only">{u.hoursCaption}</caption>
     <tbody>
       {days.map((d) => (
-        <tr>
+        <tr data-day={hoursVerified && d.value ? d.day : undefined}>
           <th scope="row">{d.label}</th>
           <td class="lead-cell" aria-hidden="true"><span></span></td>
-          <td>{d.value ?? u.ownerHours}<Star lang={lang} on={d.value === null || !hoursVerified} /></td>
+          <td data-hours-value>{d.value ?? u.ownerHours}<Star lang={lang} on={d.value === null || !hoursVerified} /></td>
         </tr>
       ))}
     </tbody>
@@ -37,10 +33,10 @@ const visible = hoursVerified || PREVIEW_MODE;
       <tbody class="holidays" data-holiday-end={exceptions.at(-1)?.date}>
         <tr><th colspan="3" scope="rowgroup">{lang === 'es' ? 'Días festivos' : 'Holiday hours'} · 2026–27</th></tr>
         {exceptions.map((day) => (
-          <tr>
+          <tr data-day={day.date}>
             <th scope="row"><time datetime={day.date}>{day.label}</time></th>
             <td class="lead-cell" aria-hidden="true"><span></span></td>
-            <td>{day.value}</td>
+            <td data-hours-value>{day.value}</td>
           </tr>
         ))}
       </tbody>

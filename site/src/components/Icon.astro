@@ -2,4 +2,11 @@
 interface Props { name: string; class?: string }
 const { name, class: cls = '' } = Astro.props;
 ---
-<svg class:list={['icon', cls]} aria-hidden="true" focusable="false"><use href={`#i-${name}`} /></svg>
+{name === 'shears' ? (
+  <svg class:list={['icon', 'shears', cls]} viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+    <g><circle cx="7" cy="21" r="3.5"/><path d="M9.6 18.6 23 3c.4 2.1-.4 4.3-2 6L16 14"/></g>
+    <g><circle cx="21" cy="21" r="3.5"/><path d="M18.4 18.6 5 3c-.4 2.1.4 4.3 2 6l4.7 5.2M24 22.6l2 1"/></g>
+  </svg>
+) : (
+  <svg class:list={['icon', cls]} aria-hidden="true" focusable="false"><use href={`#i-${name}`} /></svg>
+)}

@@ -26,6 +26,7 @@ const ai = byName(import.meta.glob<ImageMetadata>('../assets/ai/*.{avif,webp,png
 
 /** Exact AI atmosphere file names (image-prompts.md §1–§5b), without extension. */
 export type AtmoName =
+  | 'ai-hero-chair'
   | 'ai-hero-tools-desktop'
   | 'ai-hero-tools-mobile'
   | 'ai-texture-leather-walnut'

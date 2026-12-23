@@ -11,7 +11,6 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
 
-# Fingerprinted build assets (content hash in the file name): cache for a year. Pages keep the host default
-# so a deploy shows at once.
+# Fingerprinted assets can stay cached for a year. The build adds a 30-second rule for each page.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

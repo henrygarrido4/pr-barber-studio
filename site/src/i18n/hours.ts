@@ -1,4 +1,4 @@
-import { hours, hoursVerified } from '../config/site';
+import { hours, hoursVerified, type DayHours } from '../config/site';
 import type { Lang } from '../data/routes';
 import { t } from './ui';
 
@@ -7,6 +7,14 @@ export function formatTime(hm: string, lang: Lang): string {
   const time = String(h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '');
   if (lang === 'es') return `${time} ${h < 12 ? 'a. m.' : 'p. m.'}`;
   return `${time} ${h < 12 ? 'AM' : 'PM'}`;
+}
+
+/** Shared by the weekly schedule and the shop-local hours shown on Home. */
+export function formatDayHours(day: DayHours | 'open', lang: Lang): string | null {
+  if (day === null) return null;
+  if (day === 'closed') return t(lang).closed;
+  if (day === 'open') return lang === 'es' ? 'Abierto · Llama antes' : 'Open · Call for hours';
+  return `${formatTime(day.opens, lang)} – ${formatTime(day.closes, lang)}`;
 }
 
 /** Group days with the same hours, even when a shorter day splits the week. */

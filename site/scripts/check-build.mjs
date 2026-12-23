@@ -4,7 +4,7 @@
 // own JS > 60 KB gzip, more than 2 font files, any iframe except the lazy Google Maps embed (MapEmbed.astro),
 // a page without a sized og:image + alt, tag scripts in markup, and analytics config in a build that may not load tags.
 import { checkSearchMetadata } from './check-seo.mjs';
-import { defaultOrigin } from '../src/config/origin.mjs';
+import { defaultOrigin, pageCacheSeconds } from '../src/config/origin.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -69,6 +69,9 @@ for (const [p] of pages) {
 }
 
 for (const [p, lang, en, es] of pages) {
+  if (!headers.includes(`\n${p}\n  Cache-Control: public, max-age=${pageCacheSeconds}, must-revalidate\n`)) {
+    errors.push(`${p}: missing the short HTML cache window used for navigation prefetch`);
+  }
   if (!fs.existsSync(fileFor(p))) continue;
   const html = read(p);
   const images = html.match(/<img\b[^>]*>/g) ?? [];

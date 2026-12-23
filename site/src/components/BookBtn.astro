@@ -1,6 +1,6 @@
 ---
 // Book on SQUIRE button.
-// - "solid" (default): gold pill with the white arrow circle (design-system "Primary button").
+// - "solid" (default): a prominent booking link with an outbound arrow.
 // - "sm": compact row/card link; the visible text is "Book"/"Reservar" + a small gold arrow circle and the
 //   full existing label stays in an .sr-only span (same accessible name, same data-event).
 // - "link": inline underlined text link for a section's bottom line.
@@ -13,8 +13,6 @@ interface Props {
   location: 'header' | 'hero' | 'service' | 'footer' | 'booking_page' | 'sticky';
   class?: string;
   id?: string;
-  /** Kept for call-site compatibility: every solid button now carries the arrow circle. */
-  arrow?: boolean;
   variant?: 'solid' | 'sm' | 'link';
 }
 const { service = 'general', location, class: cls = '', id, variant = 'solid' } = Astro.props;
@@ -31,5 +29,5 @@ const short = lang === 'es' ? 'Reservar' : 'Book';
 ) : variant === 'link' ? (
   <a id={id} class:list={['book-link', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid} set:html={label} />
 ) : (
-  <a id={id} class:list={['btn btn-book', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span set:html={label} /></a>
+  <a id={id} class:list={['btn btn-book', cls]} href={href} data-event="squire_booking_click" data-cta-location={location} data-service-id={sid}><span set:html={label} /><Icon name="arrow-ne" /></a>
 )}

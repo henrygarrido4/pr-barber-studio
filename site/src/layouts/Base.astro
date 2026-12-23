@@ -1,11 +1,14 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
+import '../styles/navigation.css';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import frauncesUrl from '@fontsource/fraunces/files/fraunces-latin-500-italic.woff2?url';
 import { NOINDEX, business, analyticsConfig } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
 import { abs, alternates, graph } from '../data/schema';
 import { socialImage, type SocialImage } from '../data/images';
-import { small, medium, studioLogo, touchIcon, tabIcon } from '../data/brand';
+import { medium, touchIcon, tabIcon } from '../data/brand';
 import { shopInterior } from '../data/photos';
 import { t } from '../i18n/ui';
 import Icons from '../components/Icons.astro';
@@ -31,17 +34,45 @@ const og = Astro.props.ogImage ?? await socialImage(shopInterior.src, shopInteri
 const analytics = notFound ? null : analyticsConfig();
 const u = t(lang);
 const isHome = routeKey === 'home';
+const accentInHero = !notFound && !['gallery', 'faq', 'privacy', 'reviews'].includes(routeKey);
 const canonical = abs(routes[routeKey][lang]);
 const published = isPublished(routeKey) && !notFound;
 const indexable = published && !NOINDEX;
 const robots = indexable ? 'index, follow' : 'noindex, nofollow, noimageindex';
-const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format("woff2")}`;
+const fontFace = `
+  @font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${interUrl}) format("woff2")}
+  @font-face{font-family:Fraunces;font-style:italic;font-display:swap;font-weight:500;src:url(${frauncesUrl}) format("woff2")}
+`;
 ---
 <!doctype html>
 <html lang={lang === 'en' ? 'en-US' : 'es-US'} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Both documents must opt in before the browser's first paint. -->
+    <style is:inline>
+      @media screen and (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto }
+      }
+    </style>
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      if (!('CSSViewTransitionRule' in window) && document.referrer.startsWith(location.origin + '/')) {
+        document.documentElement.dataset.navigation = 'enter';
+      }
+      // Let the browser own navigation, scroll restoration and the Back gesture.
+      window.addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition) return;
+        const nav = 'navigation' in window ? window.navigation.activation : null;
+        const from = nav?.from;
+        const previous = from?.url && new URL(from.url).pathname;
+        const language = previous && previous.startsWith('/es/') !== location.pathname.startsWith('/es/');
+        const back = nav?.navigationType === 'traverse'
+          ? from?.index > nav.entry?.index
+          : location.pathname === '/' || location.pathname === '/es/';
+        document.documentElement.dataset.navigation = language ? 'language' : back ? 'back' : 'forward';
+      });
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -52,12 +83,14 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     {published && alternates(routeKey).map(({ hreflang, href }) => (
       <link rel="alternate" hreflang={hreflang} href={href} />
     ))}
-    <meta name="theme-color" content="#181818" />
+    <meta name="theme-color" content="#0a211b" />
     <link rel="icon" type="image/png" sizes="48x48" href={tabIcon.src} />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=green" />
     <link rel="apple-touch-icon" sizes="180x180" href={touchIcon.src} />
     {indexable && <link rel="sitemap" href="/sitemap.xml" />}
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    {accentInHero && <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />}
+    <link rel="preload" href={medium.src} as="image" fetchpriority="low" />
     <style is:inline set:html={fontFace} />
     {!notFound && <>
       <meta property="og:type" content="website" />
@@ -78,12 +111,10 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
       <meta name="twitter:image:alt" content={og.alt} />
     </>}
     <slot name="head" />
-    <script is:inline>document.documentElement.classList.remove('no-js')</script>
-    {schema.length > 0 && <JsonLd data={graph(...schema)} />}
     {analytics && <script is:inline type="application/json" id="analytics-config" set:html={JSON.stringify(analytics)} />}
   </head>
   <body class:list={[{ 'is-home': isHome }]} data-lang={lang} data-page={routeKey}
-    style={{ '--logo-sm': `url("${small.src}")`, '--logo-md': `url("${medium.src}")`, '--logo-lg': `url("${studioLogo.src}")` }}>
+    style={{ '--logo-md': `url("${medium.src}")` }}>
     <a class="skip" href="#main">{u.skip}</a>
     <Icons />
     <Header lang={lang} routeKey={routeKey} />
@@ -93,6 +124,7 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     <Footer lang={lang} routeKey={routeKey} />
     <StickyBar lang={lang} bookPage={routeKey === 'book'} />
     {!notFound && <CookieChoices lang={lang} />}
+    {schema.length > 0 && <JsonLd data={graph(...schema)} />}
     <script>
       import '../scripts/site.ts';
     </script>

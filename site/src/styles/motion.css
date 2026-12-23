@@ -1,0 +1,135 @@
+/* Motion stays optional. The page and every control start in their usable state. */
+:where(a,button,summary) { -webkit-tap-highlight-color:rgb(205 167 102/.18) }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Opening sequence. The booking links never wait for a reveal. */
+  .hero-media img,.inner-hero > picture img { animation:settle 1350ms cubic-bezier(.16,.76,.25,1) }
+  @keyframes settle { from { transform:scale(1.065) } }
+  .hero h1 span,.hero h1 em,.inner-hero h1 {
+    display:block;
+    animation:headline 720ms var(--ease-out) backwards;
+  }
+  .hero h1 em { animation-delay:105ms }
+  @keyframes headline {
+    from { opacity:.12; translate:0 .35em; clip-path:inset(0 -.2em 76% -.2em) }
+    to { opacity:1; translate:none; clip-path:inset(-.18em -.2em -.24em -.2em) }
+  }
+  :is(.hero,.inner-hero) .eyebrow { animation:arrive 470ms var(--ease-out); --lift:8px }
+  :is(.hero,.inner-hero) .lead { animation:arrive 560ms 145ms var(--ease-out) backwards; --lift:12px }
+  .trust-strip,.inner-hero .hero-side { animation:arrive 620ms 200ms var(--ease-out) backwards; --lift:14px }
+  .cut-preview { animation:arrive 560ms 270ms var(--ease-out) backwards; --lift:10px }
+  .prints span { animation:fan 720ms 295ms var(--ease-out) backwards }
+  .prints span:first-child { --offset:38%; --turn:9deg }
+  .prints span:last-child { --offset:-38%; --turn:-9deg }
+  @keyframes fan {
+    from { translate:var(--offset,0%) 6px; rotate:var(--turn,0deg); scale:.89 }
+  }
+
+  /* Each half of the studio scissors pivots at the same pin. */
+  .shears { overflow:visible }
+  .shears g { transform-origin:14px 14px; --snip:-16deg; transition:rotate var(--dur-2) var(--ease-out) }
+  .shears g + g { --snip:16deg }
+  .hero .shears g { animation:cut 540ms 350ms var(--ease-in-out) }
+  .arriving .badge-core .shears g { animation:cut 520ms 320ms var(--ease-in-out) }
+  @keyframes cut {
+    0%,100% { rotate:0deg }
+    36% { rotate:var(--snip) }
+    68% { rotate:0deg }
+    84% { rotate:calc(var(--snip) * .55) }
+  }
+
+  /* Trigger once at the viewport edge. Separate translate and transform keep hover independent. */
+  .arriving:not(:focus-within) {
+    animation:arrive var(--dur-reveal) var(--stagger,0ms) var(--ease-out) backwards;
+  }
+  @keyframes arrive {
+    from { opacity:.2; translate:0 var(--lift,22px) }
+    to { opacity:1; translate:none }
+  }
+  .work.arriving,.faq details.arriving,.plist tr.arriving { --lift:14px; --dur-reveal:480ms }
+  .arriving .am-small { animation:arrive 700ms 110ms var(--ease-out) backwards; --lift:34px }
+  .arriving .disc img,.arriving .svc-photo img,.work.arriving img { animation:settle 880ms var(--ease-out) }
+  @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%) {
+    .hero-stage { view-timeline-name:--hero }
+    .hero-media picture {
+      animation:depth auto linear both; animation-timeline:--hero;
+      animation-range:exit 0% exit 100%;
+    }
+    @keyframes depth { from { translate:none } to { translate:0 9% } }
+    .badge svg.ring { animation:turn auto linear both; animation-timeline:view() }
+    @keyframes turn { from { rotate:-44deg } to { rotate:44deg } }
+  }
+
+  /* The sheet follows the finger. Releasing restores the ordinary open or closed transition. */
+  .sheet.open[data-dragging] { transition:none; transform:translate3d(var(--drag-x),0,0) }
+  .sheet-backdrop.open[data-dragging] { transition:none; opacity:var(--drag-opacity) }
+  .sheet.open .sheet-nav a { animation:menu-in 370ms var(--ease-out) backwards }
+  .sheet-nav a:nth-child(2) { animation-delay:44ms }
+  .sheet-nav a:nth-child(3) { animation-delay:88ms }
+  .sheet-nav a:nth-child(4) { animation-delay:132ms }
+  .sheet-nav a:nth-child(5) { animation-delay:176ms }
+  @keyframes menu-in { from { opacity:.12; translate:22px 0 } }
+  .sheet.open .sheet-top button .icon { animation:twist 420ms var(--ease-out) }
+  @keyframes twist { from { rotate:-70deg; scale:.7 } }
+  .sticky.show:not(.kb) .act .icon { animation:arrive 350ms 70ms var(--ease-out) backwards; --lift:6px }
+  .sticky.show:not(.kb) .act:nth-child(2) .icon { animation-delay:110ms }
+  #cookie-dialog[open] { animation:arrive 300ms var(--ease-out); --lift:14px }
+  #cookie-dialog[open]::backdrop { animation:lb-in 230ms ease-out }
+
+  /* Do not paint the native tap rectangle over the sliding menu or pressed controls. */
+  .menu-btn,.btn,.lb-btn,.rc-btn,.cut-preview,.fchip,.svc-card,.sticky .act,[data-strip-controls] button,
+  .sheet-nav a,.faq summary,.work-link,.info-item {
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sheet-nav a:active,.menu-btn:active { color:var(--gold); background-color:rgb(255 255 255/.07) }
+  .faq .pm { transition:scale 180ms var(--ease-out),background-color var(--dur-2),color var(--dur-2) }
+  .faq summary:active .pm { scale:.84 }
+  .info-item:active { color:var(--accent) }
+  /* Feedback for touch, keyboard and pointer. */
+  .menu-btn,.lang,.fchip,.rc-btn,.lb-btn,.sticky .act,.call-box .ci,.cut-preview {
+    transition:scale 200ms var(--ease-out),color var(--dur-2),background-color var(--dur-2),border-color var(--dur-2),opacity var(--dur-2);
+  }
+  :is(.menu-btn,.lang,.fchip,.lb-btn,.call-box .ci,.sticky .act,.cut-preview):active,
+  :is(.rc-btn,[data-strip-controls] button)[aria-disabled=false]:active { scale:.95 }
+  .svc-card { transition:scale 200ms var(--ease-out),transform var(--dur-3) var(--ease-out),border-color var(--dur-2),background-color var(--dur-2) }
+  .svc-card:active { scale:.985 }
+  .svc-photo img { transition-duration:650ms }
+  .btn-book { isolation:isolate; position:relative; overflow:hidden }
+  .btn-book::before {
+    content:""; position:absolute; z-index:-1; inset:-10% -5%; pointer-events:none;
+    background:linear-gradient(115deg,transparent 25%,rgb(255 252 211/.62) 50%,transparent 75%);
+    translate:-90% 0;
+  }
+  .btn-book:focus-visible::before,.btn-book:active::before { animation:polish 580ms var(--ease-out) }
+  @keyframes polish { to { translate:90% 0 } }
+  .info-item .icon,.menu-btn .icon,.lang .icon,.work .ph > .icon,
+  .rc-btn .icon,.lb-btn .icon,[data-strip-controls] .icon,.sticky .icon {
+    transition:translate 300ms var(--ease-out),rotate 350ms var(--ease-out),scale 300ms var(--ease-out),background-color 250ms,color 250ms;
+  }
+  .info-item:active .icon,.sticky .act:active .icon { scale:.9 }
+  .work-link:focus-visible .ph > .icon { background:var(--gold); color:var(--ink) }
+  .logo-mark { transition:transform var(--dur-3) var(--ease-out) }
+  @media (hover:hover) and (pointer:fine) {
+    .wordmark:hover .logo-mark,.f-logo .logo-mark:hover { transform:rotate(-6deg) scale(1.05) }
+    .hero .eyebrow:hover::after { transform:scaleX(1.28) }
+    .hero .eyebrow:hover .shears g { rotate:var(--snip) }
+    .btn-book:hover::before { animation:polish 650ms var(--ease-out) }
+    .info-item:hover .icon { translate:0 -3px }
+    .info-item:hover .icon,.call-box:hover .ci { rotate:-8deg }
+    .info-address:hover .icon { rotate:0deg }
+    .svc-card:hover { transform:translateY(-5px) }
+    .work-link:hover .ph > .icon { background:var(--gold); color:var(--ink); scale:1.1 }
+    .menu-btn:hover .icon,.lang:hover .icon { rotate:-10deg }
+    :is(.rc-prev,[data-strip-prev],.lb-prev):hover:not([aria-disabled=true]) .icon { translate:-3px 0 }
+    :is([data-carousel-next],[data-strip-next],.lb-next):hover:not([aria-disabled=true]) .icon { translate:3px 0 }
+    [data-lb-close]:hover .icon { rotate:90deg }
+  }
+}
+
+/* The preference can change while a page is open. Never depend on an animation for visibility. */
+@media (prefers-reduced-motion:reduce) {
+  :root { --dur-1:0ms; --dur-2:0ms; --dur-3:0ms; --dur-reveal:0ms }
+  html { scroll-behavior:auto }
+  *,*::before,*::after { transition:none!important; animation:none!important }
+  .work-link:hover img,.work-link:active img,.card:hover,.svc-card:hover,.btn:hover .icon { transform:none!important }
+}

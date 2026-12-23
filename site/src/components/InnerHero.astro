@@ -4,6 +4,8 @@
 // real shop interior (Google Business Profile g02, no people, cleared for production in PROVENANCE.md).
 import { getImage } from 'astro:assets';
 import Breadcrumbs from './Breadcrumbs.astro';
+import HeadlineText from './HeadlineText.astro';
+import { business } from '../config/site';
 import AtmoImg from './AtmoImg.astro';
 import { atmo as atmoFile, type AtmoName } from '../data/images';
 import { shopInterior } from '../data/photos';
@@ -30,7 +32,7 @@ const bgLarge = hasAi ? undefined : await getImage({ src: shopInterior.src, widt
   <div class="container">
     <div>
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1 id="page-h1">{title}</h1>
+      <h1 id="page-h1"><HeadlineText text={title} accent={routeKey === 'about' ? business.owner : business.address.city} /></h1>
       {crumbs && <Breadcrumbs lang={lang} routeKey={routeKey} />}
       <slot name="chips" />
       {lead && <p class="lead">{lead}</p>}

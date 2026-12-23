@@ -1,5 +1,5 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BookBtn from '../components/BookBtn.astro';
 import CallLink from '../components/CallLink.astro';
@@ -10,6 +10,7 @@ import Portrait from '../components/Portrait.astro';
 import PhotoSoon from '../components/PhotoSoon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import WorkFigure from '../components/WorkFigure.astro';
+import WorkStripControls from '../components/WorkStripControls.astro';
 import Hours from '../components/Hours.astro';
 import Faq, { type FaqItem } from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -37,21 +38,20 @@ const r = (k: keyof typeof routes) => routes[k][lang];
 const en = lang === 'en';
 
 const { serviceArea } = business;
-const { city, region, street, suite } = business.address;
+const { city, region } = business.address;
 const location = `${city}, ${region}`;
 const [l1, l2] = addressLines();
-const eyebrow = street.verified ? (suite.verified ? l1 : street.value) : business.name;
 const badge = `${business.name} • ${location} • `;
 const c = en ? {
   title: `Barbershop in ${location} – ${serviceArea} Area | ${business.name}`,
   desc: `Visit ${business.name} in ${city} for fades, men’s haircuts, beard trims and kids’ cuts. Compare prices, see Johnny’s work and book on SQUIRE.`,
-  eyebrow, h1: `Barbershop in ${location}`,
+  eyebrow: `Cuts by ${business.owner}`, h1: 'Barbershop in',
   lead: `Men’s cuts, fades, beard trims and kids’ haircuts in the ${serviceArea} area. Johnny speaks English and Spanish.`,
   seePrices: 'See prices',
-  trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
+  trustLabel: 'Ratings', squireCount: (n: number) => `${n}+ reviews`,
   workEyebrow: 'Gallery', workH: 'Haircuts and beard styles', workIntro: 'Every cut shown here is by Johnny Cuevas. Bring a photo of your favorite to your appointment.',
   seeGallery: 'See all photos →',
-  svcEyebrow: 'Services', svcH: 'What kind of cut do you want?',
+  svcEyebrow: 'Services', svcH: 'Choose your cut',
   priceEyebrow: 'Menu', priceH: 'Service prices', priceIntro: 'Compare SQUIRE and in-shop prices. Call Johnny to check availability.',
   kidsEyebrow: 'Family visits', kidsH: 'Haircuts for kids',
   kidsText: visit.family,
@@ -72,25 +72,25 @@ const c = en ? {
     { icon: 'clipper', h: 'Tell Johnny how you like your cut', p: visit.languages },
     { icon: 'calendar', h: 'Planning a visit?', p: visit.appointments },
   ],
-  svcIntro: 'Start with the style you want or see options for a family visit.',
+  svcIntro: 'Compare styles, prices and options for a family visit.',
   svcDesc: {
     haircuts: 'See cuts with texture on top or a shorter finish at the neck.',
     fades: 'Compare low fades, skin fades and tapers.',
     haircutBeard: 'Plan your cut around the beard length and shape you want.',
     kids: 'Plan a haircut for your child or a visit for two.',
   },
-  viewDetails: 'View details', svcLine: 'Looking for a line-up or eyebrow service?', svcLink: 'See the full menu.',
-  kidsCall: 'Call the shop',
+  svcLine: 'Looking for a line-up or eyebrow service?', svcLink: 'See the full menu.',
+  callShop: 'Call the shop',
 } : {
   title: `Barbería en ${city}, área de ${serviceArea} | ${business.name}`,
   desc: `Johnny hace cortes para hombre y niño, degradados y arreglos de barba en ${business.name}, ${city}. Consulta precios, mira fotos y reserva en SQUIRE.`,
-  eyebrow, h1: `Barbería en ${location}`,
+  eyebrow: `Cortes de ${business.owner}`, h1: 'Barbería en',
   lead: `Cortes para hombre y niño, degradados y arreglo de barba en el área de ${serviceArea}. Johnny habla español e inglés.`,
   seePrices: 'Ver precios',
-  trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `${n}+ opiniones`, onGoogle: 'en Google',
+  trustLabel: 'Calificaciones', squireCount: (n: number) => `${n}+ opiniones`,
   workEyebrow: 'Galería', workH: 'Cortes y estilos de barba', workIntro: 'Todos los cortes que ves aquí son de Johnny Cuevas. Trae la foto de tu favorito a la cita.',
   seeGallery: 'Ver todas las fotos →',
-  svcEyebrow: 'Servicios', svcH: '¿Qué tipo de corte buscas?',
+  svcEyebrow: 'Servicios', svcH: 'Elige tu corte',
   priceEyebrow: 'Menú', priceH: 'Precios de los servicios', priceIntro: 'Compara los precios de SQUIRE y de la barbería. Llama a Johnny para consultar disponibilidad.',
   kidsEyebrow: 'Visitas en familia', kidsH: 'Cortes para niños',
   kidsText: visit.family,
@@ -111,15 +111,15 @@ const c = en ? {
     { icon: 'clipper', h: 'Cuéntale a Johnny cómo te gusta el corte', p: visit.languages },
     { icon: 'calendar', h: '¿Quieres una cita?', p: visit.appointments },
   ],
-  svcIntro: 'Busca el estilo que te gusta o consulta las opciones para venir en familia.',
+  svcIntro: 'Compara estilos, precios y opciones para venir en familia.',
   svcDesc: {
     haircuts: 'Mira cortes con textura arriba o con la nuca más corta.',
     fades: 'Compara degradados bajos, a piel y tapers.',
     haircutBeard: 'Piensa en el largo y la forma que quieres darle a tu barba.',
     kids: 'Planea un corte para tu hijo o una visita para los dos.',
   },
-  viewDetails: 'Ver detalles', svcLine: '¿Buscas un delineado o un arreglo de cejas?', svcLink: 'Ver todos los servicios.',
-  kidsCall: 'Llama a la barbería',
+  svcLine: '¿Buscas un delineado o un arreglo de cejas?', svcLink: 'Ver todos los servicios.',
+  callShop: 'Llama a la barbería',
 };
 
 const faq: FaqItem[] = en ? [
@@ -134,27 +134,20 @@ const faq: FaqItem[] = en ? [
   { q: '¿Necesito cita?', a: visit.appointments },
 ];
 
-// Hero: AI still life of barber tools (image-plan §5 `A-hero-bg`, board 2026-12-09), decorative only (alt=""),
-// art-directed: square file from 1024 px, tall file below. Without the files, the shop interior.
-const heroDesk = atmo('ai-hero-tools-desktop');
-const heroMob = atmo('ai-hero-tools-mobile');
-const heroArt = heroDesk && heroMob ? {
-  desk: await getImage({ src: heroDesk, format: 'webp', widths: [960, 1280, 1600].filter((w) => w <= heroDesk.width), quality: 62 }),
-  mob: await getImage({ src: heroMob, format: 'webp', widths: [480, 720, 960].filter((w) => w <= heroMob.width), quality: 62 }),
-} : null;
+const heroArt = atmo('ai-hero-chair');
+const heroImage = heroArt ?? shopInterior.src;
 const og = await socialImage(shopInterior.src, shopInterior.alt[lang]);
 const schemaImg = await shopSchemaImage();
 // Hero trust strip: public star ratings as visible text only (no Review/AggregateRating schema).
 const sq = ratings.squire.value, gg = ratings.google.value;
 const trust = [
-  show(ratings.squire) ? { text: `${sq.rating} ${c.onSquire} · ${c.squireCount(sq.reviewsAtLeast)}`, star: !ratings.squire.verified } : null,
-  show(ratings.google) ? { text: `${gg.rating} ${c.onGoogle}`, star: !ratings.google.verified } : null,
+  show(ratings.squire) ? { rating: sq.rating, source: 'SQUIRE', count: c.squireCount(sq.reviewsAtLeast), star: !ratings.squire.verified } : null,
+  show(ratings.google) ? { rating: gg.rating, source: 'Google', count: null, star: !ratings.google.verified } : null,
 ].filter((t) => !!t);
 
 const aboutCut = pick('fringe')[0];
+const samples = pick('lowTaper', 'tied', 'skinBeard');
 
-// Services corner accent: AI cutout of tools (image-plan §5 `A-corner`), decorative only. Desktop only (CSS).
-const toolsCorner = atmo('ai-tools-corner');
 const strip = pick('skinBeard', 'midCrop', 'lowTaper', 'tied', 'cross', 'mohawk', 'textMid', 'temple');
 const kidsPhoto = pick('kidsTaper', 'kidsZig')[0];
 // Home band: Google first, then SQUIRE (each card names its platform; counts are never merged).
@@ -165,10 +158,10 @@ const showReviews = homeReviews.length > 0 || PREVIEW_MODE;
 const showPrices = ['hair_cut', 'haircut_beard_lineup', 'haircut_beard_shapeup'].some((id) => show(svc(id)));
 const hc = svc('hair_cut'), kc = svc('kids_cutz');
 const cards = [
-  { k: 'haircuts', icon: 'scissors', meta: show(hc) ? priceLabel(hc, lang) : '', star: !hc.verified },
-  { k: 'fades', icon: 'clipper', meta: '', star: false },
-  { k: 'haircutBeard', icon: 'beard', meta: en ? 'Hot towel and razor finish' : 'Toalla caliente y acabado con navaja', star: false },
-  { k: 'kids', icon: 'kid', meta: show(kc) ? priceLabel(kc, lang) : '', star: !kc.verified },
+  { k: 'haircuts', photo: pick('textCrop')[0], meta: show(hc) ? priceLabel(hc, lang) : '', star: !hc.verified },
+  { k: 'fades', photo: pick('cropTaper')[0], meta: '', star: false },
+  { k: 'haircutBeard', photo: pick('taperBeard')[0], meta: en ? 'Hot towel and razor finish' : 'Toalla caliente y acabado con navaja', star: false },
+  { k: 'kids', photo: pick('kidsZig')[0], meta: show(kc) ? priceLabel(kc, lang) : '', star: !kc.verified },
 ] as const;
 const svcLabel = { haircuts: en ? 'Haircuts' : 'Cortes', fades: en ? 'Fades' : 'Degradados', haircutBeard: en ? 'Haircut + beard' : 'Corte y barba', kids: en ? 'Kids & family' : 'Niños y familia' };
 const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
@@ -176,46 +169,74 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
 <Base lang={lang} routeKey="home" title={c.title} description={c.desc} ogImage={og}
   schema={[businessNode(schemaImg && abs(schemaImg)), webPage('home', lang, c.title, c.desc), faqPage('home', lang, faq)]}>
 
-  <!-- 1 Hero: full-bleed photo, copy bottom-left, "find the shop" glass card bottom-right -->
-  <section class:list={['hero', { 'hero--tools': heroArt }]} aria-labelledby="page-h1">
-    <figure class="hero-media">
-      {heroArt ? (
+  <!-- 1 Hero and shop details -->
+  <section class="hero surface-dark" aria-labelledby="page-h1">
+    <div class="hero-stage">
+      <figure class="hero-media">
         <picture>
-          <source media="(min-width:1024px)" srcset={heroArt.desk.srcSet.attribute} sizes="62vw" type="image/webp" />
-          <img src={heroArt.mob.src} srcset={heroArt.mob.srcSet.attribute} sizes="100vw" width={heroArt.mob.attributes.width} height={heroArt.mob.attributes.height}
-            alt="" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 40%" />
+          <Image src={heroImage} format="webp"
+            widths={[640, 960, 1280, 1672].filter(w => w <= heroImage.width)}
+            sizes="100vw" alt={heroArt ? '' : shopInterior.alt[lang]}
+            loading="eager" decoding="sync" fetchpriority="high" quality={55} />
         </picture>
-      ) : (
-        <Picture src={shopInterior.src} formats={['avif', 'webp']} widths={[...[480, 720, 960, 1280].filter((w) => w < shopInterior.src.width), shopInterior.src.width]}
-          sizes="(min-width:1024px) 62vw, 100vw" fallbackFormat="jpg" alt={shopInterior.alt[lang]} loading="eager" decoding="sync" fetchpriority="high" quality={62}
-          style="object-position:50% 55%" />
-      )}
-    </figure>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">{c.eyebrow}</p>
-        <h1 id="page-h1">{c.h1}</h1>
-        <p class="lead">{c.lead}</p>
-        <div class="hero-ctas">
-          <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
-          {showPrices && <a class="btn btn-ghost" href="#prices">{c.seePrices}</a>}
+      </figure>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <a class="eyebrow" href="#johnny"><Icon name="shears" />{c.eyebrow}</a>
+          <h1 id="page-h1"><span>{c.h1}</span> <em>{location}</em></h1>
+          <p class="lead">{c.lead}</p>
+          <div class="hero-ctas">
+            <BookBtn id="hero-book" location="hero">{u.book}</BookBtn>
+            {showPrices && <a class="btn btn-ghost" href="#prices">{c.seePrices}<Icon name="down" /></a>}
+          </div>
+          {trust.length > 0 && (
+            <ul class="trust-strip" aria-label={c.trustLabel}>
+              {trust.map((line) => (
+                <li>
+                  <Icon name="star5" /><strong>{line.rating}</strong> {line.source}
+                  {line.count && <span class="review-count"><span class="count-full">· {line.count}</span><span class="count-short" aria-hidden="true">({sq.reviewsAtLeast}+)</span></span>}
+                  <Star lang={lang} on={line.star} />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        {trust.length > 0 && (
-          <ul class="trust-strip" aria-label={c.trustLabel}>
-            {trust.map((line) => <li><svg class="ts-star" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z" /></svg>{line.text}<Star lang={lang} on={line.star} /></li>)}
-          </ul>
+        {samples.length > 0 && (
+          <a class="cut-preview" href="#work">
+            <span class="prints">
+              {samples.map((photo) => (
+                <span><Photo photo={photo} lang={lang} decorative widths={[72, 108, 144]} sizes="(max-width:799px) 32px, 46px" /></span>
+              ))}
+            </span>
+            <span>{en ? 'See the cuts' : 'Ver cortes'}<Icon name="down" /></span>
+          </a>
         )}
       </div>
-      <aside class="hero-card" aria-label={c.heroCard}>
-        <p class="hc-head"><Icon name="pin" />{c.heroCard}</p>
-        <div class="hc-body">
-          <address>{business.name}<br />{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-          {hoursVerified && <a class="inline-link" href={`${r('visit')}#hours`}>{en ? 'See shop hours' : 'Ver horario'}</a>}
-          <DirLink class="hc-row" location="hero">{u.getDirections}<Icon name="arrow" /></DirLink>
-          {show(business.phone.display) && <CallLink class="hc-row" location="hero"><span>{u.call} {business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span><Icon name="phone" /></CallLink>}
-        </div>
-      </aside>
     </div>
+    <aside class="shop-info surface-light" aria-label={c.heroCard}>
+      <div class="container">
+        <a class="info-item info-address" href={r('visit')}>
+          <Icon name="pin" />
+          <span class="info-label">{en ? 'Location' : 'Ubicación'}</span>
+          <span class="info-text">{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</span>
+        </a>
+        {hoursVerified && (
+          <a class="info-item" href={`${r('visit')}#hours`}>
+            <Icon name="clock" />
+            <span class="info-label" data-today-label={en ? 'Today’s hours' : 'Horario de hoy'}>{u.hoursH}</span>
+            <span class="info-text" data-today-hours>{en ? 'View schedule' : 'Ver horario'}</span>
+          </a>
+        )}
+        {show(business.phone.display) && (
+          <CallLink class="info-item" location="hero">
+            <Icon name="phone" />
+            <span class="info-label">{c.callShop}</span>
+            <span class="info-text">{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></span>
+          </CallLink>
+        )}
+        <DirLink class="btn btn-ghost" location="hero"><Icon name="directions" />{u.getDirections}</DirLink>
+      </div>
+    </aside>
   </section>
 
   <!-- 2 About / meet Johnny -->
@@ -228,7 +249,7 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
             <div class="am-small"><Photo photo={aboutCut} lang={lang} sizes="(min-width:1024px) 246px, 41vw" widths={[360, 600]} /></div>
             <div class="badge" aria-hidden="true">
               <svg class="ring" viewBox="0 0 100 100"><defs><path id="badge-path" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0" /></defs><text><textPath href="#badge-path" textLength="248" lengthAdjust="spacing">{c.badge}</textPath></text></svg>
-              <span class="badge-core"><Icon name="scissors" /></span>
+              <span class="badge-core"><Icon name="shears" /></span>
             </div>
           </>
         )}
@@ -242,39 +263,40 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
           ))}
         </div>
         <div class="about-acts">
-          <a class="btn btn-primary" href={r('about')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.meetJohnny.replace(' →', '')}</span></a>
+          <a class="btn btn-primary" href={r('about')}>{c.meetJohnny.replace(' →', '')}<Icon name="arrow" /></a>
           <InstagramLink lang={lang} />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 Services: four cards on near-black -->
-  <section class:list={['section surface-dark', { 'has-corner': !!toolsCorner }]} id="services" aria-labelledby="svc-h">
-    {toolsCorner && <Picture class="svc-corner" src={toolsCorner} formats={['avif', 'webp']} fallbackFormat="webp" width={540} widths={[300, 420, 540]}
-      sizes="(min-width:1024px) clamp(260px, 24vw, 400px), 1px" alt="" aria-hidden="true" loading="lazy" decoding="async" quality={45} />}
+  <!-- 3 Services -->
+  <section class="section surface-dark" id="services" aria-labelledby="svc-h">
     <div class="container">
-      <SectionHeading center eyebrow={c.svcEyebrow} title={c.svcH} id="svc-h" intro={c.svcIntro} />
+      <SectionHeading center eyebrow={c.svcEyebrow} title={c.svcH} accent={en ? 'cut' : 'corte'} id="svc-h" intro={c.svcIntro} />
       <div class="svc-cards">
         {cards.map((card) => (
           <a class="svc-card reveal" href={r(card.k)}>
-            <h3>{svcLabel[card.k]}</h3>
-            <Icon name={card.icon} class="svc-ic" />
+            {card.photo && (
+              <div class="svc-photo">
+                <Photo photo={card.photo} lang={lang} decorative sizes="(min-width:1024px) 300px, (min-width:600px) 45vw, 115px" widths={[240, 360, 600, 900]} />
+              </div>
+            )}
             <div class="svc-body">
+              <h3>{svcLabel[card.k]}<Icon name="arrow-ne" /></h3>
               <p>{c.svcDesc[card.k]}</p>
               {card.meta && <p class="svc-meta">{card.meta}<Star lang={lang} on={card.star} /></p>}
             </div>
-            <span class="svc-foot">{c.viewDetails}<Icon name="arrow-ne" /></span>
           </a>
         ))}
       </div>
-      <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="scissors" /></span><span><Icon name="clipper" /></span></span>{c.svcLine} <a class="book-link" href={r('services')}>{c.svcLink}</a></p>
+      <p class="bottom-line">{c.svcLine} <a class="book-link" href={r('services')}>{c.svcLink}</a></p>
       {/* Keep the booking link here when the price menu is hidden. */}
-      {!showPrices && <p class="bottom-line mt-4"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>}
+      {!showPrices && <p class="bottom-line mt-4">{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>}
     </div>
   </section>
 
-  <!-- 4 Kids & family: checklist, Book + call box, round photo on a gold disc -->
+  <!-- 4 Kids & family -->
   <section class="section surface-light" id="kids" aria-labelledby="kids-h">
     <div class:list={['container why', { 'no-media': !kidsPhoto && !PREVIEW_MODE }]}>
       <div class="reveal">
@@ -293,7 +315,7 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
           {show(business.phone.display) && (
             <CallLink class="call-box" location="service">
               <span class="ci"><Icon name="phone" /></span>
-              <span><small>{c.kidsCall}</small><b>{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></b></span>
+              <span><small>{c.callShop}</small><b>{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></b></span>
             </CallLink>
           )}
         </div>
@@ -306,27 +328,26 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
     </div>
   </section>
 
-  <!-- 5 Prices: two-column menu with leaders on near-black -->
+  <!-- 5 Prices -->
   {showPrices && (
     <section class="section surface-dark bg-tread" id="prices" aria-labelledby="price-h">
       <div class="container">
-        <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} id="price-h" intro={c.priceIntro} />
+        <SectionHeading center eyebrow={c.priceEyebrow} title={c.priceH} accent={en ? 'prices' : 'Precios'} id="price-h" intro={c.priceIntro} />
         <PriceList items={services.filter(show).map(menuItem)} lang={lang} caption={c.priceH} twoCol bare />
-        <p class="bottom-line"><span class="dots" aria-hidden="true"><span><Icon name="calendar" /></span><span><Icon name="scissors" /></span></span>{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>
+        <p class="bottom-line">{c.eveH} <BookBtn variant="link" location="service">{u.book}</BookBtn></p>
       </div>
     </section>
   )}
 
   <!-- 6 Real work: gallery row -->
   {(strip.length > 0 || PREVIEW_MODE) && <section class="section surface-light" id="work" aria-labelledby="work-h">
-    <SectionHeading class="container" center eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
-    <div class="strip" data-strip>
-      {strip.map((p) => <WorkFigure photo={p} lang={lang} />)}
-      <a class="strip-end link-arrow" href={r('gallery')}>{c.seeGallery}</a>
+    <SectionHeading class="container" split eyebrow={c.workEyebrow} title={c.workH} id="work-h" intro={c.workIntro} />
+    <div class="strip" id="work-photos" data-strip data-scroll-region role="group" aria-label={c.workEyebrow} tabindex="0">
+      {strip.map((p) => <WorkFigure photo={p} lang={lang} sizes="auto, (min-width:1024px) 24vw, (min-width:600px) 40vw, 72vw" />)}
     </div>
-    <div class="track" data-track aria-hidden="true"><span></span></div>
     <div class="container strip-foot">
-      <a class="btn btn-primary" href={r('gallery')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.seeGallery.replace(' →', '')}</span></a>
+      {strip.length > 1 && <WorkStripControls lang={lang} total={strip.length} />}
+      <a class="btn btn-primary" href={r('gallery')}>{c.seeGallery.replace(' →', '')}<Icon name="arrow" /></a>
     </div>
   </section>}
 
@@ -357,7 +378,7 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
     <div class="container faq-split">
       <div>
         <SectionHeading eyebrow={c.faqEyebrow} title={c.faqH} id="faq-h" intro={c.faqIntro} />
-        <a class="btn btn-primary" href={r('faq')}><span class="bi" aria-hidden="true"><Icon name="arrow-ne" /></span><span>{c.faqAll}</span></a>
+        <a class="btn btn-primary" href={r('faq')}>{c.faqAll}<Icon name="arrow" /></a>
       </div>
       <div class="faq"><Faq items={faq} lang={lang} openFirst /></div>
     </div>

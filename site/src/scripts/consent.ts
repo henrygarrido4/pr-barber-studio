@@ -56,13 +56,14 @@ export function askConsent(win: Window, doc: Document, hasMeta: boolean, start: 
     button.hidden = false;
     button.addEventListener('click', open);
   });
-  // On small screens keep the prompt in the reading order, after the booking actions.
-  // A fixed sheet at the bottom would cover Book and the mobile Call/Directions bar.
+  // Keep the prompt clear of mobile booking actions and the home page's shop links.
   if (!current) {
     const mobile = win.matchMedia('(max-width: 1023px)');
+    const homeCopy = doc.querySelector('.hero-copy');
     const place = () => {
       if (current) return;
       if (mobile.matches) doc.getElementById('hero-book')?.parentElement?.after(banner);
+      else if (homeCopy) homeCopy.after(banner);
       else dialog.before(banner);
     };
     place();

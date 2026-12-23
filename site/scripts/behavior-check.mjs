@@ -11,8 +11,11 @@
 // - Menu: widening to desktop while it is open unlocks scrolling, and a quick close + reopen stays open.
 // - Rotating a phone keeps the sticky bar on screen and usable; an on-screen keyboard hides it from Tab too.
 // - Gallery at 360x640: tabbing either way keeps each focused link clear of the filter chips and sticky bar.
-// - Gallery lightbox: beard and design photos book without naming a service, and the event says the same.
-// Navigation is blocked during the test (outbound links are covered by scripts/outbound-check.mjs).
+// - Gallery filters persist in both language links. The lightbox's booking label follows the current photo.
+// - The home hours shortcut matches the highlighted shop-local day or holiday.
+// - The homepage photo controls scroll one photo at a time and announce the range in view.
+// - The mobile menu prepares internal destinations. Following a link and pressing Back restores an unlocked page.
+// Only the history check allows navigation. Outbound links are covered by scripts/outbound-check.mjs.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -242,6 +245,30 @@ const focusVisible = (pg) =>
   await pg.close();
 }
 
+for (const [route, width, first, second] of [
+  ["/", 1440, "1–4", "2–5"],
+  ["/es/", 390, "1", "2"],
+]) {
+  const { pg, errors } = await open(route, { width, height: 844 }, { reducedMotion: true });
+  const count = "[data-strip-count]";
+  const items = await pg.$$eval("[data-strip] .work", (photos) => photos.length);
+  if (items > (width === 1440 ? 4 : 1)) {
+    const range = () => pg.$eval(count, (el) => el.textContent);
+    expect(await range() === first, `${route}: wrong initial photo range`);
+    await pg.focus("[data-strip-next]");
+    await pg.keyboard.press("Enter");
+    await wait(220);
+    expect(await range() === second, `${route}: next photo range did not update`);
+    await pg.click("[data-strip-prev]");
+    await wait(220);
+    expect(await range() === first, `${route}: previous photo did not return to the start`);
+  } else {
+    expect(!await pg.$("[data-strip-controls]:not([hidden])"), `${route}: controls without overflow`);
+  }
+  expect(!errors.length, `${route}: page errors ${errors.join(" | ")}`);
+  await pg.close();
+}
+
 // 3. Booking page: the sticky bar is Call (when allowed) + Directions, never a second Book button
 {
   const P = "/book/";
@@ -293,6 +320,19 @@ await Promise.all(
     "/es/nosotros/",
   ].map(async (P) => {
     const { pg, errors } = await open(P);
+    if (P === "/" || P === "/es/") {
+      const hoursMatch = await pg.evaluate(() => {
+        const shortcut = document.querySelector("[data-today-hours]");
+        if (!shortcut) return true;
+        const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Chicago" }).format();
+        const weekday = new Date(today).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }).toLowerCase();
+        const table = document.querySelector("#visit .hours");
+        const row = table?.querySelector(`[data-day="${today}"]`) ?? table?.querySelector(`[data-day="${weekday}"]`);
+        return row?.getAttribute("aria-current") === "date" &&
+          row.querySelector("[data-hours-value]").textContent === shortcut.textContent;
+      });
+      expect(hoursMatch, `${P}: today's hours don't match the highlighted schedule`);
+    }
     const facts = await pg.evaluate(() =>
       [...document.querySelectorAll(".plist tbody tr, .card:has(.card-foot)")].flatMap(
         (row) => {
@@ -355,12 +395,13 @@ for (const P of ["/gallery/", "/es/galeria/"]) {
       window.dataLayer.length = 0;
       a.click();
       const ev = window.dataLayer.filter((e) => e && e.event);
-      const out = { id: a.dataset.serviceId, href: a.href, label: a.textContent, ev };
+      const labelMatches = a.getAttribute("aria-label") === document.querySelectorAll("[data-lightbox]")[n].dataset.bookLabel;
+      const out = { id: a.dataset.serviceId, href: a.href, label: a.textContent, labelMatches, ev };
       document.querySelector("[data-lightbox-dialog]").close();
       return out;
     }, i);
     expect(
-      r.id === want &&
+      r.labelMatches && r.id === want &&
         r.href === shopUrl &&
         r.ev.length === 1 &&
         r.ev[0].service_id === want,
@@ -370,6 +411,17 @@ for (const P of ["/gallery/", "/es/galeria/"]) {
       want !== "general" || !/line up|perfilado|hair cut|kids/i.test(r.label),
       `${P}: lightbox photo ${i} (${tiles[i]}) names a service: ${r.label}`,
     );
+  }
+  if (await pg.$('[data-filter="beard"]')) {
+    const persists = await pg.evaluate(() => {
+      const alternate = document.querySelector("[data-lang-switch]");
+      document.querySelector('[data-filter="beard"]').click();
+      const filtered = location.hash === "#beard" && alternate.hash === "#beard" &&
+        !document.querySelector('[data-gallery] li:not([hidden]) [data-tags]:not([data-tags~="beard"])');
+      document.querySelector('[data-filter="all"]').click();
+      return filtered && !location.hash && !alternate.hash && !document.querySelector("[data-gallery] li[hidden]");
+    });
+    expect(persists, `${P}: gallery selection disagrees with the page or language switch URL`);
   }
   expect(!errors.length, `${P}: page errors ${errors.join(" | ")}`);
   await pg.close();
@@ -578,9 +630,58 @@ const galleryTabs = (P) => async (browser) => {
   await pg.close();
 };
 
-// 6–8 are independent: run them side by side, each in its own browser so it keeps its own focus and frames
+// 9. Real document changes, including a possible back/forward-cache restore.
+const menuHistory = async (browser) => {
+  const pg = await browser.newPage();
+  const origin = `http://localhost:${PORT}`;
+  await pg.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await pg.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+  await pg.evaluateOnNewDocument(() => {
+    Object.defineProperty(navigator, "connection", { value: { effectiveType: "4g", saveData: false } });
+  });
+  const prepared = [];
+  await pg.setRequestInterception(true);
+  pg.on("request", (r) => {
+    if (r.url().endsWith("/") && !r.isNavigationRequest()) prepared.push(r.url());
+    return r.url().startsWith(origin + "/") || r.url().startsWith("data:") ? r.continue() : r.abort();
+  });
+  await pg.goto(origin + "/services/");
+  const supported = await pg.evaluate(() => "CSSViewTransitionRule" in window && "navigation" in window);
+  const arrived = async (path, direction) => {
+    const state = await pg.evaluate(async () => {
+      await new Promise(requestAnimationFrame);
+      await document.activeViewTransition?.finished;
+      return { path: location.pathname, direction: document.documentElement.dataset.navigation };
+    });
+    expect(state.path === path, `Expected ${path}, got ${state.path}`);
+    if (supported) expect(state.direction === direction, `${path}: expected ${direction}, got ${state.direction}`);
+  };
+  await pg.tap("[data-menu-open]");
+  await pg.evaluate(() => Promise.all(document.querySelector("#menu-sheet").getAnimations().map(a => a.finished)));
+  const destinations = await pg.$$eval(".sheet-nav a", links => links.map(link => link.href).filter(url => url !== location.href));
+  expect(prepared.includes(origin + "/gallery/"), "The menu did not prepare the gallery before the tap");
+  expect(prepared.every(url => destinations.includes(url)) && new Set(prepared).size === prepared.length,
+    `Unexpected or duplicate menu fetch: ${prepared.join(", ")}`);
+  await Promise.all([
+    pg.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    pg.tap('.sheet-nav a[href="/gallery/"]'),
+  ]);
+  await arrived("/gallery/", "forward");
+  await pg.goBack({ waitUntil: "domcontentloaded" });
+  await arrived("/services/", "back");
+  const s = await sheetState(pg);
+  expect(s.hidden && s.backdropHidden && !s.locked && s.expanded === "false", "Back left the menu open or scrolling locked");
+  await Promise.all([
+    pg.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    pg.tap("[data-lang-switch]"),
+  ]);
+  await arrived("/es/servicios/", "language");
+  await pg.close();
+};
+
+// 6–9 are independent: run them side by side, each in its own browser so it keeps its own focus and frames
 await Promise.all(
-  [menuResize, stickyRotate, galleryTabs("/gallery/"), galleryTabs("/es/galeria/")].map(async (run) => {
+  [menuResize, stickyRotate, galleryTabs("/gallery/"), galleryTabs("/es/galeria/"), menuHistory].map(async (run) => {
     const browser = await launch();
     await run(browser);
     await browser.close();

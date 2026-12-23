@@ -1,120 +1,63 @@
-# P.R. Barber Studio design system (v3, "Hairline")
+# PR Barber Studio design system
 
-Updated November 30, 2026 on board direction: "follow the design used at demo.awaikenthemes.com/hairline, match it as closely as possible, and give the desktop home hero a better image." It replaces v1 "Espresso & Cream" and the v2 refresh in [ui-refresh.md](ui-refresh.md). Slugs, section content, gates, ★ rules and the booking flow are unchanged: this is a visual system, not a new site structure. The code lives in `site/src/styles/global.css`. Companion docs: [page-layouts.md](page-layouts.md), [image-plan.md](image-plan.md).
-
-## What we take from the reference, and what we leave out
-
-| We take | We leave out (and why) |
-|---|---|
-| Cream page (`#F5EEE7`) alternating with near-black bands (`#181818`); one warm gold accent (`#E7B961`); white cards on cream, translucent cards on black | The promo top bar and "Buy Now" float (theme marketing) |
-| Inter throughout: 600 weight, tight tracking (−0.03em) on headings, 16 px body | Newsletter, social icons (no confirmed handles), blog, team grid (no confirmed staff) |
-| Pill buttons: gold fill, a white circle with a ↗ arrow on the left. On hover a round dark fill grows from the pointer and the circle slides to the right edge | "Trusted by 58,900+ users", star ratings and testimonials with stock portraits. We have no verified numbers or permissioned reviews, and `Review` schema stays banned |
-| Section labels as outlined pills with a gold dot, above a large heading | Stock photos of barbers and clients. Every person shown is a real owner photo, under the existing gates. No photo of Johnny (board 2026-12-09) |
-| Full-bleed photo hero: copy bottom-left, a glass "opening hours" card bottom-right | "Our history" timeline (no confirmed dates) and the video popup |
-| About block: two stacked photos, a rotating circular text badge, two feature rows, a button and a signature | |
-| Four dark service cards: title, large gold line icon, text, rule, "View details ↗" | |
-| Two-column price menu with dashed leaders on black | |
-| FAQ split: heading and button left, accordion cards right, first answer open | |
-| Footer: centered logo between two rules, four columns, centered copyright bar | |
-
-**Kept from our own system:** the one 🇵🇷 stripe on the closing band and the flag in the wordmark; the sticky mobile Call · Directions · Book bar; ★ markers and owner notes in preview builds; the no-empty-shells rule in production.
+The green and ivory studio badge sets the palette for the site. This direction supersedes the Hairline styling and [earlier refresh](ui-refresh.md). The [page layouts](page-layouts.md) keep the same routes and section order in English and Spanish. The [image plan](image-plan.md) covers photo permissions and decorative artwork.
 
 ## 1. Color
 
-| Token | Value | Use |
-|---|---|---|
-| `--cream` | `#F5EEE7` | Page background, light bands |
-| `--sand` | `#EEE5DB` | Alternate light band (reviews, service-page extras) |
-| `--paper` | `#FFFFFF` | Cards and the price board on light bands |
-| `--ink` | `#181818` | Headings on light, dark bands, header on scroll, footer |
-| `--ink-2` / `--ink-3` | `#222222` / `#2C2C2C` | Raised dark surfaces |
-| `--card-dark` | white at 7% | Cards on dark bands (the reference uses white at 10%) |
-| `--stone` | `#585552` | Body text on light |
-| `--smoke` | `#C2C2C2` | Body text on dark |
-| `--gold` | `#E7B961` | Primary buttons, icons and dots, links and active states on dark |
-| `--gold-deep` | `#7C5817` | Gold text and icons on light. Plain `--gold` text fails contrast on cream |
-| `--line-light` / `--line-dark` | ink at 10% / white at 10% | Rules, outlines, label pills |
-
-Every text pair passes WCAG AA:
-
-| Pair | Ratio |
-|---|---|
-| Ink on cream | 15.4 |
-| Stone on cream | 5.0 |
-| Stone on sand | 4.6 |
-| Gold-deep on cream | 5.6 |
-| Ink on gold (button label) | 9.7 |
-| Smoke on ink | 10.0 |
-| Gold on ink | 9.7 |
-
-Focus rings are 3 px: ink on light, gold on dark.
+Dark green bands alternate with cream. Warm gold marks booking buttons and important details on dark backgrounds. On cream, use the deeper gold for labels and icons. See the [shared colors and spacing](../../site/src/styles/global.css) for exact values. The 3 px keyboard focus ring uses deep green on light backgrounds and gold on dark backgrounds.
 
 ## 2. Type
 
-One self-hosted variable WOFF2 file: Inter, latin subset (covers Spanish), preloaded. The font budget in `npm run check` is ≤2 files.
-
-| Role | Size (fluid, 360 → 1440 px) | Weight / tracking |
-|---|---|---|
-| Home H1 | 38 → 80 px | 600 / −0.035em, line-height 1.08 |
-| Inner H1 | 36 → 66 px | 600 / −0.035em |
-| H2 | 30 → 50 px | 600 / −0.03em |
-| H3 / card title | 20 → 24 px | 600 / −0.02em |
-| Body | 16 px / 1.6 | 400 |
-| Label pill, chips | 14 px | 600 |
-| Button | 16 px | 700 |
+Inter sets the studio name, headlines, service names and everyday text. Italic Fraunces highlights the location and selected words. Both fonts are self-hosted and support Spanish accents.
 
 ## 3. Shape, spacing, motion
 
-- **Radii:** 100 px for buttons, label pills and chips. 20 px for cards, photos, the map and accordion items. 10 px for small controls such as the mobile menu button.
-- **Container:** 1360 px wide with 40 px gutters, so content is 1280 px (the reference's width). Gutters are 20 px below 600 px and 32 px from 600 px.
-- **Section padding:** 64 px on phones, up to 120 px on desktop.
-- **Elevation:** flat. Cards have no shadow. Only floating UI (menu sheet, lightbox, skip link) is lifted.
-- **Motion** — A gold line sweeps beneath the header on the home page. The opening photo settles into its frame while the headline rises. The booking button stays still. As visitors scroll, the line tracks their progress, the service cards rise in sequence, the badge turns and photos ease into focus. Hover keeps the 400 ms button fill and arrow slide, 4 px card lift and 1.06× photo zoom. Visitors who prefer reduced motion see the finished layout immediately.
+Pill-shaped buttons pair with 20 px corners on cards and photos. The layout leaves extra room for text on narrow phones. The headline appears in two beats as the photo settles and the scissors close. The booking button stays in place. Photos and price rows ease into view once. There is no scroll progress bar. Visitors who prefer reduced motion see the finished layout immediately.
+
+Between pages, the header stays in place while a curved edge reveals the next photo. The outgoing headline fades before the new one rises into place. Back and the studio logo reverse the sweep. Switching languages uses a short dissolve. Choosing a page in the mobile menu slides the sheet away to the right. Browsers without cross-document view transitions use a short entrance on internal visits.
 
 ## 4. Components
 
 Numbers match the references in [page-layouts.md](page-layouts.md) and [image-plan.md](image-plan.md).
 
 ### 4.1 Buttons
-- **Primary** (`.btn-book`, `.btn-primary`): a gold pill with a white 40 px circle and a ↗ arrow on the left. On hover a round dark fill (white on dark bands) grows from the point where the pointer entered, and the circle slides to the right edge, turns gold and rotates the arrow to point right. The label moves left to make room. Every Book on SQUIRE button uses it. Non-booking primaries such as "Meet Johnny" and "See the gallery" use the same look without the booking event.
-- **Secondary** (`.btn-ghost`): an outlined pill that fills gold on hover, with the same round fill from the pointer. Used for See prices, Call and Directions.
-- **Row Book** (`.btn-book-sm`): bold "Book" plus a small gold arrow circle, the reference's "View Details ↗". The full label stays in `.sr-only`.
-- **Inline Book** (`BookBtn variant="link"`): an underlined link at the end of a section's bottom line.
+- **Book on SQUIRE** uses gold with a trailing arrow in a dark circle. A compact Book link sits beside each menu item.
+- **See prices** and **Call** use outlined buttons. The shop details panel highlights **Get directions** in dark green.
+- **About and gallery links** use dark green buttons on cream.
 
 ### 4.2 Header
-Transparent over every page's dark hero on desktop, then solid `--ink` and 80 px tall after 24 px of scroll. On mobile it is solid and sticky, with an outlined menu button. The round green badge, studio name and Puerto Rican flag stay together at all widths. The phone number shows from 1480 px.
+The header sits over the opening photo and turns deep green as visitors scroll. The badge, name and language switch stay in reach. The flag hides below 360 px. At 1024 px the mobile menu gives way to the full navigation and booking button. The phone number appears from 1480 px. On phones visitors can swipe right to dismiss the menu, tap Close or press Escape.
 
 ### 4.3 Hero
-- **A, Home:** a full-bleed photo with the label, H1, lead, Book and See prices at the bottom left, when the menu shows prices, and a glass "Find the shop" card at the bottom right (address, Directions, Call, and hours once they are verified). The image choice is in §5.
-- **B, inner pages ("page header"):** a photo under an ink overlay, then label, H1, breadcrumbs (current page in gold), lead and Book. Services, the service pages, Book, FAQ and Reviews use an `A-` atmosphere file (image-plan §5). About, Gallery and Visit use decorative still lifes. The real interior photo appears in the shop information sections.
+- **A, Home** pairs the location headline with Book on SQUIRE and a link to prices when available. Ratings appear by source. On larger screens, three small prints link to Johnny’s cuts when space permits. A light panel overlaps the lower edge of the image and brings together the address, today’s hours, Call and Directions. The hours link opens the full schedule, including holiday exceptions. See §5 for the image.
+- **B, inner pages** show the page title, breadcrumbs, introduction and booking action against a darkened image. The current page appears in gold. See [image plan §5](image-plan.md) for the artwork.
 
 ### 4.4 Section heading
-Label pill, then the H2, then an optional intro. Centered on service, price, work and review bands. Left-aligned in splits.
+A small uppercase label with a fine rule sits above the heading and optional introduction. Service, price and review sections use centered headings. The work section places its introduction beside the heading on desktop.
 
 ### 4.5 Cards
-White on cream and translucent on black, 20 px radius, no shadow, lifting on hover.
-- **Service card** (Home §3): the reference's service box. Title, a 64 px gold line icon, text, an optional ★ price line, a rule, and "View details ↗". The whole card is the link.
-- **Price card** (service pages): an icon chip, the price row and a row Book.
+- **Service cards** pair real haircut photos with a service name, description and any available price or finishing detail. Each card links to its service page. Photos sit beside the text on phones and above it on larger screens. Cards remain usable without a photo if consent is missing.
+- **Price cards** on service pages show an icon, the service name, prices and a compact Book link.
 
 ### 4.6 Work tile
-4:5 photos with a 20 px radius and a zoom on hover, with the caption (style and service link) below. A scroll-snap strip on phones, four columns from 1024 px.
+The homepage shows one row of portrait photos with a style name and service link below each. Visitors can swipe through cuts or use the arrows. A counter shows which photos are in view. At 1024 px the row fits four photos.
 
-On the gallery page the tiles are square and open a photo viewer modeled on the Hairline gallery. Every photo fills the same square frame, cropped at its focal point, so photos shot at 4:3 or 4:5 open at the same size as the rest. Below the frame sit the style name, the "See …" service link and Book. The viewer zooms in and fades on open and close, and slides between photos. Arrows, swipe, ←/→ and Esc all work, and a click or tap on the dark area around the photo closes it.
+On the gallery page the tiles are square and open a photo viewer. The selected filter stays in the page link when visitors share it or change languages. Every photo fills the same square frame, cropped at its focal point, so photos shot at 4:3 or 4:5 open at the same size as the rest. Below the frame sit the style name, the "See …" service link and Book. The viewer opens from the selected photo. It uses the thumbnail while the larger image loads and slides between cuts. Arrows, swipe, ←/→ and Esc all work, and a click or tap on the dark area around the photo closes it.
 
 ### 4.7 Price menu
-A name, a dashed leader and the price on one line, with duration and inclusions below. Two columns from 1024 px. It sits straight on black on Home and on a white board on Services.
+Each service has a Book link. Wide menus on Services and Book line up SQUIRE and in-shop prices under separate headings. A dash marks an unavailable price. Phones keep the labels beside the prices. The home menu expands from one column to two as space allows.
 
 ### 4.8 Testimonial band
 A swipeable row of white review cards on sand (one card plus a peek on phones, two at 600 px, three at 1024 px), with previous/next buttons and a "1–3 / 9" count. Each card has five `--gold-deep` stars, the verbatim quote, the reviewer name and platform (SQUIRE cards add the barber). No autoplay. Hidden in production until `gates.reviews`. The same carousel lists each platform's reviews on `/reviews/`.
 
 ### 4.9 CTA band
-Near-black with a soft gold glow, the 🇵🇷 stripe on top, and Book plus Call.
+Dark green with a soft gold glow, the 🇵🇷 stripe on top, and Book plus Call.
 
 ### 4.10 FAQ
-Accordion cards (white on light, translucent on black), a chevron that flips, and a rule under an open question. Home opens the first answer.
+Each question shows a plus when closed and a minus when open. The homepage separates questions with fine rules and opens the first answer.
 
 ### 4.11 Sticky mobile bar
-Unchanged in behavior: Call, Directions and a gold Book pill.
+Call, Directions and a gold Book button appear once the opening Book button scrolls out of view. The booking page keeps just Call and Directions.
 
 ### 4.12 Footer
 The green badge sits between two tapered gold rules above Visit · Explore · Hours · Book. A centered bar holds the language switch, SQUIRE note and copyright. Hours stays a disclosure on mobile.
@@ -128,21 +71,17 @@ The inline sprite (`Icons.astro`): line glyphs at 1.5 stroke, larger and thinner
 ### 4.15 Photo frame
 20 px radius. "Photo coming soon" boxes use a dashed outline.
 
-### 4.16 About and "why" blocks
-- **About:** two stacked photos with a 6 px cream border, a rotating text badge, two feature rows split by a hairline, and a button with the owner's signature.
-- **"Why":** a checklist, then a Book and call box over a rule, with a round photo on a gold disc.
-
-Without photos (production before consent), both blocks render as text aligned to the container edge.
+### 4.16 About and family visits
+- **About** pairs the green portrait with a real haircut inset and circular badge. Two short rows explain language and appointment options. Links lead to About and Instagram.
+- **Kids & family** includes a price checklist, a family visit link, booking and phone actions and a round haircut photo when guardian consent permits.
 
 ### 4.17 Chips and ★
 Chips are pills. ★ markers, owner notes and the preview banner are unchanged and never reach production.
 
-## 5. Home hero image (board ask: "a better image")
+## 5. Home hero image
 
-The reference hero is a large photo of a barber at work. We can't use stock or AI people, and Johnny has no good photo to share, so the board chose an AI still life of barber tools on a walnut counter (`A-hero-bg`, board 2026-12-09; image-plan §5). It is decorative (`alt=""`) and shows tools only, so it ships in production.
-
-On desktop a square file fills the right 62% from just below the header line and fades into the black left side. Phones get a 9:16 file full-bleed behind the copy, with the tools in the top ~40% and dark space under the text; on short phones (≤700 px tall) the image moves up so the mug stays clear of the H1. If the files are missing, the hero falls back to the real shop interior (g02) and the about block drops it, so it never repeats on the page. The `og:image` is the shop interior, never the AI image.
+The [empty chair still life](image-plan.md) is decorative. On desktop the chair sits to the right of the headline. Phones crop the same image above the text, leaving the booking button visible at 360 × 640. The real shop interior remains the fallback and social preview.
 
 ## 6. Home layout
 
-The order mirrors the reference: hero, about (Meet Johnny), services, a "why choose us" block (Kids & family), prices, real work, reviews (preview only until real reviews exist), FAQ, Plan your visit, closing band. The section table, with gates, is in [page-layouts.md](page-layouts.md) §1.
+See [page layouts §1](page-layouts.md) for the section order and publication gates.

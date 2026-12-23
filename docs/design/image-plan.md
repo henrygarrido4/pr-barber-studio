@@ -1,4 +1,4 @@
-# P.R. Barber Studio image plan (v1)
+# PR Barber Studio image plan
 
 Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot IDs are used in [page-layouts.md](page-layouts.md); components are in [design-system.md](design-system.md).
 
@@ -8,14 +8,14 @@ Prepared November 29, 2026 by Avery. Reviewer: Morgan. Build owner: Isa. Slot ID
 2. **Three kinds of slot, never mixed:**
    - `W-` / `S-` = real owner cut photos (on file now).
    - `P-` = real owner photos **not on file yet** (exterior, interior, ritual steps, SQUIRE screenshot, before/after pairs). Until they arrive, the slot shows the "Photo coming soon" box (design-system §4.13) or the section shows text only. Never a stock or AI stand-in.
-   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, under a heavy espresso overlay (except `A-corner`, a tools cutout with no background, which sits behind the home service cards with no overlay; board 2026-11-30), never captioned, never in the gallery grid or any "our shop" photo slot. On Gallery, About and Visit they appear only as the inner-hero background, as tabletop still lifes with no room in them (board 2026-12-07). They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
+   - `A-` = AI atmosphere (tools, textures, an empty chair detail, a hot towel). **Decorative backgrounds only:** `alt=""`, with a dark overlay behind the text, never captioned, never in the gallery grid or any "our shop" photo slot. On Gallery, About and Visit they appear only as the inner-hero background, as tabletop still lifes with no room in them (board 2026-12-07). They must not show people, hands, faces, a storefront, signage, logos or anything that could pass as P.R. Barber Studio, its barbers or its clients. No fake Johnny, ever.
 3. **Provenance.** Isa keeps `src/assets/PROVENANCE.md` listing every shipped image: source (owner / AI model + date / map provider), consent status, and barber (for owner photos). AI files are prefixed `ai-`.
 4. **Originals stay put.** Copy (don't move) `docs/images/*.jpg` into `src/assets/work/` for the Astro image pipeline.
 
 ## 2. Launch gates on the owner photos (★ = blocks publishing that photo)
 
 - ★ **Client consent.** Every photo shows an identifiable client (face or profile, several with tattoos). The owner confirms each client agreed to web/social use (WS §6 photo-consent template). Photos without confirmation are removed from the build, not blurred.
-- ★ **Guardian consent for minors.** `kids-fade-zigzag-design.jpg` is a child. `lightning-bolt-design-low-fade.jpg` may be a minor (age unconfirmed); treat it as one. Both need written guardian consent. The kids page and home Kids section fall back to the "Photo coming soon" box until then.
+- ★ **Guardian consent for minors.** `kids-fade-zigzag-design.jpg` is a child. `lightning-bolt-design-low-fade.jpg` may be a minor (age unconfirmed); treat it as one. Both need written guardian consent. The Kids service card stays text-only when the photo is withheld. [Image provenance](../../site/src/assets/PROVENANCE.md) records consent for each photo.
 - **Barber attribution.** Captions follow the "Style · Barber" pattern (WS §2.1 #2), but no photo says who cut it. The owner names the barber per photo; until then captions show the style only (no "· Johnny" guess).
 - **Inclusion claims.** No photo shows a hot towel. The "hot towel visible" hero shot (WS §6) and the ritual steps are still needed from the owner.
 
@@ -25,7 +25,7 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 
 | # | File | Style tags (gallery filter) | Slots | Focal point | Notes |
 |---|---|---|---|---|---|
-| 1 | `buzz-cut-skin-fade-lineup.jpg` (1040) | Fades | `S-fades` (home tile), `W-fade-skin` | 45% 50% | Clean skin fade; strong for the comparison |
+| 1 | `buzz-cut-skin-fade-lineup.jpg` (1040) | Fades | `W-fade-skin` | 45% 50% | Clean skin fade; strong for the comparison |
 | 2 | `coily-top-taper-lineup.jpg` | Fades | `W-haircuts-2` | 55% 45% | |
 | 3 | `curly-fringe-low-fade-lineup.jpg` | Fades | `W-about` (home about block, small photo), `W-fade-low` | 50% 45% | Sharpest line-up in the set |
 | 4 | `curly-mohawk-burst-fade.jpg` | Fades | `W-strip-6`, `W-fades-3` | 50% 40% | Real shop interior visible in the background |
@@ -39,21 +39,21 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 | 12 | `long-curly-top-burst-fade.jpg` | Fades | `W-haircuts-4`, `W-fades-4` | 45% 40% | |
 | 13 | `low-taper-fade-full-beard.jpg` | Fades, Beard | `S-haircut-beard` (home tile), `W-beard-1` | 50% 50% | |
 | 14 | `mid-skin-fade-short-crop.jpg` | Fades | `W-strip-2`, `W-fades-hero` | 45% 50% | |
-| 15 | `skin-fade-full-beard.jpg` | Fades, Beard | `W-strip-1` (first home work tile), `W-beard-hero` | 58% 50% | Cut + beard matches the home H1. It no longer fills the home hero (design-system §5) |
+| 15 | `skin-fade-full-beard.jpg` | Fades, Beard | `W-strip-1` (first home work tile), `W-beard-hero` | 58% 50% | First photo in the home gallery strip |
 | 16 | `textured-crop-taper-neckline.jpg` | Fades | `S-haircuts` (home tile), `W-haircuts-1` | 55% 45% | |
 | 17 | `textured-top-mid-skin-fade.jpg` | Fades | `W-strip-7`, `W-fades-2` | 55% 45% | |
 | 18 | `tied-top-low-fade-hard-part.jpg` | Fades | `W-strip-4`, `W-fades-6` | 50% 45% | |
 | 19 | `undercut-high-fade-tied-top.jpg` | Fades | `W-haircuts-3` | 50% 45% | Face tattoos; confirm consent specifically |
-| 20 | `short-crop-low-taper-lineup.jpg` (1170) | Fades | Gallery only | 42% 50% | Square crop of a tall phone photo. Consent confirmed by the board 2026-12-02 |
+| 20 | `short-crop-low-taper-lineup.jpg` (1170) | Fades | `S-fades` (home tile), Gallery | 42% 50% | Square crop of a tall phone photo. Consent confirmed by the board 2026-12-02 |
 | 21 | `mid-skin-fade-beard-lineup.jpg` (1170) | Fades, Beard | `W-beard-2` | 50% 45% | Square crop that leaves out a phone editor's text placeholder. Consent confirmed by the board 2026-12-02 |
 
 `docs/images/p.r. barber studio - Google Search.html` is a saved search page, not an image; ignore it.
 
 **Gallery (`/gallery/`):** every photo the build may show, in the order of `galleryOrder` in `site/src/data/photos.ts`: the strongest work first so the first screen sells, kids photos last (Kids filter, consent-gated). Filters per the WS: Fades · Beard · Kids. "Designs" is an optional fourth chip if Morgan agrees (3 photos qualify).
 
-**Home duplicates check:** the hero is the `A-hero-bg` tools still life (the shop interior if its files are missing, in which case the about block drops the interior). The about block uses the interior + 3, the service cards use icons only, and the 8 strip tiles are 15, 14, 6, 18, 8, 4, 17 and 7. Nothing repeats on the home page.
+The link from the home hero to the work section uses small prints of photos 6, 18 and 15 when permitted. The home introduction pairs the green portrait with photo 3. The service cards use photos 16, 20, 13 and 10 in order, subject to consent. The family section uses a separate low-taper photo. The gallery strip uses photos 15, 14, 6, 18, 8, 4, 17 and 7.
 
-**Rendering spec** — Astro `<Picture>` serves AVIF and WebP at widths suited to the layout. The gallery offers a 320 px thumbnail for smaller screens and keeps a separate image for the full-size viewer. Each page gives its hero background `loading="eager"` and `fetchpriority="high"` so it can appear with the headline. Other photos load lazily. Decorative `A-` backgrounds use `<img alt="">`, stay within 80 KB per rendered file and never use preload links.
+**Rendering spec** — Astro serves WebP at widths suited to the layout, with JPEG fallbacks for client photos. The gallery offers a 320 px thumbnail for smaller screens and keeps a separate image for the full-size viewer. Each page gives its hero background `loading="eager"` and `fetchpriority="high"` so it can appear with the headline. Other photos load lazily. Decorative `A-` backgrounds use `<img alt="">`, stay within 80 KB per rendered file and never use preload links.
 
 ## 4. Owner photos still needed (`P-` slots)
 
@@ -69,11 +69,11 @@ All files in `site/src/assets/work/` are 1:1 JPEGs (1200×1200 unless the row gi
 
 ## 5. AI atmosphere slots (`A-`)
 
-The Higgsfield MCP connector can generate images (the `A-corner` file and the hero and inner-hero still lifes came from it). Prompts are in [image-prompts.md](image-prompts.md), and generated originals are kept in `docs/design/generated/`. Every `A-` slot without an approved file uses `.atmo-fallback` (design-system §4.13).
+The empty chair artwork supersedes the earlier barber tools on the home hero. See [image provenance](../../site/src/assets/PROVENANCE.md) for sources and [image prompts](image-prompts.md) for the chair and earlier artwork.
 
 | Slot | File name(s) | Aspect | Used on | Overlay |
 |---|---|---|---|---|
-| `A-hero-bg` | `ai-hero-tools-desktop.webp`, `ai-hero-tools-mobile.webp` | 1:1, 9:16 | Home hero (board 2026-12-09). The square file fills the right 62% from 1024 px; the tall one is full-bleed below, tools in its top ~40% | 1024 px and up: ink fade from the left and bottom. Phones: `.2 → .85 → ink` top to bottom, dark behind the copy |
+| `A-hero-bg` | `ai-hero-chair.webp` | 1672 × 941 | One empty chair still life from built-in ImageGen. Responsive crops put the chair on the right on desktop and above the copy on phones. | Dark green fade behind the headline and buttons |
 | `A-texture` | `ai-texture-leather-walnut.webp` | 3:2 | Not used since v3: the testimonial band is a white card on sand | n/a |
 | `A-tools` | `ai-tools-flatlay.webp` | 16:9 | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Phones `.74 → .90` top to bottom; 1024 px and up `.92` behind the text fading to `.25` on the right, where the subject sits |
 | `A-chair` | `ai-chair-detail.webp` | 16:9 | Inner heroes: FAQ, Reviews | Same as `A-tools` |
@@ -82,9 +82,9 @@ The Higgsfield MCP connector can generate images (the `A-corner` file and the he
 | `A-strop` | `ai-strop-still-life.webp` | 16:9 | About hero background | Same as `A-tools` |
 | `A-welcome` | `ai-welcome-counter.webp` | 16:9 | Inner hero: Visit | Same as `A-tools` |
 | `A-towel` | `ai-hot-towel.webp` | 4:5 | Haircuts §3 decorative panel; optional home price-section accent | `.70` flat |
-| `A-corner` | `ai-tools-corner.webp` (transparent cutout) | 1:1 | Home Services section, fanned out of the bottom-left corner behind the cards, 1024 px and up only | None: no background to darken, and the cards cover it |
+| `A-corner` | `ai-tools-corner.webp` | 1:1 | Retired. Service cards use real haircut examples. | n/a |
 
-Acceptance check before any `A-` file ships (Avery): no people, hands, faces, text, logos, flags, signage or shopfront; nothing that looks like a specific real shop; overlay applied (`A-corner` excepted); `alt=""`; listed in PROVENANCE.md.
+Acceptance check before any `A-` file ships (Avery): no people, hands, faces, text, logos, flags, signage or shopfront; nothing that looks like a specific real shop; overlay applied; `alt=""`; listed in PROVENANCE.md.
 
 ## 6. Fill status, Dec 2026
 
@@ -100,12 +100,12 @@ The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.
 
 | ID | Page (EN · ES) | Slot (file:line) | Current fallback | Decision | What goes there exactly |
 |---|---|---|---|---|---|
-| H-1 | Home `/` · `/es/` | Full-bleed hero image (`.hero-media`) | Shop interior (g02) | **Filled** `A-hero-bg` (board 2026-12-09, replacing the founder portrait) | `ai/ai-hero-tools-desktop.webp` (1:1, 1024 px and up) + `ai/ai-hero-tools-mobile.webp` (9:16), one art-directed `<picture>`, `alt=""`, eager LCP image. Ships in production: tools only. `og:image` is the shop interior. Prompts: image-prompts §1 |
+| H-1 | Home `/` · `/es/` | Hero background | Shop interior (g02) | **Filled** `A-hero-bg` | The decorative chair uses `alt=""`. Social previews keep the real shop interior. |
 | H-2 | Home | Kids split (`Home.astro:203`) | `PhotoSoon` + gate note | **Filled** (GBP g15, board 2026-11-29) | `work/kids-low-taper-slick-back.jpg` (4:5). Minor: renders in PREVIEW builds only; production shows `PhotoSoon` until `gates.minorPhotoConsent` (check fails if the file reaches a production dist). `kids-fade-zigzag-design.jpg` is the alternate |
 | H-3 | Home | Meet Johnny | Shop interior | **Green portrait** | The badge and real haircut inset sit clear of Johnny’s face. |
 | H-4 | Home | Map panel (`MapEmbed.astro`) | none | **Filled** by a live Google Maps embed (board 2026-11-30) | No image needed. Never AI |
 | H-5 | Home | Testimonial band (`.testi`) | none | **None** since v3 (white card on sand, design-system §4.8) | `A-texture` is no longer used on Home. The section only renders when real reviews exist |
-| H-6 | Home | Services section corner (`.svc-corner`) | none | **Filled** `A-corner` (board 2026-11-30, modeled on the Hairline theme's services section) | `ai/ai-tools-corner.webp`, `alt=""`, lazy, 1024 px and up. Ships in production: it shows tools only |
+| H-6 | Home | Service cards | Text only | **Owner photos** | See §3 for the four examples and §2 for consent. |
 | AB-1 | About `/about/` · `/es/nosotros/` | Hero side | Monogram | **Green portrait** | Beside the introduction on desktop and below it on phones. |
 | AB-2 | About | "How Johnny works" feature (`About.astro:87`) | `PhotoSoon` only if consent gate off | Filled already | `curly-top-temple-taper.jpg` (`W-about-1`), no change. |
 | AB-3 | About | "The shop" split (`About.astro:108`) | `PhotoSoon` | **Filled** (GBP g02, board 2026-11-29) | `shop/shop-interior-hex-lights.jpg` (4:5): interior, hex ceiling lights, red-caped chair, barber pole. No people, so it ships in production. ★ Owner to confirm it is the current shop. Still never `curly-top-high-skin-fade.jpg`/`curly-mohawk-burst-fade.jpg` |
@@ -134,7 +134,9 @@ The site manager selected the [green portrait](../../site/src/assets/PROVENANCE.
 
 Gallery (`/gallery/`) has no empty slot: every tile is an owner photo, and its inner hero is `A-mirror` (2026-12-07). The About and Visit inner heroes are `A-strop` and `A-welcome`; the real shop interior stays in their page bodies (AB-3, VS-2).
 
-### 6.3 Totals and why there's no (a)
+### 6.3 Historical audit totals
+
+The original audit below predates the new hero and service cards. The current [design system](design-system.md) and §5 above supersede the original artwork choices.
 
 - **(a) fill now with an owner photo: 0.** Every empty slot promises a subject none of the 19 cut photos shows: a child (kids, consent-gated), a specific beard service, a before/after pair, the hot-towel process, the interior, the entrance, the map or the SQUIRE screen. Dropping a random fade photo into those would mislabel the work, which is exactly what the board brief rules out. The cut photos already fill every slot that just needs "real work" (hero frames, tiles, strips, gallery).
 - **(b) founder portrait** appears in two slots, H-3 and AB-1 (§6.1).

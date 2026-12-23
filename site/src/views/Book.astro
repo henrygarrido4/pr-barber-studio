@@ -57,7 +57,7 @@ const c = en ? {
 <Base lang={lang} routeKey="book" title={c.title} description={c.desc} schema={[webPage('book', lang, c.title, c.desc), breadcrumbList('book', lang)]}>
   <InnerHero lang={lang} routeKey="book" eyebrow={c.eyebrow} title={c.h1} lead={c.lead} atmo>
     <div class="btn-row">
-      <BookBtn id="hero-book" location="booking_page" arrow>{u.book}</BookBtn>
+      <BookBtn id="hero-book" location="booking_page">{u.book}</BookBtn>
       <InstagramLink lang={lang} button />
     </div>
     <p class="hero-note">{visit.appointments} <CallLink class="inline-link" location="booking_page">{business.phone.display.value}</CallLink></p>

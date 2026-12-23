@@ -35,7 +35,7 @@ const current = (k: RouteKey) => {
     <nav class="desk-nav" aria-label={u.mainNav}>
       {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key)}>{n.label}</a>)}
     </nav>
-    <a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'} aria-label={`${u.switchShort} · ${u.switchAria}`} data-lang-switch>{u.switchShort}</a>
+    <a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'} aria-label={`${u.switchShort} · ${u.switchAria}`} data-lang-switch><Icon name="globe" />{u.switchShort}</a>
     {show(business.phone.display) && <CallLink class="desk-only phone-link" location="header"><Icon name="phone" />{business.phone.display.value}<Star lang={lang} on={!business.phone.display.verified} /></CallLink>}
     <BookBtn class="desk-only" location="header">{u.book}</BookBtn>
     <button class="menu-btn" type="button" aria-label={u.menu} aria-expanded="false" aria-controls="menu-sheet" data-menu-open><Icon name="menu" /></button>
@@ -43,9 +43,12 @@ const current = (k: RouteKey) => {
 </header>
 <div class="sheet-backdrop" data-menu-backdrop hidden></div>
 <div class="sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label={u.menu} hidden>
-  <div class="sheet-top"><button class="menu-btn" type="button" aria-label={u.close} data-menu-close><Icon name="close" /></button></div>
+  <div class="sheet-top">
+    <span class="wordmark"><span class="logo-mark" aria-hidden="true"></span>{business.name}</span>
+    <button class="menu-btn" type="button" aria-label={u.close} data-menu-close><Icon name="close" /></button>
+  </div>
   <nav class="sheet-nav" aria-label={u.mainNav}>
-    {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key)}>{n.menuLabel}</a>)}
+    {nav.map((n) => <a href={routes[n.key][lang]} aria-current={current(n.key)}>{n.menuLabel}<Icon name="arrow-ne" /></a>)}
   </nav>
   <BookBtn location="header">{u.book}</BookBtn>
   <div class="sheet-acts">
@@ -53,5 +56,5 @@ const current = (k: RouteKey) => {
     <DirLink class="btn btn-ghost" location="header"><Icon name="pin" />{u.directions}</DirLink>
   </div>
   <address class="sheet-addr">{l1}<Star lang={lang} on={!business.address.street.verified} /><br />{l2}</address>
-  <p class="sheet-lang"><a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'}>{u.switchLabel}</a></p>
+  <p class="sheet-lang"><a class="lang" href={altHref} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'}><Icon name="globe" />{u.switchLabel}</a></p>
 </div>

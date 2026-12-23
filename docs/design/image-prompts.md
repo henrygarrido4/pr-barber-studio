@@ -1,4 +1,4 @@
-# Nano Banana Pro prompts for atmosphere slots
+# Decorative image prompts
 
 Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → Nano Banana Pro**. The Higgsfield MCP connector can run these from an agent session too. Slot rules are in [image-plan.md](image-plan.md) §5.
 
@@ -7,6 +7,14 @@ Prepared November 29, 2026 by Avery for the board to run in **Higgsfield AI → 
 **Shared style block** (already included in every prompt below): *Low-key editorial still-life photograph, warm tungsten light from one side, deep espresso-brown shadows, brass and cream highlights, shallow depth of field, fine film grain, color palette of dark walnut, espresso brown #17110C, aged brass #C9A57E and cream #F6F1EA. No people, no hands, no faces, no text, no letters, no logos, no flags, no signage, no storefront.*
 
 ## 1. `A-hero-bg`: home hero background
+
+**Current image** `ai-hero-chair.webp` was generated with OpenAI’s built-in ImageGen tool on December 23, 2026. The same photograph supplies all screen sizes.
+
+```
+Photorealistic editorial still life photograph, landscape wide 16:9 high resolution. A dramatic close-up of a single empty, gorgeous, vintage American barber chair with rich dark emerald forest green leather upholstery, quilted diamond button tufting, padded leather headrest and glints of beautifully polished chrome and brass hardware. Three quarter front view at seat height, looking at the front of the chair angled toward the left. Show the headrest and backrest, both characteristic curved shiny metal armrests and part of the seat cushion, with the hydraulic base and the footrest cropped out below. One neatly folded ivory barber towel with two narrow dark green stripes draped over the near armrest. Visceral, crisp, tactile details. This is a dramatic tight product photograph for an upscale artisanal barber brand. Chair fills the RIGHT HALF of the wide frame, center of the chair is at 73% of image width, headrest is fully visible slightly below the top edge. LEFT 44% stays very dark low-detail empty negative space, a soft out-of-focus almost black deep forest-green background with a trace of atmospheric haze. Shallow focus background on the right with scattered small pools of glowing amber tungsten light bokeh, impressions of dark walnut and brass. No discernible room or shop, no mirrors, no walls in focus. Warm cinematic side and rim light streaking from the upper right catches the leather grain, tufting and chrome, lush green shadows, expressive deep chiaroscuro, subtle analog grain, photographed on 50mm film. Luxurious, authentic, sharp detail, warmth and soul. No people, no hands, no faces, no lettering, no logos, no watermark, no signage. Edge to edge photograph only.
+```
+
+### Previous tools still life
 
 Shipped 2026-12-09 (board decision: the home hero is a still life, not a photo of Johnny). Frames: from 1024 px the image fills the right 62% of the hero at full height, which is about square, and the "Find the shop" card covers its lower right, so keep the mug and brush in the upper middle. Below 1024 px the image is full-bleed behind the copy, which starts about 40% down, so the tools go in the top ~40% and the rest stays dark. Each prompt below was run twice; the pick is noted in PROVENANCE.
 

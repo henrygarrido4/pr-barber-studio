@@ -4,10 +4,11 @@ The bilingual (EN + ES) marketing site for PR Barber Studio in Humble, TX, servi
 
 ## Stack decision
 
-- **Astro 5, static output** (`dist/` is plain HTML/CSS/~1 KB JS). There is no server, database or CMS, so any free static host works.
+- **Astro 5, static output** (`dist/` is plain HTML, CSS and JavaScript). There is no server, database or CMS, so any free static host works.
   Recommended: **Cloudflare Pages** (free, global CDN, free SSL, simple custom-domain DNS). Netlify or GitHub Pages work the same way.
-- **Images** — `astro:assets` serves responsive images in AVIF and WebP. Each page gives its opening image `loading="eager"` and `fetchpriority="high"`. Photos farther down the page load lazily.
-- **Fonts:** Inter variable, self-hosted from `@fontsource-variable/inter`, latin subset only, which covers Spanish (1 preloaded WOFF2 file).
+- **Images** — `astro:assets` serves responsive WebP images, with JPEG fallbacks for client photos. Each page gives its opening image `loading="eager"` and `fetchpriority="high"`. Photos farther down the page load lazily.
+- **Fonts** — Inter variable for headings, body copy and controls, with italic Fraunces for emphasis. Both self-hosted WOFF2 files include Spanish. Pages preload the fonts used in their opening section.
+- **Navigation** — A brief hover, keyboard focus or press can prefetch internal page HTML. Opening the mobile menu prepares its five main destinations. These requests skip external links, full-size photos, and connections reporting Save-Data or 3G or slower. Scripts run only on navigation.
 - Home and Visit use a lazy-loaded, keyless Google Maps iframe for the shop’s existing pin. Directions use the matching Google Place ID and the full postal address. `npm run check` fails any other iframe. Booking, call and directions are plain `<a href>` links.
 
 ## Commands (run in `site/`)
@@ -25,7 +26,7 @@ The bilingual (EN + ES) marketing site for PR Barber Studio in Humble, TX, servi
 | `npm run tracking-check` | Chrome tests with local stand-ins for vendor scripts. Checks consent choices, withdrawal, hostname restrictions, allowed click parameters and same-tab navigation with slow, blocked or unresponsive tags. |
 | `node scripts/fold-check.mjs` | Every page at 360×640: hero Book button above the fold; no horizontal scroll at 360 or 320 px |
 | `node scripts/header-check.mjs` | Desktop header fits on one line in EN and ES at 1024/1280/1440 |
-| `node scripts/behavior-check.mjs` | Either build mode: menu focus trap/Esc/focus return, visible focus, sticky-bar reveal (no Book on `/book/`), Book/Directions events, Call links present only where the phone may show, fades strip keyboard scrolling |
+| `node scripts/behavior-check.mjs` | Checks menu focus, mobile page transitions, Back and language switching, visible focus, sticky-bar reveal (no Book on `/book/`), Book/Directions events, Call link visibility and keyboard scrolling in the fades strip in either build mode |
 | `npm run screenshots [-- /path/ …]` | Full-page PNGs at 390 and 1440 px into `.screenshots/` (uses the system Chrome; set `CHROME_PATH` if it is not at `/Applications/Google Chrome.app`) |
 
 ## Customer preview, owner preview and production
@@ -53,7 +54,7 @@ Production builds include privacy notices in English and Spanish. Keep pending a
   - GA4 counts `squire_booking_click` as the primary key event once per session with no monetary value. `click_to_call` and `directions_click` are standard events. The event-scoped dimensions are `cta_location` (including `map`), `site_language` (from the `language` data layer variable), `service_id` and `destination_host`. The last two apply only to booking clicks. The custom `page_path` parameter strips the query string and fragment.
   - Meta Pixel is configured for only `PageView` and `SquireBookingClick`. Automatic advanced matching and Conversions API are off. SQUIRE handles appointment confirmations separately. Booking clicks measure intent.
   - [Outbound click handling](../docs/auralink-adaptation.md#outbound-clicks-and-delivery-limits) waits up to one second for a permitted tag to process same-tab Book and Directions clicks. Modified clicks, middle-clicks and `tel:` links proceed immediately.
-- Response headers (`public/_headers`, read by Netlify and Cloudflare Pages): `nosniff`, referrer policy, `X-Frame-Options`, a minimal Permissions-Policy, and a one-year immutable cache for `/_astro/*`. No CSP yet.
+- Netlify and Cloudflare Pages read the built `_headers` file. The build adds a 30-second cache window for HTML so a link can reuse its prefetched page. Fingerprinted `/_astro/*` assets stay immutable for one year. `public/_headers` also sets `nosniff`, referrer policy, `X-Frame-Options` and a minimal Permissions-Policy. No CSP yet.
 
 ## Deploy on Netlify
 
@@ -72,6 +73,6 @@ src/i18n/ui.ts          shared EN/ES strings
 src/components/         Header (+menu sheet), Footer, StickyBar, BookBtn, PriceList, ServiceCard, Faq, …
 src/views/              one view per page type, rendered with lang="en" | "es"
 src/pages/              26 thin route files (EN slugs + /es/ mirrors), sitemap.xml, robots.txt, 404
-src/styles/global.css   design tokens + components (docs/design/design-system.md, v3 "Hairline")
+src/styles/global.css   design tokens + components (docs/design/design-system.md)
 src/assets/work/        owner photos (copies of docs/images/), see PROVENANCE.md
 ```

@@ -1,35 +1,46 @@
-// Site JS (budget ≤60 KB own JS; this is ~3 KB). Everything works without it except the
-// sticky-bar reveal (bar is simply always visible without JS) and the gallery filter.
+// Progressive enhancements for the static site.
 import { initAnalytics } from './analytics';
+import { reducedMotion as motion, revealSelection } from './motion';
+import { warmMenu } from './prefetch';
 
 const html = document.documentElement;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Static pages can stay deployed after the holiday schedule has expired.
-const seasonalHours = document.querySelectorAll<HTMLElement>('[data-holiday-end]');
-if (seasonalHours.length) {
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' }).format();
-  seasonalHours.forEach((section) => {
-    if (today > section.dataset.holidayEnd!) section.remove();
-  });
+// Use the same translated schedule for the home shortcut and every hours table.
+const schedules = document.querySelectorAll<HTMLTableElement>('.hours');
+if (schedules.length) {
+  const shopDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Chicago' });
+  const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const label = document.querySelector<HTMLElement>('[data-today-label]');
+  const value = document.querySelector<HTMLElement>('[data-today-hours]');
+  const fallbackLabel = label?.textContent;
+  const fallbackValue = value?.textContent;
+  let date = '';
+  const refreshHours = () => {
+    const today = shopDate.format();
+    if (today === date) return;
+    date = today;
+    const weekday = weekdays[new Date(today).getUTCDay()];
+    schedules.forEach((table) => {
+      const holidays = table.querySelector<HTMLElement>('[data-holiday-end]');
+      if (holidays) holidays.hidden = today > holidays.dataset.holidayEnd!;
+      table.querySelector('[aria-current="date"]')?.removeAttribute('aria-current');
+      const row = table.querySelector(`[data-day="${today}"]`) ?? table.querySelector(`[data-day="${weekday}"]`);
+      row?.setAttribute('aria-current', 'date');
+    });
+    if (label && value) {
+      const hours = document.querySelector('.hours [aria-current="date"] [data-hours-value]')?.textContent;
+      label.textContent = hours ? label.dataset.todayLabel! : fallbackLabel ?? '';
+      value.textContent = hours || fallbackValue || '';
+    }
+  };
+  refreshHours();
+  window.addEventListener('pageshow', refreshHours);
+  document.addEventListener('visibilitychange', refreshHours);
+  window.setInterval(() => { if (!document.hidden) refreshHours(); }, 60_000);
 }
 
 /* ---------- Analytics: CTA events (data-event links) and, in production, the tags ---------- */
 initAnalytics();
-
-/* ---------- Button fill origin ----------
-   The hover fill (global.css, Buttons) grows from where the pointer entered and shrinks toward
-   where it left. enter/leave don't bubble, so listen in the capture phase. */
-const FILL = '.btn-book, .btn-primary, .btn-ghost';
-const aimFill = (e: PointerEvent) => {
-  const b = e.target as HTMLElement;
-  if (!(b instanceof HTMLElement) || !b.matches(FILL)) return;
-  const r = b.getBoundingClientRect();
-  b.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  b.style.setProperty('--my', `${e.clientY - r.top}px`);
-};
-document.addEventListener('pointerenter', aimFill, true);
-document.addEventListener('pointerleave', aimFill, true);
 
 /* ---------- Menu sheet: focus trap, Esc, focus return ---------- */
 const sheet = document.getElementById('menu-sheet');
@@ -41,16 +52,35 @@ if (sheet && openBtn && backdrop) {
   let isOpen = false;
   let frame = 0;
   let hideTimer = 0;
+  let swipe: { x: number; y: number; time: number; width: number; dragging: boolean } | null = null;
+  const resetSwipe = () => {
+    if (!swipe) return;
+    swipe = null;
+    delete sheet.dataset.dragging;
+    delete backdrop.dataset.dragging;
+    sheet.style.removeProperty('--drag-x');
+    backdrop.style.removeProperty('--drag-opacity');
+  };
+  const hide = () => {
+    if (isOpen) return;
+    clearTimeout(hideTimer);
+    sheet.hidden = true;
+    backdrop.hidden = true;
+  };
+  sheet.addEventListener('transitionend', (e) => {
+    if (e.target === sheet && e.propertyName === 'transform') hide();
+  });
   const close = () => {
     if (!isOpen) return;
     isOpen = false;
+    resetSwipe();
     cancelAnimationFrame(frame);
     sheet.classList.remove('open');
     backdrop.classList.remove('open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    const hide = () => { sheet.hidden = true; backdrop.hidden = true; };
-    if (reduced || desktop.matches) hide();
+    sheet.inert = true;
+    if (motion.matches || desktop.matches) hide();
     else hideTimer = window.setTimeout(hide, 280);
     // The menu button is gone on desktop: keep the keyboard user in the header
     (desktop.matches ? document.querySelector<HTMLElement>('.site-header .wordmark') : openBtn)?.focus({ preventScroll: true });
@@ -59,17 +89,58 @@ if (sheet && openBtn && backdrop) {
     if (isOpen) return;
     isOpen = true;
     clearTimeout(hideTimer); // reopened while the last close was still sliding out
+    sheet.inert = false;
     sheet.hidden = false; backdrop.hidden = false;
-    frame = requestAnimationFrame(() => {
-      sheet.classList.add('open'); backdrop.classList.add('open');
-      frame = requestAnimationFrame(() => focusables()[0]?.focus());
-    });
+    // Establish the offscreen position before starting the slide.
+    if (!motion.matches) void sheet.offsetWidth;
+    sheet.classList.add('open'); backdrop.classList.add('open');
+    frame = requestAnimationFrame(() => focusables()[0]?.focus({ preventScroll: true }));
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    warmMenu(sheet);
   });
   desktop.addEventListener('change', (e) => { if (e.matches) close(); });
+  // Leave a usable page in the back/forward cache after following a menu link.
+  window.addEventListener('pagehide', () => {
+    close();
+    hide();
+  });
   sheet.querySelector('[data-menu-close]')?.addEventListener('click', close);
   backdrop.addEventListener('click', close);
+
+  // Commit only to a clear rightward gesture. Vertical scrolling and pinch zoom stay native.
+  sheet.addEventListener('touchstart', (e) => {
+    if (!isOpen || desktop.matches || e.touches.length !== 1) return resetSwipe();
+    const touch = e.touches[0];
+    swipe = { x: touch.clientX, y: touch.clientY, time: e.timeStamp, width: sheet.clientWidth, dragging: false };
+  }, { passive: true });
+  sheet.addEventListener('touchmove', (e) => {
+    if (!swipe) return;
+    if (e.touches.length !== 1) return resetSwipe();
+    const dx = e.touches[0].clientX - swipe.x;
+    if (!swipe.dragging) {
+      const dy = Math.abs(e.touches[0].clientY - swipe.y);
+      if (Math.max(Math.abs(dx), dy) < 10) return;
+      if (dx <= dy * 1.25) return resetSwipe();
+      swipe.dragging = true;
+      if (!motion.matches) sheet.dataset.dragging = backdrop.dataset.dragging = '';
+    }
+    if (motion.matches) return;
+    const offset = Math.min(swipe.width, Math.max(0, dx));
+    sheet.style.setProperty('--drag-x', `${offset}px`);
+    backdrop.style.setProperty('--drag-opacity', String(1 - offset / swipe.width));
+  }, { passive: true });
+  sheet.addEventListener('touchend', (e) => {
+    if (!swipe?.dragging) return resetSwipe();
+    if (e.cancelable) e.preventDefault(); // A drag starting on a link must not activate it.
+    const dx = e.changedTouches[0].clientX - swipe.x;
+    const flick = dx > 48 && dx > (e.timeStamp - swipe.time) * .55;
+    if (dx >= swipe.width * .28 || flick) close();
+    else resetSwipe();
+  }, { passive: false });
+  sheet.addEventListener('touchcancel', resetSwipe);
+  window.addEventListener('resize', resetSwipe);
+
   document.addEventListener('keydown', (e) => {
     if (!isOpen) return;
     if (e.key === 'Escape') { close(); return; }
@@ -122,7 +193,7 @@ if (bar) {
   }
 }
 
-/* ---------- Header (desktop): transparent over the hero → solid after 24 px, every page ---------- */
+/* ---------- Separate the sticky header from the content beneath it on scroll ---------- */
 const header = document.querySelector('.site-header');
 if (header) {
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 24);
@@ -134,7 +205,8 @@ if (header) {
 const chipbar = document.querySelector<HTMLElement>('[data-filter-bar]');
 if (chipbar) {
   chipbar.hidden = false;
-  const tiles = Array.from(document.querySelectorAll<HTMLElement>('[data-gallery] [data-tags]'));
+  const grid = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const tiles = Array.from(grid.querySelectorAll<HTMLElement>('[data-tags]'));
   const empty = document.querySelector<HTMLElement>('[data-gallery-empty]');
   const chips = Array.from(chipbar.querySelectorAll<HTMLButtonElement>('[data-filter]'));
   const translations = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[hreflang]'),
@@ -150,8 +222,25 @@ if (chipbar) {
     translations.forEach(({ link, path }) => link.setAttribute('href', f === 'all' ? path : path + '#' + f));
     if (empty) empty.hidden = n > 0;
   };
-  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!)));
-  empty?.querySelector('button')?.addEventListener('click', () => apply('all'));
+  const select = (chip: HTMLButtonElement) => {
+    const filter = chip.dataset.filter!;
+    const pastStart = grid.getBoundingClientRect().top < chipbar.getBoundingClientRect().bottom;
+    const changed = chip.getAttribute('aria-pressed') !== 'true';
+    apply(filter);
+    if (changed) revealSelection(grid);
+    const url = new URL(location.href);
+    url.hash = filter === 'all' ? '' : filter;
+    history.replaceState(history.state, '', url);
+    chip.focus({ preventScroll: true });
+    // The grid stays put during the tile entrance, so it gives a stable scroll destination.
+    if (pastStart) {
+      (empty && !empty.hidden ? empty : grid).scrollIntoView({
+        block: 'start', behavior: motion.matches ? 'instant' : 'smooth',
+      });
+    }
+  };
+  chips.forEach((c) => c.addEventListener('click', () => select(c)));
+  empty?.querySelector('button')?.addEventListener('click', () => select(chips[0]));
   // /gallery/#fades (links from home + service pages) pre-selects that chip
   const fromHash = () => {
     const h = location.hash.slice(1);
@@ -184,13 +273,19 @@ document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((rc) => {
   };
   const go = (dir: number) => {
     if ((dir < 0 ? prev : next).getAttribute('aria-disabled') === 'true') return;
-    track.scrollBy({ left: dir * step(), behavior: reduced ? 'auto' : 'smooth' });
+    track.scrollBy({ left: dir * step(), behavior: motion.matches ? 'auto' : 'smooth' });
   };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
   track.addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   update();
+});
+
+// The browser takes its outgoing snapshot before pagehide.
+window.addEventListener('pagehide', () => {
+  document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach(dialog => dialog.close());
+  document.body.style.overflow = '';
 });
 
 /* ---------- Gallery lightbox (native <dialog>: focus trap, Esc, inert page) ---------- */
@@ -200,11 +295,14 @@ const lb = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
 if (lb && typeof lb.showModal === 'function') {
   const $ = <T extends HTMLElement>(sel: string) => lb.querySelector<T>(sel)!;
   const img = $<HTMLImageElement>('[data-lb-img]');
+  const frame = $('.lb-frame');
+  const photo = $('.lb-photo');
   const cap = $('[data-lb-cap]');
   const count = $('[data-lb-count]');
   const svcLink = $<HTMLAnchorElement>('[data-lb-svc]');
   const book = $<HTMLAnchorElement>('[data-lb-book]');
   const bookLabel = $('[data-lb-book-label]');
+  const defaultBookLabel = book.getAttribute('aria-label')!;
   const closeBtn = $<HTMLButtonElement>('[data-lb-close]');
   const all = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
   const visible = () => all.filter((a) => !a.closest('li')?.hidden);
@@ -215,30 +313,64 @@ if (lb && typeof lb.showModal === 'function') {
     i = (n + list.length) % list.length;
     const a = list[i];
     const thumb = a.querySelector('img');
+    // Paint the cached thumbnail immediately, then fade in the full-size photo when decoded.
+    const focal = a.dataset.focal || '50% 50%';
+    photo.style.backgroundImage = thumb?.currentSrc ? 'url("' + thumb.currentSrc + '")' : '';
+    photo.style.backgroundPosition = focal;
+    img.classList.remove('loaded');
     img.src = a.href;
+    const ready = () => { if (img.src === a.href && lb.open) img.classList.add('loaded'); };
+    img.decode().then(ready, () => { if (img.complete && img.naturalWidth) ready(); });
     img.alt = thumb?.alt || '';
-    img.style.objectPosition = a.dataset.focal || '50% 50%';
-    img.classList.remove('go-next', 'go-prev');
-    if (dir && !reduced) { void img.offsetWidth; img.classList.add(dir > 0 ? 'go-next' : 'go-prev'); }
+    img.style.objectPosition = focal;
+    photo.classList.remove('go-next', 'go-prev');
+    if (dir && !motion.matches) {
+      void photo.offsetWidth;
+      photo.classList.add(dir > 0 ? 'go-next' : 'go-prev');
+    }
     cap.textContent = a.dataset.caption || '';
     svcLink.href = a.dataset.serviceHref || '#';
     svcLink.textContent = a.dataset.serviceLabel || '';
     book.href = a.dataset.bookHref || book.href;
     book.dataset.serviceId = a.dataset.serviceId || 'general';
-    bookLabel.textContent = ' ' + (a.dataset.bookLabel || '');
+    const label = a.dataset.bookLabel || defaultBookLabel;
+    book.setAttribute('aria-label', label);
+    bookLabel.textContent = ' ' + label;
     count.textContent = `${i + 1} / ${list.length}`;
   };
   const step = (d: number) => show(i + d, d);
+  // The square viewer opens from the chosen photo. Only return to it if it is still the same cut.
+  const origin = () => {
+    const openerImage = opener?.querySelector('img');
+    const source = openerImage?.getBoundingClientRect();
+    let from = 'scale(.94)';
+    if (source && source.bottom > 0 && source.top < innerHeight && opener === list[i] && frame.offsetWidth) {
+      const rect = frame.getBoundingClientRect();
+      const x = source.left + source.width / 2 - (rect.left + rect.width / 2);
+      const y = source.top + source.height / 2 - (rect.top + rect.height / 2);
+      from = `translate(${x}px,${y}px) scale(${source.width / frame.offsetWidth})`;
+    }
+    frame.style.setProperty('--origin', from);
+  };
   let closing = false;
   const close = () => {
     if (!lb.open || closing) return;
-    if (reduced) { lb.close(); return; }
+    if (motion.matches) { lb.close(); return; }
     closing = true;
+    origin();
     lb.classList.add('is-closing');
-    const done = () => { lb.removeEventListener('animationend', onEnd); clearTimeout(t); lb.classList.remove('is-closing'); closing = false; lb.close(); };
-    const onEnd = (e: AnimationEvent) => { if (e.target === lb) done(); };
+    const done = () => {
+      lb.removeEventListener('animationend', onEnd);
+      lb.removeEventListener('animationcancel', onEnd);
+      clearTimeout(t);
+      lb.classList.remove('is-closing');
+      closing = false;
+      lb.close();
+    };
+    const onEnd = (e: AnimationEvent) => { if (e.target === lb && e.animationName === 'lb-out') done(); };
     const t = setTimeout(done, 400);
     lb.addEventListener('animationend', onEnd);
+    lb.addEventListener('animationcancel', onEnd);
   };
   all.forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -248,6 +380,7 @@ if (lb && typeof lb.showModal === 'function') {
     show(list.indexOf(a));
     lb.showModal();
     document.body.style.overflow = 'hidden';
+    if (!motion.matches) origin();
     closeBtn.focus();
   }));
   closeBtn.addEventListener('click', close);
@@ -255,7 +388,18 @@ if (lb && typeof lb.showModal === 'function') {
   $('[data-lb-next]').addEventListener('click', () => step(1));
   // Esc: run the same fade-out instead of the instant native close
   lb.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
-  lb.addEventListener('close', () => { document.body.style.overflow = ''; img.removeAttribute('src'); opener?.focus(); });
+  lb.addEventListener('close', () => {
+    if (lb.open) return;
+    document.body.style.overflow = '';
+    img.removeAttribute('src');
+    photo.style.backgroundImage = '';
+    frame.style.removeProperty('--origin');
+    const target = opener?.closest('li')?.hidden
+      ? chipbar?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+      : opener;
+    target?.focus({ preventScroll: true });
+    opener = null;
+  });
   lb.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
@@ -278,20 +422,57 @@ if (lb && typeof lb.showModal === 'function') {
   });
 }
 
-/* ---------- Work strip progress track (mobile) ---------- */
+/* ---------- Work photos: native scroll snap, with controls when the row overflows ---------- */
 document.querySelectorAll<HTMLElement>('[data-strip]').forEach((strip) => {
   strip.addEventListener('focusin', (ev) => {
     if (strip.scrollWidth <= strip.clientWidth || !(ev.target instanceof HTMLElement) || !ev.target.matches(':focus-visible')) return;
-    ev.target.closest('.work, .strip-end')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: 'instant' });
+    ev.target.closest('.work')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   });
-  const bar = strip.parentElement?.querySelector<HTMLElement>('[data-track] span');
-  if (!bar) return;
+  const controls = strip.parentElement?.querySelector<HTMLElement>('[data-strip-controls]');
+  if (!controls) return;
+  const photos = Array.from(strip.querySelectorAll<HTMLElement>('.work'));
+  const prev = controls.querySelector<HTMLButtonElement>('[data-strip-prev]')!;
+  const next = controls.querySelector<HTMLButtonElement>('[data-strip-next]')!;
+  const count = controls.querySelector<HTMLElement>('[data-strip-count]')!;
+
+  // At the end of the row the last snap can be shorter than a full photo.
+  const move = (dir: number) => {
+    if ((dir < 0 ? prev : next).getAttribute('aria-disabled') === 'true') return;
+    const positions = photos.map((photo) => photo.offsetLeft - photos[0].offsetLeft);
+    if (dir < 0) positions.reverse();
+    const left = positions.find((x) => (x - strip.scrollLeft) * dir > 1);
+    if (left !== undefined) strip.scrollTo({ left, behavior: motion.matches ? 'instant' : 'smooth' });
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  // Only announce complete photos after a swipe settles, excluding the edge previews.
+  const updateCount = () => {
+    const bounds = strip.getBoundingClientRect();
+    const visible = photos.filter((photo) => {
+      const rect = photo.getBoundingClientRect();
+      return rect.left >= bounds.left - 1 && rect.right <= bounds.right + 1;
+    });
+    if (!visible.length) return;
+    const first = photos.indexOf(visible[0]) + 1;
+    const range = visible.length === 1 ? String(first) : `${first}–${first + visible.length - 1}`;
+    if (count.textContent !== range) count.textContent = range;
+  };
+  let timer = 0;
   const update = () => {
     const max = strip.scrollWidth - strip.clientWidth;
-    bar.style.transform = `translateX(${max > 0 ? (strip.scrollLeft / max) * 300 : 0}%)`;
+    controls.hidden = max <= 1;
+    if (controls.hidden) return;
+    const left = Math.min(max, Math.max(0, strip.scrollLeft));
+    prev.setAttribute('aria-disabled', String(left <= 1));
+    next.setAttribute('aria-disabled', String(left >= max - 1));
+    clearTimeout(timer);
+    timer = window.setTimeout(updateCount, 100);
   };
   strip.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
   update();
+  updateCount();
 });
 
 /* ---------- Sideways scroll regions: a tab stop only while there is something to scroll ----------

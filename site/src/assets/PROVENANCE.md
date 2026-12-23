@@ -20,7 +20,7 @@ Every image shipped by the site. Originals stay in `docs/images/` (copied, not m
 | mid-skin-fade-beard-lineup.jpg | Board-supplied 2026-12-01, saved from Facebook (fbcdn.net) as `netlify.toml.jpg`. Original unchanged in `docs/images/` (1170×1800); it has a phone editor's "Agrega texto..." placeholder baked in at the bottom. Site copy: full-width 1170² square from y = 230, which leaves that text out. No retouching | Confirmed by the board 2026-12-02 | ★ not named | Yes (consent confirmed 2026-12-02) |
 | mid-skin-fade-short-crop.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | short-crop-low-taper-lineup.jpg | Board-supplied 2026-12-01, saved from Facebook (fbcdn.net) as `941020432_1137446512488814_3102001257288543695_n.jpg`. Original unchanged in `docs/images/` (1170×2532). Site copy: full-width 1170² square from y = 480. No retouching | Confirmed by the board 2026-12-02 | ★ not named | Yes (consent confirmed 2026-12-02) |
-| skin-fade-full-beard.jpg | Owner photo (home hero / LCP) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
+| skin-fade-full-beard.jpg | Owner photo (first home gallery tile) | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | textured-crop-taper-neckline.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | textured-top-mid-skin-fade.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
 | tied-top-low-fade-hard-part.jpg | Owner photo | Confirmed by the board 2026-11-30 | ★ not named | Yes (consent confirmed 2026-11-30) |
@@ -54,11 +54,11 @@ Not used: g08 (Instagram reel screenshot), g06 (Getsqr sticker), g14 (the same p
 
 ## AI atmosphere (src/assets/ai/)
 
-Prompts are in `docs/design/image-prompts.md`. An inner hero without its file shows the shop interior; other `A-` slots use the CSS `.atmo-fallback` (design-system §4.13).
+Prompts are in `docs/design/image-prompts.md`. The home and inner page headers fall back to the shop interior when the decorative image is unavailable.
 
 | Exact file name (any of .webp .jpg .png .avif) | Slot | Pages | Overlay |
 |---|---|---|---|
-| `ai-hero-tools-desktop` (1:1) + `ai-hero-tools-mobile` (9:16, used below 1024 px) | `A-hero-bg` | Home hero (eager LCP image, the one `ai-` file that isn't lazy) | Hero gradients (image-plan §5) |
+| `ai-hero-chair` (1672×941) | `A-hero-bg` | Home in both languages | Dark green fade from the left on desktop and from the bottom on mobile |
 | `ai-texture-leather-walnut` (3:2) | `A-texture` | Home testimonial band | `.86` |
 | `ai-tools-flatlay` (16:9) | `A-tools` | Inner heroes: Services, Haircuts, Fades, Haircut + beard, Book | Left-weighted (image-plan §5) |
 | `ai-chair-detail` (16:9) | `A-chair` | Inner heroes: FAQ, Reviews | Left-weighted |
@@ -67,12 +67,12 @@ Prompts are in `docs/design/image-prompts.md`. An inner hero without its file sh
 | `ai-strop-still-life` (16:9) | `A-strop` | Inner hero: About | Left-weighted |
 | `ai-welcome-counter` (16:9) | `A-welcome` | Inner hero: Visit | Left-weighted |
 | `ai-hot-towel` (4:5) | `A-towel` | Haircuts §3 inclusions panel (production also needs `gates.hotTowelStep`) | `.70`, "Photo coming soon" frame stays on top |
-| `ai-tools-corner` (1:1, transparent) | `A-corner` | Home Services section corner, 1024 px and up | None (cutout behind the cards; ≤540 px AVIF/WebP) |
 
-Each rendered file is an `alt=""` WebP, lazy except the home hero (≤1600 px wide, quality 45; the home hero quality 62 at 960–1600 px desktop and 480–960 px mobile, the towel ≤900 px). `npm run check` fails if any `ai-*` output is over 80 KB or preloaded. Add a row below for every file you ship:
+The home page uses responsive WebP files for the chair. All decorative images have empty alternative text. Each opening image loads eagerly and only that image receives high fetch priority. The build checks enforce an 80 KB limit per decorative file and disallow preloading these images.
 
 | File | Model + date | Approved by (Avery checklist, image-prompts.md) |
 |---|---|---|
+| ai-hero-chair.webp (1672×941) | OpenAI built-in ImageGen, 2026-12-23. [Exact prompt](../../../docs/design/image-prompts.md#1-a-hero-bg-home-hero-background). Original PNG converted to WebP at quality 93. | Decorative still life of an empty chair. No people, text, logos, or identifiable room. Excluded from the gallery, business schema and social preview. |
 | ai-tools-flatlay.webp (2400×1340, from a 2752×1536 PNG) | Nano Banana Pro requested (`nano_banana_pro`; job reported `nano_banana_2`), 2k, 16:9, one run, via the Higgsfield MCP connector, 2026-11-30. Job `be62cc59-ebd3-4b46-9e3c-af942f5215c5`. Original: `docs/design/generated/ai-tools-flatlay.png`. **Retouched:** the four clipper guards carried tiny embossed glyphs ("L", "I"), blurred out locally (soft 60 px patches, no other change) → `ai-tools-flatlay-retouched.png`, which is the shipped source. Prompt: image-prompts.md §3 | Board request 2026-11-30; checklist passed after the retouch |
 | ai-chair-detail.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-11-30. Job `2019e3b9-6bdc-4c0a-b41f-e8678569b6d0`. Original: `docs/design/generated/ai-chair-detail.png`. Prompt: §4 | Board request 2026-11-30; checklist passed (no text, no room) |
 | ai-kids-still-life.webp (2400×1340, from a 2752×1536 PNG) | Same model and settings, 2026-11-30. Job `569d00bd-cc3f-4a32-8f83-5712311b41f8`. Original: `docs/design/generated/ai-kids-still-life.png`. Prompt: §4b | Board request 2026-11-30; checklist passed (no child, no text, no labels) |

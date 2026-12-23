@@ -97,10 +97,12 @@ export const services: Service[] = [
   },
 ];
 
+export const inShopLabel = (lang: Lang) => lang === 'es' ? 'en el local' : 'in shop';
+
 export function priceParts(s: Service, lang: Lang): string[] {
   return s.inShopPrice == null
     ? [`$${s.price}`]
-    : [`$${s.price} SQUIRE`, `$${s.inShopPrice} ${lang === 'es' ? 'en el local' : 'in shop'}`];
+    : [`$${s.price} SQUIRE`, `$${s.inShopPrice} ${inShopLabel(lang)}`];
 }
 
 export const priceLabel = (s: Service, lang: Lang) => priceParts(s, lang).join(' · ');

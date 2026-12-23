@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
-import { defaultOrigin } from './src/config/origin.mjs';
+import { defaultOrigin, pageCacheSeconds } from './src/config/origin.mjs';
 
 /**
  * Astro copies every imported original image into dist/_astro even when only resized
@@ -38,14 +38,20 @@ function pruneUnreferencedImages() {
 }
 
 /** @returns {import('astro').AstroIntegration} */
-function previewHeaders() {
+function pageHeaders() {
   return {
-    name: 'preview-headers',
+    name: 'page-headers',
     hooks: {
-      'astro:build:done': ({ dir }) => {
-        if (process.env.PREVIEW_MODE === 'false') return;
+      'astro:build:done': ({ dir, pages }) => {
+        // Give prefetch a brief reuse window. Exact paths leave hashed assets and the 404 alone.
+        const headers = pages.flatMap(({ pathname }) => {
+          const route = path.posix.join('/', pathname);
+          return fs.existsSync(new URL(`.${route}index.html`, dir))
+            ? [`${route}\n  Cache-Control: public, max-age=${pageCacheSeconds}, must-revalidate\n`] : [];
+        });
         // HTML robots tags alone cannot keep individual photos out of search.
-        fs.appendFileSync(new URL('_headers', dir), '\n/*\n  X-Robots-Tag: noindex, nofollow, noimageindex\n');
+        if (process.env.PREVIEW_MODE !== 'false') headers.push('/*\n  X-Robots-Tag: noindex, nofollow, noimageindex\n');
+        fs.appendFileSync(new URL('_headers', dir), '\n' + headers.join('\n'));
       },
     },
   };
@@ -57,7 +63,9 @@ export default defineConfig({
   devToolbar: { enabled: false },
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
+  // Inline the small price-list stylesheet so visits from the gallery need no extra CSS round trip.
+  vite: { build: { assetsInlineLimit: 5 * 1024 } },
   image: { responsiveStyles: false },
   compressHTML: true,
-  integrations: [pruneUnreferencedImages(), previewHeaders()],
+  integrations: [pruneUnreferencedImages(), pageHeaders()],
 });

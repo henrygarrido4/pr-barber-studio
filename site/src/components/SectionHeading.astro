@@ -1,10 +1,11 @@
 ---
-interface Props { eyebrow?: string; title: string; id: string; intro?: string; center?: boolean; split?: boolean; class?: string }
-const { eyebrow, title, id, intro, center = false, split = false, class: cls = '' } = Astro.props;
+import HeadlineText from './HeadlineText.astro';
+interface Props { eyebrow?: string; title: string; accent?: string; id: string; intro?: string; center?: boolean; split?: boolean; class?: string }
+const { eyebrow, title, accent, id, intro, center = false, split = false, class: cls = '' } = Astro.props;
 ---
 <div class:list={['sh reveal', { center, split: split && !center }, cls]}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h2 id={id}>{title}</h2>
+  <h2 id={id}><HeadlineText text={title} accent={accent} /></h2>
   {intro && <p class="intro">{intro}</p>}
   <slot />
 </div>

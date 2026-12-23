@@ -1,5 +1,5 @@
 ---
-// Owner photo via astro:assets <Picture>: AVIF + WebP, widths 360/600/900/1200, explicit sizes.
+// The WebP renditions are smaller than our AVIFs at this quality. Keep the JPEG fallback.
 import { Picture } from 'astro:assets';
 import type { Photo as P } from '../data/photos';
 interface Props {
@@ -16,7 +16,7 @@ const w = widths.filter((x) => x <= photo.src.width);
 ---
 <Picture
   src={photo.src}
-  formats={['avif', 'webp']}
+  formats={['webp']}
   widths={w}
   sizes={sizes}
   alt={decorative ? '' : photo.alt[lang]}

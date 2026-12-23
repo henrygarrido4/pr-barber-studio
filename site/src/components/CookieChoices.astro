@@ -67,12 +67,22 @@ const u = t(lang);
   }
   @media (max-width: 599px) {
     /* Leave room for the prompt without covering the primary actions. */
-    :global(.hero):has(#cookie-banner:not([hidden])) { --art: clamp(60px, 100svh - 550px, 360px); }
+    :global(.hero-stage):has(#cookie-banner:not([hidden])) { --art: clamp(118px, 100svh - 590px, 345px); }
   }
   @media (min-width: 1024px) {
     :global(body:has(> #cookie-banner:not([hidden])) .footer) { padding-bottom: 90px; }
     aside:not([hidden]) { display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 22px; }
     aside .choices { min-width: 320px; margin: 0; }
+    :global(.hero-inner) > aside:not([hidden]) {
+      display: block;
+      position: static;
+      width: min(100%, 386px);
+      align-self: end;
+      justify-self: end;
+      margin: 0;
+      padding: 16px 18px;
+    }
+    :global(.hero-inner) > aside .choices { min-width: 0; margin-top: 10px; }
   }
   @media (max-width: 359px) {
     aside { padding-inline: 10px; }
@@ -94,6 +104,16 @@ const u = t(lang);
   }
   button:hover { background: var(--gold); }
   button[data-customize], button[data-cancel] { text-decoration: underline; text-underline-offset: 3px; background: none; border-color: transparent; }
+  :global(.hero) aside {
+    color: var(--bone);
+    background: rgb(10 33 27 / .95);
+    border-color: rgb(255 255 255 / .3);
+    box-shadow: none;
+    --focus: var(--gold);
+  }
+  :global(.hero) aside a { color: var(--gold); }
+  :global(.hero) aside button { border-radius: var(--r-btn); }
+  :global(.hero) aside button[data-customize] { color: var(--bone); }
   button[data-save] { background: var(--gold); flex: 2; }
   dialog { padding: 24px; width: min(440px, 100% - 32px); font-size: var(--t-small); }
   dialog::backdrop { background: var(--scrim); }

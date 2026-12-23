@@ -1,6 +1,6 @@
 ---
 // Preserve real table roles while the menu switches to a stacked layout on phones.
-import { minutesLabel, priceParts, type Service } from '../data/services';
+import { inShopLabel, minutesLabel, type Service } from '../data/services';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import Star from './Star.astro';
@@ -16,35 +16,40 @@ interface Props {
 }
 const { items, lang, caption, scopeCol = false, twoCol = false, location = 'service', bare = false } = Astro.props;
 const u = t(lang);
-const hasPrices = items.some(show);
+const sources = ([
+  { field: 'price', label: 'SQUIRE' },
+  { field: 'inShopPrice', label: inShopLabel(lang) },
+] as const).filter(({ field }) => items.some(s => show(s) && s[field] != null));
 const hasTime = items.some((s) => s.durationVerified);
 const hasDetails = hasTime || items.some((s) => s.description);
 ---
 <div class:list={['board reveal', { bare }]}>
 <table class:list={['plist', { 'plist-2col': twoCol }]} role="table">
   <caption class="sr-only">{caption}</caption>
-  <thead role="rowgroup" class="sr-only">
+  <thead role="rowgroup">
     <tr role="row">
-      <th scope="col" role="columnheader">{u.table.service}</th>
-      {hasPrices && <th scope="col" role="columnheader">{u.table.price}</th>}
-      {hasDetails && <th scope="col" role="columnheader">{hasTime && `${u.table.time} · `}{scopeCol ? u.table.scope : u.table.included}</th>}
-      <th scope="col" role="columnheader">{u.table.book}</th>
+      <th scope="col" role="columnheader" class="p-line1-cell">{u.table.service}</th>
+      {sources.map(({ field, label }) => (
+        <th scope="col" role="columnheader" data-rate={field}><span class="sr-only">{u.table.price} </span>{label}</th>
+      ))}
+      {hasDetails && <th scope="col" role="columnheader" class="sr-only">{hasTime && `${u.table.time} · `}{scopeCol ? u.table.scope : u.table.included}</th>}
+      <th scope="col" role="columnheader" class="sr-only">{u.table.book}</th>
     </tr>
   </thead>
   <tbody role="rowgroup">
     {items.map((s) => (
       <tr role="row" id={s.anchor?.[lang]}>
         <th scope="row" role="rowheader" class="p-line1-cell">
-          <div class="p-line1">
-            <span class="p-name">{s.name}{lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}</span>
-            {show(s) && <span class="p-leader" aria-hidden="true"></span>}
-          </div>
+          <span class="p-name">{s.name}</span>
+          {lang === 'es' && s.gloss.es && <span class="gloss">{s.gloss.es}</span>}
         </th>
-        {hasPrices && <td role="cell" class="p-price">
-          {show(s) && priceParts(s, lang).map((part) => (
-            <span>{part}<Star lang={lang} on={!s.verified} /></span>
-          ))}
-        </td>}
+        {sources.map(({ field, label }) => (
+          <td role="cell" class="p-price" data-rate={field}>
+            {show(s) && s[field] != null && (
+              <span>${s[field]}<Star lang={lang} on={!s.verified} /> <span class="source" aria-hidden="true">{label}</span></span>
+            )}
+          </td>
+        ))}
         {hasDetails && <td role="cell" class="p-meta-cell">
           {s.durationVerified && <span class="p-meta">{minutesLabel(s.minutes, lang)}</span>}
           {s.description && <span class="p-meta">{s.description[lang]}</span>}
@@ -57,30 +62,87 @@ const hasDetails = hasTime || items.some((s) => s.description);
 </div>
 <style>
   .board { container-type: inline-size; }
+  .plist { display: block; width: 100%; border-collapse: collapse; }
+  .plist thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .plist tbody { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .plist tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "name name book" "online shop book" "meta meta meta";
+    align-content: start;
+    gap: 0 12px;
+    padding: 20px 0;
+  }
   .plist tbody tr {
-    grid-template-areas: "l1 l1" "meta meta" "prices book";
-    gap: 6px 8px;
+    border-top: 1px solid var(--line);
+    transition: background-color var(--dur-1);
   }
-  .p-name { overflow-wrap: anywhere; }
-  .p-leader { display: none; }
-  .plist td.p-price {
-    grid-area: prices;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    font-size: 15px;
-    line-height: 1.4;
-    letter-spacing: 0;
+  .plist tbody tr:focus-within { background: color-mix(in srgb, var(--head) 5%, transparent); }
+  @media (hover: hover) {
+    .plist tbody tr:hover { background: color-mix(in srgb, var(--head) 5%, transparent); }
   }
-  .p-book { justify-self: end; }
-  .p-meta { max-width: 60ch; }
-  @container (min-width: 40rem) {
-    .plist:not(.plist-2col) tbody tr {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      grid-template-areas: "l1 prices book" "meta prices book";
-      column-gap: 26px;
+  .plist tbody tr:first-child { border-top: 0; }
+  .plist th, .plist td { padding: 0; text-align: left; }
+  .p-line1-cell { grid-area: name; }
+  .p-name {
+    font: 600 clamp(1.125rem, 1rem + .55cqi, 1.375rem)/1.25 var(--font-body);
+    color: var(--head);
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+  }
+  .gloss, .p-meta { display: block; font: 400 var(--t-small)/1.5 var(--font-body); color: var(--muted); }
+  .gloss { margin-top: 4px; }
+  [data-rate="price"] { grid-area: online; }
+  [data-rate="inShopPrice"] { grid-area: shop; }
+  .p-price {
+    white-space: nowrap;
+    color: var(--accent);
+    font: 650 1rem/1.4 var(--font-body);
+    font-variant-numeric: tabular-nums;
+  }
+  .p-price:has(span) { margin-top: 6px; }
+  .source { font-size: .8125rem; font-weight: 500; color: var(--muted); }
+  .p-meta-cell { grid-area: meta; max-width: 65ch; }
+  .p-meta-cell:has(span) { margin-top: 8px; }
+  .p-book { grid-area: book; justify-self: end; align-self: center; }
+  @container (max-width: 23rem) {
+    .plist tbody tr { grid-template-areas: "name name book" "online shop shop" "meta meta meta"; padding-block: 16px; }
+    .p-line1-cell { align-self: center; }
+  }
+  @container (min-width: 42rem) {
+    .plist:not(.plist-2col) tr {
+      --rate: clamp(6.25rem, 15cqi, 11rem);
+      grid-template-columns: minmax(0, 1fr) var(--rate) var(--rate) max(7rem, 14cqi);
+      grid-template-areas: "name online shop book" "meta online shop book";
+      align-content: center;
     }
-    .plist:not(.plist-2col) .p-leader { display: block; margin-right: 0; }
-    .plist:not(.plist-2col) td.p-price { flex-direction: column; }
+    .plist:not(.plist-2col) thead {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      overflow: visible;
+    }
+    .plist:not(.plist-2col) thead tr {
+      border-bottom: 1px solid var(--line);
+      padding-block: 10px 16px;
+    }
+    .plist thead th {
+      font: 650 .75rem/1.4 var(--font-body);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .plist:not(.plist-2col) [data-rate] { text-align: center; align-self: center; }
+    .plist:not(.plist-2col) .p-price { margin: 0; font-size: 1.25rem; letter-spacing: -.035em; }
+    .plist:not(.plist-2col) .p-price:not(:has(span))::after { content: "—"; color: var(--muted); font-weight: 400; }
+    .plist:not(.plist-2col) .source { display: none; }
+    .plist:not(.plist-2col) tbody tr:not(:has(.p-meta)) .p-line1-cell { grid-row: 1 / 3; align-self: center; }
+    .plist:not(.plist-2col) .p-meta-cell:has(span) { margin-top: 4px; }
+  }
+  @container (min-width: 52rem) {
+    .plist-2col tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(40px, 6vw, 96px); }
+    .plist-2col tbody tr:nth-child(2) { border-top: 0; }
   }
 </style>

@@ -1,0 +1,53 @@
+---
+import type { Lang } from '../data/routes';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; total: number }
+const { lang, total } = Astro.props;
+const es = lang === 'es';
+---
+<div data-strip-controls hidden>
+  <span class="count" role="status" aria-atomic="true">
+    <strong data-strip-count></strong>
+    <span aria-hidden="true"> / </span><span class="sr-only">{es ? ' de ' : ' of '}</span>{total}
+  </span>
+  <div class="arrows">
+    <button type="button" data-strip-prev aria-controls="work-photos" aria-label={es ? 'Foto anterior' : 'Previous photo'} aria-disabled="true">
+      <Icon name="arrow" />
+    </button>
+    <button type="button" data-strip-next aria-controls="work-photos" aria-label={es ? 'Foto siguiente' : 'Next photo'}>
+      <Icon name="arrow" />
+    </button>
+  </div>
+</div>
+
+<style>
+  [data-strip-controls]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .count { color: var(--muted); font-size: .925rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .count strong { color: var(--head); }
+  @media (max-width:599px) { [data-strip-controls] { justify-content: space-between; width: 100%; } }
+  .arrows { display: flex; gap: 10px; }
+  button {
+    display: grid;
+    place-items: center;
+    width: clamp(44px, 5vw, 50px);
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background-color var(--dur-2), border-color var(--dur-2), color var(--dur-2), opacity var(--dur-2), scale var(--dur-1);
+  }
+  [data-strip-prev] :global(.icon) { transform: rotate(180deg); }
+  button[aria-disabled="true"] { opacity: .4; cursor: default; }
+  @media (hover:hover) {
+    button[aria-disabled="false"]:hover { color: var(--bone); background: var(--ink-2); border-color: var(--ink-2); }
+  }
+  button[aria-disabled="false"]:active { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+</style>

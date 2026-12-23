@@ -1,0 +1,92 @@
+/* Cross-document transitions. Links, history and fragment navigation stay native. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  html {
+    --page-time:370ms;
+    --page-ease:cubic-bezier(.48,.07,.2,1);
+    --page-offset:2.5%;
+    --edge-from:241%;
+    --edge-to:134%;
+  }
+  @media (max-width:767px) {
+    html { --page-time:330ms; --page-offset:4% }
+  }
+  html[data-navigation="back"] {
+    --page-offset:-2.5%;
+    --edge-from:-141%;
+    --edge-to:-34%;
+  }
+  /* Same-site visits in browsers without cross-document snapshots. */
+  html[data-navigation="enter"] main { animation:page-enter 220ms var(--ease-out) }
+  @keyframes page-enter { from { opacity:.7; translate:0 10px } }
+
+  /* Keep the header and quick actions anchored above both pages. */
+  body:not(:has(.sheet.open,dialog[open])) {
+    .site-header { view-transition-name:masthead }
+    .sticky.show:not(.kb) { view-transition-name:quick-actions }
+    &:not(:has(.site-header.scrolled)) :is(.hero-copy,.inner-hero > .container > div:first-child) {
+      view-transition-name:page-copy;
+    }
+  }
+  ::view-transition { pointer-events:none; background:var(--ink) }
+  ::view-transition-group(root) { animation-duration:var(--page-time) }
+  ::view-transition-group(masthead),::view-transition-group(quick-actions) {
+    z-index:2;
+    animation-duration:200ms;
+  }
+
+  /* The large ellipse gives the leading edge a shallow curve on any aspect ratio. */
+  ::view-transition-old(root) {
+    mix-blend-mode:normal;
+    animation:page-out var(--page-time) var(--page-ease) both;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode:normal;
+    animation:page-in var(--page-time) var(--page-ease) both;
+  }
+  @keyframes page-out {
+    to { transform:translateX(calc(-1 * var(--page-offset))); opacity:.55 }
+  }
+  @keyframes page-in {
+    from { clip-path:ellipse(138% 240% at var(--edge-from) 50%); transform:translateX(var(--page-offset)) }
+    to { clip-path:ellipse(138% 240% at var(--edge-to) 50%); transform:none }
+  }
+
+  /* Move the text box to its new position only while both snapshots are transparent. */
+  ::view-transition-group(page-copy) {
+    z-index:1;
+    animation-duration:105ms;
+    animation-timing-function:step-end;
+  }
+  ::view-transition-old(page-copy) { animation:copy-out 100ms ease-in both }
+  ::view-transition-new(page-copy) { animation:copy-in 225ms 125ms var(--ease-out) both }
+  /* Let the dark photo cover a scrolled, light section before showing light text. */
+  ::view-transition-new(page-copy):only-child { animation:copy-in 180ms 185ms var(--ease-out) both }
+  @keyframes copy-out { to { opacity:0; transform:translateY(-8px) } }
+  @keyframes copy-in { from { opacity:0; transform:translateY(14px) } }
+
+  /* Follow the same rightward motion as dismissing the menu by hand. */
+  html:has(.sheet.open) { view-transition-name:none }
+  .sheet.open { view-transition-name:menu }
+  ::view-transition-group(menu) { z-index:3 }
+  ::view-transition-old(menu) { animation:menu-away 325ms cubic-bezier(.5,0,.17,1) both }
+  @keyframes menu-away { to { transform:translateX(106%) } }
+  ::view-transition-new(root):only-child { animation:dissolve 320ms ease-out both }
+  ::view-transition-old(quick-actions):only-child { animation:actions-away 220ms ease-in both }
+  ::view-transition-new(quick-actions):only-child { animation:actions-away 230ms 95ms ease-in reverse both }
+  @keyframes actions-away { to { transform:translateY(105%); opacity:0 } }
+
+  /* Keep the same view in place when switching languages. */
+  html[data-navigation="language"] { --page-time:240ms }
+  html[data-navigation="language"]::view-transition-old(root) { animation:none }
+  html[data-navigation="language"]::view-transition-new(root) { animation:dissolve var(--page-time) ease-out both }
+  html[data-navigation="language"]::view-transition-group(page-copy) { animation-duration:95ms }
+  html[data-navigation="language"]::view-transition-old(page-copy) { animation:dissolve 90ms reverse both }
+  html[data-navigation="language"]::view-transition-new(page-copy) { animation:dissolve 150ms 95ms ease-out both }
+  @keyframes dissolve { from { opacity:0 } }
+
+  /* Avoid replaying the opening sequence underneath the incoming snapshot. */
+  html[data-navigation] :is(.hero,.inner-hero) :is(h1,h1 span,h1 em,.eyebrow,.lead,.trust-strip,.hero-side,.cut-preview,.prints span,.shears g),
+  html:is([data-navigation="language"],[data-navigation="back"]) :is(.hero-media img,.inner-hero > picture img) {
+    animation:none;
+  }
+}

@@ -1,6 +1,7 @@
 ---
 import { business, addressLines, telUrl, show } from '../config/site';
 import { routes, isPublished, type Lang, type RouteKey } from '../data/routes';
+import { medium, studioLogo } from '../data/brand';
 import { t } from '../i18n/ui';
 import BookBtn from './BookBtn.astro';
 import DirLink from './DirLink.astro';
@@ -22,7 +23,9 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
 <footer class="footer surface-dark">
   <div class="container">
     <div class="f-logo">
-      <a class="logo-mark" href={routes.home[lang]} aria-label={business.name}></a>
+      <a class="logo-mark" href={routes.home[lang]} aria-label={business.name}>
+        <img src={medium.src} srcset={`${medium.src} 1x, ${studioLogo.src} 2x`} width="144" height="144" loading="lazy" decoding="async" alt="" />
+      </a>
     </div>
     <div class="fgrid">
       <div class="fbrand">
