@@ -66,7 +66,7 @@ For the three GA4 click events, `page_path` excludes the query string and fragme
 | Dimension | Values |
 |---|---|
 | `cta_location` | `header`, `hero`, `service`, `footer`, `booking_page`, `sticky` or `map`. Invalid values become `unknown`. |
-| `language` | Page language, `en` or `es` |
+| `site_language` | Page language, `en` or `es`. GTM reads the site's `language` data layer variable and sends it under this name so GA4 retains the browser language. |
 | `service_id` | Booking links only. A service identifier or `general` |
 | `destination_host` | Booking links only. The booking URL’s hostname |
 
