@@ -23,12 +23,13 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const lu = menuItem(svc('haircut_beard_lineup'));
 const su = menuItem(svc('haircut_beard_shapeup'));
+const { serviceArea } = business;
 const { city } = business.address;
 
 const c = en ? {
-  title: `Haircut and Beard Services in ${city} | ${business.name}`,
+  title: `Haircut and Beard in the ${serviceArea} Area | ${business.name}`,
   desc: `Plan a haircut and beard appointment in ${city}. Browse beard styles, find the service names and check times on the ${business.name} page on SQUIRE.`,
-  eyebrow: 'Haircut and beard', h1: `Haircut and beard services in ${city}`,
+  eyebrow: 'Haircut and beard', h1: `Haircut and beard care in the ${serviceArea} area`,
   lead: 'Pair your haircut with a beard line-up or a shape-up.',
   fitEyebrow: 'Service menu', fitH: 'Beard Line Up or Beard Shape Up?',
   fit: 'Choose a line-up to clean up the edges of your beard or a shape-up to change its overall shape.',
@@ -41,9 +42,9 @@ const c = en ? {
   prep: `Point out where you want to keep the fullness of your beard. A side photo can help show the shape you want along the jaw. <a class="inline-link" href="${r('visit')}">Get directions</a>.`,
   faqEyebrow: 'Before booking', faqH: 'Beard service questions',
 } : {
-  title: `Corte de cabello y barba en ${city} | ${business.name}`,
+  title: `Corte y barba en el área de ${serviceArea} | ${business.name}`,
   desc: `Planea tu cita de corte y barba en ${city}. Mira estilos de barba, busca el nombre del servicio y consulta los horarios de ${business.name} en SQUIRE.`,
-  eyebrow: 'Corte y barba', h1: `Corte de cabello y barba en ${city}`,
+  eyebrow: 'Corte y barba', h1: `Corte y barba en el área de ${serviceArea}`,
   lead: 'Combina tu corte con un perfilado o un arreglo de barba.',
   fitEyebrow: 'Menú de servicios', fitH: '¿Beard Line Up o Beard Shape Up?',
   fit: 'Elige el perfilado si quieres definir el contorno de tu barba o el arreglo si quieres darle forma.',

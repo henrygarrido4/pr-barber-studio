@@ -35,14 +35,15 @@ const visit = visitInfo[lang];
 const r = (k: keyof typeof routes) => routes[k][lang];
 const en = lang === 'en';
 
+const { serviceArea } = business;
 const { city, region, street } = business.address;
 const location = `${city}, ${region}`;
 const eyebrow = street.verified ? `${location} · ${street.value}` : location;
 const badge = `${business.name} • ${location} • `;
 const c = en ? {
-  title: `Barber in ${location} | ${business.name}`,
+  title: `${serviceArea} Area Barber in ${location} | ${business.name}`,
   desc: `Find men’s haircuts, fades, beard services and kids’ cuts at ${business.name} in ${city}. Browse photos, get directions and book on SQUIRE.`,
-  eyebrow, h1: `Haircuts and beard grooming in ${city}`,
+  eyebrow, h1: `Haircuts & beard trims in the ${serviceArea} area`,
   lead: 'Check times for men’s cuts, fades and kids’ haircuts on SQUIRE.',
   seePrices: 'See prices',
   trustLabel: 'Ratings', onSquire: 'on SQUIRE', squireCount: (n: number) => `${n}+ reviews`, onGoogle: 'on Google',
@@ -79,9 +80,9 @@ const c = en ? {
   viewDetails: 'View details', svcLine: 'Looking for a line-up or eyebrow service?', svcLink: 'See the full menu.',
   kidsCall: 'Call the shop',
 } : {
-  title: `Barbería en ${location} | ${business.name}`,
+  title: `Barbería en ${city}, área de ${serviceArea} | ${business.name}`,
   desc: `Cortes para hombre y niño, degradados y arreglo de barba en ${business.name}, ${city}. Mira fotos de cortes, consulta cómo llegar y reserva en SQUIRE.`,
-  eyebrow, h1: `Cortes de cabello y arreglo de barba en ${city}`,
+  eyebrow, h1: `Cortes y barba en el área de ${serviceArea}`,
   lead: 'Consulta en SQUIRE las citas para degradados y cortes de hombre o niño.',
   seePrices: 'Ver precios',
   trustLabel: 'Calificaciones', onSquire: 'en SQUIRE', squireCount: (n: number) => `${n}+ opiniones`, onGoogle: 'en Google',

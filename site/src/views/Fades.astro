@@ -22,12 +22,13 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const u = t(lang);
+const { serviceArea } = business;
 const { city } = business.address;
 const cut = displayName(svc('hair_cut'), lang);
 const c = en ? {
-  title: `Fades and Tapers in ${city} | ${business.name}`,
+  title: `Fades and Tapers in the ${serviceArea} Area | ${business.name}`,
   desc: `Compare low fades, skin fades and tapers in ${city}. See how the sides and neckline change with each cut, then check appointments on SQUIRE.`,
-  eyebrow: 'Fade haircuts', h1: `Fades and tapers in ${city}`,
+  eyebrow: 'Fade haircuts', h1: `Fades and tapers in the ${serviceArea} area`,
   lead: 'Find a blend you like. Call us to check which service to book on SQUIRE.',
   fitEyebrow: 'Choosing a fade', fitH: 'How high should the fade go?',
   fit: 'A low fade keeps more hair above the ears. A higher fade takes the shorter section farther up the sides. You can also tell your barber how short you want the base.',
@@ -44,9 +45,9 @@ const c = en ? {
   prep: `A side view shows how high you want the fade. A back view helps explain the shape you want at the neck. <a class="inline-link" href="${r('visit')}">Get directions</a>.`,
   faqEyebrow: 'Before booking', faqH: 'Fade questions',
 } : {
-  title: `Degradados y tapers en ${city} | ${business.name}`,
+  title: `Degradados y tapers en el área de ${serviceArea} | ${business.name}`,
   desc: `Compara fotos de degradados bajos, a piel y tapers en ${city}. Fíjate en los lados y la nuca de cada corte y consulta las citas disponibles en SQUIRE.`,
-  eyebrow: 'Cortes con fade', h1: `Degradados y tapers en ${city}`,
+  eyebrow: 'Cortes con fade', h1: `Degradados y tapers en el área de ${serviceArea}`,
   lead: 'Busca un degradado que te guste. Llámanos para saber qué servicio reservar en SQUIRE.',
   fitEyebrow: 'Tu estilo', fitH: '¿Hasta dónde quieres el degradado?',
   fit: 'Un degradado bajo deja más cabello por encima de las orejas. En uno alto, la parte corta sube más por los lados. Dile a tu barbero qué tan corta quieres la base.',

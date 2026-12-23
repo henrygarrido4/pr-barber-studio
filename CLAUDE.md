@@ -1,6 +1,6 @@
 # PR Barber Studio
 
-Bilingual (EN + ES) static marketing site for PR Barber Studio, a barbershop in Houston, TX, plus the research, plans and design docs behind it. The site is Astro 5 in `site/`. Everything else lives in `docs/`.
+Bilingual (EN + ES) static marketing site for PR Barber Studio, a Houston-area barbershop with a Humble, TX postal address, plus the research, plans and design docs behind it. The site is Astro 5 in `site/`. Everything else lives in `docs/`.
 
 Stack, commands, preview vs production builds, SEO and deploy are covered in [site/README.md](site/README.md). Read it before you change the site. This file only covers what the code and README can't tell you.
 

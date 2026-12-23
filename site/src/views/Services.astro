@@ -26,11 +26,12 @@ const [lineUpPhoto] = pick('beardLineUp');
 const [shapeUpPhoto] = pick('beardShapeUp');
 const r = (k: keyof typeof routes) => routes[k][lang];
 
+const { serviceArea } = business;
 const { city } = business.address;
 const c = en ? {
-  title: `Barber Services in ${city} | ${business.name}`,
+  title: `Barber Services in the ${serviceArea} Area | ${business.name}`,
   desc: `Compare men’s haircuts, fades, beard services and kids’ cuts at ${business.name} in ${city}. Call with questions or check open times on SQUIRE.`,
-  eyebrow: 'Service menu', h1: `Haircuts and beard services in ${city}`,
+  eyebrow: 'Service menu', h1: `Haircuts and beard services in the ${serviceArea} area`,
   lead: 'Find a cut for yourself or your child, then check availability on SQUIRE.',
   adultEyebrow: 'Men’s haircuts', adultH: 'Just a cut or beard work too?',
   adultIntro: 'Compare prices on SQUIRE and at the shop. Choose a haircut, add a design or pair your cut with beard work.',
@@ -43,9 +44,9 @@ const c = en ? {
   polEyebrow: 'Appointments', polH: 'Before you book',
   caption: 'Men’s haircut options',
 } : {
-  title: `Servicios de barbería en ${city} | ${business.name}`,
+  title: `Servicios de barbería en el área de ${serviceArea} | ${business.name}`,
   desc: `Compara cortes para hombre y niño, degradados y servicios de barba en ${business.name}, ${city}. Llama si tienes dudas o consulta las citas en SQUIRE.`,
-  eyebrow: 'Menú de servicios', h1: `Cortes y servicios de barba en ${city}`,
+  eyebrow: 'Menú de servicios', h1: `Cortes y servicios de barba en el área de ${serviceArea}`,
   lead: 'Busca un corte para ti o para tu hijo y consulta los horarios disponibles en SQUIRE.',
   adultEyebrow: 'Cortes para hombre', adultH: '¿Solo corte o también barba?',
   adultIntro: 'Compara los precios de SQUIRE con los de la barbería. Elige un corte sencillo, con diseño o con arreglo de barba.',

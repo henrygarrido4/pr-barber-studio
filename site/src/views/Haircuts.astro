@@ -25,11 +25,12 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const hc = menuItem(svc('hair_cut'));
 const design = menuItem(svc('hair_cut_with_design'));
+const { serviceArea } = business;
 const { city } = business.address;
 const c = en ? {
-  title: `Men’s Haircuts in ${city}, ${business.address.region} | ${business.name}`,
+  title: `Men’s Haircuts in the ${serviceArea} Area | ${business.name}`,
   desc: `Browse men’s haircuts in ${city}, from textured crops to tapered necklines. Compare fade styles and beard options, then book on SQUIRE at ${business.name}.`,
-  eyebrow: hc.name, h1: `Men’s haircuts in ${city}`,
+  eyebrow: hc.name, h1: `Men’s haircuts in the ${serviceArea} area`,
   lead: 'See how different cuts look from the sides and back. Check times on SQUIRE.',
   fitEyebrow: 'Choosing a cut', fitH: 'How short do you want the sides?',
   fit: `For a close blend, look at <a class="inline-link" href="${r('fades')}">fades and tapers</a>. If you wear a beard, see how the sideburns meet the beard in these <a class="inline-link" href="${r('haircutBeard')}">haircut and beard photos</a>.`,
@@ -43,9 +44,9 @@ const c = en ? {
   prepNote: 'Any instructions for washing or styling hair before the visit?', findShop: 'Get directions →',
   faqEyebrow: 'Before booking', faqH: 'Haircut questions',
 } : {
-  title: `Cortes para hombre en ${city}, ${business.address.region} | ${business.name}`,
+  title: `Cortes para hombre en el área de ${serviceArea} | ${business.name}`,
   desc: `Mira cortes para hombre en ${city}, con textura arriba o la nuca en taper. Compara estilos con barba y reserva en SQUIRE con ${business.name}.`,
-  eyebrow: `${hc.name} — ${hc.gloss.es}`, h1: `Cortes para hombre en ${city}`,
+  eyebrow: `${hc.name} — ${hc.gloss.es}`, h1: `Cortes para hombre en el área de ${serviceArea}`,
   lead: 'Mira cómo quedan los cortes de perfil y por detrás. Consulta los horarios en SQUIRE.',
   fitEyebrow: 'Tu corte', fitH: '¿Qué tan cortos quieres los lados?',
   fit: `Si te gustan los lados bien cortos, compara <a class="inline-link" href="${r('fades')}">degradados y tapers</a>. Si usas barba, fíjate en cómo se unen las patillas con la barba en estas <a class="inline-link" href="${r('haircutBeard')}">fotos de corte y barba</a>.`,

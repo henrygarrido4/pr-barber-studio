@@ -57,17 +57,23 @@ if (analyticsIds.gtm && analyticsIds.ga4) {
   throw new Error('Set PUBLIC_GTM_ID or PUBLIC_GA4_ID, not both. With GTM, add the GA4 tag inside the container.');
 }
 
+// The managed Maps listing matches the shop's website, phone and SQUIRE booking page.
+// Keep navigation on that pin even when Google standardizes the mailing city differently.
+const mapsPin = { cid: '11313308101127217153', placeId: 'ChIJgcdQuHC1QIYRAaA8CsfxAJ0' };
+
 export const business = {
   name: 'PR Barber Studio',
   owner: 'Johnny Cuevas',
   instagram: 'https://www.instagram.com/johnny_barberpr/',
   languages: ['English', 'Spanish'],
+  // The shop serves the Houston area. Mail and directions use its Humble address.
+  serviceArea: 'Houston',
   address: {
     street: { value: '20713 Aldine Westfield Rd', verified: true, source: 'Owner-confirmed 2026-11-30 (B-02)' } as Fact,
     suite: { value: 'Ste 110', verified: true, source: 'Owner worksheet, Dec 22, 2026' } as Fact,
-    city: 'Houston',
+    city: 'Humble',
     region: 'TX',
-    postalCode: '77073',
+    postalCode: '77338',
     country: 'US',
   },
   phone: {
@@ -75,16 +81,16 @@ export const business = {
     display: { value: '(832) 614-5171', verified: true, source: 'Owner-confirmed (board relay) 2026-12-02' } as Fact,
     e164: { value: '+18326145171', verified: true, source: 'Owner-confirmed (board relay) 2026-12-02' } as Fact,
   },
-  /** ★ Maps CID linked by a directory; directions use the address until the pin is approved. */
-  mapsCid: { value: '11313308101127217153', verified: false, source: 'directory' } as Fact,
-  /** ★ Approved coordinates not supplied: no geo in schema. The map embed searches the address instead. */
+  /** ★ Owner approval for publishing hasMap in structured data remains separate from directions. */
+  mapsCid: { value: mapsPin.cid, verified: false, source: 'Google Business Profile' } as Fact,
+  /** ★ Approved coordinates not supplied: no geo in schema. */
   geo: { value: null as null | { lat: number; lng: number }, verified: false } as Fact<null | { lat: number; lng: number }>,
   /**
    * ★ Google Place ID. Feeds the /reviews/ "Read on Google" link, the "Share your experience" link and its QR.
    * Read from Google's own place panel in the board's saved search (docs/images/p.r. barber studio - Google Search.html):
    * same listing as mapsCid (0x9d00f1c70a3ca001 = 11313308101127217153). The owner confirms it is his profile (questionnaire R-01).
    */
-  googlePlaceId: { value: 'ChIJgcdQuHC1QIYRAaA8CsfxAJ0', verified: false, source: 'Google place panel (saved search)' } as Fact,
+  googlePlaceId: { value: mapsPin.placeId, verified: false, source: 'Google place panel (saved search)' } as Fact,
 };
 
 /** Shop-local hours confirmed on the December 22, 2026 worksheet. */
@@ -175,21 +181,18 @@ export function analyticsConfig(): null | { gtm?: string; ga4?: string; hosts: s
 
 export const show = (f: { verified: boolean }) => f.verified || PREVIEW_MODE;
 
-/** Directions URL (Google Maps). ★ Uses the address until the approved pin/place ID exists. */
+/** Include the full postal address as the fallback for the Google Maps place ID. */
 export function directionsUrl(): string {
-  const a = business.address;
-  const dest = `${business.name}, ${a.street.value}${a.suite.value ? ' ' + a.suite.value : ''}, ${a.city}, ${a.region} ${a.postalCode}`;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
+  const dest = [business.name, ...addressLines()].join(', ');
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}&destination_place_id=${mapsPin.placeId}`;
 }
 
 /**
  * Keyless Google Maps embed for the Visit and Home map panels (the only iframe check-build.mjs allows).
- * Use the confirmed street address and suite until a specific map pin is approved.
+ * Show the existing shop pin instead of geocoding the building or the postal city.
  */
 export function mapEmbedUrl(lang: 'en' | 'es'): string {
-  const a = business.address;
-  const q = `${a.street.value}${a.suite.value ? ' ' + a.suite.value : ''}, ${a.city}, ${a.region} ${a.postalCode}`;
-  return `https://www.google.com/maps?q=${encodeURIComponent(q)}&hl=${lang}&z=15&output=embed`;
+  return `https://www.google.com/maps?cid=${mapsPin.cid}&hl=${lang}&z=16&output=embed`;
 }
 
 /** Google's documented "write a review" link for the place (opens the star dialog). */

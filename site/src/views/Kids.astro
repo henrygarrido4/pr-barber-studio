@@ -26,11 +26,12 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 const kc = svc('kids_cutz');
 
+const { serviceArea } = business;
 const { city } = business.address;
 const c = en ? {
-  title: `Kids’ Haircuts in ${city}, ${business.address.region} | ${business.name}`,
+  title: `Kids’ Haircuts in the ${serviceArea} Area | ${business.name}`,
   desc: `Plan a kids’ haircut at ${business.name} in ${city}. Compare SQUIRE and in-shop prices and see how to book separate appointments for you and your child.`,
-  eyebrow: kc.name, h1: `Kids’ haircuts in ${city}`,
+  eyebrow: kc.name, h1: `Kids’ haircuts in the ${serviceArea} area`,
   lead: 'Check times on SQUIRE. Questions about ages? Give us a call.',
   heroNote: 'What ages do you serve, and how long does a kids’ haircut take?',
   dsEyebrow: 'Family visits', dsH: 'Getting a haircut too?',
@@ -46,9 +47,9 @@ const c = en ? {
   schoolH: 'Getting ready for school photos?', schoolP: 'Check available dates on the shop’s SQUIRE page.',
   faqEyebrow: 'For parents', faqH: 'Kids’ haircut questions', planVisit: 'Plan your visit →',
 } : {
-  title: `Cortes para niños en ${city}, ${business.address.region} | ${business.name}`,
+  title: `Cortes para niños en el área de ${serviceArea} | ${business.name}`,
   desc: `Planea un corte para niños en ${business.name}, ${city}. Compara los precios en SQUIRE y en la barbería y reserva citas por separado para ti y tu hijo.`,
-  eyebrow: `${kc.name} — ${kc.gloss.es}`, h1: `Cortes para niños en ${city}`,
+  eyebrow: `${kc.name} — ${kc.gloss.es}`, h1: `Cortes para niños en el área de ${serviceArea}`,
   lead: 'Consulta horarios en SQUIRE. Si tienes dudas sobre las edades que atendemos, llámanos.',
   heroNote: '¿Qué edades atiendes y cuánto dura un corte para niños?',
   dsEyebrow: 'Visitas en familia', dsH: '¿También te vas a cortar el cabello?',

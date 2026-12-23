@@ -54,6 +54,17 @@ export function checkSearchMetadata({ html, p, lang, en, published, site, dist, 
     const address = text(footer.match(/<address\b[^>]*>(.*?)<\/address>/s)?.[1]?.replace(/<br\b[^>]*>/gi, ' ') ?? '');
     if (shop?.['@id'] !== businessId || !a || address !== `${shop.name} ${a.streetAddress} ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}` ||
         !footer.includes(`href="tel:${shop.telephone}"`)) fail('HairSalon identity, address or phone differs from footer');
+    const map = decode(html.match(/<iframe [^>]*src="([^"]+)"/)?.[1] ?? '');
+    if (!URL.canParse(map) || !/^\d+$/.test(new URL(map).searchParams.get('cid') ?? '')) fail('missing Google Maps shop pin');
+    const directions = [...html.matchAll(/<a [^>]*data-event="directions_click"[^>]*>/g)];
+    const destination = a && `${shop.name}, ${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}`;
+    if (!directions.length || directions.some(([tag]) => {
+      const href = decode(tag.match(/href="([^"]+)"/)?.[1] ?? '');
+      if (!URL.canParse(href)) return true;
+      const url = new URL(href);
+      return url.origin + url.pathname !== 'https://www.google.com/maps/dir/' ||
+        !url.searchParams.get('destination_place_id') || url.searchParams.get('destination') !== destination;
+    })) fail('directions lack a place ID or differ from the postal address');
   }
   if (shop || en === '/book/') {
     if (!booking || (shop ?? page).potentialAction?.target !== decode(booking)) fail('reservation target differs from shop CTA');

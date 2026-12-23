@@ -2,7 +2,7 @@
 
 Prepared November 29, 2026 by Sam · Review: Riley · Implementation: Isa.
 
-The November draft below is a reference. For the current English and Spanish copy, use [the page views](../../site/src/views/) and [shared labels](../../site/src/i18n/ui.ts). Johnny confirmed the [Houston address and hours](../../site/src/config/site.ts), [current menu and pricing](../../site/src/data/services.ts) and [visit details](../../site/src/data/visit.ts) on December 22. Use the shop’s SQUIRE link for bookings and Johnny’s Instagram for examples of his work.
+The November draft below is a reference. For the current English and Spanish copy, use [the page views](../../site/src/views/) and [shared labels](../../site/src/i18n/ui.ts). Use the [shop’s postal address](../../site/src/config/site.ts) with Suite 110 and Humble, TX 77338, as confirmed by [USPS](https://tools.usps.com/zip-code-lookup.htm?byaddress). Use Houston for the broader area the shop serves. Johnny confirmed the suite, hours, [current menu and pricing](../../site/src/data/services.ts) and [visit details](../../site/src/data/visit.ts) on December 22. Use the shop’s SQUIRE link for bookings and Johnny’s Instagram for examples of his work.
 
 ## Editorial and implementation contract
 

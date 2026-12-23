@@ -21,9 +21,10 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
 const list = galleryList();
+const { serviceArea } = business;
 const { city } = business.address;
 const c = en ? {
-  title: `Haircut Gallery in ${city} | ${business.name}`,
+  title: `Haircut Gallery in the ${serviceArea} Area | ${business.name}`,
   desc: `Browse fades, tapers, beard styles and kids’ haircuts in ${city}. See Johnny Cuevas’s work and check appointments at ${business.name} on SQUIRE.`,
   eyebrow: `${business.name} · ${city}`, h1: 'Haircut and beard gallery',
   lead: 'Every cut in this gallery is by Johnny Cuevas. Pick a photo to show him at your appointment.',
@@ -35,7 +36,7 @@ const c = en ? {
   chooseH: 'Which service fits your cut?', chooseP: 'Check the menu or call to ask which service to book. The booking button opens the shop’s SQUIRE page.',
   seeServices: 'See services →',
 } : {
-  title: `Galería de cortes en ${city} | ${business.name}`,
+  title: `Galería de cortes en el área de ${serviceArea} | ${business.name}`,
   desc: `Mira degradados, tapers, estilos de barba y cortes para niños en ${city}. Conoce los cortes de Johnny Cuevas y consulta las citas de ${business.name} en SQUIRE.`,
   eyebrow: `${business.name} · ${city}`, h1: 'Galería de cortes y barbas',
   lead: 'Todos los cortes de esta galería son de Johnny Cuevas. Elige una foto para mostrársela en tu cita.',

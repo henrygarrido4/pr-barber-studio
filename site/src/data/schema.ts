@@ -41,6 +41,7 @@ export function businessNode(imageUrl?: string) {
     url: abs('/'),
     logo: abs(studioLogo.src),
     paymentAccepted: paymentMethods,
+    areaServed: [`${a.city}, ${a.region}`, `${business.serviceArea} area, ${a.region}`],
   };
   if (imageUrl) node.image = imageUrl;
   if (business.phone.e164.verified && business.phone.display.verified) node.telephone = business.phone.e164.value;

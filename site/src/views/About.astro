@@ -14,7 +14,7 @@ import Portrait from '../components/Portrait.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../data/routes';
 import { photos, pick, photoAllowed, shopInterior } from '../data/photos';
-import { business, PREVIEW_MODE } from '../config/site';
+import { addressLines, business, PREVIEW_MODE } from '../config/site';
 import { webPage, breadcrumbList, personJohnny, BUSINESS_ID, abs } from '../data/schema';
 import { t } from '../i18n/ui';
 
@@ -26,6 +26,7 @@ const en = lang === 'en';
 const r = (k: keyof typeof routes) => routes[k][lang];
 
 const { city, street } = business.address;
+const shopAddress = addressLines().join(', ');
 const c = en ? {
   title: `${business.owner}, Barber in ${city} | ${business.name}`,
   desc: `Meet ${business.owner} at ${business.name} in ${city}. Browse haircut photos, plan your first visit and check the shop’s availability on SQUIRE.`,
@@ -35,7 +36,7 @@ const c = en ? {
   bookCardH: 'Looking for Johnny?', bookCardP: visit.appointments,
   workEyebrow: 'Gallery', workH: 'Cuts by Johnny', workP: 'Compare the sides, neckline and length on top. Bring a photo of the details you like.',
   explore: 'See the gallery →',
-  shopEyebrow: 'Location', shopH: `Visit our ${city} barbershop`, shopP: street.verified ? `Find us at ${street.value}. Get directions or call before you head over.` : 'Get directions or call before you head over.',
+  shopEyebrow: 'Location', shopH: `Visit our ${city} barbershop`, shopP: street.verified ? `Find us at ${shopAddress}. Get directions or call before you head over.` : 'Get directions or call before you head over.',
   planVisit: 'Map and phone number →',
   seeServices: 'See all services →',
 } : {
@@ -47,7 +48,7 @@ const c = en ? {
   bookCardH: '¿Buscas a Johnny?', bookCardP: visit.appointments,
   workEyebrow: 'Galería', workH: 'Cortes de Johnny', workP: 'Compara los lados, la nuca y el largo de arriba. Trae una foto de los detalles que te gustan.',
   explore: 'Ver la galería →',
-  shopEyebrow: 'Ubicación', shopH: `Visítanos en ${city}`, shopP: street.verified ? `Estamos en ${street.value}. Consulta cómo llegar o llámanos antes de salir.` : 'Consulta cómo llegar o llámanos antes de salir.',
+  shopEyebrow: 'Ubicación', shopH: `Visítanos en ${city}`, shopP: street.verified ? `Estamos en ${shopAddress}. Consulta cómo llegar o llámanos antes de salir.` : 'Consulta cómo llegar o llámanos antes de salir.',
   planVisit: 'Mapa y teléfono →',
   seeServices: 'Ver todos los servicios →',
 };
