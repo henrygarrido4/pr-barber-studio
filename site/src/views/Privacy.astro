@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import InnerHero from '../components/InnerHero.astro';
+import BookBtn from '../components/BookBtn.astro';
+import { business, addressLines } from '../config/site';
+import type { Lang } from '../data/routes';
+import { webPage, breadcrumbList } from '../data/schema';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const title = `${u.privacyLabel} | ${business.name}`;
+const en = lang === 'en';
+const c = en ? {
+  description: `Learn how ${business.name} handles website visits, cookie choices, map views and links to SQUIRE for appointments.`,
+  lead: 'You can check prices, call us and book a cut without accepting analytics or advertising cookies.',
+  choices: 'Your cookie choices',
+  settings: `When optional tools are available, choose “${u.cookieSettings}” at the bottom of any page to allow or turn off analytics and advertising separately. We keep your choices in this browser’s local storage. Clearing site data resets them.`,
+  control: 'If your browser sends a Global Privacy Control signal, we keep advertising off. You can also remove saved cookies in your browser settings.',
+  tools: 'Optional tracking',
+  manager: 'Google Tag Manager loads the tools you allow. They can use cookies and receive your IP address, browser information and the address of the page you visit.',
+  analytics: 'With your permission, Google Analytics 4 helps us see how people find the site, which pages they read and when they tap Book, Call or Directions.',
+  ads: 'If we connect the Meta Pixel and you allow advertising, Meta can use page views and booking clicks to measure and personalize ads on Facebook and Instagram.',
+  metaLink: 'Meta privacy policy',
+  booking: 'Booking and calling',
+  handoff: 'When you select Book, you enter your details on SQUIRE. This website gets no booking confirmation. A tap on Call opens your phone app without sending your number to this website.',
+  squireLink: 'SQUIRE privacy policy',
+  services: 'Hosting and maps',
+  host: 'Netlify processes your IP address and page requests to deliver this site. The maps on Home and Visit load separately from optional tracking. When a map loads, Google receives your IP address and browser information and may set cookies.',
+  googleLink: 'How Google uses data from other sites',
+  contact: 'Privacy questions',
+  call: 'Call the shop at',
+} : {
+  description: `Conoce cómo ${business.name} usa las cookies, qué datos recibe Google al cargar el mapa y cómo funcionan las reservas en SQUIRE.`,
+  lead: 'Puedes consultar precios, llamarnos y reservar tu corte sin aceptar cookies de análisis ni de publicidad.',
+  choices: 'Tú eliges las cookies',
+  settings: `Cuando haya herramientas opcionales, elige «${u.cookieSettings}» al pie de cualquier página para activar o desactivar por separado el análisis y la publicidad. Guardamos tus preferencias en el almacenamiento local de este navegador. Si borras los datos del sitio, tendrás que elegir de nuevo.`,
+  control: 'Si tu navegador envía la señal Global Privacy Control, mantenemos la publicidad desactivada. También puedes borrar las cookies desde tu navegador.',
+  tools: 'Herramientas opcionales',
+  manager: 'Google Tag Manager carga las herramientas que autorizas. Estas pueden usar cookies y recibir tu dirección IP, datos del navegador y la dirección de la página que visitas.',
+  analytics: 'Con tu permiso, Google Analytics 4 nos ayuda a saber cómo llegas al sitio, qué páginas lees y cuándo tocas Reservar, Llamar o Cómo llegar.',
+  ads: 'Si conectamos el píxel de Meta y aceptas la publicidad, Meta puede usar tus visitas y clics en Reservar para medir y personalizar anuncios en Facebook e Instagram.',
+  metaLink: 'Política de privacidad de Meta',
+  booking: 'Reservas y llamadas',
+  handoff: 'Cuando tocas Reservar, ingresas tus datos en SQUIRE. Este sitio no recibe la confirmación de tu cita. Al tocar Llamar se abre la aplicación de teléfono sin enviar tu número a este sitio.',
+  squireLink: 'Política de privacidad de SQUIRE',
+  services: 'Alojamiento y mapas',
+  host: 'Netlify procesa tu dirección IP y las solicitudes de páginas para mostrarte el sitio. Los mapas de Inicio y Visítanos se cargan aparte de las herramientas opcionales. Al cargar un mapa, Google recibe tu dirección IP y datos del navegador y puede guardar cookies.',
+  googleLink: 'Cómo usa Google los datos de otros sitios',
+  contact: 'Preguntas sobre privacidad',
+  call: 'Llama a la barbería al',
+};
+---
+<Base lang={lang} routeKey="privacy" title={title} description={c.description}
+  schema={[webPage('privacy', lang, title, c.description), breadcrumbList('privacy', lang)]}>
+  <InnerHero lang={lang} routeKey="privacy" eyebrow={business.name} title={u.privacyLabel} lead={c.lead}>
+    <div class="btn-row"><BookBtn id="hero-book" location="hero">{u.book}</BookBtn></div>
+  </InnerHero>
+  <article class="section surface-light" aria-labelledby="page-h1">
+    <div class="container narrow">
+      <section class="prose">
+        <h2>{c.choices}</h2>
+        <p>{c.settings}</p>
+        <p>{c.control}</p>
+      </section>
+      <section class="prose">
+        <h2>{c.tools}</h2>
+        <p>{c.manager}</p>
+        <p>{c.analytics}</p>
+        <p>{c.ads} <a class="inline-link" href="https://www.facebook.com/privacy/policy/">{c.metaLink}</a></p>
+      </section>
+      <section class="prose">
+        <h2>{c.booking}</h2>
+        <p>{c.handoff} <a class="inline-link" href="https://getsquire.com/legal/privacy">{c.squireLink}</a></p>
+      </section>
+      <section class="prose">
+        <h2>{c.services}</h2>
+        <p>{c.host} <a class="inline-link" href={`https://policies.google.com/technologies/partner-sites?hl=${lang}`}>{c.googleLink}</a></p>
+      </section>
+      <section class="prose">
+        <h2>{c.contact}</h2>
+        {business.phone.display.verified && <p>{c.call} {business.phone.display.value}.</p>}
+        <p>{business.name}<br />{addressLines().join(', ')}</p>
+      </section>
+    </div>
+  </article>
+</Base>
+<style>
+  .prose + .prose { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  h2 { font-size: var(--t-h3); line-height: var(--lh-head); margin-bottom: var(--s-3); }
+</style>

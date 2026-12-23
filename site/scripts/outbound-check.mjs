@@ -75,13 +75,16 @@ function intercept(page, log, { cfg, tag = 0 }) {
  * Opens the fades page, optionally waits, then activates the hero Book link with `how`
  * ('click' | 'enter' | 'mod' | 'middle') and watches for up to 3 s.
  */
-async function run(label, { cfg, tag, settle = 0, how = 'click' }) {
+async function run(label, { cfg, tag, settle = 0, how = 'click', optIn = true }) {
   const log = { tags: [], beacons: [], navs: [] };
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await intercept(page, log, { cfg, tag });
+  await page.evaluateOnNewDocument((host, allowed) => {
+    if (location.hostname === host) localStorage.setItem('pr-consent-v1', JSON.stringify({ analytics: allowed, marketing: false }));
+  }, HOST, optIn);
   const newTabs = [];
   // Background tabs from Cmd/Ctrl- or middle-click have no opener, so match them by URL. They are never
   // intercepted (they start loading first); the resolver rule below keeps them off the network.
@@ -146,6 +149,12 @@ const report = (r, note) => console.log(`- ${r.label}: ${note}`);
   const r = await run('no analytics config', { cfg: null });
   expect(r.ms !== null && r.ms < WAIT / 2, `${r.label}: left after ${r.ms} ms`);
   report(r, `left after ${r.ms} ms`);
+}
+{
+  const r = await run('visitor declined optional tracking', { cfg: gtm, optIn: false, tag: 'hang' });
+  expect(r.ms !== null && r.ms < WAIT / 2, `${r.label}: left after ${r.ms} ms`);
+  expect(!r.log.tags.length && !r.booking.length, `${r.label}: unexpected requests`);
+  report(r, `left after ${r.ms} ms without a tag request`);
 }
 for (const how of ['mod', 'middle']) { // 6. New-tab gestures: never held, the page stays, a tab opens.
   const r = await run(how === 'mod' ? 'Cmd/Ctrl-click' : 'middle-click', { cfg: gtm, tag: 0, how });

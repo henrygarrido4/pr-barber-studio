@@ -12,6 +12,7 @@ import Icons from '../components/Icons.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
+import CookieChoices from '../components/CookieChoices.astro';
 import JsonLd from '../components/JsonLd.astro';
 
 interface Props {
@@ -27,7 +28,7 @@ interface Props {
 const { lang, routeKey, title, description, schema = [], notFound = false } = Astro.props;
 const og = Astro.props.ogImage ?? await socialImage(shopInterior.src, shopInterior.alt[lang]);
 // Present only in production with gates.analyticsNotice open and an ID set (src/scripts/analytics.ts).
-const analytics = analyticsConfig();
+const analytics = notFound ? null : analyticsConfig();
 const u = t(lang);
 const isHome = routeKey === 'home';
 const canonical = abs(routes[routeKey][lang]);
@@ -91,6 +92,7 @@ const fontFace = `@font-face{font-family:"Inter Variable";font-style:normal;font
     </main>
     <Footer lang={lang} routeKey={routeKey} />
     <StickyBar lang={lang} bookPage={routeKey === 'book'} />
+    {!notFound && <CookieChoices lang={lang} />}
     <script>
       import '../scripts/site.ts';
     </script>

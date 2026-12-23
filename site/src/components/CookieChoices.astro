@@ -1,0 +1,105 @@
+---
+import { routes, type Lang } from '../data/routes';
+import { t } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const u = t(lang);
+---
+<aside id="cookie-banner" hidden aria-label={u.cookieSettings}>
+  <p>
+    <span data-both>{es ? '¿Aceptas cookies de Google Analytics y de anuncios de Meta?' : 'Allow cookies for Google Analytics and Meta ads?'}</span>
+    <span data-google hidden>{es ? '¿Aceptas cookies de Google Analytics?' : 'Allow Google Analytics cookies?'}</span>
+    <a href={routes.privacy[lang]}>{es ? 'Privacidad' : 'Privacy'}</a>
+  </p>
+  <div class="choices">
+    <button type="button" data-customize aria-haspopup="dialog">{es ? 'Configurar' : 'Customize'}</button>
+    <button type="button" data-decline>{es ? 'Rechazar' : 'Decline'}</button>
+    <button type="button" data-accept>{es ? 'Aceptar' : 'Accept'}</button>
+  </div>
+</aside>
+
+<dialog id="cookie-dialog" aria-labelledby="cookie-title">
+  <h2 id="cookie-title">{u.cookieSettings}</h2>
+  <p>{es ? 'Puedes reservar y llamar sin aceptar cookies opcionales.' : 'You can book or call without optional cookies.'} <a href={routes.privacy[lang]}>{u.privacyLabel}</a></p>
+  <label>
+    <input type="checkbox" name="analytics" />
+    <span><strong>Google Analytics</strong>{es ? 'Nos ayuda a saber qué páginas visitas y qué botones usas.' : 'Helps us see which pages you visit and which buttons you use.'}</span>
+  </label>
+  <label data-meta>
+    <input type="checkbox" name="marketing" />
+    <span><strong>{es ? 'Anuncios de Meta' : 'Meta ads'}</strong>{es ? 'Permite que Meta mida y personalice anuncios en Facebook e Instagram.' : 'Lets Meta measure and personalize ads on Facebook and Instagram.'}</span>
+  </label>
+  <p data-gpc hidden>{es ? 'Global Privacy Control está activado. Las cookies de Meta están desactivadas.' : 'Global Privacy Control is on. Meta cookies are disabled.'}</p>
+  <div class="choices">
+    <button type="button" data-cancel>{es ? 'Cancelar' : 'Cancel'}</button>
+    <button type="button" data-save>{es ? 'Guardar cambios' : 'Save choices'}</button>
+  </div>
+</dialog>
+
+<style>
+  aside, dialog {
+    --focus: var(--ink);
+    box-sizing: border-box;
+    background: var(--cream);
+    color: var(--ink);
+    border: 1px solid var(--line-light);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-3);
+    line-height: 1.45;
+  }
+  aside {
+    position: fixed;
+    z-index: 48;
+    inset: auto 0 calc(10px + env(safe-area-inset-bottom));
+    margin-inline: auto;
+    width: min(790px, 100% - 32px);
+    padding: 10px 14px;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  :global(.hero-copy) aside:not([hidden]), :global(.inner-hero) aside:not([hidden]) {
+    position: static;
+    display: block;
+    width: min(100%, 390px);
+    margin: 16px 0 0;
+  }
+  @media (max-width: 599px) {
+    /* Leave room for the prompt without covering the primary actions. */
+    :global(.hero):has(#cookie-banner:not([hidden])) { --art: clamp(60px, 100svh - 550px, 360px); }
+  }
+  @media (min-width: 1024px) {
+    :global(body:has(> #cookie-banner:not([hidden])) .footer) { padding-bottom: 90px; }
+    aside:not([hidden]) { display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 22px; }
+    aside .choices { min-width: 320px; margin: 0; }
+  }
+  @media (max-width: 359px) {
+    aside { padding-inline: 10px; }
+    aside .choices { font-size: .8125rem; }
+  }
+  a { color: var(--gold-deep); font-weight: 600; text-underline-offset: 2px; }
+  .choices { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  button {
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-light);
+    font: inherit;
+    font-weight: 600;
+    flex: 1;
+    min-height: 44px;
+    padding: 6px;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+  }
+  button:hover { background: var(--gold); }
+  button[data-customize], button[data-cancel] { text-decoration: underline; text-underline-offset: 3px; background: none; border-color: transparent; }
+  button[data-save] { background: var(--gold); flex: 2; }
+  dialog { padding: 24px; width: min(440px, 100% - 32px); font-size: var(--t-small); }
+  dialog::backdrop { background: var(--scrim); }
+  h2 { font-size: 1.4rem; }
+  dialog p { margin: 10px 0 16px; }
+  label:not([hidden]) { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line-light); cursor: pointer; }
+  strong { display: block; margin-bottom: 4px; }
+  input { accent-color: var(--ink); width: 20px; height: 20px; flex: none; margin: 1px 0 0; }
+</style>

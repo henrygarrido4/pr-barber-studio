@@ -4,7 +4,7 @@ import { gates, PREVIEW_MODE } from '../config/site';
 export type Lang = 'en' | 'es';
 export type RouteKey =
   | 'home' | 'services' | 'haircuts' | 'fades' | 'haircutBeard' | 'kids'
-  | 'book' | 'visit' | 'about' | 'gallery' | 'reviews' | 'faq';
+  | 'book' | 'visit' | 'about' | 'gallery' | 'reviews' | 'faq' | 'privacy';
 
 export const routes: Record<RouteKey, { en: string; es: string; parent?: RouteKey }> = {
   home: { en: '/', es: '/es/' },
@@ -19,6 +19,7 @@ export const routes: Record<RouteKey, { en: string; es: string; parent?: RouteKe
   gallery: { en: '/gallery/', es: '/es/galeria/', parent: 'home' },
   reviews: { en: '/reviews/', es: '/es/opiniones/', parent: 'home' },
   faq: { en: '/faq/', es: '/es/preguntas-frecuentes/', parent: 'home' },
+  privacy: { en: '/privacy/', es: '/es/privacidad/', parent: 'home' },
 };
 
 /** Breadcrumb labels from site-copy. */
@@ -35,6 +36,7 @@ export const crumbLabel: Record<RouteKey, { en: string; es: string }> = {
   gallery: { en: 'Gallery', es: 'Galería' },
   reviews: { en: 'Reviews', es: 'Opiniones' },
   faq: { en: 'FAQ', es: 'Preguntas frecuentes' },
+  privacy: { en: 'Privacy', es: 'Privacidad' },
 };
 
 /** Is the route publishable (sitemap/hreflang)? /reviews/ is held until real reviews exist (site-copy gate). */

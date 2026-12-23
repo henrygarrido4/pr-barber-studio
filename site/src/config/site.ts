@@ -158,24 +158,19 @@ export const gates = {
   policies: false,
   /** Johnny confirmed a hot-towel step is part of the haircut (gates the AI towel panel on Haircuts §3). */
   hotTowelStep: false,
-  /**
-   * Owner approved and published a privacy notice that names every analytics tool configured in analyticsIds
-   * (GA4/GTM, Clarity, and any pixel inside the container). Google's and Microsoft's terms require one.
-   * Open only with the approval record in docs/content/privacy-notice.md filled in by the owner, in the change
-   * that publishes the notice pages (npm run check fails otherwise). This is owner approval, not visitor consent:
-   * the site has no consent control, so once open the tags load for every production visitor.
-   * False → production loads no analytics even when IDs are set.
-   */
-  analyticsNotice: false,
+  /** Owner approved GTM, GA4 and Meta. Both privacy notices must be published.
+   * Each visitor must separately opt in before their chosen tags can run. */
+  analyticsNotice: true,
 };
 
 /** Analytics config for the page, or null when no tag may load in this build. */
-export function analyticsConfig(): null | { gtm?: string; ga4?: string; clarity?: string; hosts: string[] } {
-  const { gtm, ga4, clarity } = analyticsIds;
-  if (NOINDEX || !gates.analyticsNotice || !(gtm || ga4 || clarity)) return null;
+export function analyticsConfig(): null | { gtm?: string; ga4?: string; hosts: string[] } {
+  // The current notice does not cover session recordings. Never pass a Clarity ID to the browser.
+  const { gtm, ga4 } = analyticsIds;
+  if (NOINDEX || !gates.analyticsNotice || !(gtm || ga4)) return null;
   const host = new URL(SITE_URL).hostname;
   const bare = host.replace(/^www\./, '');
-  return { ...(gtm && { gtm }), ...(ga4 && { ga4 }), ...(clarity && { clarity }), hosts: [bare, `www.${bare}`] };
+  return { ...(gtm && { gtm }), ...(ga4 && { ga4 }), hosts: [bare, `www.${bare}`] };
 }
 
 export const show = (f: { verified: boolean }) => f.verified || PREVIEW_MODE;

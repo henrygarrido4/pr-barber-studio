@@ -57,8 +57,23 @@ const hoursShown = hoursVerified || PREVIEW_MODE;
     {PREVIEW_MODE && <p class="preview-banner mt-6" role="note">{lang === 'es' ? 'Vista previa para revisión: ★ = dato pendiente de confirmar por el dueño. Esta versión no se indexa.' : 'Review preview: ★ = owner fact still to confirm. This build is noindex.'}</p>}
     <div class="fbottom">
       <a href={routes[routeKey][other]} hreflang={other === 'en' ? 'en-US' : 'es-US'} lang={other === 'en' ? 'en-US' : 'es-US'}>{u.switchLabel}</a>
+      <a href={routes.privacy[lang]}>{u.privacyLabel}</a>
+      <button type="button" data-cookie-settings aria-haspopup="dialog" hidden>{u.cookieSettings}</button>
       <span>{u.footerNote}</span>
       <span>{u.copyright}</span>
     </div>
   </div>
 </footer>
+<style>
+  [data-cookie-settings] {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bone);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  [data-cookie-settings]:hover { color: var(--gold); }
+</style>

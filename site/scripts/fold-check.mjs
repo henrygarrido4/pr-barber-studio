@@ -4,7 +4,7 @@
 // so scrollWidth - innerWidth can read 0 on a page that scrolls sideways.
 import puppeteer from 'puppeteer-core';
 import { serve } from './serve.mjs';
-const pages = ['/', '/services/', '/services/haircuts/', '/services/fades/', '/services/haircut-beard/', '/services/kids-haircuts/', '/book/', '/visit/', '/about/', '/gallery/', '/reviews/', '/faq/',
+const pages = ['/', '/services/', '/services/haircuts/', '/services/fades/', '/services/haircut-beard/', '/services/kids-haircuts/', '/book/', '/visit/', '/about/', '/gallery/', '/reviews/', '/faq/', '/privacy/', '/es/privacidad/',
   '/es/', '/es/servicios/', '/es/servicios/cortes/', '/es/servicios/degradados/', '/es/servicios/corte-y-barba/', '/es/servicios/cortes-para-ninos/', '/es/reservar/', '/es/visitanos/', '/es/nosotros/', '/es/galeria/', '/es/opiniones/', '/es/preguntas-frecuentes/'];
 const PORT = Number(process.env.PORT || 4797);
 const server = await serve(PORT);

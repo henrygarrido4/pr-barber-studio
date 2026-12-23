@@ -2,6 +2,7 @@
 // The browser-level check against the built site is scripts/tracking-check.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { CONSENT_KEY } from '../src/scripts/consent.ts';
 import { tagPlan, eventParams, initAnalytics, holdsNavigation, NAV_WAIT_MS, PARAM_KEYS, type AnalyticsConfig } from '../src/scripts/analytics.ts';
 
 const hosts = ['shop.test', 'www.shop.test'];
@@ -52,13 +53,15 @@ test('eventParams: unknown names are dropped and odd values never pass through',
 });
 
 /** Minimal window/document doubles: records listeners, appended scripts, timers and navigations. */
-function fakePage(cfg: AnalyticsConfig | null, hostname = 'shop.test') {
+function fakePage(cfg: AnalyticsConfig | null, hostname = cfg ? 'shop.test' : 'localhost', saved: unknown = { analytics: true, marketing: false }, gpc = false) {
   const winL: Record<string, Function[]> = {};
   const docL: Record<string, Function[]> = {};
   const appended: { src: string; onerror?: () => void }[] = [];
   const timers: { fn: Function; ms: number; cleared?: boolean }[] = [];
   const assigned: string[] = [];
   const win: any = {
+    navigator: { globalPrivacyControl: gpc },
+    localStorage: { getItem: (key: string) => key === CONSENT_KEY ? JSON.stringify(saved) : null },
     location: { hostname, pathname: '/services/fades/', origin: `https://${hostname}`, assign: (u: string) => assigned.push(u) },
     addEventListener: (t: string, f: Function) => (winL[t] ??= []).push(f),
     removeEventListener: (t: string, f: Function) => { winL[t] = (winL[t] || []).filter((g) => g !== f); },
@@ -91,7 +94,7 @@ function fakePage(cfg: AnalyticsConfig | null, hostname = 'shop.test') {
 const bookAttrs = { event: 'squire_booking_click', ctaLocation: 'sticky', serviceId: 'hair_cut' };
 const events = (dl: unknown[]) => dl.filter((e: any) => e && !('length' in e) && e.event && e.event !== 'gtm.js');
 
-test('initAnalytics: one listener per page, one event per activation', () => {
+test('initAnalytics: local diagnostics create one listener per page and one event per activation', () => {
   const p = fakePage(null);
   initAnalytics(p.win, p.doc);
   initAnalytics(p.win, p.doc);
@@ -103,6 +106,47 @@ test('initAnalytics: one listener per page, one event per activation', () => {
   p.fire('auxclick', p.link(bookAttrs), 1); // middle-click opens SQUIRE in a new tab
   assert.equal(events(p.win.dataLayer).length, 2);
   assert.equal(p.appended.length, 0, 'no config → no tag requests');
+});
+
+test('no tags or queued events without a valid opt-in, on an unconfigured host or under GPC with marketing alone', () => {
+  const cfg = { gtm: GTM, hosts };
+  for (const p of [
+    fakePage(null, 'shop.test'), fakePage(cfg, 'shop.test', null),
+    fakePage(cfg, 'shop.test', { analytics: 'true', marketing: false }),
+    fakePage(cfg, 'shop.test', { analytics: false, marketing: false }),
+    fakePage(cfg, 'shop.test', { analytics: false, marketing: true }, true),
+    fakePage(cfg, 'deploy-preview-7.netlify.app'),
+  ]) {
+    initAnalytics(p.win, p.doc);
+    p.wake('pointerdown');
+    p.wake('load');
+    p.runTimers(1500);
+    assert.equal(p.fire('click', p.link(bookAttrs)), false);
+    assert.equal(p.win.dataLayer, undefined);
+    assert.equal(p.appended.length, 0);
+  }
+});
+
+test('GTM gets consent flags before initialization. GPC overrides saved marketing consent', () => {
+  for (const gpc of [true, false]) {
+    const p = fakePage({ gtm: GTM, hosts }, 'shop.test', { analytics: true, marketing: true }, gpc);
+    initAnalytics(p.win, p.doc);
+    assert.deepEqual(p.win.dataLayer[0], { pr_analytics: 'granted', pr_marketing: gpc ? 'denied' : 'granted' });
+    assert.equal(p.win.dataLayer[1].event, 'gtm.js');
+  }
+});
+
+test('marketing alone sends only SQUIRE clicks through GTM and never loads analytics-only tools', () => {
+  const p = fakePage({ gtm: GTM, clarity: CLARITY, hosts }, 'shop.test', { analytics: false, marketing: true });
+  initAnalytics(p.win, p.doc);
+  assert.deepEqual(p.win.dataLayer[0], { pr_analytics: 'denied', pr_marketing: 'granted' });
+  assert.equal(p.fire('click', p.link({ event: 'directions_click' }, 'https://www.google.com/maps/')), false);
+  p.fire('click', p.link({ event: 'click_to_call' }, 'tel:+15550100'));
+  p.fire('click', p.link(bookAttrs));
+  assert.equal(events(p.win.dataLayer).length, 1);
+  assert.equal(p.win.dataLayer[2].event, 'squire_booking_click');
+  assert.equal(p.appended.length, 1);
+  assert.ok(p.appended[0].src.includes('/gtm.js'));
 });
 
 test('initAnalytics (GTM): loads gtm.js + Clarity once, resets absent keys, tells Clarity about bookings', () => {

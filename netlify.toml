@@ -12,6 +12,7 @@
 [context.production.environment]
   PREVIEW_MODE = "false"
   SITE_URL = "https://prbarberstudio.com"
+  PUBLIC_GTM_ID = "GTM-T8NV65TC"
 
 # Keep old shared links working at their original paths, including /es/.
 # Netlify already sends www to the primary domain.

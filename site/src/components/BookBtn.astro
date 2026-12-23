@@ -5,6 +5,7 @@
 //   full existing label stays in an .sr-only span (same accessible name, same data-event).
 // - "link": inline underlined text link for a section's bottom line.
 import { squire, squireUrl } from '../config/site';
+import { services } from '../data/services';
 import { t } from '../i18n/ui';
 import Icon from './Icon.astro';
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
   variant?: 'solid' | 'sm' | 'link';
 }
 const { service = 'general', location, class: cls = '', id, variant = 'solid' } = Astro.props;
-const sid = service === 'johnny' ? 'general' : service;
+const sid = services.some((s) => s.id === service) ? service : 'general';
 const lang = Astro.url.pathname.startsWith('/es/') ? 'es' : 'en';
 // Without a confirmed Johnny profile the link is the shop page, so the label can't promise Johnny.
 const shopOnly = service === 'johnny' && !squire.johnny.verified;

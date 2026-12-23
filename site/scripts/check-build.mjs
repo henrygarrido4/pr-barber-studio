@@ -17,6 +17,7 @@ const expected = {
   '/services/fades/': '/es/servicios/degradados/', '/services/haircut-beard/': '/es/servicios/corte-y-barba/',
   '/services/kids-haircuts/': '/es/servicios/cortes-para-ninos/', '/book/': '/es/reservar/', '/visit/': '/es/visitanos/',
   '/about/': '/es/nosotros/', '/gallery/': '/es/galeria/', '/reviews/': '/es/opiniones/', '/faq/': '/es/preguntas-frecuentes/',
+  '/privacy/': '/es/privacidad/',
 };
 const errors = [];
 const warn = [];
@@ -44,6 +45,8 @@ if (process.env.CONTEXT === 'production' && (noindex || SITE !== defaultOrigin))
   errors.push('Netlify production needs the approved origin and an indexable home page');
 }
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const verification = home.match(/<meta name="google-site-verification" content="[^"]+"[^>]*>/g) ?? [];
+if (verification.length !== (noindex ? 0 : 1)) errors.push('Check Search Console verification on the production homepage');
 const entries = attr(sitemap, /<url>([\s\S]*?)<\/url>/g);
 const locs = attr(sitemap, /<loc>([^<]+)<\/loc>/g);
 const indexable = new Set();
@@ -93,6 +96,11 @@ for (const [p, lang, en, es] of pages) {
   }
   const sw = attr(html, /<a class="lang" href="([^"]+)"/g)[0];
   if (sw !== (p === en ? es : en)) errors.push(`${p}: language switch → ${sw}`);
+  const footer = html.match(/<footer\b[^>]*>(.*?)<\/footer>/s)?.[1] ?? '';
+  const privacyPath = p === en ? '/privacy/' : expected['/privacy/'];
+  if (!footer.includes(`href="${privacyPath}"`) || !footer.includes('data-cookie-settings')) {
+    errors.push(`${p}: footer missing privacy notice or cookie settings`);
+  }
   for (const tag of html.match(/<iframe[^>]*>/gi) || []) {
     if (!/src="https:\/\/www\.google\.com\/maps\?[^"]*output=embed"/.test(tag) || !/loading="lazy"/.test(tag)) errors.push(`${p}: iframe other than the lazy Maps embed`);
   }
@@ -127,11 +135,13 @@ for (const [p, lang, en, es] of pages) {
   if (withConfig.length && (previewBuild || !noticeOpen)) errors.push(`analytics config shipped in a ${previewBuild ? 'preview' : 'production'} build with the notice gate ${noticeOpen ? 'open' : 'closed'}: ${withConfig.slice(0, 3).join(', ')}…`);
   const ids = ['PUBLIC_GTM_ID', 'PUBLIC_GA4_ID', 'PUBLIC_CLARITY_ID'].filter((k) => process.env[k]);
   if (!previewBuild && ids.length && !noticeOpen) warn.push(`${ids.join(', ')} set, but gates.analyticsNotice is false: no tags ship`);
+  if (!previewBuild && noticeOpen && (process.env.PUBLIC_GTM_ID || process.env.PUBLIC_GA4_ID) && withConfig.length !== pages.length) {
+    errors.push('Analytics ID supplied but tracking configuration is missing on one or more pages');
+  }
+  for (const p of withConfig) {
+    if (!read(p).includes('id="cookie-banner"') || !read(p).includes('id="cookie-dialog"')) errors.push(p + ': missing cookie choices');
+  }
   if (withConfig.length) {
-    // Tags may only run with the approved privacy notice published and linked (docs/content/privacy-notice.md).
-    const PRIVACY_PAGES = { en: '/privacy/', es: '/es/privacidad/' };
-    for (const pp of Object.values(PRIVACY_PAGES)) if (!fs.existsSync(fileFor(pp))) errors.push(`analytics config ships but the privacy notice ${pp} does not exist`);
-    for (const p of withConfig) { const pp = p.startsWith('/es/') ? PRIVACY_PAGES.es : PRIVACY_PAGES.en; if (!read(p).includes(`href="${pp}"`)) errors.push(`${p}: analytics on, but no link to ${pp}`); }
     const cfg = JSON.parse(read('/').match(/id="analytics-config">([^<]*)</)?.[1] || 'null');
     if (!cfg?.hosts?.length || cfg.hosts.some((h) => h.endsWith('.example'))) errors.push('analytics config has no real production hostname (set SITE_URL)');
   }
@@ -156,6 +166,7 @@ const directives = noindex ? 'User-agent: *\nDisallow: /' : `User-agent: *\nAllo
 if (robotsTxt !== directives) errors.push('robots.txt does not match the build mode or sitemap');
 if (!noindex && SITE.endsWith('.example')) warn.push('Local production test uses a reserved domain. Set SITE_URL before launch.');
 const notFound = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
+if (notFound.includes('id="analytics-config"')) errors.push('404 pages must not track arbitrary visitor URLs');
 if (!notFound.includes('name="robots" content="noindex') || /rel="(?:canonical|alternate)"|property="og:url"/.test(notFound)) errors.push('404: must be noindex without a canonical, hreflang or og:url');
 
 console.log(`Pages checked: ${pages.length} · sitemap URLs: ${locs.length} · own JS: ${(jsGzip / 1024).toFixed(1)} KB gzip (${js.length} file) · fonts: ${fonts.length} (${fonts.map((f) => path.basename(f)).join(', ')})`);

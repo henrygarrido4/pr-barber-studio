@@ -371,8 +371,8 @@ const kidsChecks = show(kc) ? [kc.name, ...priceParts(kc, lang)] : [];
         {(hoursVerified || PREVIEW_MODE) && <div class="board"><Hours lang={lang} /></div>}
         <p class="mt-4">{visit.payments}</p>
         <div class="acts2">
-          <DirLink class="btn btn-ghost" location="hero"><Icon name="pin" />{u.directions}</DirLink>
-          <CallLink class="btn btn-ghost" location="hero"><Icon name="phone" />{u.call}</CallLink>
+          <DirLink class="btn btn-ghost" location="map"><Icon name="pin" />{u.directions}</DirLink>
+          <CallLink class="btn btn-ghost" location="map"><Icon name="phone" />{u.call}</CallLink>
         </div>
         <p class="mt-4"><a class="link-arrow" href={r('visit')}>{c.visitDetails}</a></p>
       </div>
